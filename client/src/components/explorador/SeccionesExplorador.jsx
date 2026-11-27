@@ -105,7 +105,7 @@ export function Favoritos({ favoritos, icono, archivoActivo, onAbrir, onQuitar }
                             <button
                                 type="button"
                                 className="fe-seccion-quitar"
-                                title="Remove from Favorites"
+                                title="Remove from favorites"
                                 onClick={(e) => { e.stopPropagation(); onQuitar(f); }}
                             >
                                 <LuStar size={12} />

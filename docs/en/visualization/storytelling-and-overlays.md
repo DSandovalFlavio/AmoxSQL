@@ -24,7 +24,7 @@ Some overlays depend on the chart type, because they only draw where they make s
 1. In **Storytelling**, write **Title**, **Subtitle**, **Footnote**, and **Takeaway (insight)**.
 2. Click **Apply** to push them onto the chart.
 3. Wrap text in `**asterisks**` in the title, subtitle, and takeaway to highlight it in the accent color (rich text).
-4. **Text Alignment** aligns the whole text block (left/center/right).
+4. **Text alignment** aligns the whole text block (left/center/right).
 
 ### Auto Story (AI)
 1. With axes already mapped, click **Auto Story**.
@@ -33,8 +33,8 @@ Some overlays depend on the chart type, because they only draw where they make s
 
 ### Headline KPI
 1. Turn on **Show Headline KPI**.
-2. Pick the metric: **Total (sum)**, **Average**, **Last Value**, or **First Value**.
-3. Under **Compare With**, add a delta against the **first** value or the **previous** one.
+2. Pick the metric: **Total (sum)**, **Average**, **Last value**, or **First value**.
+3. Under **Compare with**, add a delta against the **first** value or the **previous** one.
 4. Set the size (Auto or Custom in px).
 
 ### Annotations
@@ -44,7 +44,7 @@ Some overlays depend on the chart type, because they only draw where they make s
 
 ### Focus (Highlight)
 1. In **Focus — Highlight**, choose what to highlight:
-   - **Max**, **Min**, or **Specific Category** (type the category).
+   - **Max**, **Min**, or **Specific category** (type the category).
    - **Values below… / Values above…** — every bar under or over a threshold (e.g. campaigns with ROAS under 1). Pair it with a **Reference Line** at that same value.
    - **A stretch of the line** — part of the series, from one X value to another (e.g. `2025-06-10` to `2025-06-26`), drawn on top in the highlight color.
 2. Pick the highlight color. The rest of the chart keeps its color so the protagonist stands out.
@@ -58,7 +58,7 @@ In **Label the lines**, turn on **Name each line at its end**: each series' name
 3. **Reference Area** — a rectangular band by X and Y range, with color and opacity.
 
 ### Trend and moving average
-1. In **Trend & Average**, choose **Linear Trend** or **Moving Average**. On a scatter the options are **Regression line** (the least-squares line of Y on X) and **Smooth curve**.
+1. In **Trend & average**, choose **Linear trend** or **Moving average**. On a scatter the options are **Regression line** (the least-squares line of Y on X) and **Smooth curve**.
 2. For the moving average, set the **window size**.
 3. Single series only (line, bar, scatter); with multiple series or Split By it doesn't apply.
 

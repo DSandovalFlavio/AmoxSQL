@@ -83,7 +83,7 @@ const ChainLogPanel = ({ logs = [], isRunning, onClear, collapsed, onToggleColla
             <div className="chain-log-header">
                 <div className="chain-log-header-left">
                     {isRunning && <span className="chain-log-running-dot" />}
-                    <span className="chain-log-panel-title">Execution Logs</span>
+                    <span className="chain-log-panel-title">Execution logs</span>
                     {logs.length > 0 && <span className="chain-log-count">{logs.length}</span>}
                 </div>
 
@@ -124,7 +124,7 @@ const ChainLogPanel = ({ logs = [], isRunning, onClear, collapsed, onToggleColla
             <div className="chain-log-body" ref={containerRef} onScroll={handleScroll}>
                 {filteredLogs.length === 0 ? (
                     <div className="chain-log-empty">
-                        {isRunning ? 'Waiting for execution events...' : 'No logs yet. Run the chain to see logs.'}
+                        {isRunning ? 'Waiting for execution events…' : 'No logs yet. Run the chain to see logs.'}
                     </div>
                 ) : (
                     filteredLogs.map((log) => {

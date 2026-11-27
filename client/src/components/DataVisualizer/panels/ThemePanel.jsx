@@ -63,7 +63,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
     return (
         <>
             {/* ── Color Palette ── */}
-            <Section title="Color Palette">
+            <Section title="Color palette">
                 <div style={{ maxHeight: '200px', overflowY: 'auto', paddingRight: '4px' }}>
                     {Array.isArray(brandColors) && brandColors.length > 0 && (
                         <div style={{ marginBottom: '8px' }}>
@@ -198,7 +198,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
             {(chartType === 'line' || chartType === 'area') && (
                 <Section title="Fill">
                     <SelectField
-                        label="Area Fill"
+                        label="Area fill"
                         value={fillStyle}
                         onChange={v => setField('fillStyle', v)}
                     >
@@ -211,14 +211,14 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
             {/* ── Font & Text ── */}
             <Section title="Typography">
                 <SelectField
-                    label="Font Family"
+                    label="Font family"
                     value={fontFamily}
                     onChange={v => setField('fontFamily', v)}
                     options={FONT_OPTIONS}
                     style={{ marginBottom: '8px' }}
                 />
                 <SliderField
-                    label="Text Size Scale"
+                    label="Text size scale"
                     value={textScale * 100}
                     min={75} max={200}
                     onChange={v => setField('textScale', v / 100)}
@@ -250,14 +250,14 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                             color={customBgColor || 'var(--surface-base)'}
                             onChange={v => setField('customBgColor', v)}
                         />
-                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Custom Background</span>
+                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Custom background</span>
                     </div>
                 )}
             
                 <Toggle label="Drop shadow" checked={!!cardStyle.shadow}
                     onChange={v => setField('cardStyle', { ...cardStyle, shadow: v })} />
                 <SliderField
-                    label="Corner Radius"
+                    label="Corner radius"
                     value={cardStyle.radius ?? 8}
                     min={0} max={28}
                     onChange={v => setField('cardStyle', { ...cardStyle, radius: v })}
@@ -296,7 +296,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                             color={borderColor || 'var(--border-color)'}
                             onChange={v => setField('borderColor', v)}
                         />
-                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Border Color</span>
+                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Border color</span>
                     </div>
                 )}
                         </Section>

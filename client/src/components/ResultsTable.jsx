@@ -643,7 +643,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                                 <input
                                                     type="text"
                                                     className="vault-save-dropdown-input"
-                                                    placeholder="Search columns..."
+                                                    placeholder="Search columns…"
                                                     value={columnPickerSearch}
                                                     onChange={(e) => setColumnPickerSearch(e.target.value)}
                                                     autoFocus
@@ -679,7 +679,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                 {data.length !== totalRows && ` [Filtered from ${data.length}]`}
                                 {truncated && (
                                     <span style={{ marginLeft: 8, color: 'var(--feedback-warning)', fontWeight: 500 }}
-                                          title={`Result capped at ${rowLimit?.toLocaleString()} rows, so the window stays responsive. Adjust "Max Rows" in Settings → Editor (there is a safety limit of 1,000,000 rows or 256 MB), use LIMIT or an aggregate in your query, or Export for the full data.`}>
+                                          title={`Result capped at ${rowLimit?.toLocaleString()} rows, so the window stays responsive. Adjust "Default results limit" in Settings → Editor (there is a safety limit of 1,000,000 rows or 256 MB), use LIMIT or an aggregate in your query, or Export for the full data.`}>
                                         <LuTriangleAlert size={11} style={{ verticalAlign: '-1px' }} /> first {rowLimit?.toLocaleString()} rows shown
                                     </span>
                                 )}
@@ -694,7 +694,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                     <input
                                         type="text"
                                         className="rt-search-input"
-                                        placeholder="Search..."
+                                        placeholder="Search…"
                                         value={globalSearch}
                                         onChange={(e) => { setGlobalSearch(e.target.value); setCurrentPage(1); }}
                                     />
@@ -797,7 +797,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                                     onClick={() => { if (!exportingAction) item.fn(); }}
                                                     aria-disabled={isBusy}
                                                 >
-                                                    {isBusy ? <LuLoader size={13} className="spin" /> : item.icon} {isBusy ? 'Exporting...' : item.label}
+                                                    {isBusy ? <LuLoader size={13} className="spin" /> : item.icon} {isBusy ? 'Exporting…' : item.label}
                                                 </div>
                                             );
                                         })}
@@ -811,7 +811,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                             className="vault-save-dropdown-input"
                                             value={vaultTitle}
                                             onChange={e => setVaultTitle(e.target.value)}
-                                            placeholder="Analysis title..."
+                                            placeholder="Analysis title…"
                                             autoFocus
                                             onKeyDown={e => { if (e.key === 'Enter') handleSaveToVault(); if (e.key === 'Escape') setShowVaultPrompt(false); }}
                                         />
@@ -820,7 +820,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                             className="vault-save-dropdown-input"
                                             value={vaultTags}
                                             onChange={e => setVaultTags(e.target.value)}
-                                            placeholder="Tags (comma separated)..."
+                                            placeholder="Tags (comma separated)…"
                                             onKeyDown={e => { if (e.key === 'Enter') handleSaveToVault(); if (e.key === 'Escape') setShowVaultPrompt(false); }}
                                         />
                                         <button
@@ -829,7 +829,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                             disabled={!vaultTitle.trim() || vaultSaving}
                                         >
                                             <LuPackage size={12} />
-                                            {vaultSaving ? 'Saving...' : 'Save'}
+                                            {vaultSaving ? 'Saving…' : 'Save'}
                                         </button>
                                     </div>
                                 )}
@@ -1067,10 +1067,10 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div className="column-context-menu-item" onClick={() => { navigator.clipboard.writeText(contextMenu.column); setContextMenu(null); }}>
-                        <LuClipboardCopy size={13} /> Copy Column Name
+                        <LuClipboardCopy size={13} /> Copy column name
                     </div>
                     <div className="column-context-menu-item" onClick={() => { navigator.clipboard.writeText(columns.join(', ')); setContextMenu(null); }}>
-                        <LuClipboardCopy size={13} /> Copy All Column Names
+                        <LuClipboardCopy size={13} /> Copy all column names
                     </div>
                     <div className="column-context-menu-separator" />
                     <div className="column-context-menu-item" onClick={() => { togglePin(contextMenu.column); setContextMenu(null); }}>
@@ -1080,10 +1080,10 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                     </div>
                     <div className="column-context-menu-separator" />
                     <div className="column-context-menu-item" onClick={() => { setSortConfig({ key: contextMenu.column, direction: 'asc' }); setContextMenu(null); }}>
-                        <LuChevronUp size={13} /> Sort Ascending
+                        <LuChevronUp size={13} /> Sort ascending
                     </div>
                     <div className="column-context-menu-item" onClick={() => { setSortConfig({ key: contextMenu.column, direction: 'desc' }); setContextMenu(null); }}>
-                        <LuChevronDown size={13} /> Sort Descending
+                        <LuChevronDown size={13} /> Sort descending
                     </div>
                 </div>
             )}

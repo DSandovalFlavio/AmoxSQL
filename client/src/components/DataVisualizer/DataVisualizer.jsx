@@ -1362,7 +1362,7 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                         display: 'flex', justifyContent: 'flex-end', gap: '8px',
                     }}>
                         {isFullscreen && (
-                            <button onClick={() => handleDownload({ label: 'original', width: chartRef.current?.offsetWidth, height: chartRef.current?.offsetHeight })} title="Download Chart as PNG"
+                            <button onClick={() => handleDownload({ label: 'original', width: chartRef.current?.offsetWidth, height: chartRef.current?.offsetHeight })} title="Download chart as PNG"
                                 style={{
                                     background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text-muted)',
                                     cursor: 'pointer', padding: '4px 8px', borderRadius: '4px', fontSize: '11px',
@@ -1373,7 +1373,7 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                         )}
                         <button
                             onClick={() => setIsFullscreen(!isFullscreen)}
-                            title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+                            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
                             style={{
                                 background: 'transparent', border: 'none', color: 'var(--text-muted)',
                                 cursor: 'pointer', padding: '4px', borderRadius: '4px',

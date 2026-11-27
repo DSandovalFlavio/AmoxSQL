@@ -145,7 +145,7 @@ export function QueryAuditModal({ queryId, onClose }) {
                 <div className="query-audit-header">
                     <span className="query-audit-title">
                         <LuSearch size={13} />
-                        Source Query
+                        Source query
                     </span>
                     <button className="query-audit-close" onClick={onClose}><LuX size={14} /></button>
                 </div>
@@ -454,7 +454,7 @@ const ThinkingBlock = ({ content, isStreaming, durationMs }) => {
                             {content}
                         </ReactMarkdown>
                     ) : (
-                        <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic' }}>Thinking...</span>
+                        <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic' }}>Thinking…</span>
                     )}
                 </div>
             )}

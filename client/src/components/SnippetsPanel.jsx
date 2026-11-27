@@ -166,12 +166,12 @@ const SnippetsPanel = ({ onInsert }) => {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, overflow: 'hidden' }}>
             {/* Header */}
             <div className="sidebar-header">
-                <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><LuCode size={14} /> SQL Snippets</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><LuCode size={14} /> SQL snippets</span>
                 <div className="fe-header-actions">
                     <button
                         className="fe-header-btn"
                         onClick={() => setShowAddForm(!showAddForm)}
-                        title="Add Custom Snippet"
+                        title="Add custom snippet"
                     >
                         <LuPlus size={14} />
                     </button>
@@ -185,7 +185,7 @@ const SnippetsPanel = ({ onInsert }) => {
                     <input
                         type="text"
                         className="fe-search-input"
-                        placeholder="Search snippets..."
+                        placeholder="Search snippets…"
                         value={search}
                         onChange={e => setSearch(e.target.value)}
                     />
@@ -197,13 +197,13 @@ const SnippetsPanel = ({ onInsert }) => {
                 <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     <input
                         type="text"
-                        placeholder="Snippet name..."
+                        placeholder="Snippet name…"
                         value={newSnippet.name}
                         onChange={e => setNewSnippet(prev => ({ ...prev, name: e.target.value }))}
                         style={{ width: '100%', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)', borderRadius: '4px', padding: '4px 8px', fontSize: '11px' }}
                     />
                     <textarea
-                        placeholder="SQL code..."
+                        placeholder="SQL code…"
                         rows={4}
                         value={newSnippet.sql}
                         onChange={e => setNewSnippet(prev => ({ ...prev, sql: e.target.value }))}
@@ -223,7 +223,7 @@ const SnippetsPanel = ({ onInsert }) => {
                         onClick={handleAddCustom}
                         style={{ padding: '4px 12px', fontSize: '11px', fontWeight: '600', backgroundColor: 'var(--accent-color-user)', color: 'var(--button-text-color)', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
                     >
-                        Save Snippet
+                        Save snippet
                     </button>
                 </div>
             )}

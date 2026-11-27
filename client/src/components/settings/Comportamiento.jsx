@@ -30,7 +30,7 @@ export default function Comportamiento({
                 <div className="stg-group stg-group--mt14">
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Auto Save</span>
+                            <span className="stg-row-label">Auto save</span>
                             <p className="stg-row-desc">Automatically save dirty files after a delay</p>
                         </div>
                         <select
@@ -47,21 +47,21 @@ export default function Comportamiento({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Show Welcome Screen</span>
+                            <span className="stg-row-label">Show welcome screen</span>
                             <p className="stg-row-desc">Show the welcome screen when AmoxSQL starts</p>
                         </div>
                         <Toggle on={(editorSettings.showWelcomeOnStart ?? true)} onChange={() => onEditorSettingsChange?.({ showWelcomeOnStart: !(editorSettings.showWelcomeOnStart ?? true) })} />
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Toggle Sidebar on Active Tab Click</span>
+                            <span className="stg-row-label">Toggle sidebar on active tab click</span>
                             <p className="stg-row-desc">Collapse the sidebar when clicking the currently active tab icon</p>
                         </div>
                         <Toggle on={(editorSettings.toggleSidebarOnActiveTabClick ?? true)} onChange={() => onEditorSettingsChange?.({ toggleSidebarOnActiveTabClick: !(editorSettings.toggleSidebarOnActiveTabClick ?? true) })} />
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Default Data File Action</span>
+                            <span className="stg-row-label">Default data file action</span>
                             <p className="stg-row-desc">What happens when clicking data files (.csv, .json, .parquet)</p>
                         </div>
                         <select
@@ -69,13 +69,13 @@ export default function Comportamiento({
                             value={editorSettings.defaultDataFileAction || 'preview'}
                             onChange={(e) => onEditorSettingsChange?.({ defaultDataFileAction: e.target.value })}
                         >
-                            <option value="preview">Open Quick Preview Modal</option>
-                            <option value="query">Open Direct Query</option>
+                            <option value="preview">Open quick preview modal</option>
+                            <option value="query">Open direct query</option>
                         </select>
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Confirm Default Operations</span>
+                            <span className="stg-row-label">Confirm default operations</span>
                             <p className="stg-row-desc">Ask for confirmation before dropping tables</p>
                         </div>
                         <Toggle on={(editorSettings.confirmBeforeDrop ?? true)} onChange={() => onEditorSettingsChange?.({ confirmBeforeDrop: !(editorSettings.confirmBeforeDrop ?? true) })} />
@@ -85,19 +85,19 @@ export default function Comportamiento({
             <hr className="stg-divider" />
             {/* File Explorer */}
             <div>
-                <h3 className="stg-section-title">File Explorer</h3>
+                <h3 className="stg-section-title">File explorer</h3>
                 <div className="stg-group stg-group--mt14">
                     {/* 6.0 (M11): la vista de árbol, opcional; carpeta a carpeta es la de serie. */}
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Nest Related Files</span>
+                            <span className="stg-row-label">Nest related files</span>
                             <p className="stg-row-desc">Show the charts saved from a query under its .sql file</p>
                         </div>
                         <Toggle on={(editorSettings.anidarArchivos ?? true)} onChange={() => onEditorSettingsChange?.({ anidarArchivos: !(editorSettings.anidarArchivos ?? true) })} />
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Explorer View</span>
+                            <span className="stg-row-label">Explorer view</span>
                             <p className="stg-row-desc">One folder at a time with a path on top, or the whole project as a tree you unfold</p>
                         </div>
                         <select
@@ -111,14 +111,14 @@ export default function Comportamiento({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Show File Sizes in Explorer</span>
+                            <span className="stg-row-label">Show file sizes in explorer</span>
                             <p className="stg-row-desc">Display the size of files in the left sidebar</p>
                         </div>
                         <Toggle on={(editorSettings.showFileSizes ?? true)} onChange={() => onEditorSettingsChange?.({ showFileSizes: !(editorSettings.showFileSizes ?? true) })} />
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Default Explorer Sort View</span>
+                            <span className="stg-row-label">Default explorer sort view</span>
                             <p className="stg-row-desc">Starting view mode for the file explorer</p>
                         </div>
                         <select
@@ -127,9 +127,9 @@ export default function Comportamiento({
                             onChange={(e) => onEditorSettingsChange?.({ defaultExplorerSort: e.target.value })}
                         >
                             <option value="default">Default</option>
-                            <option value="name">By Name</option>
-                            <option value="modified">By Date Modified</option>
-                            <option value="type">By Type Grouped</option>
+                            <option value="name">By name</option>
+                            <option value="modified">By date modified</option>
+                            <option value="type">By type grouped</option>
                         </select>
                     </div>
                 </div>
@@ -137,11 +137,11 @@ export default function Comportamiento({
             <hr className="stg-divider" />
             {/* Settings backup & reset */}
             <div>
-                <h3 className="stg-section-title">Backup & Reset</h3>
+                <h3 className="stg-section-title">Backup & reset</h3>
                 <div className="stg-group stg-group--mt14">
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Export Settings</span>
+                            <span className="stg-row-label">Export settings</span>
                             <p className="stg-row-desc">Save your current configuration to a JSON file</p>
                         </div>
                         <button className="stg-btn" onClick={() => {
@@ -158,7 +158,7 @@ export default function Comportamiento({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Import Settings</span>
+                            <span className="stg-row-label">Import settings</span>
                             <p className="stg-row-desc">Load a previously exported configuration file</p>
                         </div>
                         <button className="stg-btn" onClick={() => {
@@ -190,7 +190,7 @@ export default function Comportamiento({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label stg-text-danger">Reset to Defaults</span>
+                            <span className="stg-row-label stg-text-danger">Reset to defaults</span>
                             <p className="stg-row-desc">Restore all editor and appearance settings to factory defaults</p>
                         </div>
                         <button className="stg-btn stg-btn--danger-text" onClick={async () => {

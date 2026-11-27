@@ -74,7 +74,7 @@ const MemoriesPanel = () => {
     if (isLoading) {
         return (
             <div style={{ padding: '24px', color: 'var(--text-muted)', textAlign: 'center' }}>
-                Loading memories...
+                Loading memories…
             </div>
         );
     }
@@ -84,7 +84,7 @@ const MemoriesPanel = () => {
             <div className="mem-panel__header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <LuBrain size={16} style={{ color: 'var(--accent-primary)' }} />
-                    <span style={{ fontWeight: 600, fontSize: 13 }}>AI Memories</span>
+                    <span style={{ fontWeight: 600, fontSize: 13 }}>AI memories</span>
                     <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>({memories.length})</span>
                 </div>
                 <button

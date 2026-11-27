@@ -90,14 +90,14 @@ const ChainHistoryPanel = ({ chainFile, isOpen, onClose, onResumeRun }) => {
     return (
         <div className="chain-history-panel">
             <div className="chain-history-header">
-                <span>Execution History</span>
+                <span>Execution history</span>
                 <button className="chain-config-close" onClick={onClose}>
                     <LuX size={14} />
                 </button>
             </div>
 
             <div className="chain-history-body">
-                {loading && <div className="chain-history-loading">Loading...</div>}
+                {loading && <div className="chain-history-loading">Loading…</div>}
 
                 {!loading && runs.length === 0 && (
                     <div className="chain-history-empty">No executions yet</div>

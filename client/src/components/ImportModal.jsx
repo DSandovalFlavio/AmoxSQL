@@ -79,14 +79,14 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                 color: 'var(--text-secondary)', fontFamily: 'inherit'
             }}>
                 <h3 style={{ marginTop: 0, color: 'var(--text-active)', fontSize: '14px' }}>
-                    {successSummary ? 'Import Completed' : (isFolder ? 'Import Folder to Database' : 'Import File to Database')}
+                    {successSummary ? 'Import Completed' : (isFolder ? 'Import folder to database' : 'Import file to database')}
                 </h3>
 
                 {successSummary ? (
                     /* Success View */
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                         <div style={{ padding: '16px', backgroundColor: 'var(--feedback-success-bg)', border: '1px solid var(--feedback-success-border)', borderRadius: '4px', color: 'var(--feedback-success-text)', whiteSpace: 'pre-wrap', fontSize: '13px' }}>
-                            <strong>Success!</strong><br /><br />
+                            <strong>Success</strong><br /><br />
                             {successSummary}
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -102,13 +102,13 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                             {isFolder ? 'Folder:' : 'File:'} {initialFile}
                         </div>
 
-                        {loading && <div style={{ padding: '12px', textAlign: 'center', color: 'var(--accent-color-user)' }}>Importing...</div>}
+                        {loading && <div style={{ padding: '12px', textAlign: 'center', color: 'var(--accent-color-user)' }}>Importing…</div>}
                         {error && <div style={{ padding: '12px', backgroundColor: 'var(--feedback-error-bg)', color: 'var(--feedback-error-text)', borderRadius: '4px', marginBottom: '8px', fontSize: '12px', border: '1px solid var(--feedback-error-border)' }}>{error}</div>}
 
                         {!loading && (
                             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '4px', fontSize: '12px' }}>Table Name</label>
+                                    <label style={{ display: 'block', marginBottom: '4px', fontSize: '12px' }}>Table name</label>
                                     <input
                                         type="text"
                                         value={tableName}
@@ -134,7 +134,7 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
 
                                 {isFolder && (
                                     <div style={{ backgroundColor: 'var(--panel-bg)', padding: '12px', borderRadius: '4px', border: '1px solid var(--border-color)' }}>
-                                        <label style={{ display: 'block', marginBottom: '8px', fontSize: '12px', fontWeight: 'bold' }}>File Type to Import</label>
+                                        <label style={{ display: 'block', marginBottom: '8px', fontSize: '12px', fontWeight: 'bold' }}>File type to import</label>
                                         <div style={{ display: 'flex', gap: '16px' }}>
                                             <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', cursor: 'pointer' }}>
                                                 <input

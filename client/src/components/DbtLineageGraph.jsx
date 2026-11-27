@@ -167,7 +167,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
     if (loading) {
         return (
             <div className="dbt-loading" style={{ padding: '40px', textAlign: 'center' }}>
-                <LuLoader size={20} className="dbt-spin" /> Loading lineage...
+                <LuLoader size={20} className="dbt-spin" /> Loading lineage…
             </div>
         );
     }
@@ -216,9 +216,9 @@ const DbtLineageGraph = ({ onFileOpen }) => {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             {/* Toolbar */}
             <div style={{ display: 'flex', gap: '6px', padding: '6px 12px', borderBottom: '1px solid var(--border-subtle)', alignItems: 'center' }}>
-                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom In"><LuZoomIn size={14} /></button>
-                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.2, z - 0.15))} title="Zoom Out"><LuZoomOut size={14} /></button>
-                <button className="dbt-icon-btn" onClick={resetView} title="Reset View"><LuMaximize2 size={14} /></button>
+                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom in"><LuZoomIn size={14} /></button>
+                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.2, z - 0.15))} title="Zoom out"><LuZoomOut size={14} /></button>
+                <button className="dbt-icon-btn" onClick={resetView} title="Reset view"><LuMaximize2 size={14} /></button>
                 <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginLeft: 'auto' }}>
                     {data.nodes.length} nodes · {data.edges.length} edges · {Math.round(zoom * 100)}%
                 </span>

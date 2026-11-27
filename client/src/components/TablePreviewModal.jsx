@@ -122,7 +122,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                 <div style={{ flex: 1, overflow: 'auto', padding: '0' }}>
                     {loading && (
                         <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)' }}>
-                            Loading preview...
+                            Loading preview…
                         </div>
                     )}
 

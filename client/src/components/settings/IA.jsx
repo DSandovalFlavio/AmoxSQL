@@ -123,7 +123,7 @@ function AiContextTab() {
             <div className="stg-ctx-hero">
                 <LuBrain size={28} className="stg-ctx-hero-icon" />
                 <div>
-                    <h3 className="stg-ctx-hero-title">AI Context Folder</h3>
+                    <h3 className="stg-ctx-hero-title">AI context folder</h3>
                     <p className="stg-ctx-hero-desc">
                         A <code>context/</code> folder in your project teaches the AI about your data domain —
                         metric definitions, table relationships, domain terms, and example queries.
@@ -184,7 +184,7 @@ function AiContextTab() {
             {(!status?.exists || FILE_DEFS.some(f => !fileExists(f.key))) && (
                 <div>
                     <h3 className="stg-section-heading stg-section-heading--mb10">
-                        {status?.exists ? 'Add Missing Files' : 'Create Context Folder'}
+                        {status?.exists ? 'Add missing files' : 'Create context folder'}
                     </h3>
                     <p className="stg-row-desc stg-row-desc--mb14">
                         Select which template files to generate. You can edit them afterwards in the file explorer.
@@ -285,7 +285,7 @@ function ExternalSkillsSection() {
     return (
         <div style={{ marginTop: 24 }}>
             <h3 className="stg-section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                <LuSparkles size={14} /> External AI Skills
+                <LuSparkles size={14} /> External AI skills
             </h3>
             <p className="stg-row-desc stg-row-desc--mb14">
                 Don't have API access or can't install Ollama? Upload one of these Skill files to any AI chat assistant you use at work. The skill teaches it to write DuckDB SQL and{' '}
@@ -446,7 +446,7 @@ export default function IA({
             {/* Provider */}
             <div className="stg-row stg-row--top">
                 <div className="stg-flex-1">
-                    <h3 className="stg-section-heading stg-section-heading--mb8">AI Engine Provider</h3>
+                    <h3 className="stg-section-heading stg-section-heading--mb8">AI engine provider</h3>
                     <select
                         className="stg-select stg-select--full"
                         value={provider}
@@ -463,7 +463,7 @@ export default function IA({
                 </div>
                 <div className="stg-ai-actions">
                     <button onClick={handleSaveConfig} disabled={isSaving} className="stg-btn stg-btn--primary" title="Saves the whole configuration (AI, cloud, editor, etc.)">
-                        {isSaving ? 'Saving...' : 'Save Settings'}
+                        {isSaving ? 'Saving…' : 'Save settings'}
                     </button>
                     {saveMessage && (
                         <span className={`stg-save-msg stg-save-msg--${saveMessage.type}`}>
@@ -496,7 +496,7 @@ export default function IA({
                         <h4 className="stg-card-title stg-card-title--mb10">Authentication</h4>
 
                         {/* API Key */}
-                        <div className="stg-field-label">Gemini API Key</div>
+                        <div className="stg-field-label">Gemini API key</div>
                         <div className="stg-flex--gap8 stg-mb8">
                             <input
                                 type={geminiApiKey ? "password" : "text"}
@@ -506,7 +506,7 @@ export default function IA({
                                 placeholder={indicacion(geminiApiKey, "Enter API Key — or leave blank to use ADC (Vertex AI)")}
                             />
                             {geminiApiKey && (
-                                <button onClick={() => setGeminiApiKey('')} className="stg-btn stg-btn--danger-text" title="Clear API Key">
+                                <button onClick={() => setGeminiApiKey('')} className="stg-btn stg-btn--danger-text" title="Clear API key">
                                     <LuX size={14} />
                                 </button>
                             )}
@@ -521,7 +521,7 @@ export default function IA({
                                     </div>
                                     <div className="stg-adc-fields">
                                         <div className="stg-adc-field">
-                                            <div className="stg-field-label">GCP Project ID <span className="stg-required">*</span></div>
+                                            <div className="stg-field-label">GCP project ID <span className="stg-required">*</span></div>
                                             <input
                                                 type="text"
                                                 className="stg-input stg-input--mono"
@@ -546,9 +546,9 @@ export default function IA({
                                             onClick={handleTestAdc}
                                             disabled={isTestingAdc || !gcpProject}
                                             className="stg-btn"
-                                            title={!gcpProject ? 'Enter a GCP Project ID first' : ''}
+                                            title={!gcpProject ? 'Enter a GCP project ID first' : ''}
                                         >
-                                            {isTestingAdc ? 'Testing ADC...' : 'Test ADC Connection'}
+                                            {isTestingAdc ? 'Testing ADC…' : 'Test ADC connection'}
                                         </button>
                                     </div>
                                     {adcTestResult && (
@@ -577,10 +577,10 @@ export default function IA({
 
                     <div className="stg-card stg-card--mb14">
                         <div className="stg-flex stg-card-title--mb12" style={{justifyContent:'space-between'}}>
-                            <h4 className="stg-card-title" style={{marginBottom: 0}}>Gemini Models Registry</h4>
+                            <h4 className="stg-card-title" style={{marginBottom: 0}}>Gemini models registry</h4>
                             <button onClick={() => {
                                 setGeminiModels([...geminiModels, { id: 'new-model', category: 'flash', dailyLimit: 0, contextWindow: 128000, costPerMInput: 0 }]);
-                            }} className="stg-btn">Add Model</button>
+                            }} className="stg-btn">Add model</button>
                         </div>
                         <div className="stg-gemini-grid">
                             {geminiModels.map((m, idx) => (
@@ -616,7 +616,7 @@ export default function IA({
                     </div>
 
                     <div className="stg-card">
-                        <h4 className="stg-card-title stg-card-title--mb12">Usage Dashboard</h4>
+                        <h4 className="stg-card-title stg-card-title--mb12">Usage dashboard</h4>
                         <div className="stg-flex-col">
                             <div className="stg-row stg-row--mb4">
                                 <span className="stg-stat-label--bold">Flash Lite</span>
@@ -634,7 +634,7 @@ export default function IA({
                                 <LuInfo size={14}/> Models configured as 'Pro' will use your billing quota immediately. AmoxSQL only tracks local usage.
                             </div>
                             <div className="stg-row stg-row--separator">
-                                <span className="stg-stat-label--muted">Total Tokens Consumed</span>
+                                <span className="stg-stat-label--muted">Total tokens consumed</span>
                                 <span className="stg-stat-label--bold">
                                     {geminiUsage.tokens.toLocaleString()} <span className="stg-stat-token">tokens</span>
                                 </span>
@@ -658,7 +658,7 @@ export default function IA({
                                 placeholder={indicacion(anthropicApiKey, "Enter your Anthropic API Key")}
                             />
                             {anthropicApiKey && (
-                                <button onClick={() => setAnthropicApiKey('')} className="stg-btn stg-btn--danger-text" title="Clear API Key">
+                                <button onClick={() => setAnthropicApiKey('')} className="stg-btn stg-btn--danger-text" title="Clear API key">
                                     <LuX size={14} />
                                 </button>
                             )}
@@ -684,7 +684,7 @@ export default function IA({
                                 placeholder={indicacion(minimaxApiKey, "Enter your MiniMax API Key")}
                             />
                             {minimaxApiKey && (
-                                <button onClick={() => setMinimaxApiKey('')} className="stg-btn stg-btn--danger-text" title="Clear API Key">
+                                <button onClick={() => setMinimaxApiKey('')} className="stg-btn stg-btn--danger-text" title="Clear API key">
                                     <LuX size={14} />
                                 </button>
                             )}
@@ -702,7 +702,7 @@ export default function IA({
                     <div>
                         <div className="stg-row stg-row--mb8">
                             <div className="stg-flex">
-                                <h3 className="stg-section-heading" style={{marginBottom: 0}}>Model Tiers</h3>
+                                <h3 className="stg-section-heading" style={{marginBottom: 0}}>Model tiers</h3>
                                 {isLoadingModels && <LuLoader size={14} className="stg-spin--muted" />}
                             </div>
                             <span className="stg-stat-label--muted">Drag models to override tier</span>
@@ -766,7 +766,7 @@ export default function IA({
                                                             </div>
                                                         </div>
                                                         <div className="stg-model-caps">
-                                                            {m.capabilities?.includes('tools') && <div className="stg-cap-badge" title="Tool Calling"><LuWrench size={10} /></div>}
+                                                            {m.capabilities?.includes('tools') && <div className="stg-cap-badge" title="Tool calling"><LuWrench size={10} /></div>}
                                                             {m.capabilities?.includes('vision') && <div className="stg-cap-badge" title="Vision"><LuEye size={10} /></div>}
                                                             {m.capabilities?.includes('thinking') && <div className="stg-cap-badge" title="Thinking"><LuBrain size={10} /></div>}
                                                         </div>
@@ -954,7 +954,7 @@ export default function IA({
                     </div>
 
                     <div className="stg-card stg-card--transparent">
-                        <h4 className="stg-card-title stg-card-title--mb12">Install New Model</h4>
+                        <h4 className="stg-card-title stg-card-title--mb12">Install new model</h4>
 
                         {downloadProgress && (
                             <div className="stg-card stg-card--mb14">
@@ -1020,7 +1020,7 @@ export default function IA({
             {/* ── Knowledge sub-tab: Memories + AI Context ── */}
             {aiSubTab === 'knowledge' && <div className="stg-subtab-content">
             <div>
-                <h3 className="stg-section-title">AI Memories</h3>
+                <h3 className="stg-section-title">AI memories</h3>
                 <p className="stg-row-desc stg-row-desc--mb14">
                     Memories are facts and rules that AmoxSQL AI automatically extracts from your conversations to personalize future responses.
                 </p>
@@ -1038,7 +1038,7 @@ export default function IA({
             {/* ── Skills sub-tab ── */}
             {aiSubTab === 'skills' && <div className="stg-subtab-content">
             <div>
-                <h3 className="stg-section-title">AI Skills</h3>
+                <h3 className="stg-section-title">AI skills</h3>
                 <p className="stg-row-desc stg-row-desc--mb14">
                     Skills are specialized workflows that guide the AI agent for specific analysis types. They are loaded from <code style={{ fontSize: 11 }}>agent/skills/</code> in your project.
                 </p>

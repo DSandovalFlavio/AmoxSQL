@@ -114,7 +114,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                 <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--surface-raised)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                         <h2 style={{ margin: 0, fontSize: '14px', color: 'var(--text-active)' }}>
-                            {viewTab === 'history' ? 'Query History' : 'Bookmarked Queries'}
+                            {viewTab === 'history' ? 'Query history' : 'Bookmarked queries'}
                         </h2>
                         {/* Tab Switcher */}
                         <div style={{ display: 'flex', backgroundColor: 'var(--input-bg)', borderRadius: '4px', padding: '2px', border: '1px solid var(--border-color)' }}>
@@ -135,7 +135,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                     <div style={{ display: 'flex', gap: '8px' }}>
                         <input
                             type="text"
-                            placeholder="Search..."
+                            placeholder="Search…"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                             style={{ padding: '6px 12px', borderRadius: '4px', border: '1px solid var(--border-color)', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', fontSize: '13px' }}
@@ -146,7 +146,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
 
                 {/* List */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '0' }}>
-                    {loading && viewTab === 'history' && <div style={{ padding: '20px', textAlign: 'center' }}>Loading history...</div>}
+                    {loading && viewTab === 'history' && <div style={{ padding: '20px', textAlign: 'center' }}>Loading history…</div>}
                     {!loading && activeList.length === 0 && (
                         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
                             {viewTab === 'history' ? 'No history found (RW mode required)' : 'No bookmarked queries yet. Star ⭐ queries from the History tab.'}
@@ -182,7 +182,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                                         {viewTab === 'history' ? (
                                             <button
                                                 onClick={(e) => toggleBookmark(query, e)}
-                                                title={starred ? "Remove Bookmark" : "Bookmark this query"}
+                                                title={starred ? "Remove bookmark" : "Bookmark this query"}
                                                 style={{ background: 'transparent', border: 'none', color: starred ? 'var(--color-warning)' : 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', transition: 'color 120ms ease' }}
                                             >
                                                 <LuStar size={14} fill={starred ? 'var(--color-warning)' : 'none'} />
@@ -190,7 +190,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                                         ) : (
                                             <button
                                                 onClick={(e) => removeBookmark(query, e)}
-                                                title="Remove Bookmark"
+                                                title="Remove bookmark"
                                                 style={{ background: 'transparent', border: 'none', color: 'var(--color-warning)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                             >
                                                 <LuStar size={14} fill="var(--color-warning)" />
@@ -198,7 +198,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                                         )}
                                         <button
                                             onClick={(e) => handleCopy(query, e)}
-                                            title="Copy to Clipboard"
+                                            title="Copy to clipboard"
                                             style={{ background: 'transparent', border: 'none', color: 'var(--accent-color-user)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                         >
                                             <LuClipboard size={14} />

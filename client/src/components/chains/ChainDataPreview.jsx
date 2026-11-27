@@ -100,7 +100,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                     {loading && (
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 40, color: 'var(--text-muted)' }}>
                             <LuLoader size={22} className="chain-node-spin" />
-                            <span style={{ fontSize: 13 }}>Loading preview...</span>
+                            <span style={{ fontSize: 13 }}>Loading preview…</span>
                         </div>
                     )}
 

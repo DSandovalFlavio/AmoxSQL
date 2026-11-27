@@ -121,7 +121,7 @@ const ToolCallBlock = ({ toolName, args, result, isLoading = false }) => {
                     {result && (
                         <div className="ai-tool-details-section">
                             <div className="ai-tool-details-label">
-                                {hasError ? 'Error Details' : 'Output'}
+                                {hasError ? 'Error details' : 'Output'}
                             </div>
                             <pre className={`ai-tool-pre ${hasError ? 'ai-tool-pre--error' : ''}`}>
                                 {typeof result === 'string' ? result : JSON.stringify(result, null, 2).substring(0, 800)}

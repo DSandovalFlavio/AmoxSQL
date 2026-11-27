@@ -37,15 +37,15 @@ The diagram button (flow icon) opens the schema's [ER diagram](er-diagram.md). I
 
 ### Act on a table
 Right-click a table to open the menu:
-- **Select Top 100** — inserts `SELECT * FROM table LIMIT 100` into the editor.
-- **Preview Table** — opens a modal with rows from the table.
-- **Copy Name** — schema-qualified name to the clipboard.
-- **View Details** — opens the details modal (Schema, Profile, Details, Preview, DDL tabs).
+- **Select top 100** — inserts `SELECT * FROM table LIMIT 100` into the editor.
+- **Preview table** — opens a modal with rows from the table.
+- **Copy name** — schema-qualified name to the clipboard.
+- **View details** — opens the details modal (Schema, Profile, Details, Preview, DDL tabs).
 - **Quality Check** — opens the data quality report.
 - **Drop Table…** — deletes the table (asks for confirmation).
 
 ### Table details
-The **View Details** modal has five tabs: **Schema** (fields, type, null, key, default), **Profile** (null %, unique, min/max per column via SUMMARIZE), **Details** (name, row count, format), **Preview** (up to 200 rows paginated by 100), and **DDL** (the `CREATE TABLE` to copy).
+The **View details** modal has five tabs: **Schema** (fields, type, null, key, default), **Profile** (null %, unique, min/max per column via SUMMARIZE), **Details** (name, row count, format), **Preview** (up to 200 rows paginated by 100), and **DDL** (the `CREATE TABLE` to copy).
 
 ### Quality check
 The **Quality Check** runs automated checks: `SUMMARIZE`, duplicate rows, null %, cardinality (unique count), and likely-ID vs. categorical detection. It returns an overall score and a per-column checks table (completeness and uniqueness).

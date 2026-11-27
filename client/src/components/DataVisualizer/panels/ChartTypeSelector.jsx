@@ -261,7 +261,7 @@ const ChartTypeSelector = memo(({ currentType, onTypeChange }) => {
                 marginBottom: '8px', fontWeight: '600', textTransform: 'uppercase',
                 letterSpacing: '0.5px'
             }}>
-                Chart Type
+                Chart type
             </label>
 
             {/* Category rows */}

@@ -27,7 +27,7 @@ const ExportPanel = memo(({ onExport, onExportSvg, onExportPptx, isExportingPptx
                         <span><LuBraces size={12} style={iconStyle} />Vega-Lite with data</span>
                         <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>.vl.json</span>
                     </button>
-                    <button onClick={() => onExportarFuera('plantilla', { conAspecto })} style={btnStyle} className="dv-export-item" title="The spec with the data by name (dataset), for visuals that bring their own data — Deneb in Power BI">
+                    <button onClick={() => onExportarFuera('plantilla', { conAspecto })} style={btnStyle} className="dv-export-item" title="The spec with the data by name (dataset), for visuals that bring their own data — Deneb in power BI">
                         <span><LuBraces size={12} style={iconStyle} />Template (data as "dataset")</span>
                         <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Deneb</span>
                     </button>

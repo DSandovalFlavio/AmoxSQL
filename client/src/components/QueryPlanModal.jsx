@@ -166,7 +166,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                     gap: '12px'
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-                        <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>Query Execution Plan</h3>
+                        <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>Query execution plan</h3>
                         <div className="seg">
                             <button
                                 className={`seg-item${mode === 'explain' ? ' seg-item--active' : ''}`}
@@ -272,7 +272,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                             color: 'var(--text-muted)',
                             backgroundColor: 'var(--header-bg)'
                         }}>
-                            SQL Query
+                            SQL query
                         </div>
                         <div style={{
                             flex: 1,
@@ -347,7 +347,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                             color: 'var(--text-muted)',
                             backgroundColor: 'var(--header-bg)'
                         }}>
-                            Execution Tree
+                            Execution tree
                         </div>
                         <div style={{ flex: 1, overflow: 'hidden', padding: '0' }}>
                             {loading ? (

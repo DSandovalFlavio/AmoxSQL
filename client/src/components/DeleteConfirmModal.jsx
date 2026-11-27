@@ -62,7 +62,7 @@ const DeleteConfirmModal = ({ isOpen, onClose, onConfirm, itemName, itemType }) 
                         backgroundColor: 'var(--color-destructive)', padding: '6px 16px', borderRadius: '4px',
                         border: 'none', color: 'var(--color-destructive-text)', fontWeight: 'bold', cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1
                     }}>
-                        {loading ? 'Deleting...' : 'Delete'}
+                        {loading ? 'Deleting…' : 'Delete'}
                     </button>
                 </div>
             </div>

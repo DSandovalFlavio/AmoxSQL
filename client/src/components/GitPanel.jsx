@@ -298,7 +298,7 @@ function GitPanel({ projectPath, onFileClick }) {
                     disabled={initing}
                 >
                     {initing ? <LuLoader size={14} className="git-spin" /> : <LuGitBranch size={14} />}
-                    {initing ? 'Initializing…' : 'Initialize Repository'}
+                    {initing ? 'Initializing…' : 'Initialize repository'}
                 </button>
             </div>
         );
@@ -319,12 +319,12 @@ function GitPanel({ projectPath, onFileClick }) {
                 <div style={{ display: 'flex', gap: 2, alignItems: 'center' }}>
                     {/* Quick Ignore popover trigger */}
                     <div style={{ position: 'relative' }}>
-                        <button className="git-icon-btn" title="Quick Ignore Data Files" onClick={() => setIgnorePopover(p => !p)}>
+                        <button className="git-icon-btn" title="Quick ignore data files" onClick={() => setIgnorePopover(p => !p)}>
                             <LuShield size={13} />
                         </button>
                         {ignorePopover && (
                             <div className="git-ignore-popover">
-                                <div className="git-ignore-popover-title">Quick Ignore Patterns</div>
+                                <div className="git-ignore-popover-title">Quick ignore patterns</div>
                                 {DATA_PATTERNS.map(dp => {
                                     const active = ignorePatterns.has(dp.pattern);
                                     return (
@@ -371,7 +371,7 @@ function GitPanel({ projectPath, onFileClick }) {
                         <textarea
                             ref={commitRef}
                             className="git-commit-input"
-                            placeholder={suggestedMsg || (staged.length ? 'Commit message...' : 'Stage changes to commit')}
+                            placeholder={suggestedMsg || (staged.length ? 'Commit message…' : 'Stage changes to commit')}
                             value={commitMsg}
                             onChange={e => setCommitMsg(e.target.value)}
                             onKeyDown={e => {
@@ -387,7 +387,7 @@ function GitPanel({ projectPath, onFileClick }) {
                             title={amendMode ? 'Amend last commit (Ctrl+Enter)' : 'Commit staged changes (Ctrl+Enter)'}
                         >
                             {committing ? <LuLoader size={13} className="git-spin" /> : <LuCheck size={13} />}
-                            {committing ? 'Committing...' : `Commit${staged.length ? ` (${staged.length})` : ''}`}
+                            {committing ? 'Committing…' : `Commit${staged.length ? ` (${staged.length})` : ''}`}
                         </button>
                         <button
                             className={`git-icon-btn git-amend-toggle${amendMode ? ' git-amend-toggle--active' : ''}`}
@@ -453,7 +453,7 @@ function GitPanel({ projectPath, onFileClick }) {
                         {showNewBranch && (
                             <div className="git-new-branch-row">
                                 <input className="git-new-branch-input" autoFocus
-                                    placeholder="Branch name..." value={newBranchName}
+                                    placeholder="Branch name…" value={newBranchName}
                                     onChange={e => setNewBranchName(e.target.value)}
                                     onKeyDown={e => { if (e.key === 'Enter') handleCreateBranch(); if (e.key === 'Escape') setShowNewBranch(false); }}
                                 />
@@ -506,11 +506,11 @@ function GitPanel({ projectPath, onFileClick }) {
             {contextMenu && (
                 <div ref={ctxRef} className="git-ctx-menu" style={{ top: contextMenu.y, left: contextMenu.x }}>
                     <div className="context-menu-item" onClick={() => { handleViewDiff(contextMenu.file, contextMenu.staged); setContextMenu(null); }}>
-                        <LuFile size={14} /> View Diff
+                        <LuFile size={14} /> View diff
                     </div>
                     {onFileClick && (
                         <div className="context-menu-item" onClick={() => { onFileClick(contextMenu.file.path); setContextMenu(null); }}>
-                            <LuFilePen size={14} /> Open File
+                            <LuFilePen size={14} /> Open file
                         </div>
                     )}
                     <div style={{ height: 1, background: 'var(--border-default)', margin: '4px 8px' }} />
@@ -520,7 +520,7 @@ function GitPanel({ projectPath, onFileClick }) {
                     }
                     {!contextMenu.staged && (
                         <div className="context-menu-item context-menu-item--danger" onClick={() => { handleDiscard(contextMenu.file.path); setContextMenu(null); }}>
-                            <LuUndo2 size={14} /> Discard Changes
+                            <LuUndo2 size={14} /> Discard changes
                         </div>
                     )}
                     <div style={{ height: 1, background: 'var(--border-default)', margin: '4px 8px' }} />
@@ -538,7 +538,7 @@ function GitPanel({ projectPath, onFileClick }) {
                 <div className="git-diff-overlay" onClick={() => setDiffModal(null)}>
                     <div className="git-diff-modal" onClick={e => e.stopPropagation()}>
                         <div className="git-diff-modal-header">
-                            <span>{diffModal.file.path.split(/[/\\]/).pop()} — {diffModal.staged ? 'Staged' : 'Working Tree'} Diff</span>
+                            <span>{diffModal.file.path.split(/[/\\]/).pop()} — {diffModal.staged ? 'Staged' : 'Working tree'} Diff</span>
                             {/\.(sqlchain|amoxcanvas)$/i.test(diffModal.file.path) && (
                                 <span className="git-diff-vista">
                                     <button className={`cpe-pestana${diffModal.pasos ? ' cpe-pestana--on' : ''}`} onClick={() => setDiffModal(m => ({ ...m, pasos: true }))}>Steps</button>

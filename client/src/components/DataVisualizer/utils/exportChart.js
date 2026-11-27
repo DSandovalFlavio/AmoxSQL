@@ -311,7 +311,7 @@ export const saveChartConfig = async (filename, config, query = '', source = nul
         }
         return {
             success: true,
-            summary: `Chart successfully saved as '${filename}'! You can now edit it directly from the File Explorer.`
+            summary: `Chart saved as '${filename}'. You can edit it from the file explorer.`
         };
     } catch (err) {
         return { success: false, error: err.message };

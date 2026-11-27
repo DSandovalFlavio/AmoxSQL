@@ -52,7 +52,7 @@ const WorkspaceWizard = lazy(() => import('./components/WorkspaceWizard'));
 const FichaEjecucion = lazy(() => import('./components/FichaEjecucion'));
 const ExportarProyecto = lazy(() => import('./components/paquete/ExportarProyecto'));
 const Ayuda = lazy(() => import('./components/ayuda/Ayuda'));
-const PanelCargando = <div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading...</div>;
+const PanelCargando = <div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading…</div>;
 // Lazy: pulls react-markdown (for the curated docs' GFM tables) into its own chunk.
 const FunctionReference   = lazy(() => import('./components/FunctionReference'));
 import OnboardingHost from './components/onboarding/OnboardingHost';
@@ -927,7 +927,7 @@ function Shell() {
 
   const handleNewFolder = useCallback(async (currentPath) => {
     const folderName = await dialog.promptAsync({
-      title: 'New Folder',
+      title: 'New folder',
       message: currentPath ? `Create inside /${currentPath}` : 'Create in project root',
       placeholder: 'folder name',
       confirmLabel: 'Create',
@@ -1505,7 +1505,7 @@ function Shell() {
 
             {visitedSidebarTabs.has('functions') && (
               <div className={activeSidebarTab === 'functions' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: activeSidebarTab === 'functions' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
-                <Suspense fallback={<div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading...</div>}>
+                <Suspense fallback={<div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading…</div>}>
                   <FunctionReference />
                 </Suspense>
               </div>
@@ -1519,7 +1519,7 @@ function Shell() {
 
             {visitedSidebarTabs.has('vault') && (
               <div className={activeSidebarTab === 'vault' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: activeSidebarTab === 'vault' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
-                <Suspense fallback={<div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading...</div>}>
+                <Suspense fallback={<div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading…</div>}>
                   <AnalysisVault
                     onOpenInEditor={handleCreateSqlTab}
                     onClose={handleVaultClose}
@@ -1609,7 +1609,7 @@ function Shell() {
                     <button
                       className={`tab-link-btn${titleBarTabs.resultsLinked ? ' active' : ''}`}
                       onClick={() => layoutRef.current?.toggleResultsLinked()}
-                      title={titleBarTabs.resultsLinked ? 'Alturas de resultados enlazadas — clic para independizar' : 'Enlazar la altura de resultados entre los dos paneles'}
+                      title={titleBarTabs.resultsLinked ? 'Results heights linked — click to unlink them' : 'Link the results height across both panes'}
                       aria-label={titleBarTabs.resultsLinked ? 'Unlink results panel heights' : 'Link results panel heights'}
                       aria-pressed={!!titleBarTabs.resultsLinked}
                     >

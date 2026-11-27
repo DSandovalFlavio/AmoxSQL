@@ -133,7 +133,7 @@ const ExtensionExplorer = () => {
                     );
                 } else if (data.canRetryFromCommunity) {
                     toast.warning(
-                        `'${name}' not found in official repo. Retrying from community...`,
+                        `'${name}' not found in official repo. Retrying from community…`,
                         3000
                     );
                     setTimeout(() => handleInstall(name, true), 500);
@@ -281,7 +281,7 @@ const ExtensionExplorer = () => {
                             value={query}
                             onChange={(e) => setQuery(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            placeholder="Search or install extension..."
+                            placeholder="Search or install extension…"
                             disabled={!!busyExt}
                             className="fe-search-input"
                         />
@@ -330,7 +330,7 @@ const ExtensionExplorer = () => {
                 {loading && (
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px', color: 'var(--text-tertiary)' }}>
                         <LuLoader size={16} className="ext-spin" style={{ marginRight: '8px' }} />
-                        Loading extensions...
+                        Loading extensions…
                     </div>
                 )}
 

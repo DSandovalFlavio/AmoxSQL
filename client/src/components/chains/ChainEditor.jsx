@@ -1427,7 +1427,7 @@ const ChainEditorInner = ({ content, onChange, filePath, onOpenFile, onSave, tab
                     {execution.runStatus === 'running' && (
                         <>
                             <span className="chain-status-dot chain-status-dot-running" />
-                            Executing...
+                            Executing…
                             {execution.progress.total > 0 && (
                                 <span className="chain-status-progress">
                                     {execution.progress.completed} / {execution.progress.total} nodes

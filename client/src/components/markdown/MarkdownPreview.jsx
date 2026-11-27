@@ -300,13 +300,13 @@ function FileLink({ href, children, onOpenFile, baseDir }) {
                     <span style={{ fontWeight: 600, marginBottom: 8, color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: 6 }}>
                         {isSql ? <LuFileCode2 size={14} /> : <LuEye size={14} />} Preview: {href.split('/').pop()}
                     </span>
-                    {loading ? <span style={{ opacity: 0.7, display: 'block' }}>Loading preview...</span> : isSql && typeof previewContent === 'string' ? (
+                    {loading ? <span style={{ opacity: 0.7, display: 'block' }}>Loading preview…</span> : isSql && typeof previewContent === 'string' ? (
                         <span style={{ margin: 0, padding: 8, background: 'var(--surface-base)', borderRadius: 4, fontSize: 11, fontFamily: 'var(--font-mono)', border: '1px solid var(--border-default)', display: 'block', whiteSpace: 'pre-wrap' }}>
                             {previewContent}
                         </span>
                     ) : isAmoxvis && previewContent && !previewContent.error ? (
                         <span style={{ background: 'var(--surface-base)', borderRadius: 4, padding: 12, border: '1px solid var(--border-default)', display: 'block' }}>
-                            <span style={{ fontWeight: 500, color: 'var(--text-primary)', marginBottom: 4, display: 'block' }}>Chart Configuration</span>
+                            <span style={{ fontWeight: 500, color: 'var(--text-primary)', marginBottom: 4, display: 'block' }}>Chart configuration</span>
                             <span style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, opacity: 0.8 }}>
                                 <span><strong>Type:</strong> {previewContent.config?.chartType || previewContent.chartType || 'Auto'}</span>
                                 <span><strong>X-Axis:</strong> {previewContent.config?.xAxisKey || previewContent.xAxisKey || '-'}</span>

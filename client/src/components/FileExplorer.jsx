@@ -562,8 +562,8 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
     const SORT_MODES = ['default', 'name', 'modified', 'type', 'extension', 'size'];
     const SORT_LABELS = {
         default: 'Default (dirs first)',
-        name: 'By Name (A→Z)',
-        modified: 'By Date Modified (newest first)',
+        name: 'By name (A→Z)',
+        modified: 'By date modified (newest first)',
         type: 'By Category',
         extension: 'By Extension',
         size: 'By Size (largest first)'
@@ -709,7 +709,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
             setRenamingFile(null);
             fetchFiles(currentPath, { silent: true });
         } catch (err) {
-            setAlertData({ isOpen: true, message: `Rename failed: ${err.message}`, title: 'Rename Error', type: 'error' });
+            setAlertData({ isOpen: true, message: `Rename failed: ${err.message}`, title: 'Rename error', type: 'error' });
             setRenamingFile(null);
         }
     };
@@ -853,7 +853,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
             });
             if (!res.ok) {
                 const d = await res.json();
-                setAlertData({ isOpen: true, message: d.error, title: 'Move Error', type: 'error' });
+                setAlertData({ isOpen: true, message: d.error, title: 'Move error', type: 'error' });
             }
             fetchFiles(currentPath, { silent: true });
         } catch { /* silent */ }
@@ -912,7 +912,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
         if (creatingNotebook || !onCreateNotebookFromFiles) return;
         const supported = files.filter(f => !f.isDirectory && /\.(sql|amoxvis|md)$/i.test(f.name));
         if (supported.length === 0) {
-            setAlertData({ isOpen: true, title: 'Create Notebook', type: 'info', message: 'None of the selected files can become notebook cells — pick .sql, .amoxvis, or .md files.' });
+            setAlertData({ isOpen: true, title: 'Create notebook', type: 'info', message: 'None of the selected files can become notebook cells — pick .sql, .amoxvis, or .md files.' });
             return;
         }
         setCreatingNotebook(true);
@@ -935,7 +935,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 }
             }
             if (cells.length === 0) {
-                setAlertData({ isOpen: true, title: 'Create Notebook', type: 'error', message: 'Could not read any of the selected files.' });
+                setAlertData({ isOpen: true, title: 'Create notebook', type: 'error', message: 'Could not read any of the selected files.' });
                 return;
             }
             const payload = JSON.stringify({ version: '3.0', cells, environment: {} }, null, 2);
@@ -944,7 +944,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
             setSelectedFiles(new Set());
             setMultiSelectMode(false);
         } catch (err) {
-            setAlertData({ isOpen: true, title: 'Create Notebook', type: 'error', message: err.message });
+            setAlertData({ isOpen: true, title: 'Create notebook', type: 'error', message: err.message });
         } finally {
             setCreatingNotebook(false);
         }
@@ -1053,8 +1053,8 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     {menuCabecera === 'nuevo' && (
                         <div className="fe-header-menu" role="menu">
                             {[
-                                ['sql', LuFilePlus, 'SQL Query'],
-                                ['sqlnb', LuBookOpen, 'SQL Notebook'],
+                                ['sql', LuFilePlus, 'SQL query'],
+                                ['sqlnb', LuBookOpen, 'SQL notebook'],
                                 ['sqlchain', LuLink, 'Data Flow'],
                                 ['amoxdeck', LuPresentation, 'Report Flow deck'],
                                 ['amoxcanvas', LuLayoutDashboard, 'Canvas'],
@@ -1112,7 +1112,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     <LuSearch size={12} className="fe-search-icon" />
                     <input
                         type="text"
-                        placeholder="Search files..."
+                        placeholder="Search files…"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
                         className="fe-search-input"
@@ -1196,7 +1196,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 />
             </div>
             <ul className="file-list" ref={listaRef}>
-                {loading && <div style={{ padding: '12px', color: 'var(--text-muted)' }}>Loading...</div>}
+                {loading && <div style={{ padding: '12px', color: 'var(--text-muted)' }}>Loading…</div>}
                 {error && <div style={{ color: 'red', padding: '12px' }}>{error}</div>}
                 {!loading && !error && files.length === 0 && (
                     <div style={{ padding: '32px 20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
@@ -1207,13 +1207,13 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                                 onClick={() => onNewFile(currentPath, 'sql')}
                                 style={{ fontSize: '11px', padding: '4px 12px', backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', fontWeight: '600' }}
                             >
-                                New SQL File
+                                New SQL file
                             </button>
                             <button
                                 onClick={() => onNewFolder(currentPath)}
                                 style={{ fontSize: '11px', padding: '4px 12px' }}
                             >
-                                New Folder
+                                New folder
                             </button>
                         </div>
                     </div>
@@ -1453,7 +1453,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                       */}
                     {!contextMenu.file.isDirectory && onAbrirAlLado && !['binario', 'datos'].includes(tipoDeArchivo(contextMenu.file.name).tipo) && (
                         <div onClick={() => { const f = contextMenu.file; setContextMenu(null); onAbrirAlLado(f.path); }} className="context-menu-item">
-                            <LuColumns2 size={14} /> Open to the Side
+                            <LuColumns2 size={14} /> Open to the side
                         </div>
                     )}
                     {tipoDeArchivo(contextMenu.file.name).tipo !== 'binario' && (
@@ -1472,12 +1472,12 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     )}
                     {contextMenu.file.name.match(/\.(csv|tsv|parquet|json|xlsx|xls)$/i) && (
                         <div onClick={() => { olvidarApertura(projectPath, contextMenu.file.path); onImportFile(contextMenu.file.path, false); }} className="context-menu-item">
-                            <LuDatabase size={14} /> Import to Database...
+                            <LuDatabase size={14} /> Import to database…
                         </div>
                     )}
                     {contextMenu.file.name.match(/\.(csv|parquet|json)$/i) && (
                         <div onClick={() => { olvidarApertura(projectPath, contextMenu.file.path); setPreviewFilePath(contextMenu.file.path); setContextMenu(null); }} className="context-menu-item">
-                            <LuFileSpreadsheet size={14} /> Quick Preview
+                            <LuFileSpreadsheet size={14} /> Quick preview
                         </div>
                     )}
                     {/* Consultar es una elección tan explícita como «abrir como
@@ -1486,7 +1486,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         discutiendo con él. Lo mismo vale para las dos de arriba. */}
                     {contextMenu.file.name.match(/\.(csv|tsv|xlsx|xls|parquet|json)$/i) && (
                         <div onClick={() => { olvidarApertura(projectPath, contextMenu.file.path); onQueryFile(contextMenu.file.path); setContextMenu(null); }} className="context-menu-item">
-                            <LuSearch size={14} /> Direct Query
+                            <LuSearch size={14} /> Direct query
                         </div>
                     )}
                     {contextMenu.file.name.match(/\.(csv|tsv|xlsx|xls|parquet|json)$/i) && (
@@ -1520,7 +1520,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             className="context-menu-item"
                             style={copyingColumns ? { cursor: 'wait' } : undefined}
                         >
-                            {copyingColumns ? <LuLoader size={14} className="spin" /> : <LuColumns3 size={14} />} {copyingColumns ? 'Reading...' : 'Copy Column Names'}
+                            {copyingColumns ? <LuLoader size={14} className="spin" /> : <LuColumns3 size={14} />} {copyingColumns ? 'Reading…' : 'Copy column names'}
                         </div>
                     )}
                     {contextMenu.file.name.match(/\.(csv|tsv|txt|json|parquet|xlsx|xls)$/i) && (
@@ -1528,13 +1528,13 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             onClick={() => { setAiContextFile({ path: contextMenu.file.path, name: contextMenu.file.name }); setContextMenu(null); }}
                             className="context-menu-item"
                         >
-                            <LuSparkles size={14} /> Metadata for AI...
+                            <LuSparkles size={14} /> Metadata for AI…
                         </div>
                     )}
                     {contextMenu.file.name.endsWith('.amoxvis') && (
                         <>
                             <div onClick={() => onEditChart && onEditChart(contextMenu.file.path)} className="context-menu-item">
-                                <LuChartBar size={14} /> Open Chart
+                                <LuChartBar size={14} /> Open chart
                             </div>
                             <div onClick={() => onEditChartWithSql && onEditChartWithSql(contextMenu.file.path)} className="context-menu-item">
                                 <LuCode size={14} /> Edit query
@@ -1560,7 +1560,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             }}
                             className="context-menu-item"
                         >
-                            {exportSqlLoading ? <LuLoader size={14} className="spin" /> : <LuFileSpreadsheet size={14} />} Export results...
+                            {exportSqlLoading ? <LuLoader size={14} className="spin" /> : <LuFileSpreadsheet size={14} />} Export results…
                         </div>
                     )}
                     {/* .sql — Fase 3 reverse lookup: which charts point back at this query */}
@@ -1590,12 +1590,12 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             }}
                             className="context-menu-item"
                         >
-                            {linkedChartsLoading ? <LuLoader size={14} className="spin" /> : <LuChartBar size={14} />} Charts using this query...
+                            {linkedChartsLoading ? <LuLoader size={14} className="spin" /> : <LuChartBar size={14} />} Charts using this query…
                         </div>
                     )}
                     {contextMenu.file.isDirectory && (
                         <div onClick={() => onImportFile(contextMenu.file.path, true)} className="context-menu-item">
-                            <LuDatabase size={14} /> Import Folder to Database...
+                            <LuDatabase size={14} /> Import folder to database…
                         </div>
                     )}
 
@@ -1604,10 +1604,10 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         <>
                             <div style={{ height: '1px', backgroundColor: 'var(--border-default)', margin: '4px 8px' }} />
                             <div onClick={() => { setContextMenu(null); onNewFile(contextMenu.file.path, 'sql'); }} className="context-menu-item">
-                                <LuFilePlus size={14} /> New File Here...
+                                <LuFilePlus size={14} /> New file here…
                             </div>
                             <div onClick={() => { setContextMenu(null); onNewFolder(contextMenu.file.path); }} className="context-menu-item">
-                                <LuFolderPlus size={14} /> New Folder Here
+                                <LuFolderPlus size={14} /> New folder here
                             </div>
                         </>
                     )}
@@ -1633,7 +1633,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         <LuCopy size={14} /> Duplicate
                     </div>
                     <div onClick={() => openMoveTo([contextMenu.file])} className="context-menu-item">
-                        <LuFolderInput size={14} /> Move To...
+                        <LuFolderInput size={14} /> Move to…
                     </div>
                     <div onClick={() => startRename(contextMenu.file)} className="context-menu-item">
                         <LuPencil size={14} /> Rename
@@ -1653,7 +1653,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     <div style={{ height: '1px', backgroundColor: 'var(--border-default)', margin: '4px 8px' }} />
 
                     <div onClick={() => { alternarFavorito(contextMenu.file); setContextMenu(null); }} className="context-menu-item">
-                        <LuStar size={14} /> {esFavorito(contextMenu.file) ? 'Remove from Favorites' : 'Add to Favorites'}
+                        <LuStar size={14} /> {esFavorito(contextMenu.file) ? 'Remove from favorites' : 'Add to favorites'}
                     </div>
                     <div onClick={() => revealInExplorer(contextMenu.file)} className="context-menu-item">
                         <LuExternalLink size={14} /> Reveal in Explorer
@@ -1662,13 +1662,13 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         normalized relative path below, and its label implied an absolute path it
                         never produced — removed. */}
                     <div onClick={() => { navigator.clipboard.writeText(rutaAbsoluta(contextMenu.file)); setContextMenu(null); }} className="context-menu-item">
-                        <LuClipboard size={14} /> Copy Path
+                        <LuClipboard size={14} /> Copy path
                     </div>
                     <div onClick={() => { navigator.clipboard.writeText(contextMenu.file.path.replace(/\\/g, '/')); setContextMenu(null); }} className="context-menu-item">
-                        <LuClipboard size={14} /> Copy Relative Path
+                        <LuClipboard size={14} /> Copy relative path
                     </div>
                     <div onClick={() => { navigator.clipboard.writeText(contextMenu.file.name); setContextMenu(null); }} className="context-menu-item">
-                        <LuType size={14} /> Copy Name
+                        <LuType size={14} /> Copy name
                     </div>
                 </div>
             )}
@@ -1738,7 +1738,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 <div className="fe-move-modal-overlay" onClick={() => setMoveToModal(null)}>
                     <div className="fe-move-modal" onClick={e => e.stopPropagation()}>
                         <h4 style={{ margin: '0 0 12px', fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>
-                            Move {moveToModal.files.length === 1 ? `"${moveToModal.files[0].name}"` : `${moveToModal.files.length} items`} to...
+                            Move {moveToModal.files.length === 1 ? `"${moveToModal.files[0].name}"` : `${moveToModal.files.length} items`} to…
                         </h4>
                         <div className="fe-move-folder-list">
                             {folderList.map(f => (

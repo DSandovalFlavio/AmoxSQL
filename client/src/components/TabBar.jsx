@@ -100,21 +100,21 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                     <button
                         className="tab-bar-new-btn"
                         onClick={() => onCreateNew('sql')}
-                        title="New SQL File"
+                        title="New SQL file"
                     >
                         <LuPlus size={14} />
                     </button>
                     <button
                         className="tab-bar-new-chevron"
                         onClick={() => setShowNewMenu(v => !v)}
-                        title="New File Options"
+                        title="New file options"
                     >
                         <LuChevronDown size={10} />
                     </button>
                     {showNewMenu && (
                         <div className="tab-bar-new-menu">
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('sql'); setShowNewMenu(false); }}>
-                                <LuCode size={13} /> SQL Query
+                                <LuCode size={13} /> SQL query
                             </div>
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('notebook'); setShowNewMenu(false); }}>
                                 <LuFilePlus size={13} /> Notebook

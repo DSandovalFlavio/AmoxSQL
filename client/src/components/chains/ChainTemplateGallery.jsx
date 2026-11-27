@@ -94,7 +94,7 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                 }}>
                     <div>
                         <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-active)', marginBottom: 2 }}>
-                            Start from Template
+                            Start from template
                         </div>
                         <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                             Choose a starter workflow or start blank

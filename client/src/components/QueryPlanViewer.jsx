@@ -310,7 +310,7 @@ const QueryPlanViewer = ({ plan, mode = 'analyze', metrics = null }) => {
     return (
         <div style={{ padding: '20px', overflow: 'auto', height: '100%', backgroundColor: 'var(--editor-bg)', borderRadius: '4px', fontFamily: 'var(--font-sans)' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginBottom: '12px' }}>
-                <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>Query Execution Plan</h3>
+                <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>Query execution plan</h3>
                 <div className="seg">
                     <button onClick={() => setViewMode('tree')} className={`seg-item${viewMode === 'tree' ? ' seg-item--active' : ''}`}>
                         <LuTreePine size={13} /> Tree

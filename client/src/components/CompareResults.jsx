@@ -94,7 +94,7 @@ const CompareResults = ({ dataA, dataB, labelA = 'Result A', labelB = 'Result B'
             <div className="cr-modal">
                 <div className="cr-header">
                     <div className="cr-header-left">
-                        <span className="cr-title">Compare Results</span>
+                        <span className="cr-title">Compare results</span>
                         <span className="cr-labels">{labelA} vs {labelB}</span>
                     </div>
                     <button className="cr-close-btn" onClick={onClose} aria-label="Close">
@@ -104,7 +104,7 @@ const CompareResults = ({ dataA, dataB, labelA = 'Result A', labelB = 'Result B'
 
                 <div className="cr-controls">
                     <div className="cr-key-select">
-                        <label className="cr-key-label">Key Column:</label>
+                        <label className="cr-key-label">Key column:</label>
                         <select
                             className="cr-key-input"
                             value={keyCol}

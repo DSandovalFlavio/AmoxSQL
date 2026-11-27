@@ -85,17 +85,17 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
         if (!data) return null;
         return (
             <div style={{ padding: '20px', color: 'var(--text-color)' }}>
-                <h3 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginBottom: '20px' }}>Table Metadata</h3>
+                <h3 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginBottom: '20px' }}>Table metadata</h3>
 
                 <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '16px', fontSize: '13px' }}>
-                    <div style={{ color: 'var(--text-muted)' }}>Table Name</div>
+                    <div style={{ color: 'var(--text-muted)' }}>Table name</div>
                     <div>{data.tableName}</div>
 
-                    <div style={{ color: 'var(--text-muted)' }}>Row Count</div>
+                    <div style={{ color: 'var(--text-muted)' }}>Row count</div>
                     <div>{data.totalRows}</div>
 
                     <div style={{ color: 'var(--text-muted)' }}>Format</div>
-                    <div>DuckDB Table</div>
+                    <div>DuckDB table</div>
 
                     {/* We could add generic info time here if avail */}
                 </div>
@@ -283,7 +283,7 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                 <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
                     {loading && (
                         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--surface-base) 80%, transparent)', zIndex: 10 }}>
-                            Loading details...
+                            Loading details…
                         </div>
                     )}
                     {error && (

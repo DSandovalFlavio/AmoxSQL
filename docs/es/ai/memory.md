@@ -13,7 +13,7 @@ La **memoria** es el recuerdo transversal de la IA. Al terminar cada turno, un p
 - **Reglas** (`global_rule`) — cómo quieres que la IA se comporte o formatee su salida ("responde en español", "siempre muestra el SQL", "prefiero cifras compactas").
 - **Hechos** (`personal_fact`) — datos sobre ti, tu empresa o los matices de tu esquema ("los montos están en centavos", "la tabla `orders` excluye pedidos de prueba con `customer_id < 4`").
 
-Esas memorias se guardan y se inyectan en las instrucciones de la IA en conversaciones **posteriores** (aunque sean de temas distintos), así no vuelves a explicar lo mismo. Se gestionan en el panel de **AI Memories**, donde puedes ver, editar y borrar cada una.
+Esas memorias se guardan y se inyectan en las instrucciones de la IA en conversaciones **posteriores** (aunque sean de temas distintos), así no vuelves a explicar lo mismo. Se gestionan en el panel de **AI memories**, donde puedes ver, editar y borrar cada una.
 
 La extracción corre en segundo plano y no bloquea la respuesta. Solo se procesa cuando hubo mensajes recientes tuyos, para no gastar llamadas de más.
 
@@ -31,7 +31,7 @@ La extracción corre en segundo plano y no bloquea la respuesta. Solo se procesa
 3. En la siguiente conversación esos recuerdos ya forman parte de su contexto, sin que hagas nada.
 
 ### Gestionar las memorias
-1. Abre el panel **AI Memories**.
+1. Abre el panel **AI memories**.
 2. Cada entrada muestra un badge (**Rule** o **Fact**) y su contenido.
 3. Usa el lápiz para **editar** el texto o cambiar su categoría; usa la papelera para **borrar** una memoria que ya no aplica.
 4. El botón de refrescar recarga la lista.

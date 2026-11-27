@@ -52,7 +52,7 @@ const SkillsPanel = () => {
     if (isLoading) {
         return (
             <div style={{ padding: '24px', color: 'var(--text-muted)', textAlign: 'center' }}>
-                Loading skills...
+                Loading skills…
             </div>
         );
     }
@@ -62,7 +62,7 @@ const SkillsPanel = () => {
             <div className="mem-panel__header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <LuZap size={16} style={{ color: 'var(--accent-primary)' }} />
-                    <span style={{ fontWeight: 600, fontSize: 13 }}>AI Skills</span>
+                    <span style={{ fontWeight: 600, fontSize: 13 }}>AI skills</span>
                     <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>({skills.length})</span>
                 </div>
                 <button
@@ -144,7 +144,7 @@ const SkillsPanel = () => {
                                         border: '1px solid var(--border-subtle)',
                                     }}>
                                         {loadingContent === skill.id ? (
-                                            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Loading...</span>
+                                            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Loading…</span>
                                         ) : (
                                             <pre style={{
                                                 margin: 0,

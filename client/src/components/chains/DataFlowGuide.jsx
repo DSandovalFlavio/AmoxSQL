@@ -39,7 +39,7 @@ export const DATA_FLOW_STAGES = [
         key: 'enrich', icon: LuSparkles, title: 'Enrich', tagline: 'Add AI-derived columns',
         headline: 'Augment rows with the AI model',
         desc: 'Apply an LLM per row to classify, extract, summarize, or redact — like a smart derived column.',
-        points: ['Uses the provider/model from Settings → AI', 'Keep Max Rows modest — one call per row'],
+        points: ['Uses the provider/model from Settings → AI', 'Keep Max rows modest — one call per row'],
     },
     {
         key: 'output', icon: LuUpload, title: 'Output', tagline: 'Persist or export',
@@ -48,7 +48,7 @@ export const DATA_FLOW_STAGES = [
         points: ['Create Table for reuse in other chains', 'Export CSV/Parquet/Excel — local or partitioned cloud'],
     },
     {
-        key: 'run', icon: LuShieldCheck, title: 'Run & Verify', tagline: 'Execute with guard rails',
+        key: 'run', icon: LuShieldCheck, title: 'Run & verify', tagline: 'Execute with guard rails',
         headline: 'Run it — and trust the result',
         desc: 'Execute the whole flow or from any node, with checkpoints and quality gates along the way.',
         points: ['Run all, run-from, or run-to a node', 'Assert & Schema Validation stop bad data; Checkpoint resumes'],

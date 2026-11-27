@@ -76,7 +76,7 @@ function WorkspaceSettingsPanel() {
 
     return (
         <div className="stg-section">
-            <h3 className="stg-section-title">Folder Structure</h3>
+            <h3 className="stg-section-title">Folder structure</h3>
             <p className="stg-row-desc stg-row-desc--mb14">
                 Standard project folders help keep your work organized.
                 Missing folders can be created at any time.
@@ -108,7 +108,7 @@ function WorkspaceSettingsPanel() {
                     >
                         {creating
                             ? <><LuLoader size={14} style={{ animation: 'spin 1.5s linear infinite' }} /> Creating…</>
-                            : <><LuFolderOpen size={14} /> Create Missing Folders</>
+                            : <><LuFolderOpen size={14} /> Create missing folders</>
                         }
                     </button>
                 </div>
@@ -119,7 +119,7 @@ function WorkspaceSettingsPanel() {
                         className="stg-btn"
                         onClick={() => emitir('amox_open_workspace_wizard')}
                     >
-                        Open Project Setup
+                        Open project setup
                     </button>
                 </div>
             )}
@@ -131,14 +131,14 @@ function WorkspaceSettingsPanel() {
 function SourceControlPanel() {
     return (
         <div className="stg-section">
-            <h3 className="stg-section-title">Git Integration</h3>
+            <h3 className="stg-section-title">Git integration</h3>
             <p className="stg-row-desc stg-row-desc--mb14">
                 Local Git support (commit, stage, branch) is available from the Source Control sidebar panel.
                 No remote push/pull — designed for local version control of your SQL projects.
             </p>
             <div className="stg-group stg-group--mt14">
                 <div className="stg-row">
-                    <span className="stg-row-label">Git Panel</span>
+                    <span className="stg-row-label">Git panel</span>
                     <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Available in the left sidebar (Ctrl+Shift+G)</span>
                 </div>
                 <div className="stg-row">
@@ -445,7 +445,7 @@ const SettingsModal = ({ isOpen, onClose, initialTab, onTabReset }) => {
     const handleDownloadModel = async (modelId) => {
         if (!modelId.trim() || isDownloading) return;
         setIsDownloading(true);
-        setDownloadProgress({ status: 'Starting download...', percent: 0 });
+        setDownloadProgress({ status: 'Starting download…', percent: 0 });
 
         try {
             const response = await fetch(`${API}/api/settings/ollama/pull`, {
@@ -552,7 +552,7 @@ const SettingsModal = ({ isOpen, onClose, initialTab, onTabReset }) => {
                     <div className="stg-sidebar-title">Settings</div>
                     <input
                         type="search"
-                        placeholder="Search settings..."
+                        placeholder="Search settings…"
                         value={settingsSearch}
                         onChange={e => setSettingsSearch(e.target.value)}
                         className="stg-search-input"

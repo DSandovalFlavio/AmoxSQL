@@ -260,7 +260,7 @@ const ChatResultsBlock = ({ chartConfig, allMessages, isDiving, onExportNotebook
                 <button
                     className="ai-chart-btn"
                     onClick={handleToggleFullscreen}
-                    title="Toggle Fullscreen"
+                    title="Toggle fullscreen"
                 >
                     <LuMaximize2 size={13} />
                 </button>

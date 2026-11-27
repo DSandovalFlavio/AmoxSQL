@@ -680,7 +680,7 @@ const DeckEditor = ({
                             {showSaveMenu && (
                                 <div className="ep-action-dropdown" style={{ right: 0, left: 'auto' }}>
                                     <div className="ep-action-dropdown-item" onClick={() => { onSave?.(); setShowSaveMenu(false); }}>Save</div>
-                                    <div className="ep-action-dropdown-item" onClick={() => { onRequestSaveAs?.(); setShowSaveMenu(false); }}>Save As…</div>
+                                    <div className="ep-action-dropdown-item" onClick={() => { onRequestSaveAs?.(); setShowSaveMenu(false); }}>Save as…</div>
                                 </div>
                             )}
                         </div>

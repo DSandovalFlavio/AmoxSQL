@@ -580,7 +580,7 @@ const AiAssistantPanel = ({
             {status === 'LOADING' && (
                 <div className="ai-loading">
                     <LuLoader size={30} style={{ marginBottom: '16px', animation: 'spin 2s linear infinite', color: 'var(--accent-primary)' }} />
-                    <h3>Loading AI Engine...</h3>
+                    <h3>Loading AI engine…</h3>
                 </div>
             )}
 
@@ -768,7 +768,7 @@ const AiAssistantPanel = ({
                             value={inputText}
                             onChange={(e) => setInputText(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            placeholder={contextObjects.length > 0 ? 'Ask about the attached context...' : 'Ask about your data \u2014 drop tables here...'}
+                            placeholder={contextObjects.length > 0 ? 'Ask about the attached context…' : 'Ask about your data \u2014 drop tables here…'}
                             rows={1}
                             onInput={(e) => {
                                 e.target.style.height = 'auto';

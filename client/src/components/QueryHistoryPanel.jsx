@@ -194,7 +194,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, overflow: 'hidden' }}>
             {/* Header */}
             <div className="sidebar-header">
-                <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><LuHistory size={14} /> Query History</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><LuHistory size={14} /> Query history</span>
                 <div className="fe-header-actions">
                     <button
                         className="fe-header-btn"
@@ -222,7 +222,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
                     <LuSearch size={12} className="fe-search-icon" />
                     <input
                         type="text"
-                        placeholder="Search queries..."
+                        placeholder="Search queries…"
                         value={search}
                         onChange={e => setSearch(e.target.value)}
                         className="fe-search-input"
@@ -251,7 +251,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
             {/* Query List */}
             <div style={{ flex: 1, overflowY: 'auto', paddingTop: '6px' }}>
                 {loading && viewTab === 'history' && (
-                    <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-tertiary)', fontSize: '11px' }}>Loading...</div>
+                    <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-tertiary)', fontSize: '11px' }}>Loading…</div>
                 )}
 
                 {!loading && activeList.length === 0 && (

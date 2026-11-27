@@ -28,7 +28,7 @@ Siete entradas que cambian el contenido del panel lateral (desde la 6.0; antes e
 | **Git** | Estado de Git del proyecto. Sólo aparece si la carpeta es un repositorio |
 | **Deep Dive** | [Análisis agéntico profundo](../ai/deep-dive.md) |
 
-Abajo: plegar el panel lateral (**Ctrl+B**) y **Ajustes**. **New Data Flow** ya no está en la barra: está en el «+» de las pestañas, en la pantalla de un archivo nuevo y en la paleta (**Ctrl+K**). La **galería de gráficos** está en **Help › Story Flow** (**Ctrl+Shift+/**) y en la paleta («Open Chart Gallery»). Desde la paleta también se llega directo a cada panel (por ejemplo «Show Query History», o «Show DBT Studio» aunque la carpeta todavía no sea de dbt).
+Abajo: plegar el panel lateral (**Ctrl+B**) y **Ajustes**. **New Data Flow** ya no está en la barra: está en el «+» de las pestañas, en la pantalla de un archivo nuevo y en la paleta (**Ctrl+K**). La **galería de gráficos** está en **Help › Story Flow** (**Ctrl+Shift+/**) y en la paleta («Open Chart Gallery»). Desde la paleta también se llega directo a cada panel (por ejemplo «Show query history», o «Show DBT Studio» aunque la carpeta todavía no sea de dbt).
 
 Si prefieres ver el nombre bajo cada icono: **Ajustes → Appearance → Activity Bar → Show names under the icons**. Los atajos no cambiaron (**Ctrl+Shift+E** archivos, **Ctrl+Shift+F** buscar, **Ctrl+Shift+D** datos).
 

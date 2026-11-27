@@ -155,7 +155,7 @@ const FileConversationList = ({ filePath, activeConversationId, onSelect, onNew,
                 <button
                     className="ai-history-new-btn"
                     onClick={() => { onNew(); onBack(); }}
-                    title="New Chat"
+                    title="New chat"
                 >
                     <LuMessageSquarePlus size={14} />
                     <span>New</span>
@@ -167,7 +167,7 @@ const FileConversationList = ({ filePath, activeConversationId, onSelect, onNew,
                 {loading ? (
                     <div className="ai-history-empty">
                         <LuLoader size={18} style={{ animation: 'spin 2s linear infinite' }} />
-                        <span>Loading conversations...</span>
+                        <span>Loading conversations…</span>
                     </div>
                 ) : !hasConversations ? (
                     <div className="ai-history-empty">

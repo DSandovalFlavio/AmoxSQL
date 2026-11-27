@@ -7,7 +7,7 @@
 | # | Regla | Estado |
 |---|---|---|
 | S1 | Capas y elevación | **Hecha** (2026-11-26) |
-| S2 | Textos de la interfaz | Pendiente |
+| S2 | Textos de la interfaz | **Hecha** (2026-11-26) |
 | S3 | Estados: cargando, vacío, error | Pendiente |
 | S4 | Cómo se ven los datos | Pendiente |
 | S5 | Iconos | Pendiente |
@@ -37,7 +37,29 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
   encima. El fallo de los once diálogos a 10000 lo cierra el orden de las capas, que la
   prueba vigila.
 
+## S2 · Textos de la interfaz — hecha
+
+- Detector y corrector en `scripts/lib/textosDeInterfaz.cjs`: texto JSX (entre
+  etiquetas, en su línea, tras un icono), atributos (`title`, `placeholder`,
+  `aria-label`, `label`, `brandLabel`…), propiedades de objetos de interfaz
+  (`label:`, `title:`…), avisos (`toast.*`), las dos ramas de un `? :`.
+- Medido antes (textos distintos): 402 en Title Case, 75 con «...», 7 con «!».
+  Después: 0, 0, 0.
+- Decisiones al aplicar: los nombres de los pasos de Data Flow se quedan (nombres
+  propios, también en el servidor y la documentación); las frases de más de siete
+  palabras no se tocan (nombran botones y secciones); «Reveal in Explorer» es el
+  Explorador de Windows; «Auto Story» es una función.
+- Español que quedaba: «guardado / sin guardar» (barra del Markdown), «Salir del
+  foco / Foco», el aviso de filas de una tabla en Report Flow y el tooltip de
+  «enlazar la altura de resultados». `probarTextosEnIngles` amplía su búsqueda.
+- El código que comparaba con una etiqueta vieja, los guiones de capturas
+  (`capturas.mjs`) y 64 citas en negrita de la documentación (`docs/en`, `docs/es`)
+  siguen a la etiqueta nueva. Los títulos de conversación «New Conversation» no se
+  tocan: es el título que guarda el servidor.
+- `scripts/probarTextos.mjs`: con el código de antes falla en las tres cuentas.
+
 ## Bitácora
 
 - 2026-11-26 — Auditoría de las siete; el autor elige el orden recomendado.
 - 2026-11-26 — S1 hecha.
+- 2026-11-26 — S2 hecha.

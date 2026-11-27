@@ -182,7 +182,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
     if (loading) {
         return (
             <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
-                <LuLoader size={20} className="dbt-spin" /> Loading schema...
+                <LuLoader size={20} className="dbt-spin" /> Loading schema…
             </div>
         );
     }
@@ -220,9 +220,9 @@ const ErDiagram = ({ onCreateTab, schema }) => {
                 borderBottom: '1px solid var(--border-subtle)', alignItems: 'center',
                 flexShrink: 0,
             }}>
-                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom In"><LuZoomIn size={14} /></button>
-                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.15, z - 0.15))} title="Zoom Out"><LuZoomOut size={14} /></button>
-                <button className="dbt-icon-btn" onClick={resetView} title="Reset View"><LuMaximize2 size={14} /></button>
+                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom in"><LuZoomIn size={14} /></button>
+                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.15, z - 0.15))} title="Zoom out"><LuZoomOut size={14} /></button>
+                <button className="dbt-icon-btn" onClick={resetView} title="Reset view"><LuMaximize2 size={14} /></button>
                 <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginLeft: 'auto' }}>
                     {tables.length} tables · {fkEdges.length} relations · {Math.round(zoom * 100)}%
                 </span>
@@ -232,7 +232,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
                             {copied ? <LuCheck size={13} style={{ color: 'var(--color-success)' }} /> : <LuCopy size={13} />}
                         </button>
                         {onCreateTab && (
-                            <button className="dbt-icon-btn" onClick={handleOpenDDL} title="Open DDL in Editor">
+                            <button className="dbt-icon-btn" onClick={handleOpenDDL} title="Open DDL in editor">
                                 <LuDatabase size={13} />
                             </button>
                         )}
@@ -417,7 +417,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
                                 </button>
                                 {onCreateTab && (
                                     <button className="dbt-btn dbt-btn--ghost" onClick={handleOpenDDL} style={{ fontSize: '11px', padding: '4px 8px' }}>
-                                        <LuDatabase size={10} /> Open in Editor
+                                        <LuDatabase size={10} /> Open in editor
                                     </button>
                                 )}
                             </div>

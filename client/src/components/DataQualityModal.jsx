@@ -139,7 +139,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                 <div className="amox-modal-header">
                     <h2 className="amox-modal-title">
                         <LuShieldCheck size={16} color={scoreColor} />
-                        Quality Check: {tableName}
+                        Quality check: {tableName}
                     </h2>
                     <button className="amox-modal-close" onClick={onClose} title="Close">
                         <LuX size={18} />
@@ -151,7 +151,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                     {loading && (
                         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                             <LuLoader size={24} className="spin" />
-                            Running quality checks...
+                            Running quality checks…
                         </div>
                     )}
 
@@ -165,10 +165,10 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                             <div style={{
                                 display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '12px', marginBottom: '16px',
                             }}>
-                                <ScoreCard label="Quality Score" value={`${report.score}%`} color={scoreColor} highlight />
-                                <ScoreCard label="Total Rows" value={report.totalRows.toLocaleString()} />
+                                <ScoreCard label="Quality score" value={`${report.score}%`} color={scoreColor} highlight />
+                                <ScoreCard label="Total rows" value={report.totalRows.toLocaleString()} />
                                 <ScoreCard label="Columns" value={String(report.columnCount)} />
-                                <ScoreCard label="Duplicate Rows" value={String(report.dupCount)} color={report.dupCount > 0 ? 'var(--color-warning)' : undefined} />
+                                <ScoreCard label="Duplicate rows" value={String(report.dupCount)} color={report.dupCount > 0 ? 'var(--color-warning)' : undefined} />
                             </div>
 
                             {/* Column Quality Table */}

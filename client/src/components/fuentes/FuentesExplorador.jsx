@@ -164,7 +164,7 @@ export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = 
             {menu && (
                 <div className="ctx-menu" style={{ top: menu.y, left: menu.x }}>
                     <div className="ctx-menu-item" onClick={() => { onSelectQuery?.(`SELECT * FROM ${ref(menu.fuente.nombre)} LIMIT 100; `); setMenu(null); }}>
-                        <LuCode size={14} /> Select Top 100
+                        <LuCode size={14} /> Select top 100
                     </div>
                     <div className="ctx-menu-item" onClick={() => { navigator.clipboard.writeText(ref(menu.fuente.nombre)); setMenu(null); }}>
                         <LuClipboard size={14} /> Copy reference

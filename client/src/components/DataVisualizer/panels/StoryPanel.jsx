@@ -101,7 +101,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
             <Section title="Texts">
                 <div key={JSON.stringify([chartTitle, chartSubtitle, chartFootnote, takeaway, chartSource])}>
                 <SelectField
-                    label="Text Alignment"
+                    label="Text alignment"
                     value={textAlign}
                     onChange={v => setField('textAlign', v)}
                     style={{ marginBottom: '8px' }}
@@ -113,12 +113,12 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
 
                 <div style={{ marginBottom: '6px' }}>
                     <label style={panelStyles.labelSmall}>Title</label>
-                    <input ref={titleRef} type="text" placeholder="Chart Title"
+                    <input ref={titleRef} type="text" placeholder="Chart title"
                         defaultValue={chartTitle} style={panelStyles.input} />
                 </div>
                 <div style={{ marginBottom: '6px' }}>
                     <label style={panelStyles.labelSmall}>Subtitle</label>
-                    <input ref={subtitleRef} type="text" placeholder="Chart Subtitle"
+                    <input ref={subtitleRef} type="text" placeholder="Chart subtitle"
                         defaultValue={chartSubtitle} style={panelStyles.input} />
                 </div>
                 <div style={{ marginBottom: '6px' }}>
@@ -133,7 +133,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                 </div>
                 <div style={{ marginBottom: '4px' }}>
                     <label style={panelStyles.labelSmall}>Takeaway (insight)</label>
-                    <textarea ref={takeawayRef} placeholder="Key insight or recommendation..."
+                    <textarea ref={takeawayRef} placeholder="Key insight or recommendation…"
                         defaultValue={takeaway} rows={3}
                         style={{ ...panelStyles.input, resize: 'vertical', fontFamily: 'inherit' }} />
                 </div>
@@ -169,7 +169,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                                 fontSize: '11px', fontWeight: '500',
                             }}
                         >
-                            {isGenerating ? 'Generating...' : 'Auto Story'}
+                            {isGenerating ? 'Generating…' : 'Auto Story'}
                         </button>
                     )}
                 </div>
@@ -231,8 +231,8 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
             </Section>
 
             {/* ── Headline Number ── */}
-            <Section title="Headline Number">
-                <Toggle label="Show Headline KPI" checked={headline.visible}
+            <Section title="Headline number">
+                <Toggle label="Show headline KPI" checked={headline.visible}
                     onChange={v => setField('headline', { ...headline, visible: v })} />
 
                 {headline.visible && (
@@ -245,18 +245,18 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                         >
                             <option value="total">Total (Sum)</option>
                             <option value="average">Average</option>
-                            <option value="last">Last Value</option>
-                            <option value="first">First Value</option>
+                            <option value="last">Last value</option>
+                            <option value="first">First value</option>
                         </SelectField>
                         <SelectField
-                            label="Compare With"
+                            label="Compare with"
                             value={headline.compareWith}
                             onChange={v => setField('headline', { ...headline, compareWith: v })}
                             style={{ marginBottom: '6px' }}
                         >
-                            <option value="none">No Comparison</option>
-                            <option value="first">First Value</option>
-                            <option value="previous">Previous Value</option>
+                            <option value="none">No comparison</option>
+                            <option value="first">First value</option>
+                            <option value="previous">Previous value</option>
                         </SelectField>
                         <SelectField
                             label="Position"
@@ -268,7 +268,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                             <option value="header-right">Right of the title</option>
                         </SelectField>
                         <SelectField
-                            label="Font Size"
+                            label="Font size"
                             value={headline.size}
                             onChange={v => setField('headline', { ...headline, size: v })}
                         >
@@ -297,9 +297,9 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                         style={{ marginBottom: '8px' }}
                     >
                         <option value="none">None</option>
-                        {!(isBox || chartType === 'strip') && <option value="max">Max Value</option>}
-                        {!(isBox || chartType === 'strip') && <option value="min">Min Value</option>}
-                        <option value="exact">Specific Category</option>
+                        {!(isBox || chartType === 'strip') && <option value="max">Max value</option>}
+                        {!(isBox || chartType === 'strip') && <option value="min">Min value</option>}
+                        <option value="exact">Specific category</option>
                         {!(isBox || chartType === 'strip') && <option value="below">Values below…</option>}
                         {!(isBox || chartType === 'strip') && <option value="above">Values above…</option>}
                         {isLine && <option value="range">A stretch of the line</option>}
@@ -327,7 +327,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
 
                     {highlightConfig.type === 'exact' && (
                         <input
-                            type="text" placeholder="Category to highlight..."
+                            type="text" placeholder="Category to highlight…"
                             value={highlightConfig.value}
                             onChange={e => setField('highlightConfig', { ...highlightConfig, value: e.target.value })}
                             style={{ ...panelStyles.input, marginBottom: '8px' }}
@@ -340,7 +340,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                                 color={highlightConfig.color}
                                 onChange={val => setField('highlightConfig', { ...highlightConfig, color: val })}
                             />
-                            <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Highlight Color</span>
+                            <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Highlight color</span>
                         </div>
                     )}
                 </Section>
@@ -356,8 +356,8 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
 
             {/* ── Goal Line ── */}
             {supportsRef && (
-                <Section title="Goal Line">
-                    <Toggle label="Show Goal Line" checked={goalLine.enabled}
+                <Section title="Goal line">
+                    <Toggle label="Show goal line" checked={goalLine.enabled}
                         onChange={v => setField('goalLine', { ...goalLine, enabled: v })} />
 
                     {goalLine.enabled && (
@@ -398,7 +398,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
 
             {/* ── Reference Line ── */}
             {supportsRef && (
-                <Section title="Reference Line">
+                <Section title="Reference line">
                     <InputField
                         label="Value — a number, or mean / median" type="text"
                         value={refLine.value}
@@ -425,27 +425,27 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
 
             {/* ── Reference Area ── */}
             {supportsRef && (
-            <Section title="Reference Area">
+            <Section title="Reference area">
                 <div style={{ display: 'flex', gap: '6px', marginBottom: '6px' }}>
-                    <InputField label="X Start" value={refArea.x1} onChange={v => setField('refArea', { ...refArea, x1: v })} placeholder="Start" style={{ flex: 1 }} />
-                    <InputField label="X End" value={refArea.x2} onChange={v => setField('refArea', { ...refArea, x2: v })} placeholder="End" style={{ flex: 1 }} />
+                    <InputField label="X start" value={refArea.x1} onChange={v => setField('refArea', { ...refArea, x1: v })} placeholder="Start" style={{ flex: 1 }} />
+                    <InputField label="X end" value={refArea.x2} onChange={v => setField('refArea', { ...refArea, x2: v })} placeholder="End" style={{ flex: 1 }} />
                 </div>
                 <div style={{ display: 'flex', gap: '6px', marginBottom: '6px' }}>
-                    <InputField label="Y Start" value={refArea.y1} onChange={v => setField('refArea', { ...refArea, y1: v })} placeholder="Start" style={{ flex: 1 }} />
-                    <InputField label="Y End" value={refArea.y2} onChange={v => setField('refArea', { ...refArea, y2: v })} placeholder="End" style={{ flex: 1 }} />
+                    <InputField label="Y start" value={refArea.y1} onChange={v => setField('refArea', { ...refArea, y1: v })} placeholder="Start" style={{ flex: 1 }} />
+                    <InputField label="Y end" value={refArea.y2} onChange={v => setField('refArea', { ...refArea, y2: v })} placeholder="End" style={{ flex: 1 }} />
                 </div>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <SimpleColorPicker
                         color={refArea.color}
                         onChange={v => setField('refArea', { ...refArea, color: v })}
                     />
-                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Area Color</span>
+                    <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Area color</span>
                 </div>
             </Section>
             )}
             {/* ── Trend Line ── */}
             {supportsTrend && (
-                <Section title="Trend & Average">
+                <Section title="Trend & average">
                     <SelectField
                         label="Overlay"
                         value={trendLine.type}
@@ -453,14 +453,14 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                         style={{ marginBottom: '6px' }}
                     >
                         <option value="none">None</option>
-                        <option value="linear">{isScatter ? 'Regression line' : 'Linear Trend'}</option>
+                        <option value="linear">{isScatter ? 'Regression line' : 'Linear trend'}</option>
                         {isScatter && <option value="loess">Smooth curve</option>}
-                        {!isScatter && <option value="moving-average">Moving Average</option>}
+                        {!isScatter && <option value="moving-average">Moving average</option>}
                     </SelectField>
 
                     {trendLine.type === 'moving-average' && (
                         <InputField
-                            label="Window Size"
+                            label="Window size"
                             type="number" min={2} max={50}
                             value={trendLine.windowSize}
                             onChange={v => setField('trendLine', { ...trendLine, windowSize: v })}
@@ -474,7 +474,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                                 color={trendLine.color}
                                 onChange={v => setField('trendLine', { ...trendLine, color: v })}
                             />
-                            <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Trend Color</span>
+                            <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Trend color</span>
                         </div>
                     )}
                 </Section>
@@ -500,7 +500,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                                     style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '12px', lineHeight: 1 }}>✕</button>
                             </div>
                             <input type="text" value={a.text} onChange={e => updateAnnotation(i, 'text', e.target.value)}
-                                placeholder="Annotation text..." style={{ ...panelStyles.input, marginBottom: '4px' }} />
+                                placeholder="Annotation text…" style={{ ...panelStyles.input, marginBottom: '4px' }} />
                             <div style={{ display: 'flex', gap: '4px', marginBottom: '4px' }}>
                                 <select value={a.x} onChange={e => updateAnnotation(i, 'x', e.target.value)} style={{ ...panelStyles.select, flex: 1 }}>
                                     {xValues.map(v => <option key={String(v)} value={v}>{String(v)}</option>)}

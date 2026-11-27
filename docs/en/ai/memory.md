@@ -13,7 +13,7 @@
 - **Rules** (`global_rule`) — how you want the AI to behave or format its output ("answer in Spanish", "always show the SQL", "I prefer compact figures").
 - **Facts** (`personal_fact`) — facts about you, your company, or the nuances of your schema ("amounts are in cents", "the `orders` table excludes test orders with `customer_id < 4`").
 
-Those memories are saved and injected into the AI's instructions in **later** conversations (even on unrelated topics), so you don't re-explain the same thing. They're managed in the **AI Memories** panel, where you can view, edit and delete each one.
+Those memories are saved and injected into the AI's instructions in **later** conversations (even on unrelated topics), so you don't re-explain the same thing. They're managed in the **AI memories** panel, where you can view, edit and delete each one.
 
 Extraction runs in the background and doesn't block the response. It only runs when you sent recent messages, to avoid wasting extra calls.
 
@@ -31,7 +31,7 @@ Extraction runs in the background and doesn't block the response. It only runs w
 3. In your next conversation those memories are already part of its context, with no effort from you.
 
 ### Manage memories
-1. Open the **AI Memories** panel.
+1. Open the **AI memories** panel.
 2. Each entry shows a badge (**Rule** or **Fact**) and its content.
 3. Use the pencil to **edit** the text or change its category; use the trash icon to **delete** a memory that no longer applies.
 4. The refresh button reloads the list.

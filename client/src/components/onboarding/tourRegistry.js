@@ -43,7 +43,7 @@ export const TOURS = [
         steps: AI_MODES, storageKey: 'amox-ai-modes-tour-seen',
     },
     {
-        id: 'notebooks', brandLabel: 'SQL Notebooks', brandIcon: LuNotebookPen, doneLabel: 'Got it',
+        id: 'notebooks', brandLabel: 'SQL notebooks', brandIcon: LuNotebookPen, doneLabel: 'Got it',
         steps: NOTEBOOK_TOUR_STEPS, storageKey: 'amoxsql-notebooks-tour-seen',
     },
     {
@@ -51,7 +51,7 @@ export const TOURS = [
         steps: DEEP_DIVE_TOUR_STEPS, storageKey: 'amoxsql-deepdive-tour-seen',
     },
     {
-        id: 'ai-context', brandLabel: 'AI Context', brandIcon: LuSparkles, doneLabel: 'Got it',
+        id: 'ai-context', brandLabel: 'AI context', brandIcon: LuSparkles, doneLabel: 'Got it',
         steps: AI_CONTEXT_TOUR_STEPS, storageKey: 'amoxsql-aicontext-tour-seen',
     },
     {

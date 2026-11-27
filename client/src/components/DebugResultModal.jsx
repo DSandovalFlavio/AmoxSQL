@@ -54,7 +54,7 @@ const DebugResultModal = ({ isOpen, onClose, cteName, result, query }) => {
                             )}
                         </>
                     ) : (
-                        <div style={{ padding: '20px', color: 'var(--text-muted)' }}>Running...</div>
+                        <div style={{ padding: '20px', color: 'var(--text-muted)' }}>Running…</div>
                     )}
                 </div>
             </div>

@@ -107,7 +107,7 @@ export default function Apariencia({
         <div className="stg-section">
             {/* Theme */}
             <div>
-                <h3 className="stg-section-heading stg-section-heading--mb12">Color Theme</h3>
+                <h3 className="stg-section-heading stg-section-heading--mb12">Color theme</h3>
                 <div className="stg-theme-marca">
                     {COLUMNAS_DE_TEMAS[0].map(t => tarjeta(t, true))}
                 </div>
@@ -122,7 +122,7 @@ export default function Apariencia({
 
             {/* Interface Font */}
             <div>
-                <h3 className="stg-section-heading stg-section-heading--mb12">Interface Font</h3>
+                <h3 className="stg-section-heading stg-section-heading--mb12">Interface font</h3>
                 <select
                     value={currentInterfaceFont}
                     onChange={e => onInterfaceFontChange?.(e.target.value)}
@@ -141,7 +141,7 @@ export default function Apariencia({
                     <option value="ibm-plex">IBM Plex Sans</option>
                     <option value="space-grotesk">Space Grotesk</option>
                     <option value="lora">Lora (serif)</option>
-                    <option value="system">System Default</option>
+                    <option value="system">System default</option>
                 </select>
                 <p style={{ marginTop: 6, fontSize: 11, color: 'var(--text-muted)' }}>
                     Applies to the whole interface. The code editor font is configured separately under Editor.
@@ -150,7 +150,7 @@ export default function Apariencia({
 
             {/* Accent */}
             <div>
-                <h3 className="stg-section-heading stg-section-heading--mb12">Accent Color</h3>
+                <h3 className="stg-section-heading stg-section-heading--mb12">Accent color</h3>
                 <p className="stg-swatch-label">Vibrant</p>
                 <div className="stg-swatch-group stg-mb14">
                     {/* La primera es la del tema: cada tema trae su acento, y es la que
@@ -252,7 +252,7 @@ export default function Apariencia({
             {/* Interface Scale */}
             <hr className="stg-divider" />
             <div>
-                <h3 className="stg-section-heading stg-section-heading--mb4">Interface Scale</h3>
+                <h3 className="stg-section-heading stg-section-heading--mb4">Interface scale</h3>
                 <p className="stg-row-desc stg-row-desc--mb14">
                     Adjust the size of all UI elements (menus, sidebar, tabs, panels). Similar to browser zoom.
                 </p>
@@ -281,7 +281,7 @@ export default function Apariencia({
             </div>
             <hr className="stg-divider" />
             <div>
-                <h3 className="stg-section-heading stg-section-heading--mb4">Activity Bar</h3>
+                <h3 className="stg-section-heading stg-section-heading--mb4">Activity bar</h3>
                 <div className="stg-group">
                     <div className="stg-row">
                         <div>

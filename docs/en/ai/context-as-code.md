@@ -24,8 +24,8 @@ Separately, a `RULES.md` file at the root defines **how the AI should behave** i
 
 ### Create the folder from Settings
 1. Open **Settings → AI** and go to the context tab (*AI Context*).
-2. If `context/` doesn't exist, you'll see the **Create Context Folder** button. Tick which files you want (metrics, joins, glossary, examples) and create them.
-3. AmoxSQL generates the structure with commented examples you can edit. If the folder already exists, the button becomes **Add Missing Files**.
+2. If `context/` doesn't exist, you'll see the **Create context folder** button. Tick which files you want (metrics, joins, glossary, examples) and create them.
+3. AmoxSQL generates the structure with commented examples you can edit. If the folder already exists, the button becomes **Add missing files**.
 
 ### Define metrics — `context/metrics.yml`
 Each metric carries its DuckDB SQL expression, a description, and optionally `grain` and `table`. The AI looks it up with the `lookup_metric` tool before calculating.

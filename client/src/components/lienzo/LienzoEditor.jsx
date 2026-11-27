@@ -605,7 +605,7 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
             return nuevaFuente({ tipo: 'tabla', nombre: d.ref || (d.schema && d.schema !== 'main' ? `${d.schema}.${d.name}` : d.name) }, en);
         }
         if (d.type === 'file' && DATOS_DE_ARCHIVO.test(d.path || '')) return nuevaFuente({ tipo: 'archivo', ruta: d.path }, en);
-        if (d.type === 'file') toast.info('Only data files (CSV, Parquet, JSON, Excel) become a Source.');
+        if (d.type === 'file') toast.info('Only data files (CSV, Parquet, JSON, Excel) become a source.');
     }, [flow, toast]);   // eslint-disable-line react-hooks/exhaustive-deps
 
     // Soltar una conexión en un hueco: el menú que escribe la consulta (Dec-56).

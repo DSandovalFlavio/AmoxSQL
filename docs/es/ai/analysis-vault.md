@@ -4,7 +4,7 @@
 
 > Una biblioteca de análisis guardados: consultas útiles, con su resultado y su gráfico, etiquetadas y buscables — que sobreviven aunque borres el archivo original.
 
-<!-- 📷 CAPTURE: docs/images/ai/analysis-vault.png — Panel Analysis Vault con varias entradas: título, preview de SQL, etiquetas y botones "Open in Editor", editar y borrar -->
+<!-- 📷 CAPTURE: docs/images/ai/analysis-vault.png — Panel Analysis Vault con varias entradas: título, preview de SQL, etiquetas y botones "Open in editor", editar y borrar -->
 
 ## Qué es
 
@@ -32,7 +32,7 @@ Durante un [Deep Dive](deep-dive.md), la IA puede guardar un análisis en el Vau
 ### Explorar y reutilizar
 1. Abre el panel **Analysis Vault**.
 2. Escribe en **Search** para filtrar por título/contenido, o en **Filter by tag** para acotar por etiqueta. También puedes hacer clic en un chip de etiqueta de cualquier entrada para filtrar por ella.
-3. Pulsa **Open in Editor** para cargar el SQL de la entrada en un editor nuevo y volver a ejecutarlo.
+3. Pulsa **Open in editor** para cargar el SQL de la entrada en un editor nuevo y volver a ejecutarlo.
 4. **Load more** trae la siguiente página cuando hay muchas entradas.
 
 ### Editar o borrar

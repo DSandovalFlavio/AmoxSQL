@@ -189,7 +189,7 @@ export default function OtrosProyectos({ onSelectQuery, refresco, busqueda = '',
             {menu && createPortal((
                 <div className="ctx-menu" style={{ top: menu.y, left: menu.x }}>
                     <div className="ctx-menu-item" onClick={() => { onSelectQuery?.(`SELECT * FROM ${menu.ref} LIMIT 100; `); setMenu(null); }}>
-                        <LuCode size={14} /> Select Top 100
+                        <LuCode size={14} /> Select top 100
                     </div>
                     <div className="ctx-menu-item" onClick={() => { navigator.clipboard.writeText(menu.ref); setMenu(null); }}>
                         <LuClipboard size={14} /> Copy reference

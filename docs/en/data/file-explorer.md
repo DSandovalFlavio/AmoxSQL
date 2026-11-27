@@ -37,7 +37,7 @@ The **funnel** in the search box filters by type (**Show only**): SQL, Notebooks
 
 ### On top: Open Editors and Favorites
 - **Open Editors** lists the open tabs (each pane's separately when the screen is split), with the active one marked and a dot on those with unsaved changes. A click activates it; the **X** (on hover) or a middle click closes it. It starts folded; unfold it with its title.
-- **Favorites**: right-click a file or folder → **Add to Favorites**. Each project has its own, and they follow the file when you rename it from the explorer. A favourite folder unfolds in the tree (or is entered in the folder view). The star on the row removes it. The section only appears when there is one.
+- **Favorites**: right-click a file or folder → **Add to favorites**. Each project has its own, and they follow the file when you rename it from the explorer. A favourite folder unfolds in the tree (or is entered in the folder view). The star on the row removes it. The section only appears when there is one.
 
 ### Charts go with their query
 A chart saved from a `.sql` (**Save as chart…**) shows **under its query** when both are in the same folder: the `.sql` gets an arrow that unfolds its charts. If the chart is in another folder, or doesn't come from a `.sql`, it shows on its own like any file. Turn it off in **Settings → Behavior → File Explorer → Nest Related Files**.
@@ -63,18 +63,18 @@ The file name comes first: a long name is cut **in the middle**, because its end
 Right-click (or the three-dots button) opens the context menu:
 - **Open to the Side**, **Open as text**.
 - **Cut / Copy / Paste** (also `Ctrl+X` / `Ctrl+C` / `Ctrl+V`).
-- **Duplicate**, **Move To…** (folder picker), **Rename** (`F2`).
+- **Duplicate**, **Move to…** (folder picker), **Rename** (`F2`).
 - **Add to .gitignore**, **Delete** (bulk-deletes if several are selected).
-- **Add to Favorites**, **Reveal in Explorer** (opens the folder in your OS), **Copy Path** (the full path on disk), **Copy Relative Path**, **Copy Name**.
+- **Add to favorites**, **Reveal in Explorer** (opens the folder in your OS), **Copy Path** (the full path on disk), **Copy relative path**, **Copy name**.
 
 You can **drag** a file onto a folder to move it. Select several with `Ctrl+click` or `Shift+click` to act in bulk.
 
 ### Actions on data files
 For CSV/TSV/Parquet/JSON/Excel, the menu adds data actions:
-- **Import to Database…**: creates a table (see [Importing data](importing-data.md)).
-- **Quick Preview**: 100 rows in a modal (CSV/Parquet/JSON).
+- **Import to database…**: creates a table (see [Importing data](importing-data.md)).
+- **Quick preview**: 100 rows in a modal (CSV/Parquet/JSON).
 - **Direct Query**: opens a SQL tab with the `SELECT * FROM '<path>'` (or `read_xlsx(...)` for Excel) plus column comments; for CSV/Parquet/JSON it runs immediately.
-- **Copy Column Names**: to the clipboard as a SQL comment (per sheet for Excel).
+- **Copy column names**: to the clipboard as a SQL comment (per sheet for Excel).
 - **Metadata for AI…**: generates file context (see [Metadata for AI](../ai/metadata-for-ai.md)).
 
 On a `.sql`, the menu offers **Export results…**, which reads the file's query and opens the export dialog (see [Saving results](../results/saving-results.md)), and **Charts using this query…**.

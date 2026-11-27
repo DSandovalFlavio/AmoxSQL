@@ -176,7 +176,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                     <input
                         type="text"
                         className="vault-search-input"
-                        placeholder="Search analyses..."
+                        placeholder="Search analyses…"
                         value={searchText}
                         onChange={e => setSearchText(e.target.value)}
                     />
@@ -191,7 +191,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                     <input
                         type="text"
                         className="vault-tag-filter"
-                        placeholder="Filter by tag..."
+                        placeholder="Filter by tag…"
                         value={tagFilter}
                         onChange={e => setTagFilter(e.target.value)}
                     />
@@ -217,7 +217,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
             {/* Entry list */}
             <div className="vault-list">
                 {loading && entries.length === 0 && (
-                    <div className="vault-loading">Loading...</div>
+                    <div className="vault-loading">Loading…</div>
                 )}
 
                 {!loading && entries.length === 0 && (
@@ -308,7 +308,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                         if (e.key === 'Enter') saveEdit(entry.id);
                                         if (e.key === 'Escape') cancelEdit();
                                     }}
-                                    placeholder="tag1, tag2, ..."
+                                    placeholder="tag1, tag2, …"
                                 />
                             </div>
                         ) : (
@@ -337,7 +337,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                 title="Open SQL in editor"
                             >
                                 <LuFileCode size={13} />
-                                Open in Editor
+                                Open in editor
                             </button>
 
                             {editingId !== entry.id && (
@@ -383,7 +383,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
 
                 {hasMore && (
                     <button className="vault-load-more" onClick={loadMore} disabled={loading}>
-                        {loading ? 'Loading...' : 'Load more'}
+                        {loading ? 'Loading…' : 'Load more'}
                     </button>
                 )}
             </div>

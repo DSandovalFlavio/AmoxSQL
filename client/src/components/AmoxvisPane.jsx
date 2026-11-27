@@ -377,7 +377,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
             <div className="axp-barra">
                 {isReadOnly && (
                     <>
-                        <span className="axp-galeria"><LuBookOpen size={12} /> Gallery Preview — Read Only</span>
+                        <span className="axp-galeria"><LuBookOpen size={12} /> Gallery preview — Read only</span>
                         <button
                             className="axp-btn axp-btn--primario"
                             onClick={async () => {
@@ -397,7 +397,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
                             }}
                             title="Copy this chart to your current project"
                         >
-                            <LuSave size={12} /> Save to Project
+                            <LuSave size={12} /> Save to project
                         </button>
                     </>
                 )}
@@ -526,7 +526,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
             {/* ── El gráfico ── */}
             <div className="axp-figura">
                 {isLoading && !data && (
-                    <div className="axp-estado"><LuLoader size={18} className="spin" /> Executing query...</div>
+                    <div className="axp-estado"><LuLoader size={18} className="spin" /> Executing query…</div>
                 )}
 
                 {error && <div className="axp-error">{error}</div>}

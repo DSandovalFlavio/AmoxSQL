@@ -24,7 +24,7 @@ Algunos overlays dependen del tipo de gráfico, porque solo se dibujan donde tie
 1. En **Storytelling**, escribe **Title**, **Subtitle**, **Footnote** y **Takeaway (insight)**.
 2. Pulsa **Apply** para volcarlos al gráfico.
 3. Rodea texto con `**asteriscos**` en título, subtítulo y takeaway para resaltarlo en el color de acento (texto enriquecido).
-4. **Text Alignment** alinea todo el bloque de texto (izquierda/centro/derecha).
+4. **Text alignment** alinea todo el bloque de texto (izquierda/centro/derecha).
 
 ### Auto Story (IA)
 1. Con ejes ya mapeados, pulsa **Auto Story**.
@@ -33,8 +33,8 @@ Algunos overlays dependen del tipo de gráfico, porque solo se dibujan donde tie
 
 ### Headline KPI
 1. Activa **Show Headline KPI**.
-2. Elige la métrica: **Total (suma)**, **Average**, **Last Value** o **First Value**.
-3. En **Compare With** añade un delta contra el **primer** valor o el **anterior**.
+2. Elige la métrica: **Total (suma)**, **Average**, **Last value** o **First value**.
+3. En **Compare with** añade un delta contra el **primer** valor o el **anterior**.
 4. Ajusta el tamaño (Auto o Custom en px).
 
 ### Anotaciones
@@ -44,7 +44,7 @@ Algunos overlays dependen del tipo de gráfico, porque solo se dibujan donde tie
 
 ### Foco (Highlight)
 1. En **Focus — Highlight**, elige qué resaltar:
-   - **Max**, **Min** o **Specific Category** (escribe la categoría).
+   - **Max**, **Min** o **Specific category** (escribe la categoría).
    - **Values below… / Values above…** — todas las barras bajo o sobre un umbral (p. ej. las campañas con ROAS menor que 1). Combínalo con una **Reference Line** en ese mismo valor.
    - **A stretch of the line** — un tramo de la serie, de un valor de X a otro (p. ej. `2025-06-10` a `2025-06-26`), dibujado encima en el color del resaltado.
 2. Elige el color del resaltado. El resto del gráfico se queda en su color para que el protagonista destaque.
@@ -58,7 +58,7 @@ En **Label the lines**, activa **Name each line at its end**: el nombre de cada 
 3. **Reference Area** — banda rectangular por rango X e Y, con color y opacidad.
 
 ### Tendencia y media móvil
-1. En **Trend & Average**, elige **Linear Trend** o **Moving Average**. En una dispersión las opciones son **Regression line** (la recta de mínimos cuadrados de Y sobre X) y **Smooth curve** (una curva suavizada).
+1. En **Trend & average**, elige **Linear trend** o **Moving average**. En una dispersión las opciones son **Regression line** (la recta de mínimos cuadrados de Y sobre X) y **Smooth curve** (una curva suavizada).
 2. Para la media móvil, define el **tamaño de ventana**.
 3. Solo en serie única (línea, barra, dispersión); con varias series o Split By no aplica.
 

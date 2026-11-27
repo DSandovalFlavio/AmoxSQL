@@ -4,7 +4,7 @@
 
 > A library of saved analyses: useful queries, with their result and chart, tagged and searchable — that survive even if you delete the original file.
 
-<!-- 📷 CAPTURE: docs/images/ai/analysis-vault.png — Analysis Vault panel with several entries: title, SQL preview, tags and "Open in Editor", edit and delete buttons -->
+<!-- 📷 CAPTURE: docs/images/ai/analysis-vault.png — Analysis Vault panel with several entries: title, SQL preview, tags and "Open in editor", edit and delete buttons -->
 
 ## What it is
 
@@ -32,7 +32,7 @@ During a [Deep Dive](deep-dive.md), the AI can save an analysis to the Vault on 
 ### Browse and reuse
 1. Open the **Analysis Vault** panel.
 2. Type in **Search** to filter by title/content, or in **Filter by tag** to narrow by tag. You can also click a tag chip on any entry to filter by it.
-3. Click **Open in Editor** to load the entry's SQL into a new editor and re-run it.
+3. Click **Open in editor** to load the entry's SQL into a new editor and re-run it.
 4. **Load more** brings the next page when there are many entries.
 
 ### Edit or delete

@@ -58,7 +58,7 @@ There's also a **third path with no local model or key**: download an AmoxSQL *S
 - **Local is truly private:** with an Ollama model, neither your data nor your questions leave your machine — the engine and the model both run locally.
 - **Promote a conversation:** you can escalate an Assistant chat to Deep Dive without losing context.
 - **Drag in context:** drop a table or a file onto the chat so the AI has it on hand.
-- **Numbers cite their source:** in the prose, values link back to the query that produced them (click → "Source Query").
+- **Numbers cite their source:** in the prose, values link back to the query that produced them (click → "Source query").
 - **Model tier rules everything:** small models (<3B) use a simpler [prompt-only mode](prompt-only-mode.md); medium and cloud models unlock tools, charts, and notebooks.
 
 ## Related

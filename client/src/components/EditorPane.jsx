@@ -366,12 +366,12 @@ const EditorPane = ({
                     <div className="ep-empty-cards">
                         <button className="ep-empty-card" onClick={() => onCreateNew && onCreateNew('sql')}>
                             <LuCode size={24} />
-                            <span className="ep-empty-card-title">SQL Query</span>
+                            <span className="ep-empty-card-title">SQL query</span>
                             <span className="ep-empty-card-desc">Write and execute SQL</span>
                         </button>
                         <button className="ep-empty-card" onClick={() => onCreateNew && onCreateNew('notebook')}>
                             <LuFilePlus size={24} />
-                            <span className="ep-empty-card-title">SQL Notebook</span>
+                            <span className="ep-empty-card-title">SQL notebook</span>
                             <span className="ep-empty-card-desc">Cells with code & markdown</span>
                         </button>
                         {/* Los estudios tenian el mismo hueco que el menu del "+":
@@ -669,7 +669,7 @@ const EditorPane = ({
                     </div>
                 ) : isChain ? (
                     <div className={`ep-notebook-wrapper${isActive ? ' active' : ''}`}>
-                        <Suspense fallback={<div style={{ padding: 24, color: 'var(--text-tertiary)' }}>Loading chain editor...</div>}>
+                        <Suspense fallback={<div style={{ padding: 24, color: 'var(--text-tertiary)' }}>Loading chain editor…</div>}>
                             <ChainEditor
                                 key={activeTab.id}
                                 content={activeTab.content}
@@ -830,7 +830,7 @@ const EditorPane = ({
                                         <button
                                             className="ep-action-btn"
                                             onClick={() => onAnalyze && onAnalyze()}
-                                            title="Analyze Query Plan (Ctrl+Shift+A)"
+                                            title="Analyze query plan (Ctrl+Shift+A)"
                                             aria-label="Analyze query plan"
                                         >
                                             <LuActivity size={13} />
@@ -850,7 +850,7 @@ const EditorPane = ({
                                         <button
                                             className="ep-action-chevron"
                                             onClick={() => setShowSaveMenu(v => !v)}
-                                            title="Save Options"
+                                            title="Save options"
                                             aria-label="Save options"
                                         >
                                             <LuChevronDown size={10} />
@@ -861,7 +861,7 @@ const EditorPane = ({
                                                     Save
                                                 </div>
                                                 <div className="ep-action-dropdown-item" onClick={() => { onRequestSaveAs && onRequestSaveAs(); setShowSaveMenu(false); }}>
-                                                    Save As…
+                                                    Save as…
                                                 </div>
                                             </div>
                                         )}
@@ -904,8 +904,8 @@ const EditorPane = ({
                                         <button
                                             className="ep-action-btn"
                                             onClick={() => onShowHistory && onShowHistory()}
-                                            title="Query History (Ctrl+Shift+H)"
-                                            aria-label="Query History"
+                                            title="Query history (Ctrl+Shift+H)"
+                                            aria-label="Query history"
                                         >
                                             <LuHistory size={13} />
                                         </button>

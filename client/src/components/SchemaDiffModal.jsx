@@ -97,7 +97,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
                 <div className="amox-modal-header">
                     <h2 className="amox-modal-title">
                         <LuGitCompare size={16} color="var(--accent-primary)" />
-                        Schema Diff
+                        Schema diff
                     </h2>
                     <button className="amox-modal-close" onClick={onClose} title="Close">
                         <LuX size={18} />
@@ -108,13 +108,13 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
                 <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <select value={leftTable} onChange={e => setLeftTable(e.target.value)}
                         style={{ flex: 1, padding: '6px', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '12px' }}>
-                        <option value="">Select left table...</option>
+                        <option value="">Select left table…</option>
                         {tables.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}
                     </select>
                     <LuGitCompare size={16} color="var(--text-muted)" />
                     <select value={rightTable} onChange={e => setRightTable(e.target.value)}
                         style={{ flex: 1, padding: '6px', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '12px' }}>
-                        <option value="">Select right table...</option>
+                        <option value="">Select right table…</option>
                         {tables.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}
                     </select>
                     <button onClick={handleCompare} disabled={!leftTable || !rightTable}
@@ -125,7 +125,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
 
                 {/* Content */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '12px 20px' }}>
-                    {loading && <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>Loading schemas...</div>}
+                    {loading && <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>Loading schemas…</div>}
 
                     {!loading && diffRows.length > 0 && (
                         <>

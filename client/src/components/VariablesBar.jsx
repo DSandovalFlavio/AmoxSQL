@@ -11,7 +11,7 @@ export const VariablesToggle = ({ count, isExpanded, onToggle, onAdd }) => {
             <button
                 className={`ep-action-btn${isExpanded ? ' active' : ''}`}
                 onClick={onToggle}
-                title="Toggle Variables"
+                title="Toggle variables"
                 style={{ gap: '4px' }}
             >
                 <LuVariable size={13} />
@@ -24,7 +24,7 @@ export const VariablesToggle = ({ count, isExpanded, onToggle, onAdd }) => {
             <button
                 className="ep-action-btn"
                 onClick={(e) => { e.stopPropagation(); onAdd(); }}
-                title="Add Variable"
+                title="Add variable"
                 style={{ padding: '0 6px' }}
             >
                 <LuPlus size={12} />

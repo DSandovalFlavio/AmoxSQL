@@ -57,7 +57,7 @@ const SaveToDbModal = ({ isOpen, onClose, onSave }) => {
                 color: 'var(--text-secondary)', fontFamily: 'inherit'
             }}>
                 <h3 style={{ marginTop: 0, color: 'var(--text-active)', fontSize: '14px' }}>
-                    {successSummary ? 'Save Completed' : 'Save Results to Database'}
+                    {successSummary ? 'Save completed' : 'Save results to database'}
                 </h3>
 
                 {!successSummary && (
@@ -70,7 +70,7 @@ const SaveToDbModal = ({ isOpen, onClose, onSave }) => {
                     /* Success View */
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
                         <div style={{ padding: '16px', backgroundColor: 'var(--feedback-success-bg)', border: '1px solid var(--feedback-success-border)', borderRadius: '4px', color: 'var(--feedback-success-text)', whiteSpace: 'pre-wrap', fontSize: '13px' }}>
-                            <strong>Success!</strong><br /><br />
+                            <strong>Success</strong><br /><br />
                             {successSummary}
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
@@ -82,7 +82,7 @@ const SaveToDbModal = ({ isOpen, onClose, onSave }) => {
                 ) : (
                     /* Form View */
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                        {saving && <div style={{ padding: '12px', textAlign: 'center', color: 'var(--accent-color-user)' }}>Saving...</div>}
+                        {saving && <div style={{ padding: '12px', textAlign: 'center', color: 'var(--accent-color-user)' }}>Saving…</div>}
                         {error && <div style={{ padding: '12px', backgroundColor: 'var(--feedback-error-bg)', color: 'var(--feedback-error-text)', borderRadius: '4px', marginBottom: '8px', fontSize: '12px', border: '1px solid var(--feedback-error-border)' }}>{error}</div>}
 
                         {!saving && (

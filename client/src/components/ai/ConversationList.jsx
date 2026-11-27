@@ -251,7 +251,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                     <LuSparkles size={14} /> Conversations
                 </span>
                 <div className="fe-header-actions">
-                    <button onClick={onNew} title="New Conversation" className="fe-header-btn">
+                    <button onClick={onNew} title="New conversation" className="fe-header-btn">
                         <LuPlus size={13} />
                     </button>
                 </div>
@@ -265,7 +265,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                         type="text"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Search conversations..."
+                        placeholder="Search conversations…"
                         className="fe-search-input"
                     />
                 </div>
@@ -274,7 +274,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
             {/* Conversation List */}
             <div className="ai-conv-list" ref={listRef} onScroll={handleScroll}>
                 {loading ? (
-                    <div className="ai-conv-empty">Loading...</div>
+                    <div className="ai-conv-empty">Loading…</div>
                 ) : conversations.length === 0 ? (
                     <div className="ai-conv-empty">
                         {search ? 'No conversations found.' : 'No conversations yet.'}
@@ -288,7 +288,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                         {renderGroup('Older', grouped.older)}
                         {hasMore && (
                             <div style={{ padding: '12px', textAlign: 'center', fontSize: '11px', color: 'var(--text-muted)' }}>
-                                Loading more...
+                                Loading more…
                             </div>
                         )}
                     </>

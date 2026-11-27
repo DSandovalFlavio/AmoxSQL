@@ -1444,7 +1444,7 @@ const LayoutManager = forwardRef(({ projectPath, theme, editorLayout, editorSett
             // 6.0 (M11): «Query 1.sql», «Notebook 2.sqlnb»… — el número más bajo
             // libre entre las abiertas. Antes, ocho «Untitled.sql» iguales.
             name: tieneNombreNumerado(normalizedType) ? nombreNuevo(normalizedType, nombresAbiertos())
-                : normalizedType === 'er-diagram' ? (initialContent ? `ER · ${initialContent}` : 'ER Diagram')
+                : normalizedType === 'er-diagram' ? (initialContent ? `ER · ${initialContent}` : 'ER diagram')
                 : normalizedType === 'datadiving' ? 'Deep Dive'
                 : normalizedType === 'dbt-lineage' ? 'DBT Lineage'
                 : nombreNuevo('sql', nombresAbiertos()),
@@ -1455,7 +1455,7 @@ const LayoutManager = forwardRef(({ projectPath, theme, editorLayout, editorSett
                 ? escribirCuaderno(CUADERNO_INICIAL)
                 : normalizedType === 'sqlchain'
                 ? JSON.stringify({ version: '1.0', name: 'New Chain', description: '', nodes: [], edges: [], variables: {} }, null, 2)
-                : normalizedType === 'md' ? '# New Markdown File\n\nWrite your notes here...'
+                : normalizedType === 'md' ? '# New Markdown File\n\nWrite your notes here…'
                 : normalizedType === 'amoxdeck' ? conMarcaDeck(DECK_STARTER_TEMPLATE)
                 : normalizedType === 'amoxdiagram' ? DIAGRAMA_INICIAL
                 : normalizedType === 'amoxcanvas' ? escribirLienzo({ titulo: 'New canvas', tarjetas: [] })
@@ -1949,7 +1949,7 @@ const LayoutManager = forwardRef(({ projectPath, theme, editorLayout, editorSett
                 }
 
             } catch (err) {
-                setAlertData({ isOpen: true, message: `Failed to open chart configuration: ${err.message}`, title: 'Chart Error', type: 'error' });
+                setAlertData({ isOpen: true, message: `Failed to open chart configuration: ${err.message}`, title: 'Chart error', type: 'error' });
             }
         },
 
@@ -1982,7 +1982,7 @@ const LayoutManager = forwardRef(({ projectPath, theme, editorLayout, editorSett
                 await openFile(filePath, data.content, 'amoxvis', { firma: data.firma || null, abrirConsulta: true }, activePane);
 
             } catch (err) {
-                setAlertData({ isOpen: true, message: `Failed to open chart configuration: ${err.message}`, title: 'Chart Error', type: 'error' });
+                setAlertData({ isOpen: true, message: `Failed to open chart configuration: ${err.message}`, title: 'Chart error', type: 'error' });
             }
         },
 

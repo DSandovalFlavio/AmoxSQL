@@ -82,7 +82,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
 
         setGenerating(false);
         await fetchCharts(); // Refresh list
-        toast.success('Gallery thumbnails generated!');
+        toast.success('Gallery thumbnails generated');
     }, [charts, fetchCharts]);
 
     // Regenerate all thumbnails
@@ -101,7 +101,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
 
         setGenerating(false);
         await fetchCharts();
-        toast.success('All thumbnails regenerated!');
+        toast.success('All thumbnails regenerated');
     }, [fetchCharts]);
 
     // Handle card click — open .amoxvis
@@ -193,7 +193,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
             {loading && (
                 <div className="chart-gallery-empty">
                     <LuLoader size={32} className="spinning" />
-                    <p>Loading gallery...</p>
+                    <p>Loading gallery…</p>
                 </div>
             )}
 
@@ -208,7 +208,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
                     <p>Generate preview thumbnails for all {charts.length} chart examples.
                     This renders each chart once and saves an image to disk.</p>
                     <button className="stg-btn chart-gallery-generate-btn" onClick={generateThumbnails}>
-                        <LuImage size={14} /> Generate Gallery
+                        <LuImage size={14} /> Generate gallery
                     </button>
                 </div>
             )}

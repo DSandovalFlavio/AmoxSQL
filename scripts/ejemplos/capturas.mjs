@@ -201,13 +201,13 @@ const RECETAS = {
     },
     async plan() {
         await consulta('queries/02_mezcla_por_categoria.sql', { sql: "SELECT categoria, round(sum(importe), 2) AS venta\nFROM ventas\nWHERE fecha >= DATE '2024-07-01'\nGROUP BY categoria\nORDER BY venta DESC;" });
-        await js(`t.boton('Analyze Query Plan (Ctrl+Shift+A)')?.click(); await t.esperar(() => document.querySelector('[class*=plan-modal], [class*=qpm], [role=dialog]'), 20000); await t.dormir(3000); return 'ok';`);
+        await js(`t.boton('Analyze query plan (Ctrl+Shift+A)')?.click(); await t.esperar(() => document.querySelector('[class*=plan-modal], [class*=qpm], [role=dialog]'), 20000); await t.dormir(3000); return 'ok';`);
         await foto('images/11_query_plan.png');
         await foto('docs/images/results/execution-plan.png');
     },
     async variables() {
         await consulta('queries/08_variables.sql');
-        await js(`if (!document.querySelector('.ep-variables-panel')) t.boton('Toggle Variables')?.click();
+        await js(`if (!document.querySelector('.ep-variables-panel')) t.boton('Toggle variables')?.click();
           t.conTexto('.rt-view-btn', 'Table')?.click(); await t.dormir(1200); return 'ok';`);
         await fotoDe('docs/images/editor/variables-bar.png', '.main-content');
     },
@@ -251,7 +251,7 @@ const RECETAS = {
     },
     async er() {
         await preparar({ pestanas: ['queries/01_panorama_mensual.sql'] });
-        await js(`await t.panel('Data'); t.boton('ER Diagram (main)')?.click(); await t.dormir(3500); document.querySelector('.react-flow__controls-fitview')?.click(); await t.dormir(800); return 'ok';`);
+        await js(`await t.panel('Data'); t.boton('ER diagram (main)')?.click(); await t.dormir(3500); document.querySelector('.react-flow__controls-fitview')?.click(); await t.dormir(800); return 'ok';`);
         await foto('images/10_er_diagram.png');
         await foto('docs/images/data/er-diagram.png');
     },
@@ -470,7 +470,7 @@ const RECETAS = {
     },
     async pestanas() {
         await preparar({ pestanas: ['queries/01_panorama_mensual.sql', 'notebooks/analisis_2024.sqlnb', 'charts/venta_mensual.amoxvis', 'flujos/cierre_mensual.sqlchain', 'queries/03_top_productos.sql'] });
-        await js(`t.pulsar(t.boton('New File Options')); await t.dormir(600); return 'ok';`);
+        await js(`t.pulsar(t.boton('New file options')); await t.dormir(600); return 'ok';`);
         await foto('docs/images/editor/tab-bar.png', await recorteSuperior('.main-content', 330));
     },
 };

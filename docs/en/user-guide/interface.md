@@ -28,7 +28,7 @@ Seven entries that swap the side panel's content (since 6.0; before, fifteen sep
 | **Git** | The project's Git status. Only shown when the folder is a repository |
 | **Deep Dive** | [Deep agentic analysis](../ai/deep-dive.md) |
 
-At the bottom: fold the side panel (**Ctrl+B**) and **Settings**. **New Data Flow** left the bar: it is in the tabs' "+", on a new file's screen and in the palette (**Ctrl+K**). The **Chart Gallery** is in **Help › Story Flow** (**Ctrl+Shift+/**) and in the palette ("Open Chart Gallery"). The palette also opens each panel directly (for example "Show Query History", or "Show DBT Studio" even before the folder is a dbt project).
+At the bottom: fold the side panel (**Ctrl+B**) and **Settings**. **New Data Flow** left the bar: it is in the tabs' "+", on a new file's screen and in the palette (**Ctrl+K**). The **Chart Gallery** is in **Help › Story Flow** (**Ctrl+Shift+/**) and in the palette ("Open Chart Gallery"). The palette also opens each panel directly (for example "Show query history", or "Show DBT Studio" even before the folder is a dbt project).
 
 To see each icon's name under it: **Settings → Appearance → Activity Bar → Show names under the icons**. Shortcuts did not change (**Ctrl+Shift+E** files, **Ctrl+Shift+F** search, **Ctrl+Shift+D** data).
 

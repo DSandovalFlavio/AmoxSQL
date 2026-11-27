@@ -34,8 +34,8 @@ Each model is classified into a **tier** (low / medium / high / cloud) that dete
 ### Switch models on the fly
 The composer's model selector (in both the Assistant and Deep Dive) lets you switch models per conversation.
 
-### Use a brand-new model ("Custom Model…")
-If the provider shipped a model that isn't in the list yet, use **Custom Model…** and type its exact identifier. AmoxSQL assigns capabilities by its name.
+### Use a brand-new model ("Custom model…")
+If the provider shipped a model that isn't in the list yet, use **Custom model…** and type its exact identifier. AmoxSQL assigns capabilities by its name.
 
 ## Reference
 

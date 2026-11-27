@@ -124,7 +124,7 @@ function GSheetsSection({ onQuerySheet }) {
                                 ref={inputRef}
                                 type="text"
                                 className="gsheets-add-input"
-                                placeholder="Paste Google Sheet URL..."
+                                placeholder="Paste Google Sheet URL…"
                                 value={addUrl}
                                 onChange={(e) => setAddUrl(e.target.value)}
                                 onKeyDown={(e) => {

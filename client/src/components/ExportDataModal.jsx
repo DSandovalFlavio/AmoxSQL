@@ -99,7 +99,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
                     <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-active)' }}>
                         <LuDownload size={16} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
-                        Export Data
+                        Export data
                     </h3>
                     <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
                         <LuX size={18} />
@@ -108,7 +108,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
 
                 {/* Query Preview */}
                 <div style={{ marginBottom: '16px' }}>
-                    <label style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500, display: 'block', marginBottom: '4px' }}>Source Query</label>
+                    <label style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500, display: 'block', marginBottom: '4px' }}>Source query</label>
                     <div style={{
                         backgroundColor: 'var(--input-bg)', border: '1px solid var(--border-color)',
                         borderRadius: '6px', padding: '8px 12px', fontSize: '11px',
@@ -131,7 +131,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '11px', fontWeight: 600
                         }}
                     >
-                        <LuHardDrive size={14} /> Local Server
+                        <LuHardDrive size={14} /> Local server
                     </button>
                     <button
                         onClick={() => { setExportTarget('cloud'); if (format === 'xlsx') setFormat('csv'); }}
@@ -143,7 +143,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '11px', fontWeight: 600
                         }}
                     >
-                        <LuCloud size={14} /> Cloud Storage
+                        <LuCloud size={14} /> Cloud storage
                     </button>
                 </div>
 
@@ -201,7 +201,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                 ) : (
                     <div style={{ marginBottom: '20px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
                         <div>
-                            <label style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500, display: 'block', marginBottom: '4px' }}>Cloud Provider</label>
+                            <label style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500, display: 'block', marginBottom: '4px' }}>Cloud provider</label>
                             <select
                                 value={cloudProvider}
                                 onChange={(e) => setCloudProvider(e.target.value)}
@@ -227,7 +227,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                                 }}
                             />
                             <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: '4px' }}>
-                                Ensure your credentials are set in Settings &gt; Cloud Storage
+                                Ensure your credentials are set in Settings &gt; Cloud storage
                             </div>
                         </div>
                     </div>
@@ -260,7 +260,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                     }}
                 >
                     <LuDownload size={16} />
-                    {exporting ? 'Exporting...' : `Export as ${format.toUpperCase()}`}
+                    {exporting ? 'Exporting…' : `Export as ${format.toUpperCase()}`}
                 </button>
             </div>
         </div>

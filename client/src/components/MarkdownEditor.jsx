@@ -1172,7 +1172,7 @@ ${snippet}` : snippet);
                             El hueco se reserva para que la barra no baile. */}
                         <span className={`mde-topbar-state${isDirty ? ' sucio' : ''}`}>
                             <i className="mde-topbar-dot" />
-                            {isDirty ? 'sin guardar' : 'guardado'}
+                            {isDirty ? 'unsaved' : 'saved'}
                         </span>
 
                         <span className="mde-topbar-gap" />
@@ -1336,7 +1336,7 @@ ${snippet}` : snippet);
                     )}
                     <span className="mde-status-gap" />
                     <button className="mde-status-btn" onClick={() => setFocusMode(v => !v)}>
-                        {focusMode ? 'Salir del foco' : 'Foco'} <kbd>Ctrl+Shift+M</kbd>
+                        {focusMode ? 'Exit focus' : 'Focus'} <kbd>Ctrl+Shift+M</kbd>
                     </button>
                 </div>
 

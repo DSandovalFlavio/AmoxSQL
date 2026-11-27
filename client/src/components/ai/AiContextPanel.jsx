@@ -24,7 +24,7 @@ const AiContextPanel = ({
             {/* Context Objects */}
             <div className="ai-ctx-section">
                 <div className="ai-ctx-section-label">
-                    <span>Tables & Files</span>
+                    <span>Tables & files</span>
                     <span className="ai-ctx-count">{contextObjects.length}</span>
                 </div>
                 <div
@@ -63,23 +63,23 @@ const AiContextPanel = ({
             {/* Quick Actions */}
             {!hasMessages && (
                 <div className="ai-ctx-section">
-                    <div className="ai-ctx-section-label">Quick Actions</div>
+                    <div className="ai-ctx-section-label">Quick actions</div>
                     <div className="ai-ctx-actions">
                         <button className="ai-ctx-action" onClick={() => onQuickAction('Show me all tables')}>
                             <LuTable size={14} />
-                            <span>List Tables</span>
+                            <span>List tables</span>
                         </button>
                         <button className="ai-ctx-action" onClick={() => onQuickAction('Describe the schema of all tables')}>
                             <LuFileSearch size={14} />
-                            <span>Describe Schema</span>
+                            <span>Describe schema</span>
                         </button>
                         <button className="ai-ctx-action" onClick={() => onQuickAction('Profile the data quality of the main tables')}>
                             <LuChartBar size={14} />
-                            <span>Profile Data</span>
+                            <span>Profile data</span>
                         </button>
                         <button className="ai-ctx-action" onClick={() => onQuickAction('Show me sample data from each table')}>
                             <LuDownload size={14} />
-                            <span>Sample Data</span>
+                            <span>Sample data</span>
                         </button>
                     </div>
                 </div>
@@ -88,7 +88,7 @@ const AiContextPanel = ({
             {/* Tips */}
             <div className="ai-ctx-tips">
                 <LuSparkles size={12} />
-                <span>Drag tables from the Database Explorer for better AI context.</span>
+                <span>Drag tables from the database explorer for better AI context.</span>
             </div>
         </div>
     );

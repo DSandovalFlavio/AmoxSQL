@@ -72,7 +72,38 @@ mano. Fuera: la bienvenida y las láminas de Report Flow.
 
 ## 2. Textos de la interfaz
 
-*Pendiente (`plan_sistema_de_diseno.md`).*
+Una sola manera de escribir lo que el usuario lee: botones, menús, títulos,
+tooltips, avisos, campos.
+
+### La regla
+
+- **Mayúscula sólo al inicio** («Add column», «Open in editor», «Save as…»), y en
+  los nombres propios: AmoxSQL, DuckDB, SQL, CSV, AI…; los nombres del producto
+  (Data Flow, Story Flow, Report Flow, Deep Dive, Canvas, Assistant, Assist,
+  Analysis Vault, Chart Gallery, Auto Story, DBT Studio); los temas (Amox Dark…);
+  los productos de otros que se integran (Google Sheets, Google Cloud Storage,
+  Gemini…); las fuentes tipográficas; los días y meses.
+- **Los nombres de los pasos de Data Flow son nombres propios** («Import File»,
+  «Export File», «Join Tables»…): el servidor, el historial de cambios, el panel de
+  Git y la documentación los usan así. Se escriben como están en `chainNodeTypes.js`.
+- **Cuando una frase nombra un botón, una pestaña o una sección**, lleva su
+  mayúscula: «switch to Design», «Press Run», «click Compare», «Settings →
+  Credentials», «Library › Snippets». Lo que va tras «→» o «›» es un lugar.
+- **«…»**, nunca «...». En un botón, sólo si la acción pide algo más antes de
+  hacerse («Save as…», «Move to…»); en un estado, siempre («Loading…»).
+- **Sin «!»**: «Saved», no «Saved!».
+- **En inglés**: nada de español en la interfaz (`probarTextosEnIngles`).
+- **El botón dice el verbo**: «Export», «Delete», no «OK».
+
+### Cómo se comprueba
+
+`scripts/probarTextos.mjs` (rápida) usa el detector de
+`scripts/lib/textosDeInterfaz.cjs`: Title Case en etiquetas de hasta siete palabras
+(una frase más larga suele nombrar cosas por su nombre), «...» y «!» al final. Si es
+un nombre propio nuevo, se añade a `PROPIOS` o `FRASES` en ese archivo; con
+`--aplicar` corrige solo. `probarTextosEnIngles` mira además las dos ramas de un
+`? :` y palabras sueltas sin acento («guardado», «cargando»), que es como se le
+escaparon «guardado» / «sin guardar».
 
 ## 3. Estados — cargando, vacío, error
 

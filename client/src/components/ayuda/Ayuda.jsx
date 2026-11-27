@@ -18,7 +18,7 @@ const GuiaStoryFlow = lazy(() => import('./GuiaStoryFlow'));
 const GuiaDataFlow = lazy(() => import('./GuiaDataFlow'));
 
 const SECCIONES = [
-    { id: 'shortcuts', icono: LuKeyboard, etiqueta: 'Keyboard Shortcuts', Contenido: Atajos },
+    { id: 'shortcuts', icono: LuKeyboard, etiqueta: 'Keyboard shortcuts', Contenido: Atajos },
     { id: 'storyflow', icono: LuSparkles, etiqueta: 'Story Flow', Contenido: GuiaStoryFlow },
     { id: 'dataflow', icono: LuGitBranch, etiqueta: 'Data Flow', Contenido: GuiaDataFlow },
 ];
