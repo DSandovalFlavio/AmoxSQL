@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arquitectura visual</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Los valores de Amox Dark, leídos de la app. La maqueta es de una sola piel a propósito. */
+:root{
+  --base:#0f141a; --panel:#151b22; --inset:#0c1014; --overlay:#1c242d;
+  --line:rgba(190,214,232,.06); --line-2:rgba(190,214,232,.1);
+  --t1:#e6edf3; --t2:#9ba9b8; --t3:#6a7a8b;
+  --acc:#22d3ee; --acc-14:rgba(34,211,238,.14); --acc-18:rgba(34,211,238,.18);
+  --hover:rgba(190,214,232,.05);
+  --mal:#ff6b61; --guia:#f5b84a; --bien:#3ccf8e;
+  --page:#0a0d11; --ink:#e6edf3; --ink-2:#9ba9b8; --ink-3:#6a7a8b; --card:#11161c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.55 Manrope,system-ui,sans-serif}
+.pagina{max-width:1120px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:48px}
+h1{font-size:26px;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:18px;margin:0;text-wrap:balance}
+h3{font-size:13px;margin:0;font-weight:600;color:var(--ink-2)}
+p{margin:0;max-width:72ch;color:var(--ink-2)}
+code{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink);background:#18202a;padding:1px 5px;border-radius:4px}
+.cab{display:flex;flex-direction:column;gap:12px}
+.cab .ojo{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.bloque{display:flex;flex-direction:column;gap:16px}
+.bloque > header{display:flex;flex-direction:column;gap:6px}
+
+/* cifras */
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.cifra{background:var(--card);border:1px solid var(--line-2);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.cifra b{font-size:24px;line-height:1.1;font-weight:700}
+.cifra b s{color:var(--ink-3);font-weight:500;text-decoration:none;font-size:15px}
+.cifra span{font-size:12px;color:var(--ink-2)}
+.cifra .a{color:var(--mal)} .cifra .d{color:var(--bien)}
+
+/* control de guías */
+.control{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;align-self:flex-start;display:flex;gap:10px;align-items:center;background:var(--overlay);border:1px solid var(--line-2);border-radius:8px;padding:8px 12px;font-size:13px}
+.control input{accent-color:var(--guia);width:16px;height:16px}
+.leyenda{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--ink-2)}
+.leyenda i{display:inline-block;width:14px;height:0;border-top:2px dashed var(--guia);vertical-align:middle;margin-right:6px}
+.leyenda i.r{border-top:2px solid var(--mal)}
+
+.par{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.par{grid-template-columns:1fr}}
+.lado{display:flex;flex-direction:column;gap:10px;min-width:0}
+.etq{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+.despues .etq{color:var(--acc)}
+.notas{margin:0;padding-left:18px;color:var(--ink-2);font-size:13px;display:flex;flex-direction:column;gap:4px}
+.notas b{color:var(--ink)}
+
+/* ── el marco de la app ── */
+.app{background:var(--base);border:1px solid var(--line-2);border-radius:10px;overflow:hidden;display:flex;font-size:13px;color:var(--t2);position:relative;max-width:100%}
+.panel{width:300px;max-width:100%;background:var(--panel);border-right:1px solid var(--line);position:relative;flex:none}
+.editor{flex:1;min-width:0;background:var(--base)}
+.marco{overflow-x:auto}
+
+/* iconos dibujados */
+.ic{width:14px;height:14px;flex:none;border-radius:3px;border:1.5px solid currentColor;opacity:.85}
+.ic.carp{border-radius:2px 4px 3px 3px;color:#e2b34a;border-color:#e2b34a}
+.ic.db{border-radius:50%/35%;color:#6aa7f0}
+.ic.sql{color:#6aa7f0}
+.ic.vis{color:#c06ad8}
+.ic.md{color:#9ba9b8}
+.kebab{margin-left:auto;color:var(--t3);letter-spacing:-1px;font-weight:700;font-size:14px;line-height:1}
+.meta{color:var(--t3);font-size:11px;margin-left:auto}
+.meta + .kebab{margin-left:8px}
+.chev{width:12px;color:var(--t3);font-size:10px;flex:none;text-align:center}
+.boton-ic{width:24px;height:24px;border-radius:4px;display:inline-grid;place-items:center;color:var(--t3);font-size:13px}
+.nuevo{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:6px;border:1px solid var(--line-2);color:var(--t1);font-size:12px;font-weight:600}
+
+/* ANTES — los valores de hoy */
+.a-cab{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;border-bottom:1px solid var(--line);height:41px;color:var(--t2);font-weight:600;font-size:12px}
+.a-cab .t{display:flex;align-items:center;gap:6px}
+.a-cab .acc{display:flex;gap:2px;align-items:center}
+.a-nav{padding:14px 14px 0;display:flex;flex-direction:column;gap:10px}
+.a-buscar{height:30px;border:1px solid var(--line-2);border-radius:6px;background:var(--inset);display:flex;align-items:center;padding:0 8px;gap:8px;color:var(--t3);font-size:12px}
+.a-ruta{min-height:28px;border:1px solid var(--line);border-radius:6px;background:var(--inset);display:flex;align-items:center;padding:2px 8px;color:var(--t1);font-weight:600;font-size:12px}
+.a-sec{display:flex;align-items:center;gap:6px;padding:4px 10px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--t3);border-bottom:1px solid var(--line)}
+.a-sec .n{margin-left:auto;font-weight:500;opacity:.8}
+.a-grupo{display:flex;justify-content:space-between;padding:6px 10px 2px;margin-top:8px;font-size:11px;font-weight:600;color:var(--t3)}
+.a-grupo span:last-child{opacity:.6;font-weight:500}
+.a-fila{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:1px 6px;border-radius:6px;height:32px;font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden}
+.a-fila.sel{background:var(--acc-14);color:var(--t1);outline:1px solid var(--acc);outline-offset:-1px}
+.a-tabs{height:32px;display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+
+/* DESPUÉS — la retícula */
+.d-cab{display:flex;align-items:center;justify-content:space-between;height:36px;padding:0 8px 0 16px;border-bottom:1px solid var(--line);color:var(--t1);font-weight:600;font-size:13px}
+.d-cab .t{display:flex;align-items:center;gap:6px}
+.d-cab .acc{display:flex;gap:4px;align-items:center}
+.d-nav{padding:12px 8px 0;display:flex;flex-direction:column;gap:8px}
+.d-buscar{height:28px;border:1px solid var(--line-2);border-radius:6px;background:var(--inset);display:flex;align-items:center;padding:0 8px;gap:6px;color:var(--t3);font-size:13px}
+.d-ruta{height:28px;border:1px solid var(--line);border-radius:6px;background:var(--inset);display:flex;align-items:center;padding:0 8px;color:var(--t1);font-weight:600;font-size:12px}
+.d-cuerpo{padding:4px 0 12px}
+.etiqueta{display:flex;align-items:center;gap:6px;height:24px;padding:8px 16px 4px;box-sizing:content-box;height:16px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t3)}
+.etiqueta + .etiqueta, .grupo + .etiqueta{padding-top:16px}
+.etiqueta .n{margin-left:auto;font-weight:500;letter-spacing:0}
+.etiqueta .chev{margin-left:-16px;width:16px;text-align:center}
+.grupo{display:flex;flex-direction:column;gap:1px}
+.d-fila{display:flex;align-items:center;gap:6px;height:28px;padding:0 8px;margin:0 8px;border-radius:6px;font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden}
+.d-fila.sel{background:var(--acc-14);color:var(--t1)}
+.d-fila .kebab{margin-right:0}
+.d-tabs{height:36px;display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+
+.pest{display:flex;align-items:center;gap:8px;padding:0 12px;border-right:1px solid var(--line);color:var(--t1);font-size:12px;font-weight:600;background:var(--panel)}
+.pest.mas{color:var(--t3);font-weight:400;background:transparent;border-right:0}
+.pest .x{color:var(--t3);font-weight:400}
+
+/* guías */
+.guias{position:absolute;inset:0;pointer-events:none;display:none}
+body:has(#ver-guias:checked) .guias{display:block}
+.guias i{position:absolute;top:0;bottom:0;border-left:1.5px dashed var(--guia);opacity:.85}
+.guias i.mal{border-left:1.5px solid var(--mal);opacity:.9}
+.guias em{position:absolute;font-style:normal;font-size:10px;font-family:"JetBrains Mono",monospace;color:var(--guia);background:rgba(10,13,17,.85);padding:0 3px;border-radius:3px;top:4px}
+.guias i.mal + em{color:var(--mal)}
+.guias b.h{position:absolute;left:0;right:0;border-top:1.5px dashed var(--guia)}
+.guias b.h.mal{border-top:1.5px solid var(--mal)}
+.cota{position:absolute;left:50%;transform:translateX(-50%);font-size:10px;font-family:"JetBrains Mono",monospace;color:var(--mal);background:rgba(10,13,17,.9);padding:0 4px;border-radius:3px;display:none;white-space:nowrap}
+body:has(#ver-guias:checked) .cota{display:block}
+
+/* panel Data */
+.data-titulo-a{display:flex;align-items:center;gap:6px;padding:8px 14px 4px;color:#3ccf8e;font-weight:600;font-size:13px}
+.data-titulo-a .n{margin-left:auto;color:var(--t3);font-weight:500;font-size:11px}
+
+/* Library: pestañas */
+.lib-a{display:flex;gap:2px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.lib-a span{padding:4px 8px;border-radius:4px;font-size:11px;color:var(--t3);font-weight:600}
+.lib-a span.on{background:var(--acc-18);color:var(--acc)}
+.seg{display:flex;gap:2px;background:var(--inset);padding:2px;border-radius:8px}
+.seg span{height:24px;display:inline-flex;align-items:center;padding:0 8px;border-radius:6px;font-size:12px;color:var(--t3);font-weight:600}
+.seg span.on{background:var(--acc-18);color:var(--acc)}
+
+/* etiquetas: muestrario */
+.muestras{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.muestras{grid-template-columns:1fr}}
+.caja{background:var(--panel);border:1px solid var(--line-2);border-radius:10px;padding:12px 0;display:flex;flex-direction:column;gap:6px}
+.m{padding:2px 16px;display:flex;align-items:baseline;gap:10px}
+.m small{font-family:"JetBrains Mono",monospace;font-size:10px;color:var(--ink-3);margin-left:auto;white-space:nowrap}
+
+/* escalas */
+.escala{display:flex;flex-direction:column;gap:6px}
+.paso{display:grid;grid-template-columns:110px 1fr 180px;align-items:center;gap:12px;font-size:12px}
+.paso code{justify-self:start}
+.paso .barra{height:12px;background:var(--acc);border-radius:2px;opacity:.8}
+.paso span:last-child{color:var(--ink-3)}
+.roles{display:flex;flex-direction:column;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.rol{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:12px;align-items:center;padding:10px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.rol:first-child{border-top:0}
+.rol small{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--ink-3)}
+@media (max-width:560px){.rol{grid-template-columns:1fr}.paso{grid-template-columns:90px 1fr}.paso span:last-child{display:none}}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cab">
+    <span class="ojo">AmoxSQL · auditoría 2026-11-26</span>
+    <h1>Arquitectura visual: antes y después</h1>
+    <p>El problema no es un padding suelto: no hay una retícula. Cada panel decide sus márgenes, sus alturas y cómo se ve un título de sección. Esto es lo medido hoy y cómo quedaría con la guía (<code>docs/dev/guia_arquitectura_visual.md</code>).</p>
+  </header>
+
+  <section class="cifras" aria-label="Lo medido">
+    <div class="cifra"><b class="a">1,7 %</b><span>de los espaciados usa la escala de tokens (42 de ≈2 520)</span></div>
+    <div class="cifra"><b><span class="a">35</span> <s>→</s> <span class="d">8</span></b><span>valores distintos de padding</span></div>
+    <div class="cifra"><b><span class="a">28</span> <s>→</s> <span class="d">7</span></b><span>tamaños de letra (con medios píxeles)</span></div>
+    <div class="cifra"><b><span class="a">46</span> <s>→</s> <span class="d">1</span></b><span>estilos de «título de sección»</span></div>
+    <div class="cifra"><b><span class="a">22</span> <s>→</s> <span class="d">5</span></b><span>radios distintos</span></div>
+  </section>
+
+  <label class="control"><input type="checkbox" id="ver-guias" checked> Mostrar las guías de alineación</label>
+
+  <!-- 1 · Explorador -->
+  <section class="bloque">
+    <header>
+      <h2>1 · El explorador de archivos</h2>
+      <p>Lo de tu captura. Las líneas rojas son los bordes izquierdos que hoy no coinciden; las punteadas, las dos únicas líneas de la retícula: <b>caja a 8 px</b> (donde empieza un fondo) y <b>contenido a 16 px</b> (donde empieza un icono o una letra).</p>
+      <div class="leyenda"><span><i class="r"></i>borde desalineado</span><span><i></i>línea de la retícula</span></div>
+    </header>
+    <div class="par">
+      <div class="lado">
+        <span class="etq">Antes</span>
+        <div class="marco"><div class="app"><div class="panel">
+          <div class="a-cab"><span class="t"><span class="ic md"></span>Files</span><span class="acc"><span class="nuevo">+ New</span><span class="boton-ic">⟳</span><span class="boton-ic">⋯</span></span></div>
+          <div class="a-nav">
+            <div class="a-buscar"><span class="ic md" style="border-radius:50%"></span>Search files…</div>
+            <div class="a-ruta">/</div>
+          </div>
+          <div class="a-sec"><span class="chev">›</span>Open editors<span class="n">1</span></div>
+          <div class="a-grupo"><span>Folders</span><span>4</span></div>
+          <div class="a-fila"><span class="ic db"></span>Data<span class="kebab">⋮</span></div>
+          <div class="a-fila"><span class="ic carp"></span>Diagramas<span class="kebab">⋮</span></div>
+          <div class="a-fila"><span class="ic carp"></span>docs<span class="kebab">⋮</span></div>
+          <div class="a-grupo"><span>.amoxvis</span><span>1</span></div>
+          <div class="a-fila sel"><span class="ic vis"></span>AI_macbook_pro… 748300.amoxvis<span class="meta">5.2 KB</span></div>
+          <div class="a-grupo"><span>.sql</span><span>3</span></div>
+          <div class="a-fila"><span class="ic sql"></span>export.csv.sql<span class="meta">371 B</span><span class="kebab">⋮</span></div>
+          <div class="a-fila"><span class="ic sql"></span>export.parquet.sql<span class="meta">235 B</span><span class="kebab">⋮</span></div>
+          <div style="height:10px"></div>
+          <div class="guias">
+            <i class="mal" style="left:0"></i>
+            <i class="mal" style="left:10px"></i><em style="left:12px;top:206px">10</em>
+            <i class="mal" style="left:14px"></i><em style="left:16px;top:96px">14</em>
+            <i class="mal" style="left:6px"></i><em style="left:-2px;top:300px">6</em>
+            <i class="mal" style="left:28px"></i><em style="left:30px;top:146px">28</em>
+            <span class="cota" style="top:135px">0 px entre la ruta y OPEN EDITORS</span>
+            <b class="h mal" style="top:127px"></b>
+          </div>
+        </div></div></div>
+        <ul class="notas">
+          <li><b>0 px</b> entre la barra de dirección y «OPEN EDITORS».</li>
+          <li>Cinco bordes izquierdos: 0, 6, 10, 14 y 28 px.</li>
+          <li>Dos estilos de título: «OPEN EDITORS» en mayúsculas, «Folders» y «.sql» no.</li>
+          <li>Filas de 32, controles de 30 y 28: tres alturas.</li>
+          <li>La fila seleccionada se rodea con un contorno de acento al hacer clic.</li>
+        </ul>
+      </div>
+      <div class="lado despues">
+        <span class="etq">Después</span>
+        <div class="marco"><div class="app"><div class="panel">
+          <div class="d-cab"><span class="t"><span class="ic md"></span>Files</span><span class="acc"><span class="nuevo">+ New</span><span class="boton-ic">⟳</span><span class="boton-ic">⋯</span></span></div>
+          <div class="d-nav">
+            <div class="d-buscar"><span class="ic md" style="border-radius:50%"></span>Search files…</div>
+            <div class="d-ruta">/</div>
+          </div>
+          <div class="d-cuerpo">
+            <div class="etiqueta" style="padding-top:12px"><span class="chev">›</span>Open editors<span class="n">1</span></div>
+            <div class="etiqueta"><span>Folders</span><span class="n">4</span></div>
+            <div class="grupo">
+              <div class="d-fila"><span class="ic db"></span>Data<span class="kebab">⋮</span></div>
+              <div class="d-fila"><span class="ic carp"></span>Diagramas<span class="kebab">⋮</span></div>
+              <div class="d-fila"><span class="ic carp"></span>docs<span class="kebab">⋮</span></div>
+            </div>
+            <div class="etiqueta"><span>.amoxvis</span><span class="n">1</span></div>
+            <div class="grupo">
+              <div class="d-fila sel"><span class="ic vis"></span>AI_macbook_pro… 748300.amoxvis<span class="meta">5.2 KB</span></div>
+            </div>
+            <div class="etiqueta"><span>.sql</span><span class="n">3</span></div>
+            <div class="grupo">
+              <div class="d-fila"><span class="ic sql"></span>export.csv.sql<span class="meta">371 B</span><span class="kebab">⋮</span></div>
+              <div class="d-fila"><span class="ic sql"></span>export.parquet.sql<span class="meta">235 B</span><span class="kebab">⋮</span></div>
+            </div>
+          </div>
+          <div class="guias">
+            <i style="left:8px"></i><em style="left:10px">8</em>
+            <i style="left:16px"></i><em style="left:18px;top:20px">16</em>
+            <i style="right:8px"></i>
+            <i style="right:16px"></i>
+          </div>
+        </div></div></div>
+        <ul class="notas">
+          <li><b>12 px</b> entre bloques, <b>16</b> antes de cada sección, <b>4</b> entre la etiqueta y lo suyo.</li>
+          <li>Dos líneas: caja a 8, contenido a 16 (también a la derecha: tamaños y ⋮).</li>
+          <li>Un solo estilo de sección: «OPEN EDITORS», «FOLDERS», «.SQL».</li>
+          <li>Controles y filas de 28; la flecha de plegar cuelga en el margen.</li>
+          <li>Seleccionado: sólo el fondo del acento.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · Cabecera y pestañas -->
+  <section class="bloque">
+    <header>
+      <h2>2 · La cabecera del panel y las pestañas del editor</h2>
+      <p>Hoy la cabecera mide 41 px y la fila de pestañas 32: la línea de debajo se rompe al pasar del panel al editor, y «Files» no queda a la altura de la pestaña. Con las dos a 36 hay una sola línea de lado a lado.</p>
+    </header>
+    <div class="par">
+      <div class="lado">
+        <span class="etq">Antes</span>
+        <div class="marco"><div class="app" style="height:96px">
+          <div class="panel" style="width:150px"><div class="a-cab"><span class="t"><span class="ic md"></span>Files</span></div></div>
+          <div class="editor"><div class="a-tabs"><span class="pest mas">+</span><span class="pest">AI_macbook… <span class="x">×</span></span></div></div>
+          <div class="guias"><b class="h mal" style="top:41px"></b><b class="h mal" style="top:32px;left:151px"></b><span class="cota" style="top:56px">41 px ≠ 32 px</span></div>
+        </div></div>
+      </div>
+      <div class="lado despues">
+        <span class="etq">Después</span>
+        <div class="marco"><div class="app" style="height:96px">
+          <div class="panel" style="width:150px"><div class="d-cab"><span class="t"><span class="ic md"></span>Files</span></div></div>
+          <div class="editor"><div class="d-tabs"><span class="pest mas">+</span><span class="pest">AI_macbook… <span class="x">×</span></span></div></div>
+          <div class="guias"><b class="h" style="top:36px"></b></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Data y Library -->
+  <section class="bloque">
+    <header>
+      <h2>3 · Los otros paneles hablan el mismo idioma</h2>
+      <p>Data titula sus secciones en verde y en minúsculas; Library no tiene cabecera, sus pestañas ocupan su lugar con otra altura. Con la guía, los dos tienen la cabecera de 36 y la misma etiqueta de sección que Files.</p>
+    </header>
+    <div class="par">
+      <div class="lado">
+        <span class="etq">Antes</span>
+        <div class="marco"><div class="app">
+          <div class="panel" style="width:260px;border-right:1px solid var(--line)">
+            <div class="a-cab"><span class="t"><span class="ic db"></span>Data</span><span class="acc"><span class="boton-ic">+</span><span class="boton-ic">⟳</span></span></div>
+            <div class="a-nav" style="padding-bottom:6px"><div class="a-buscar">Search sources, tables, views…</div></div>
+            <div class="data-titulo-a"><span class="chev">⌄</span>Sources<span class="n">3</span></div>
+            <div class="a-fila" style="padding-left:30px"><span class="chev">›</span>metas</div>
+            <div class="a-fila" style="padding-left:30px"><span class="chev">›</span>ventas-limpias</div>
+            <div class="data-titulo-a"><span class="chev">⌄</span>Destinations<span class="n">1</span></div>
+            <div class="a-fila" style="padding-left:30px">entregas-direccion</div>
+            <div style="height:8px"></div>
+          </div>
+          <div class="panel" style="width:220px;border-right:0">
+            <div class="lib-a"><span class="on">Snippets</span><span>Functions</span><span>History</span><span>Saved</span></div>
+            <div class="a-fila">Ventas por mes</div>
+            <div class="a-fila">Top clientes</div>
+          </div>
+        </div></div>
+      </div>
+      <div class="lado despues">
+        <span class="etq">Después</span>
+        <div class="marco"><div class="app">
+          <div class="panel" style="width:260px;border-right:1px solid var(--line)">
+            <div class="d-cab"><span class="t"><span class="ic db"></span>Data</span><span class="acc"><span class="boton-ic">+</span><span class="boton-ic">⟳</span></span></div>
+            <div class="d-nav"><div class="d-buscar">Search sources, tables, views…</div></div>
+            <div class="d-cuerpo">
+              <div class="etiqueta" style="padding-top:12px"><span class="chev">⌄</span>Sources<span class="n">3</span></div>
+              <div class="grupo"><div class="d-fila"><span class="chev">›</span>metas</div><div class="d-fila"><span class="chev">›</span>ventas-limpias</div></div>
+              <div class="etiqueta"><span class="chev">⌄</span>Destinations<span class="n">1</span></div>
+              <div class="grupo"><div class="d-fila"><span class="chev"></span>entregas-direccion</div></div>
+            </div>
+          </div>
+          <div class="panel" style="width:220px;border-right:0">
+            <div class="d-cab" style="padding-left:8px"><span class="seg"><span class="on">Snippets</span><span>Functions</span><span>History</span></span></div>
+            <div class="d-cuerpo" style="padding-top:12px"><div class="grupo"><div class="d-fila">Ventas por mes</div><div class="d-fila">Top clientes</div></div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · Etiquetas -->
+  <section class="bloque">
+    <header>
+      <h2>4 · 46 títulos de sección → 1</h2>
+      <p>Seis de las 46 variantes que hay hoy en el CSS para lo mismo: una etiqueta en mayúsculas sobre un grupo. Cambian tamaño, interletrado, peso y color. Después, una clase: <code>.etiqueta-seccion</code>.</p>
+    </header>
+    <div class="muestras">
+      <div class="lado"><span class="etq">Antes</span>
+        <div class="caja">
+          <div class="m"><span style="font-size:11px;letter-spacing:.04em;font-weight:600;text-transform:uppercase;color:var(--t3)">Open editors</span><small>11 · .04em · 600</small></div>
+          <div class="m"><span style="font-size:11px;letter-spacing:.4px;font-weight:600;text-transform:uppercase;color:var(--t2)">Yesterday</span><small>11 · .4px · 600</small></div>
+          <div class="m"><span style="font-size:10px;letter-spacing:.03em;font-weight:600;text-transform:uppercase;color:var(--t3)">Columns</span><small>10 · .03em · 600</small></div>
+          <div class="m"><span style="font-size:10px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:var(--t3)">Chart type</span><small>10 · .08em · 700</small></div>
+          <div class="m"><span style="font-size:9px;letter-spacing:.3px;font-weight:600;text-transform:uppercase;color:var(--t2)">Core</span><small>9 · .3px · 600</small></div>
+          <div class="m"><span style="font-size:11px;letter-spacing:.05em;font-weight:700;text-transform:uppercase;color:var(--t1)">Parameters</span><small>11 · .05em · 700</small></div>
+        </div>
+      </div>
+      <div class="lado despues"><span class="etq">Después</span>
+        <div class="caja">
+          <div class="etiqueta" style="padding-top:2px;padding-bottom:2px">Open editors<span class="n">1</span></div>
+          <div class="etiqueta" style="padding-top:2px;padding-bottom:2px">Yesterday</div>
+          <div class="etiqueta" style="padding-top:2px;padding-bottom:2px">Columns<span class="n">12</span></div>
+          <div class="etiqueta" style="padding-top:2px;padding-bottom:2px">Chart type</div>
+          <div class="etiqueta" style="padding-top:2px;padding-bottom:2px">Core</div>
+          <div class="etiqueta" style="padding-top:2px;padding-bottom:2px">Parameters</div>
+        </div>
+        <p style="font-size:12px"><code>11 px · 600 · MAYÚSCULAS · 0.06em · --text-tertiary</code>. Contador a la derecha, en la línea de contenido.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · Escalas -->
+  <section class="bloque">
+    <header>
+      <h2>5 · Las escalas</h2>
+      <p>Lo único que se podrá escribir. 2 y 6 sólo dentro de un control o una fila; nunca para separar bloques.</p>
+    </header>
+    <div class="par">
+      <div class="lado"><h3>Espacio (unidad 4 px; barras a ×4)</h3>
+        <div class="escala">
+          <div class="paso"><code>--space-0_5</code><div class="barra" style="width:8px"></div><span>2 · dentro de un control</span></div>
+          <div class="paso"><code>--space-1</code><div class="barra" style="width:16px"></div><span>4 · entre filas</span></div>
+          <div class="paso"><code>--space-1_5</code><div class="barra" style="width:24px"></div><span>6 · icono ↔ texto</span></div>
+          <div class="paso"><code>--space-2</code><div class="barra" style="width:32px"></div><span>8 · relleno, línea de caja</span></div>
+          <div class="paso"><code>--space-3</code><div class="barra" style="width:48px"></div><span>12 · entre bloques</span></div>
+          <div class="paso"><code>--space-4</code><div class="barra" style="width:64px"></div><span>16 · contenido, secciones</span></div>
+          <div class="paso"><code>--space-5</code><div class="barra" style="width:80px"></div><span>20 · relleno de diálogo</span></div>
+          <div class="paso"><code>--space-6</code><div class="barra" style="width:96px"></div><span>24 · grupos de diálogo</span></div>
+          <div class="paso"><code>--space-8</code><div class="barra" style="width:128px"></div><span>32 · página</span></div>
+        </div>
+      </div>
+      <div class="lado"><h3>Texto (seis papeles, siete tamaños)</h3>
+        <div class="roles">
+          <div class="rol"><span style="font-size:14px;font-weight:600;color:var(--t1)">Export project</span><small>vista · 14 · 600</small></div>
+          <div class="rol"><span style="font-size:13px;font-weight:600;color:var(--t1)">Files</span><small>panel · 13 · 600</small></div>
+          <div class="rol"><span style="font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t3)">Open editors</span><small>sección · 11 · 600 · MAYÚS</small></div>
+          <div class="rol"><span style="font-size:13px;color:var(--t2)">export.csv.sql</span><small>fila / cuerpo · 13</small></div>
+          <div class="rol"><span style="font-size:12px;color:var(--t2)">Read files over HTTP and S3</span><small>secundario · 12</small></div>
+          <div class="rol"><span style="font-size:11px;color:var(--t3)">371 B · Oct 26</span><small>meta · 11</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <header>
+      <h2>6 · Cómo se llega</h2>
+      <p>Siete fases (<code>docs/dev/plan_arquitectura_visual.md</code>). <b>F0</b> deja los tokens, la clase de etiqueta y un script con techos que sólo bajan. <b>F1</b> arregla el explorador y alinea la cabecera con las pestañas: lo de tu captura. <b>F2</b> los demás paneles, <b>F3</b> la zona del editor, <b>F4</b> diálogos y Settings, <b>F5</b> letra y radios en toda la app, <b>F6</b> la cola. La bienvenida no se toca.</p>
+    </header>
+  </section>
+</div>
+</body>
+</html>
