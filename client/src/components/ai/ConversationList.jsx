@@ -301,7 +301,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                     style={{
                         position: 'fixed', top: menu.y, left: menu.x,
                         backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                        borderRadius: '8px', boxShadow: 'var(--shadow-md)', zIndex: 9999,
+                        borderRadius: '8px', boxShadow: 'var(--shadow-md)', zIndex: 'var(--z-menu)',
                         minWidth: '170px', padding: '4px',
                     }}
                 >

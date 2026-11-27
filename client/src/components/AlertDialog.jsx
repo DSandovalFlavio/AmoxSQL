@@ -16,7 +16,7 @@ const AlertDialog = ({ isOpen, onClose, title = 'Notification', message, type = 
     return (
         <div className="modal-overlay" style={{
             position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000,
+            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-dialogo-encima)',
 
         }}>
             <div className="modal-panel" style={{

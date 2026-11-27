@@ -1654,7 +1654,7 @@ function Shell() {
               return (
                 <div
                   className="column-context-menu"
-                  style={{ position: 'fixed', top: tabContextMenu.y, left: tabContextMenu.x, zIndex: 99999 }}
+                  style={{ position: 'fixed', top: tabContextMenu.y, left: tabContextMenu.x, zIndex: 'var(--z-menu)' }}
                   onClick={(e) => e.stopPropagation()}
                 >
                   {/* 6.0 (M11): en inglés, como el resto de la interfaz, y con

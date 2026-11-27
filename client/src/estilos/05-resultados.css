@@ -566,12 +566,12 @@ tr:hover .rt-td--pinned {
 .rt-cell-peek-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 99998;
+  z-index: var(--z-dialogo);
 }
 
 .rt-cell-peek {
   position: fixed;
-  z-index: 99999;
+  z-index: calc(var(--z-dialogo) + 1);
   width: 440px;
   max-width: calc(100vw - 16px);
   display: flex;

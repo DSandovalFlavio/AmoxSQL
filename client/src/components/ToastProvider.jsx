@@ -66,7 +66,7 @@ export function ToastProvider({ children }) {
                 position: 'fixed',
                 bottom: '16px',
                 right: '16px',
-                zIndex: 9999,
+                zIndex: 'var(--z-aviso)',
                 display: 'flex',
                 flexDirection: 'column-reverse',
                 gap: '8px',

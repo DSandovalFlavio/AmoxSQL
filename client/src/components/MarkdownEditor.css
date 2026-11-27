@@ -769,7 +769,7 @@
 .mde-fs-overlay {
     position: fixed;
     inset: 0;
-    z-index: 10050;
+    z-index: var(--z-dialogo);
     background-color: var(--overlay-bg);
     display: flex;
     flex-direction: column;
@@ -959,7 +959,7 @@
 .mde-seg button.on {
     background-color: var(--surface-overlay);
     color: var(--text-primary);
-    box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+    box-shadow: var(--shadow-sm);
 }
 
 /* ── Las tres columnas ──

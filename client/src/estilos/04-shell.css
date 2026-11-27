@@ -40,7 +40,7 @@
 
 /* La barra conserva su capa: con z-index 1, la bienvenida (hermana posterior)
    se pintaba encima del menú de la aplicación y no se podía elegir nada. */
-.app-shell--welcome > .window-title-bar { z-index: 9999; }
+.app-shell--welcome > .window-title-bar { z-index: var(--z-ventana); }
 
 .app-shell--welcome::before {
   content: '';
@@ -465,7 +465,7 @@
   position: fixed;
   inset: 0;
   background: var(--overlay-bg);
-  z-index: 10000;
+  z-index: var(--z-dialogo);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -549,7 +549,7 @@
   background: var(--surface-overlay);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-lg);
 }
 .fe-header-menu-item {
   display: flex;
@@ -854,7 +854,7 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  z-index: 999;
+  z-index: var(--z-menu);
   padding: 4px;
   min-width: 160px;
 
@@ -1026,7 +1026,7 @@
   box-shadow: var(--shadow-md);
   min-width: 160px;
   padding: 4px 0;
-  z-index: 1000;
+  z-index: var(--z-menu);
 }
 
 .tab-bar-new-menu-item {

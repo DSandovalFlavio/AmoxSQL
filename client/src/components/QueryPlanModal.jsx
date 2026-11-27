@@ -139,7 +139,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            zIndex: 1000,
+            zIndex: 'var(--z-dialogo)',
 
         }}>
             <div className="modal-panel" style={{
@@ -323,7 +323,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                             style={{
                                 position: 'fixed',
                                 top: 0, left: 0, right: 0, bottom: 0,
-                                zIndex: 9999,
+                                zIndex: 'var(--z-dialogo-encima)',
                                 cursor: 'col-resize'
                             }}
                             onMouseMove={resize}

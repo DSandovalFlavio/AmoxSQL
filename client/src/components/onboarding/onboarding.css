@@ -15,7 +15,7 @@
 .ob-overlay {
   position: fixed;
   inset: 0;
-  z-index: 10001;
+  z-index: var(--z-tour);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -216,7 +216,7 @@
   position: fixed;
   left: 66px;
   bottom: 14px;
-  z-index: 900;
+  z-index: var(--z-flotante);
   display: flex;
   align-items: center;
   gap: 8px;
@@ -227,7 +227,7 @@
   background: var(--surface-overlay);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  box-shadow: var(--shadow-lg);
   animation: onb-pista-in var(--duration-base, 180ms) var(--ease-out, ease-out);
 }
 .onb-pista__icono { color: var(--accent-primary); flex-shrink: 0; }

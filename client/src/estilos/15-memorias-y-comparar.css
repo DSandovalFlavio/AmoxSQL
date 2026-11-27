@@ -174,7 +174,7 @@
   right: 0;
   width: 320px;
   height: 100%;
-  z-index: 200;
+  z-index: var(--z-flotante);
   background: var(--surface-raised);
   border-left: 1px solid var(--border-color);
   box-shadow: var(--shadow-md);
@@ -210,7 +210,7 @@
 .cr-overlay {
   position: fixed;
   inset: 0;
-  z-index: 9999;
+  z-index: var(--z-dialogo);
   background: var(--overlay-bg);
   display: flex;
   align-items: center;

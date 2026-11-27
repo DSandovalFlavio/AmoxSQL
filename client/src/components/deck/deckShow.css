@@ -10,7 +10,7 @@
        lámina en cuanto no hay pantalla completa —y sin ella el pase es un
        recuadro con la aplicación asomando por arriba. Es la superficie más
        alta de la aplicación mientras dura, y sólo mientras dura. */
-    z-index: 100000;
+    z-index: var(--z-presentacion);
     display: flex;
     flex-direction: column;
     /* El marco no es negro puro ni el lienzo de la aplicación: es el lienzo

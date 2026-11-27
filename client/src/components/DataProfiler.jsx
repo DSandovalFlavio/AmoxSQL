@@ -442,7 +442,7 @@ const DataProfiler = ({ data, isActive, query }) => {
     const numericCount = profile.filter((c) => c.dtype === 'numeric').length;
 
     const containerStyle = isFullScreen
-        ? { position: 'fixed', inset: 0, background: 'var(--surface-base)', zIndex: 9999, padding: '24px 40px', overflowY: 'auto' }
+        ? { position: 'fixed', inset: 0, background: 'var(--surface-base)', zIndex: 'var(--z-dialogo)', padding: '24px 40px', overflowY: 'auto' }
         : { padding: '20px', overflowY: 'auto', height: '100%' };
 
     const card = { background: 'var(--surface-raised)', border: '1px solid var(--border-subtle)', borderRadius: 'var(--radius-lg, 12px)' };

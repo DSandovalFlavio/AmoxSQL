@@ -935,7 +935,7 @@
   font-size: 13px;
   cursor: pointer;
 }
-.fnt-segmento-op--on { background: var(--surface-raised); color: var(--text-primary); box-shadow: 0 1px 2px oklch(0 0 0 / 0.15); }
+.fnt-segmento-op--on { background: var(--surface-raised); color: var(--text-primary); box-shadow: var(--shadow-sm); }
 .fnt-segmento-op:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 1px; }
 
 .fnt-vista {

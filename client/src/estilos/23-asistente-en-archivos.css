@@ -27,7 +27,7 @@
 .ai-chart-footer-actions .ai-chart-btn { white-space: nowrap; }
 .ai-chart-menu-lista {
   position: absolute; bottom: calc(100% + 4px); right: 0; z-index: 30; min-width: 190px; padding: 4px;
-  background: var(--surface-overlay); border: 1px solid var(--border-default); border-radius: 8px; box-shadow: var(--shadow-md, 0 6px 20px rgba(0,0,0,.25));
+  background: var(--surface-overlay); border: 1px solid var(--border-default); border-radius: 8px; box-shadow: var(--shadow-md);
   display: flex; flex-direction: column;
 }
 .ai-chart-menu-lista button {

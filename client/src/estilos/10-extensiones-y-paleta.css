@@ -298,7 +298,7 @@
   display: flex;
   justify-content: center;
   padding-top: 15vh;
-  z-index: 9000;
+  z-index: var(--z-dialogo-encima);
   animation: cmd-overlay-in 0.15s ease-out;
 }
 

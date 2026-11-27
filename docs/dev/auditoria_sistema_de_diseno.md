@@ -26,6 +26,9 @@
 
 **Orden que recomiendo:** 1 → 4 → 3 → 7 → 5 → 2 → 6. Lo explico al final.
 
+**Estado:** el autor eligió este orden. La 1 (capas) está hecha — ver
+`guia_sistema_de_diseno.md` §1 y `plan_sistema_de_diseno.md`.
+
 ---
 
 ## 1. Capas y elevación — qué va encima de qué

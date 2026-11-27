@@ -1063,7 +1063,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
             {contextMenu && (
                 <div
                     className="column-context-menu"
-                    style={{ position: 'fixed', top: contextMenu.y, left: contextMenu.x, zIndex: 99999 }}
+                    style={{ position: 'fixed', top: contextMenu.y, left: contextMenu.x, zIndex: 'var(--z-menu)' }}
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div className="column-context-menu-item" onClick={() => { navigator.clipboard.writeText(contextMenu.column); setContextMenu(null); }}>

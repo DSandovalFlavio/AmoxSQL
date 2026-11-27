@@ -66,7 +66,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
-            zIndex: 1000,
+            zIndex: 'var(--z-dialogo)',
 
         }} onClick={onClose}>
             <div className="modal-panel" style={{

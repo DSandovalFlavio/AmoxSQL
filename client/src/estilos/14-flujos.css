@@ -371,7 +371,7 @@
   border-radius: 8px;
   padding: 4px;
   box-shadow: var(--shadow-lg);
-  z-index: 10001;
+  z-index: var(--z-menu);
 }
 
 .chain-node-menu-item {
@@ -419,7 +419,7 @@
   border: 1px solid var(--border-strong);
   border-radius: 8px;
   box-shadow: var(--shadow-lg);
-  z-index: 10001;
+  z-index: var(--z-menu);
   overflow: hidden;
 }
 
@@ -503,7 +503,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 1000;
+  z-index: var(--z-dialogo);
   padding: 24px;
 }
 
@@ -1506,7 +1506,7 @@
   position: absolute;
   top: 100%;
   right: 0;
-  z-index: 100;
+  z-index: var(--z-flotante);
   background: var(--surface-raised);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
@@ -1631,7 +1631,7 @@
   position: absolute;
   top: 34px;
   right: 80px;
-  z-index: 100;
+  z-index: var(--z-flotante);
   background: var(--surface-raised);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);

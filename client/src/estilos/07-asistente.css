@@ -920,7 +920,7 @@
 .deck-asistir { position: relative; }
 .deck-asistir-menu {
   position: absolute; top: calc(100% + 4px); right: 0; z-index: 20; min-width: 230px; padding: 4px;
-  background: var(--surface-overlay); border: 1px solid var(--border-default); border-radius: 8px; box-shadow: var(--shadow-md, 0 6px 20px rgba(0,0,0,.25));
+  background: var(--surface-overlay); border: 1px solid var(--border-default); border-radius: 8px; box-shadow: var(--shadow-md);
   display: flex; flex-direction: column;
 }
 /* Más específico que `.deck-design-nav button` (30 x 30 px), que también lo alcanza. */
@@ -1208,7 +1208,7 @@
   background: var(--surface-overlay);
   border: 1px solid var(--border-default);
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  box-shadow: var(--shadow-lg);
 }
 .ai-qobject-pop-title {
   font-size: var(--text-xs);
@@ -2801,7 +2801,7 @@
   position: fixed;
   inset: 0;
   background: var(--overlay-bg);
-  z-index: 9999;
+  z-index: var(--z-dialogo);
   display: flex;
   align-items: center;
   justify-content: center;

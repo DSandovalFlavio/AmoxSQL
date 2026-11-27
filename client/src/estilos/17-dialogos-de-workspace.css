@@ -10,14 +10,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 9000;
+  z-index: var(--z-dialogo-encima);
 }
 
 .ww-card {
   background: var(--surface-raised);
   border: 1px solid var(--border-default);
   border-radius: 12px;
-  box-shadow: var(--shadow-lg, 0 24px 48px oklch(0 0 0 / .45));
+  box-shadow: var(--shadow-lg);
   width: 540px;
   max-width: 92vw;
   max-height: 88vh;
@@ -276,7 +276,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 8500;
+  z-index: var(--z-dialogo);
   padding: 24px;
 }
 
@@ -288,7 +288,7 @@
   margin: 0;
   max-height: 100%;
   border-radius: 12px;
-  box-shadow: var(--shadow-lg, 0 24px 48px oklch(0 0 0 / .45));
+  box-shadow: var(--shadow-lg);
   display: flex;
   flex-direction: column;
   overflow: hidden;

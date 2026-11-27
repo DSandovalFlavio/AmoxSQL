@@ -636,7 +636,7 @@ const ContextMenu = forwardRef(({ x, y, ext, isAutoload, onLoad, onForget, onCop
         position: 'fixed',
         top: Math.min(y, window.innerHeight - 160),
         left: Math.min(x, window.innerWidth - 180),
-        zIndex: 10000,
+        zIndex: 'var(--z-menu)',
         background: 'var(--surface-raised)',
         border: '1px solid var(--border-default)',
         borderRadius: '8px',

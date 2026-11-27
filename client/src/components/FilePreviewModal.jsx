@@ -62,7 +62,7 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                 position: 'fixed', inset: 0,
                 backgroundColor: 'var(--overlay-bg)',
                 display: 'flex', justifyContent: 'center', alignItems: 'center',
-                zIndex: 1100,
+                zIndex: 'var(--z-dialogo-encima)',
             }}
             onClick={onClose}
         >

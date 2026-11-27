@@ -131,7 +131,7 @@ export function DialogProvider({ children }) {
                     style={{
                         position: 'fixed',
                         inset: 0,
-                        zIndex: 10000,
+                        zIndex: 'var(--z-dialogo-encima)',
                         background: 'var(--overlay-bg)',
 
                         display: 'flex',

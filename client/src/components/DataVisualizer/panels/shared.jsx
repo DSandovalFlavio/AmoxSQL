@@ -163,7 +163,7 @@ export const SimpleColorPicker = memo(({ color, onChange, swatches }) => {
             />
             {isOpen && (
                 <div style={{
-                    position: 'absolute', top: '100%', left: 0, zIndex: 1000,
+                    position: 'absolute', top: '100%', left: 0, zIndex: 'var(--z-menu)',
                     backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--border-color)',
                     padding: '12px', borderRadius: '6px',
                     boxShadow: 'var(--shadow-md)',

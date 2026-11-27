@@ -20,7 +20,7 @@
   color: var(--text-disabled);
   user-select: none;
   border-bottom: none;
-  z-index: 9999;
+  z-index: var(--z-ventana);
   position: sticky;
   top: 0;
   width: 100%;
@@ -234,7 +234,7 @@
   padding: 4px;
   box-shadow: var(--shadow-lg);
 
-  z-index: 10000;
+  z-index: var(--z-menu);
   animation: dropdown-in 0.12s ease-out;
 }
 
@@ -426,7 +426,7 @@
   border-radius: 8px;
   padding: 4px;
   min-width: 200px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  box-shadow: var(--shadow-lg);
 
   animation: dropdown-in 0.12s ease-out;
 }

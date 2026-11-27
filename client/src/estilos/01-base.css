@@ -226,6 +226,21 @@
   --alto-control:    28px;             /* buscador, barra de dirección, select */
   --alto-fila:       28px;             /* una fila de cualquier lista */
 
+  /* ── Las capas: qué va encima de qué (docs/dev/guia_sistema_de_diseno.md §1) ──
+     Por debajo de 100, cada componente ordena lo suyo (un asa, una cabecera
+     pegada); de 100 para arriba, sólo estas capas, por lo que el elemento HACE.
+     `probarCapas` no deja escribir un número de 100 o más. */
+  --z-flotante:       100;   /* paneles y avisos flotantes dentro de la app */
+  --z-arrastre:       500;   /* lo que se ve mientras se arrastra algo */
+  --z-dialogo:       1000;   /* diálogos y su velo */
+  --z-dialogo-encima: 1010;  /* un diálogo que se abre sobre otro: confirmar, la paleta */
+  --z-ventana:       1050;   /* la barra de título: siempre a mano, también con un diálogo */
+  --z-menu:          1100;   /* menús y desplegables, también dentro de un diálogo */
+  --z-tour:          1150;   /* los recorridos guiados */
+  --z-aviso:         1200;   /* avisos: nunca tapados */
+  --z-tooltip:       1300;   /* tooltips, encima de todo lo anterior */
+  --z-presentacion:  2000;   /* la presentación de Report Flow a pantalla completa */
+
   /* ── Border Radius Scale ── */
   --radius-sm:   4px;
   --radius-md:   6px;

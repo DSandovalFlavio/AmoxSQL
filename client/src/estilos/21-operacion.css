@@ -138,7 +138,7 @@
   position: fixed;
   inset: 0;
   background: var(--overlay-bg);
-  z-index: 2000;
+  z-index: var(--z-dialogo-encima);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -665,7 +665,7 @@
 .opx {
   position: fixed;
   inset: var(--titlebar-height, 32px) 0 0 0;
-  z-index: 1500;
+  z-index: var(--z-dialogo);
   background: var(--editor-bg, var(--surface-base));
   overflow: auto;
   display: flex;
@@ -908,7 +908,7 @@
 /* ── 5.14 (F5, Dec-46): «Donde lo dejaste» ─────────────────────────────────── */
 .lm-container { position: relative; }
 .lm-retomar { position: absolute; inset: 0; z-index: 30; display: flex; align-items: flex-start; justify-content: center; padding: 48px 16px 16px; pointer-events: none; }
-.rtm { pointer-events: auto; width: min(620px, 100%); max-height: calc(100% - 32px); overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--surface-raised, var(--panel-bg)); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.28); }
+.rtm { pointer-events: auto; width: min(620px, 100%); max-height: calc(100% - 32px); overflow: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px; border-radius: 12px; border: 1px solid var(--border-subtle); background: var(--surface-raised, var(--panel-bg)); box-shadow: var(--shadow-lg); }
 .rtm-cab { display: flex; gap: 8px; align-items: flex-start; color: var(--accent-primary); }
 .rtm-cab svg { flex: none; margin-top: 4px; }
 .rtm-titulo h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-primary); }

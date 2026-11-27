@@ -145,7 +145,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
         <div
             className="modal-overlay"
             style={{
-                position: 'fixed', inset: 0, zIndex: 10000,
+                position: 'fixed', inset: 0, zIndex: 'var(--z-dialogo)',
                 backgroundColor: 'var(--overlay-bg)',
                 display: 'flex', justifyContent: 'center', alignItems: 'center',
             }}

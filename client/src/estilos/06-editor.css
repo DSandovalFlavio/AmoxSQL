@@ -301,7 +301,7 @@
   box-shadow: var(--shadow-md);
   min-width: 130px;
   padding: 4px 0;
-  z-index: 1000;
+  z-index: var(--z-menu);
 }
 
 .ep-action-dropdown-item {
@@ -535,7 +535,7 @@
   position: absolute;
   display: none;
   background-color: var(--accent-primary);
-  z-index: 9999;
+  z-index: var(--z-arrastre);
   pointer-events: none;
   opacity: 0.8;
 }
@@ -615,7 +615,7 @@
 .ep-drop-overlay {
   position: absolute;
   inset: 0;
-  z-index: 9999;
+  z-index: var(--z-arrastre);
   background: var(--overlay-bg);
   display: flex;
   align-items: center;
@@ -663,7 +663,7 @@
   width: 50%;
   height: 100%;
   background: var(--accent-muted);
-  z-index: 9999;
+  z-index: var(--z-arrastre);
   pointer-events: none;
 }
 
@@ -724,7 +724,7 @@
   width: 4px;
   display: none;
   background-color: var(--accent-primary);
-  z-index: 9999;
+  z-index: var(--z-arrastre);
   pointer-events: none;
   opacity: 0.8;
 }
@@ -762,7 +762,7 @@
   background: var(--surface-overlay);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  z-index: 9999;
+  z-index: var(--z-menu);
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;

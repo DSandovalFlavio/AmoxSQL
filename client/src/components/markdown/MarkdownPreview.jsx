@@ -294,7 +294,7 @@ function FileLink({ href, children, onOpenFile, baseDir }) {
                 <span className="mde-link-popover" style={{
                     position: 'absolute', bottom: '100%', left: 0, marginBottom: 8, padding: 12,
                     background: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                    borderRadius: 8, zIndex: 1000, width: 350, boxShadow: 'var(--shadow-md)',
+                    borderRadius: 8, zIndex: 'var(--z-menu)', width: 350, boxShadow: 'var(--shadow-md)',
                     fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--text-color)', textAlign: 'left', display: 'block',
                 }}>
                     <span style={{ fontWeight: 600, marginBottom: 8, color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: 6 }}>

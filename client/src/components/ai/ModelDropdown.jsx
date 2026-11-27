@@ -66,7 +66,7 @@ function ModelDropdown({ provider, selectedModel, setSelectedModel, installedMod
             {isOpen && (
                 <div 
                     className="column-context-menu" 
-                    style={{ position: 'absolute', bottom: 'calc(100% + 8px)', left: 0, zIndex: 1000, minWidth: '180px', maxHeight: '320px', overflowY: 'auto', display: 'flex', flexDirection: 'column' }} 
+                    style={{ position: 'absolute', bottom: 'calc(100% + 8px)', left: 0, zIndex: 'var(--z-menu)', minWidth: '180px', maxHeight: '320px', overflowY: 'auto', display: 'flex', flexDirection: 'column' }} 
                     onClick={e => e.stopPropagation()}
                 >
                     {options.length > 5 && (

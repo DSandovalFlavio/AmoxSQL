@@ -1345,7 +1345,7 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                 ...(desnuda ? {} : cardCss),
                 ...(isFullscreen ? {
                     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                    zIndex: 9999, padding: '40px',
+                    zIndex: 'var(--z-dialogo)', padding: '40px',
                 } : {}),
             }}>
                 {!sinMandos && (
@@ -1464,7 +1464,7 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
             </div>
 
             {showGuide && (
-                <div onClick={() => setShowGuide(false)} style={{ position: 'fixed', inset: 0, background: 'var(--overlay-bg)', zIndex: 10000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+                <div onClick={() => setShowGuide(false)} style={{ position: 'fixed', inset: 0, background: 'var(--overlay-bg)', zIndex: 'var(--z-dialogo-encima)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
                     <div onClick={e => e.stopPropagation()} style={{ position: 'relative', background: 'var(--panel-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', width: '100%', maxWidth: '560px', maxHeight: '80vh', overflowY: 'auto', padding: '20px 22px' }}>
                         <button onClick={() => setShowGuide(false)} title="Close"
                             style={{ position: 'absolute', top: '12px', right: '12px', background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex' }}>

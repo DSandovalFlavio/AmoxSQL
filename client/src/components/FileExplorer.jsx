@@ -1419,7 +1419,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     border: '1px solid var(--border-default)',
                     borderRadius: '8px',
                     boxShadow: 'var(--shadow-md)',
-                    zIndex: 9999,
+                    zIndex: 'var(--z-menu)',
                     minWidth: '180px',
                     padding: '4px',
 
@@ -1678,7 +1678,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 there's more than one match (a single match opens directly). */}
             {linkedChartsMenu && (
                 <div style={{
-                    position: 'fixed', top: linkedChartsMenu.y, left: linkedChartsMenu.x, zIndex: 1000,
+                    position: 'fixed', top: linkedChartsMenu.y, left: linkedChartsMenu.x, zIndex: 'var(--z-menu)',
                     minWidth: '220px', maxWidth: '320px',
                     backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
                     borderRadius: '6px', boxShadow: 'var(--shadow-md)', padding: '4px', fontSize: '13px',
