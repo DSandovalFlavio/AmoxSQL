@@ -95,8 +95,10 @@ Todo panel tiene **dos líneas** a las que se alinea cada cosa:
   cada fila, la lupa del buscador).
 - Lo mismo a la derecha: la caja termina a 8 px, el contenido (contadores, kebab)
   a 16 px.
-- El sangrado de un árbol es de **16 px por nivel**, medido desde la línea de
-  contenido; la flecha de plegar va *dentro* de esos 16 px, no empuja el texto.
+- El sangrado de un árbol es de **16 px por nivel**. En una fila de árbol la
+  flecha de plegar es lo primero en la línea de contenido y el icono va detrás;
+  en una **etiqueta de sección** plegable la flecha cuelga en el margen (2–14 px)
+  y el texto se queda en 16.
 
 Si algo no cae en una de las dos líneas, está mal colocado.
 
@@ -110,7 +112,7 @@ Si algo no cae en una de las dos líneas, está mal colocado.
 | **Cabecera de panel** y **fila de pestañas del editor** | **36** | La misma altura a los dos lados, para que su línea inferior sea una sola |
 | Control (buscador, barra de dirección, select, botón) | 28 | Botón pequeño `btn--peq`: 24 |
 | Fila de lista | 28 | Archivos, tablas, conversaciones, snippets, editores abiertos: todas iguales |
-| Etiqueta de sección | 24 | Incluye su aire: 8 px arriba (16 si no es la primera) y 4 abajo |
+| Etiqueta de sección | 32 | 16 de texto + su aire: 12 arriba y 4 abajo (`.etiqueta-seccion`) |
 | Botón de icono | 24 × 24 | Icono de 14 px |
 
 Separaciones dentro de un panel, de arriba abajo:
@@ -125,12 +127,14 @@ barra de dirección / filtros 28
 SECCIÓN (etiqueta)
     4
 fila · fila · fila      (1 px entre filas: sólo el aire de los fondos)
-   16
+   12
 SECCIÓN
 ```
 
-Regla corta: **12 entre bloques, 16 antes de cada sección, 4 entre la etiqueta y
-lo suyo.**
+Regla corta: **12 entre bloques y antes de cada sección, 4 entre la etiqueta y
+lo suyo.** (La maqueta proponía 16 antes de cada sección; al aplicarlo, 12 en
+todas es una regla más simple y la etiqueta lleva su aire dentro, así que no
+depende de qué hay encima.)
 
 ---
 
@@ -197,7 +201,9 @@ fuera − relleno). Y nunca una franja de color a la izquierda de algo redondead
   como control segmentado, no en lugar de ella: el título del panel sigue a la
   izquierda o la pestaña activa hace de título, pero la altura no cambia.
 - Las secciones plegables («Open Editors», «Favorites») son etiquetas de sección
-  con flecha: la flecha ocupa el sangrado, el texto queda en la línea de contenido.
+  con flecha: la flecha cuelga en el margen, el texto queda en la línea de contenido.
+- La barra de actividad (Files, Search, Data…) no entra en la retícula del panel:
+  sus botones llevan el nombre debajo del icono (43 px) y no caben en 36.
 
 ### 6.2 Fila de lista
 

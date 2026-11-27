@@ -25,10 +25,10 @@ function useSeccion(id) {
 
 function Cabecera({ titulo, cuantos, plegada, onAlternar }) {
     return (
-        <button type="button" className="fe-seccion-cabecera" onClick={onAlternar} aria-expanded={!plegada}>
+        <button type="button" className="etiqueta-seccion" onClick={onAlternar} aria-expanded={!plegada}>
             <LuChevronRight size={12} className={`fe-flecha${plegada ? '' : ' fe-flecha--abierta'}`} />
-            <span className="fe-seccion-titulo">{titulo}</span>
-            <span className="fe-seccion-n">{cuantos}</span>
+            <span className="etiqueta-seccion-titulo">{titulo}</span>
+            <span className="etiqueta-seccion-n">{cuantos}</span>
         </button>
     );
 }

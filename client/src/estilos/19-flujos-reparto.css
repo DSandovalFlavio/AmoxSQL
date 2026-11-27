@@ -563,9 +563,10 @@
 .fnref-title,
 .vault-header-title,
 .git-panel-title {
-  font-size: var(--text-sm);
+  /* Título de panel (guía de arquitectura visual §4): 13, semibold, primario. */
+  font-size: var(--text-base);
   font-weight: var(--weight-semibold);
-  color: var(--text-secondary);
+  color: var(--text-primary);
   text-transform: none;
   letter-spacing: normal;
 }

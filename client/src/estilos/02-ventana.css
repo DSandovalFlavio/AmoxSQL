@@ -411,10 +411,12 @@
   overflow: visible;
 }
 
+/* La línea de abajo de la tarjeta cae donde la de la cabecera del panel
+   (que lleva su borde dentro de sus 36). */
 .tab-bar-card .tab-bar {
   border-bottom: none;
   background: transparent;
-  height: 32px;
+  height: calc(var(--alto-cabecera) - 1px);
 }
 
 /* ── Column Context Menu ── */

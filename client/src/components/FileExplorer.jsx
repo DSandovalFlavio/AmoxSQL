@@ -1226,7 +1226,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         <li
                             key={file.path}
                             data-ruta={file.path.replace(/\\/g, '/')}
-                            style={vistaArbol || nivel > 0 ? { paddingLeft: 8 + nivel * 14 } : undefined}
+                            style={vistaArbol || nivel > 0 ? { paddingLeft: 8 + nivel * 16 } : undefined}
                             className={`file-item${activoNorm && file.path.replace(/\\/g, '/') === activoNorm ? ' file-item--activo' : ''}${selectedFiles.has(file.path) ? ' file-item--selected' : ''}${clipboardMode === 'cut' && clipboardFiles.some(c => c.path === file.path) ? ' file-item--cut' : ''}${dragOverFolder === file.path ? ' file-item--drop-target' : ''}`}
                             draggable
                             onDragStart={(e) => {
@@ -1387,19 +1387,9 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         // Grouped view (type or extension)
                         return Object.entries(groupedFiles).map(([groupLabel, groupItems]) => (
                             <div key={groupLabel}>
-                                <div style={{
-                                    padding: '6px 10px 2px',
-                                    fontSize: '11px',
-                                    fontWeight: 600,
-                                    color: 'var(--text-muted)',
-                                    userSelect: 'none',
-                                    marginTop: '8px',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                }}>
-                                    <span>{groupLabel}</span>
-                                    <span style={{ fontSize: '11px', opacity: 0.6, fontWeight: 500 }}>{groupItems.length}</span>
+                                <div className="etiqueta-seccion">
+                                    <span className="etiqueta-seccion-titulo">{groupLabel}</span>
+                                    <span className="etiqueta-seccion-n">{groupItems.length}</span>
                                 </div>
                                 {groupItems.map(f => renderFileItem(f))}
                             </div>

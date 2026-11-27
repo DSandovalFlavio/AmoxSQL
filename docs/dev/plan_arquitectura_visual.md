@@ -48,7 +48,6 @@
   también las de «Open Editors»; árbol con sangrado de 16.
 - Foco por teclado de la fila por dentro (hoy un contorno de acento rodea la
   fila al hacer clic).
-- Barra de actividad: su primer botón alineado con la cabecera del panel.
 
 **Hecho cuando**: en el explorador sólo hay dos bordes izquierdos (medido con
 `getBoundingClientRect`, se deja como comprobación en `probarInteraccion`).
@@ -109,3 +108,22 @@ la 6.1 o repartidas.
 ## Bitácora
 
 - 2026-11-26 — Auditoría, guía, maqueta y este plan.
+- 2026-11-26 — **F0 hecha.** Tokens `--space-0_5`, `--space-1_5`, `--linea-caja`,
+  `--linea-contenido`, `--alto-cabecera`, `--alto-control`, `--alto-fila` en
+  `01-base.css`; `.etiqueta-seccion` en `26-utilidades.css` (va ahí y no en un
+  archivo nuevo: las utilidades tienen que ser el último `@import`);
+  `scripts/probarArquitecturaVisual.mjs` con techos espacio 911 · letra 219 ·
+  radio 158 · mayúsculas 105 (antes de F1, espacio era 917).
+- 2026-11-26 — **F1 hecha.** Cabecera de panel a 36 y la fila de pestañas a 35
+  dentro de su tarjeta (con el borde de la tarjeta acaban en la misma línea, medido:
+  y = 82 las dos); la tarjeta del lateral pierde su `padding-top: 6px`. Título de
+  panel a 13 primario en todos los paneles (la regla común de `19-flujos-reparto`).
+  Explorador: buscador y barra de dirección de 28 en la línea de caja, 12 / 8 / 12;
+  «Open Editors», «Favorites» y los grupos con `.etiqueta-seccion`; filas de 28
+  (también las de «Open Editors», a 13 px); árbol a 16 por nivel. Medido en la app:
+  título, lupa, texto de cada etiqueta e icono de cada fila a 16 px del borde.
+  `pnpm test:rapidas` 43/43, `pnpm test:app` 115/115.
+  Decisiones al aplicar: 12 (no 16) antes de cada sección; la flecha de una fila de
+  árbol va en la línea de contenido; la barra de actividad queda fuera (sus botones
+  con nombre miden 43). Lo que cambia también fuera de Files (sin relleno arriba en
+  el lateral, título a 13) deja a Data y Library a medias hasta F2.
