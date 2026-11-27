@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema de diseño</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Amox Dark, leído de la app. Maqueta de una sola piel a propósito. */
+:root{
+  --base:#0f141a; --panel:#151b22; --inset:#0c1014; --overlay:#1c242d;
+  --line:rgba(190,214,232,.06); --line-2:rgba(190,214,232,.1); --line-3:rgba(190,214,232,.16);
+  --t1:#e6edf3; --t2:#9ba9b8; --t3:#6a7a8b; --t4:#4d5a68;
+  --acc:#22d3ee; --acc-14:rgba(34,211,238,.14); --acc-18:rgba(34,211,238,.18);
+  --hover:rgba(190,214,232,.05);
+  --err:#ff6b61; --err-bg:rgba(255,107,97,.1); --ok:#3ccf8e; --warn:#e5a93a;
+  --page:#0a0d11; --card:#11161c; --ink:#e6edf3; --ink-2:#9ba9b8; --ink-3:#6a7a8b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:14px/1.55 Manrope,system-ui,sans-serif}
+.pagina{max-width:1120px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:48px}
+h1{font-size:26px;line-height:1.2;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:18px;margin:0;text-wrap:balance}
+p{margin:0;max-width:72ch;color:var(--ink-2)}
+code{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink);background:#18202a;padding:1px 5px;border-radius:4px}
+.ojo{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.cab{display:flex;flex-direction:column;gap:12px}
+.indice{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.indice a{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:1px solid var(--line-2);border-radius:8px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600}
+.indice a span{font-weight:400;font-size:12px;color:var(--ink-3)}
+.indice a b{color:var(--acc);font-family:"JetBrains Mono",monospace;font-size:11px}
+.bloque{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.bloque > header{display:flex;flex-direction:column;gap:6px}
+.medida{display:flex;flex-wrap:wrap;gap:8px}
+.medida span{font-size:12px;color:var(--ink-2);background:var(--card);border:1px solid var(--line-2);border-radius:999px;padding:2px 10px}
+.medida b{color:var(--err);font-weight:700}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:760px){.par{grid-template-columns:1fr}}
+.lado{display:flex;flex-direction:column;gap:8px;min-width:0}
+.etq{font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--ink-3)}
+.despues .etq{color:var(--acc)}
+.lienzo{background:var(--base);border:1px solid var(--line-2);border-radius:10px;padding:16px;position:relative;min-height:150px;overflow:hidden;font-size:13px;color:var(--t2)}
+.nota{font-size:12.5px;color:var(--ink-2);margin:0}
+
+/* 1 capas */
+.velo{position:absolute;inset:0;background:rgba(5,8,12,.62)}
+.dlg{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:68%;background:var(--overlay);border:1px solid var(--line-3);border-radius:12px;padding:14px 16px;box-shadow:0 18px 48px rgba(0,0,0,.5);color:var(--t1);font-weight:600;font-size:13px}
+.dlg small{display:block;font-weight:400;color:var(--t3);margin-top:6px}
+.aviso{position:absolute;right:12px;bottom:12px;background:var(--overlay);border:1px solid var(--line-3);border-left:0;border-radius:8px;padding:8px 12px;font-size:12px;color:var(--t1);display:flex;gap:8px;align-items:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.aviso i{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.tapado{opacity:.35;filter:saturate(.3)}
+.capas{display:flex;flex-direction:column;gap:4px;font-family:"JetBrains Mono",monospace;font-size:11.5px}
+.capas div{display:flex;justify-content:space-between;padding:4px 8px;border-radius:4px;background:var(--panel)}
+.capas div span:last-child{color:var(--t3)}
+
+/* 2 componentes */
+.mini-dlg{background:var(--overlay);border:1px solid var(--line-3);border-radius:12px;overflow:hidden;font-size:13px}
+.mini-dlg .c{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 16px;border-bottom:1px solid var(--line);color:var(--t1);font-weight:600;font-size:14px}
+.mini-dlg .b{padding:16px;color:var(--t2)}
+.mini-dlg .p{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.btn{height:28px;padding:0 12px;border-radius:6px;font:600 12px Manrope,sans-serif;display:inline-flex;align-items:center;border:1px solid var(--line-3);background:transparent;color:var(--t1)}
+.btn.pri{background:var(--acc);color:#04222a;border-color:transparent}
+.btn.tx{border-color:transparent;color:var(--t2)}
+.var{display:flex;flex-direction:column;gap:10px}
+.var .x{border:1px solid var(--line-3);padding:10px;font-size:12px;color:var(--t2);background:var(--panel)}
+.tip-sis{display:inline-block;background:#f0f0f0;color:#111;font:11px Segoe UI,system-ui;padding:2px 6px;border:1px solid #767676;margin-top:6px}
+.tip{display:inline-block;background:var(--overlay);border:1px solid var(--line-3);color:var(--t1);font-size:12px;padding:4px 8px;border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.4);margin-top:6px}
+.tip kbd{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--t3);margin-left:6px}
+
+/* 3 estados */
+.est{display:flex;flex-direction:column;gap:10px}
+.fila-e{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.gira{width:12px;height:12px;border-radius:50%;border:2px solid var(--line-3);border-top-color:var(--acc);animation:g 0.8s linear infinite;flex:none}
+@keyframes g{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.gira{animation:none}}
+.vacio{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:12px;border:1px dashed var(--line-3);border-radius:8px}
+.vacio b{color:var(--t1);font-size:13px}
+.vacio span{font-size:12px;color:var(--t3)}
+.fallo{display:flex;flex-direction:column;gap:6px;padding:10px 12px;background:var(--err-bg);border-radius:8px}
+.fallo b{color:var(--err);font-size:12.5px}
+.fallo span{color:var(--t2);font-size:12px}
+.ske{height:10px;border-radius:4px;background:linear-gradient(90deg,var(--panel),var(--line-3),var(--panel));background-size:200% 100%;animation:s 1.2s ease infinite}
+@keyframes s{to{background-position:-200% 0}}
+
+/* 4 textos */
+.botones{display:flex;flex-wrap:wrap;gap:6px}
+.botones .btn{font-weight:500}
+.sello{font-size:11px;color:var(--t3);margin-left:auto}
+.barra-md{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;background:var(--panel);border-radius:6px;font-size:12px;color:var(--t1)}
+.barra-md .s{color:var(--t3)}
+
+/* 5 iconos */
+.iconos{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ico{border:1.6px solid var(--t2);border-radius:3px;flex:none}
+.iconos figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:4px}
+.iconos figcaption{font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--t3)}
+
+/* 6 teclado */
+.lista-k{display:flex;flex-direction:column;gap:1px}
+.lista-k div{height:28px;display:flex;align-items:center;gap:8px;padding:0 8px;border-radius:6px;font-size:13px}
+.lista-k .f{outline:2px solid var(--acc);outline-offset:-2px}
+.lista-k .sel{background:var(--acc-14);color:var(--t1)}
+kbd.k{font-family:"JetBrains Mono",monospace;font-size:11px;color:var(--t2);border:1px solid var(--line-3);border-radius:4px;padding:0 5px}
+.teclas{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--t3);margin-top:6px}
+
+/* 7 datos */
+.tabla{width:100%;border-collapse:collapse;font-size:12.5px}
+.tabla th{font-weight:600;color:var(--t3);font-size:11px;text-align:left;padding:4px 8px;border-bottom:1px solid var(--line-2)}
+.tabla td{padding:4px 8px;border-bottom:1px solid var(--line);color:var(--t1);white-space:nowrap}
+.tabla .n{text-align:right;font-variant-numeric:tabular-nums}
+.tabla th.n{text-align:right}
+.nul{color:var(--t4);font-style:italic}
+.nul2{color:var(--t3);font-style:italic;font-size:11px}
+.subt{font-size:11px;color:var(--t3);margin:4px 0 2px}
+
+.orden{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;counter-reset:o}
+.orden div{background:var(--card);border:1px solid var(--line-2);border-radius:8px;padding:10px 12px;font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:2px}
+.orden div::before{counter-increment:o;content:counter(o);color:var(--acc);font-family:"JetBrains Mono",monospace;font-size:11px}
+.orden span{font-weight:400;font-size:12px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<div class="pagina">
+
+  <header class="cab">
+    <span class="ojo">AmoxSQL · auditoría 2026-11-26</span>
+    <h1>Siete reglas más para que la app se sienta sólida</h1>
+    <p>La retícula de espacios ya está. Esto es lo que falta, medido en el código, con el antes y el después de cada regla. El detalle está en <code>docs/dev/auditoria_sistema_de_diseno.md</code>.</p>
+    <nav class="indice" aria-label="Las siete">
+      <a href="#capas"><b>1</b>Capas<span>40 valores de z-index</span></a>
+      <a href="#componentes"><b>2</b>Componentes base<span>17 diálogos a mano</span></a>
+      <a href="#estados"><b>3</b>Estados<span>25 textos de carga</span></a>
+      <a href="#textos"><b>4</b>Textos<span>mayúsculas mezcladas</span></a>
+      <a href="#iconos"><b>5</b>Iconos<span>22 tamaños</span></a>
+      <a href="#teclado"><b>6</b>Teclado<span>256 clics sin teclado</span></a>
+      <a href="#datos"><b>7</b>Datos<span>4 tablas, 4 formatos</span></a>
+    </nav>
+  </header>
+
+  <!-- 1 -->
+  <section class="bloque" id="capas">
+    <header>
+      <h2>1 · Capas: qué va encima de qué</h2>
+      <p>Cada componente pone un número «suficientemente alto». Los avisos están a 9999 y once diálogos a 10000: un aviso que salta con el diálogo de exportar abierto queda debajo del velo.</p>
+      <div class="medida"><span><b>40</b> valores de z-index</span><span>de 0 a <b>100 000</b></span><span><b>57</b> sombras distintas</span><span>0 tokens de capa</span></div>
+    </header>
+    <div class="par">
+      <div class="lado"><span class="etq">Antes</span>
+        <div class="lienzo" style="height:170px">
+          <div class="aviso tapado"><i></i>Exported ventas.xlsx</div>
+          <div class="velo"></div>
+          <div class="dlg">Export data<small>z-index 10000 · el aviso (9999) queda debajo del velo</small></div>
+        </div>
+      </div>
+      <div class="lado despues"><span class="etq">Después</span>
+        <div class="lienzo" style="height:170px">
+          <div class="velo"></div>
+          <div class="dlg">Export data<small>--z-dialogo · el aviso siempre encima</small></div>
+          <div class="aviso"><i></i>Exported ventas.xlsx</div>
+        </div>
+      </div>
+    </div>
+    <div class="capas" aria-label="La escala de capas">
+      <div><span>--z-tooltip</span><span>1300 · tooltips</span></div>
+      <div><span>--z-aviso</span><span>1200 · avisos</span></div>
+      <div><span>--z-menu</span><span>1100 · menús, también sobre un diálogo</span></div>
+      <div><span>--z-dialogo</span><span>1000 · diálogos y su velo</span></div>
+      <div><span>--z-flotante</span><span>100 · paneles flotantes</span></div>
+      <div><span>--z-pegado</span><span>10 · cabeceras pegajosas</span></div>
+      <div><span>--z-contenido</span><span>0</span></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="bloque" id="componentes">
+    <header>
+      <h2>2 · Componentes base: una pieza para cada cosa</h2>
+      <p>Cada diálogo monta su velo, su cabecera y sus botones; ninguno retiene el foco (con uno abierto, Tab recorre lo de detrás). Los tooltips son los del sistema: tardan, no siguen el tema y el teclado no los ve.</p>
+      <div class="medida"><span><b>17</b> diálogos a mano</span><span><b>9</b> menús contextuales</span><span><b>756</b> tooltips del sistema</span><span><b>121</b> &lt;select&gt; nativos</span><span>0 con foco retenido</span></div>
+    </header>
+    <div class="par">
+      <div class="lado"><span class="etq">Antes · tres diálogos, tres formas</span>
+        <div class="lienzo var">
+          <div class="x" style="border-radius:12px;padding:20px"><b style="font-size:16px;color:var(--t1)">Save Query</b><br>Cuerpo y botones a mano…</div>
+          <div class="x" style="border-radius:8px">Export data <span style="float:right">✕</span><br>Otra cabecera, otro relleno</div>
+          <div><span class="btn" style="font-weight:400">Hover me</span><br><span class="tip-sis">Refresh</span></div>
+        </div>
+      </div>
+      <div class="lado despues"><span class="etq">Después · &lt;Dialogo&gt;, &lt;Tooltip&gt;</span>
+        <div class="lienzo var">
+          <div class="mini-dlg"><div class="c">Save query <span style="color:var(--t3)">✕</span></div><div class="b">El mismo velo, la misma cabecera, el foco dentro, Escape cierra.</div><div class="p"><span class="btn tx">Cancel</span><span class="btn pri">Save</span></div></div>
+          <div><span class="btn" style="font-weight:400">Hover me</span><br><span class="tip">Refresh<kbd>F5</kbd></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="bloque" id="estados">
+    <header>
+      <h2>3 · Estados: cargando, vacío, error</h2>
+      <p>Cada sitio resolvió los suyos: «Loading...», «Loading…», «Loading AI Engine...»; trece clases de «girando»; setenta y tres diseños de vacío; un error pintado <code>red</code>.</p>
+      <div class="medida"><span><b>25</b> textos de carga</span><span><b>13</b> clases de giro</span><span><b>73</b> estados vacíos</span><span>sólo <b>9</b> errores con «Retry»</span></div>
+    </header>
+    <div class="par">
+      <div class="lado"><span class="etq">Antes</span>
+        <div class="lienzo est">
+          <div style="color:var(--t3)">Loading...</div>
+          <div style="color:var(--t3);font-style:italic">Loading AI Engine...</div>
+          <div style="color:#ff0000;font-size:12px">Error: ENOENT: no such file or directory</div>
+          <div style="text-align:center;color:var(--t3);font-size:12px">No items</div>
+        </div>
+      </div>
+      <div class="lado despues"><span class="etq">Después · &lt;Cargando&gt; &lt;Vacio&gt; &lt;Fallo&gt;</span>
+        <div class="lienzo est">
+          <div class="fila-e"><span class="gira"></span>Loading the schema…</div>
+          <div class="ske" style="width:80%"></div><div class="ske" style="width:60%"></div>
+          <div class="fallo"><b>The folder «datos» isn't there anymore</b><span>It was moved or deleted outside AmoxSQL.</span><div style="display:flex;gap:6px"><span class="btn" style="height:24px">Retry</span><span class="btn tx" style="height:24px">Details</span></div></div>
+          <div class="vacio"><b>No snippets yet</b><span>Save a query you reuse to have it here.</span><span class="btn" style="height:24px">New snippet</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="bloque" id="textos">
+    <header>
+      <h2>4 · Textos de la interfaz</h2>
+      <p>Mayúsculas en cada palabra en unos botones y no en otros, «...» y «…», y una palabra en español que la prueba de textos no vio porque no lleva acento.</p>
+      <div class="medida"><span><b>13 de 34</b> botones en Title Case</span><span>«...» ×<b>83</b> · «…» ×256</span><span>«guardado» en la barra del Markdown</span></div>
+    </header>
+    <div class="par">
+      <div class="lado"><span class="etq">Antes</span>
+        <div class="lienzo est">
+          <div class="botones"><span class="btn">Add Column</span><span class="btn">Add layer</span><span class="btn">Open in Editor</span><span class="btn">Open in editor</span><span class="btn">Save as...</span></div>
+          <div class="barra-md">RULES.md <span class="s">· guardado</span></div>
+        </div>
+      </div>
+      <div class="lado despues"><span class="etq">Después</span>
+        <div class="lienzo est">
+          <div class="botones"><span class="btn">Add column</span><span class="btn">Add layer</span><span class="btn">Open in editor</span><span class="btn">Save as…</span></div>
+          <div class="barra-md">RULES.md <span class="s">· saved</span></div>
+          <p class="nota">Frase; «…» sólo si la acción pide algo más; el botón dice el verbo; nombres propios con mayúscula: Data Flow, Story Flow, DuckDB.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="bloque" id="iconos">
+    <header>
+      <h2>5 · Iconos</h2>
+      <p>Veintidós tamaños y nueve grosores de trazo para la misma familia de iconos. Junto a un texto de 13 px conviven iconos de 12, 13 y 14.</p>
+      <div class="medida"><span><b>22</b> tamaños (5 a 48 px)</span><span><b>9</b> grosores</span><span>12 px ×499 · 13 ×441 · 14 ×323 · 11 ×157 · 10 ×98…</span></div>
+    </header>
+    <div class="par">
+      <div class="lado"><span class="etq">Antes</span>
+        <div class="lienzo iconos">
+          <figure><span class="ico" style="width:9px;height:9px"></span><figcaption>9</figcaption></figure>
+          <figure><span class="ico" style="width:10px;height:10px"></span><figcaption>10</figcaption></figure>
+          <figure><span class="ico" style="width:11px;height:11px"></span><figcaption>11</figcaption></figure>
+          <figure><span class="ico" style="width:12px;height:12px"></span><figcaption>12</figcaption></figure>
+          <figure><span class="ico" style="width:13px;height:13px;border-width:2.3px"></span><figcaption>13</figcaption></figure>
+          <figure><span class="ico" style="width:14px;height:14px"></span><figcaption>14</figcaption></figure>
+          <figure><span class="ico" style="width:15px;height:15px"></span><figcaption>15</figcaption></figure>
+          <figure><span class="ico" style="width:16px;height:16px"></span><figcaption>16</figcaption></figure>
+          <figure><span class="ico" style="width:18px;height:18px;border-width:2.4px"></span><figcaption>18</figcaption></figure>
+          <figure><span class="ico" style="width:20px;height:20px"></span><figcaption>20</figcaption></figure>
+          <figure><span class="ico" style="width:22px;height:22px"></span><figcaption>22</figcaption></figure>
+          <figure><span class="ico" style="width:24px;height:24px"></span><figcaption>24</figcaption></figure>
+          <figure><span class="ico" style="width:28px;height:28px"></span><figcaption>28</figcaption></figure>
+        </div>
+      </div>
+      <div class="lado despues"><span class="etq">Después · cuatro, atados al texto</span>
+        <div class="lienzo iconos">
+          <figure><span class="ico" style="width:12px;height:12px"></span><figcaption>12 · meta</figcaption></figure>
+          <figure><span class="ico" style="width:14px;height:14px"></span><figcaption>14 · fila, botón</figcaption></figure>
+          <figure><span class="ico" style="width:16px;height:16px"></span><figcaption>16 · título</figcaption></figure>
+          <figure><span class="ico" style="width:20px;height:20px;border-width:1.4px"></span><figcaption>20 · vacío, aviso</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="bloque" id="teclado">
+    <header>
+      <h2>6 · Accesibilidad y teclado</h2>
+      <p>Las filas del explorador, del árbol de Data o del historial se pulsan con el ratón, pero Tab no llega a ellas y las flechas no las recorren. La regla de «reducir animaciones» y el contraste ya están bien.</p>
+      <div class="medida"><span><b>256</b> div/span/li con clic</span><span>sólo <b>6</b> con tabIndex</span><span><b>11</b> botones de icono sin nombre</span><span>explorador y Data sin flechas</span></div>
+    </header>
+    <div class="par">
+      <div class="lado"><span class="etq">Antes · Tab salta la lista entera</span>
+        <div class="lienzo"><div class="lista-k"><div>canvas</div><div>charts</div><div class="sel">RULES.md</div><div>queries</div></div></div>
+      </div>
+      <div class="lado despues"><span class="etq">Después · la lista se recorre</span>
+        <div class="lienzo"><div class="lista-k"><div>canvas</div><div class="f">charts</div><div class="sel">RULES.md</div><div>queries</div></div>
+          <div class="teclas"><span><kbd class="k">↑</kbd> <kbd class="k">↓</kbd> moverse</span><span><kbd class="k">→</kbd> abrir carpeta</span><span><kbd class="k">Enter</kbd> abrir</span><span><kbd class="k">Shift+F10</kbd> menú</span><span><kbd class="k">F2</kbd> renombrar</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="bloque" id="datos">
+    <header>
+      <h2>7 · Cómo se ven los datos</h2>
+      <p>La tabla de resultados ya formatea por el tipo de la columna. Las otras tres tablas (vista previa, paso de Data Flow, tarjeta del Canvas) lo hacen cada una a su manera.</p>
+      <div class="medida"><span><b>4</b> tablas, <b>4</b> formatos</span><span>«NULL» / «null»</span><span>números a la izquierda en la vista previa</span></div>
+    </header>
+    <div class="par">
+      <div class="lado"><span class="etq">Antes · la misma fila en tres sitios</span>
+        <div class="lienzo">
+          <div class="subt">Resultados</div>
+          <table class="tabla"><tr><th>producto</th><th class="n">venta</th><th class="n">unidades</th></tr><tr><td>Laptop 14</td><td class="n">5,553,900.00</td><td class="n"><span class="nul">NULL</span></td></tr></table>
+          <div class="subt">Vista previa de la tabla</div>
+          <table class="tabla"><tr><th>producto</th><th>venta</th><th>unidades</th></tr><tr><td>Laptop 14</td><td>5553900.00</td><td style="color:var(--t3)">NULL</td></tr></table>
+          <div class="subt">Paso de Data Flow</div>
+          <table class="tabla"><tr><th>producto</th><th>venta</th><th>unidades</th></tr><tr><td>Laptop 14</td><td>5553900</td><td><span class="nul2">null</span></td></tr></table>
+        </div>
+      </div>
+      <div class="lado despues"><span class="etq">Después · &lt;Celda&gt; en todas</span>
+        <div class="lienzo">
+          <div class="subt">Resultados · vista previa · Data Flow · Canvas · chat</div>
+          <table class="tabla"><tr><th>producto</th><th class="n">venta</th><th class="n">unidades</th></tr>
+            <tr><td>Laptop 14</td><td class="n">5,553,900.00</td><td class="n"><span class="nul">NULL</span></td></tr>
+            <tr><td>Monitor 27</td><td class="n">812,450.50</td><td class="n">1,204</td></tr>
+            <tr><td>Mouse</td><td class="n">96,300.00</td><td class="n">3,210</td></tr></table>
+          <p class="nota" style="margin-top:8px">Números a la derecha y de ancho fijo, los decimales del tipo, el separador de miles de la máquina, un solo NULL.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <header>
+      <h2>El orden que recomiendo</h2>
+      <p>Primero lo pequeño que arregla fallos, luego lo barato que se ve en todas partes, y lo grande cuando las piezas ya nacen con sus capas, estados y textos.</p>
+    </header>
+    <div class="orden">
+      <div>Capas<span>pequeño · arregla avisos tapados</span></div>
+      <div>Textos<span>barato · cero riesgo</span></div>
+      <div>Estados<span>3 componentes</span></div>
+      <div>Datos<span>la identidad de la app</span></div>
+      <div>Iconos<span>automático</span></div>
+      <div>Componentes base<span>el salto grande</span></div>
+      <div>Teclado<span>sobre los componentes</span></div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
