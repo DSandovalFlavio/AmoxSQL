@@ -125,3 +125,61 @@
 /* 6.0 (M5): the results' «Save / Share ▾» menu */
 .rt-menu-guardar { min-width: 230px; }
 .rt-menu-guardar .toolbar-dropdown-item { white-space: nowrap; }
+
+/* ══ Los tres estados (sistema de diseño S3; components/base/Estados.jsx) ══
+   Cargando, vacío, error: una sola forma de cada uno en toda la app. */
+.estado-cargando {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--linea-contenido);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+.estado-cargando--en-linea {
+  display: inline-flex;
+  gap: var(--space-1_5);
+  padding: 0;
+}
+.estado-cargando > svg { flex-shrink: 0; color: var(--text-tertiary); }
+
+.estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--linea-contenido);
+  text-align: center;
+}
+.estado-vacio--compacto { padding: var(--space-3) var(--linea-contenido); gap: var(--space-1); }
+.estado-vacio-icono { color: var(--text-tertiary); opacity: 0.7; }
+.estado-vacio-titulo { font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--text-secondary); }
+.estado-vacio-texto { font-size: var(--text-sm); color: var(--text-tertiary); max-width: 32ch; line-height: var(--leading-normal); }
+.estado-vacio-accion { display: flex; gap: var(--space-2); margin-top: var(--space-1); }
+
+.estado-fallo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1_5);
+  margin: var(--space-3) var(--linea-caja);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-error-bg);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.estado-fallo-cab { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--color-error); }
+.estado-fallo-cab > svg { flex-shrink: 0; margin-top: 2px; }
+.estado-fallo-titulo { font-weight: var(--weight-semibold); }
+.estado-fallo-detalle { color: var(--text-secondary); overflow-wrap: anywhere; }
+.estado-fallo-mas summary { cursor: pointer; color: var(--text-tertiary); font-size: var(--text-xs); }
+.estado-fallo-mas pre {
+  margin: var(--space-1) 0 0;
+  max-height: 160px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.estado-fallo-acciones { display: flex; gap: var(--space-2); margin-top: var(--space-1); }

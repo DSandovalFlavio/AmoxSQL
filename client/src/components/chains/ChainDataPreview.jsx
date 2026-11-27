@@ -8,6 +8,7 @@ import { LuX, LuLoader, LuTable2 } from 'react-icons/lu';
 
 import { API_BASE as _API } from '../../api.js';
 import { useEscape } from '../../hooks/useEscape';
+import { Cargando } from '../base/Estados';
 const API_BASE = `${_API}/api/chains`;
 
 const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) => {
@@ -99,8 +100,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                 <div style={{ flex: 1, overflow: 'auto', padding: 0 }}>
                     {loading && (
                         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 40, color: 'var(--text-muted)' }}>
-                            <LuLoader size={22} className="chain-node-spin" />
-                            <span style={{ fontSize: 13 }}>Loading preview…</span>
+                            <Cargando texto="Loading preview…" />
                         </div>
                     )}
 

@@ -182,7 +182,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
     if (loading) {
         return (
             <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
-                <LuLoader size={20} className="dbt-spin" /> Loading schema…
+                <LuLoader size={20} className="girando" /> Loading schema…
             </div>
         );
     }

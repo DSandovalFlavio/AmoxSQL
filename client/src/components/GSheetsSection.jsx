@@ -135,7 +135,7 @@ function GSheetsSection({ onQuerySheet }) {
                             />
                             <div className="gsheets-add-actions">
                                 <button className="gsheets-add-btn" onClick={handleAdd} disabled={addLoading || !addUrl.trim()}>
-                                    {addLoading ? <LuLoader size={12} className="spinning" /> : <LuCheck size={12} />}
+                                    {addLoading ? <LuLoader size={12} className="girando" /> : <LuCheck size={12} />}
                                 </button>
                                 <button className="gsheets-add-btn" onClick={() => { setIsAdding(false); setAddUrl(''); setAddError(''); }}>
                                     <LuX size={12} />

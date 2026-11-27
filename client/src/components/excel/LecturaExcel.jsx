@@ -84,7 +84,7 @@ export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones
             {resultado && (
                 <div className="fnt-vista">
                     <div className="fnt-vista-titulo">
-                        {leyendo ? <LuLoader size={13} className="stg-spin" /> : <LuCheck size={13} />}
+                        {leyendo ? <LuLoader size={13} className="girando" /> : <LuCheck size={13} />}
                         {resultado.columnas.length} columns · first {resultado.filas.length} rows, as they will be read
                     </div>
                     <div className="fnt-vista-tabla">

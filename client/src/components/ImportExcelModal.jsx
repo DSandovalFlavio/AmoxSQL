@@ -120,7 +120,7 @@ const ImportExcelModal = ({ isOpen, onClose, onImport, initialFile = '' }) => {
                     </div>
                 ) : (
                     <div className="wsx-cuerpo xim-cuerpo">
-                        {cargando && <div className="xsr-estado"><LuLoader size={14} className="stg-spin" /> Opening the workbook…</div>}
+                        {cargando && <div className="xsr-estado"><LuLoader size={14} className="girando" /> Opening the workbook…</div>}
                         {error && (
                             <div className="xim-error">
                                 <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>
@@ -196,7 +196,7 @@ const ImportExcelModal = ({ isOpen, onClose, onImport, initialFile = '' }) => {
                             <button className="ww-btn-skip" type="button" onClick={onClose}>Cancel</button>
                             {hojas.length > 0 && (
                                 <button className="ww-btn-create" type="button" onClick={() => importar()} disabled={!listo}>
-                                    {importando ? <LuLoader size={14} className="stg-spin" /> : <LuCheck size={14} />}
+                                    {importando ? <LuLoader size={14} className="girando" /> : <LuCheck size={14} />}
                                     Import {elegidas.length > 1 ? `${elegidas.length} sheets` : ''}
                                 </button>
                             )}

@@ -178,7 +178,7 @@ const ChainLote = ({ chainDefinition, chainFile, onClose }) => {
                                 {runs.map((x, k) => (
                                     <li key={k} className={`lote-run lote-run--${x.estado}`}>
                                         <span className="lote-icono" aria-hidden="true">
-                                            {x.estado === 'ok' ? <LuCheck size={13} /> : x.estado === 'fallo' ? <LuX size={13} /> : x.estado === 'corre' ? <LuLoader size={13} className="lote-gira" /> : <span className="lote-punto" />}
+                                            {x.estado === 'ok' ? <LuCheck size={13} /> : x.estado === 'fallo' ? <LuX size={13} /> : x.estado === 'corre' ? <LuLoader size={13} className="girando" /> : <span className="lote-punto" />}
                                         </span>
                                         <code>{param} = {x.valor}</code>
                                         <span className="lote-estado">{x.estado === 'ok' ? 'finished' : x.estado === 'fallo' ? (x.error || 'failed') : x.estado === 'corre' ? 'running' : 'waiting'}</span>

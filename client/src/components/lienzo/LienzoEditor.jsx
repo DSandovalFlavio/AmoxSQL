@@ -60,6 +60,7 @@ import { emitir } from '../../eventos.js';
 import { encuadreLegible } from '../../utils/encuadreLegible';
 import { useEncuadreInicial } from '../../hooks/useEncuadreInicial';
 
+import { Cargando } from '../base/Estados';
 const TIPOS_DE_NODO = {
     source: TarjetaDatos, query: TarjetaDatos, note: TarjetaNota, text: TarjetaTexto, frame: TarjetaMarco,
     chart: TarjetaGrafico, number: TarjetaCifra, desconocida: TarjetaDesconocida,
@@ -973,7 +974,7 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
                             </div>
                             <div className="lz-editor-grafico-cuerpo">
                                 {filas.length ? (
-                                    <Suspense fallback={<div className="lz-vacio">Loading Story Flow…</div>}>
+                                    <Suspense fallback={<Cargando texto="Loading Story Flow…" />}>
                                         <DataVisualizer data={filas} initialChartConfig={t.grafico || null} onConfigChange={(cfg) => cambiar(t.id, { grafico: cfg })} isActive />
                                     </Suspense>
                                 ) : <div className="lz-vacio">Run the card first: the chart is configured on its data.</div>}

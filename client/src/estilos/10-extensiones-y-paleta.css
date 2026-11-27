@@ -217,9 +217,6 @@
 
 /* Spin (keyframe `spin` consolidated near :root) */
 
-.ext-spin {
-  animation: spin 1s linear infinite;
-}
 
 /* Featured card highlight */
 

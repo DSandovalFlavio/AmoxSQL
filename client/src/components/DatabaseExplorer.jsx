@@ -21,6 +21,7 @@ import DestinosDeEntrega from './fuentes/DestinosDeEntrega';
 import { VersionesDelLago, NuevoLago, ComoEstaba, esLago } from './lago/Lago';
 import { LuWaves, LuPuzzle, LuHistory as LuVersiones } from 'react-icons/lu';
 
+import { Cargando, Vacio } from './base/Estados';
 /**
  * Builds a schema-qualified name: "schema"."table" for non-main schemas, just "table" for main.
  */
@@ -485,13 +486,9 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                     {!deferredSearchQuery && <FormatoDeBase refresco={`${currentDb}|${onRefresh || ''}`} onActualizada={fetchSchemas} />}
                     {/* 5.12 (I8): las versiones del lago abierto */}
                     {!deferredSearchQuery && esLago(currentDb) && <VersionesDelLago refresco={`${currentDb}|${onRefresh || ''}`} onSelectQuery={onSelectQuery} />}
-                    {loading && <div className="db-loading">Loading…</div>}
+                    {loading && <Cargando texto="Loading the schema…" />}
                     {!loading && totalTables === 0 && (
-                        <div className="db-empty">
-                            <LuTable size={32} className="db-empty-icon" />
-                            <span className="db-empty-title">No tables found</span>
-                            <span className="db-empty-hint">Import files or run CREATE TABLE queries</span>
-                        </div>
+                        <Vacio icono={LuTable} titulo="No tables yet" texto="Import a file, or run a CREATE TABLE query." />
                     )}
 
                     {/* Multi-schema tree view */}

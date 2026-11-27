@@ -4,6 +4,7 @@ import { LuSearch, LuPlus, LuStar, LuTrash2, LuMessageSquare, LuPencil, LuCheck,
 import { API_BASE as API } from '../../api.js';
 import { useDialog } from '../dialogs/DialogProvider';
 import { emitir } from '../../eventos.js';
+import { Cargando, Vacio } from '../base/Estados';
 const PAGE_SIZE = 20;
 
 /**
@@ -274,11 +275,9 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
             {/* Conversation List */}
             <div className="ai-conv-list" ref={listRef} onScroll={handleScroll}>
                 {loading ? (
-                    <div className="ai-conv-empty">Loading…</div>
+                    <Cargando texto="Loading conversations…" />
                 ) : conversations.length === 0 ? (
-                    <div className="ai-conv-empty">
-                        {search ? 'No conversations found.' : 'No conversations yet.'}
-                    </div>
+                    <Vacio compacto titulo={search ? 'No conversations match' : 'No conversations yet'} />
                 ) : (
                     <>
                         {renderGroup('Starred', grouped.starred)}
@@ -287,9 +286,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                         {renderGroup('This Week', grouped.thisWeek)}
                         {renderGroup('Older', grouped.older)}
                         {hasMore && (
-                            <div style={{ padding: '12px', textAlign: 'center', fontSize: '11px', color: 'var(--text-muted)' }}>
-                                Loading more…
-                            </div>
+                            <Cargando texto="Loading more…" />
                         )}
                     </>
                 )}

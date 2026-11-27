@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { LuX, LuClipboard, LuStar, LuHistory, LuBookmark } from "react-icons/lu";
 import { useEscape } from '../hooks/useEscape';
 
+import { Cargando } from './base/Estados';
 const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
     useEscape(onClose, isOpen);
     const [history, setHistory] = useState([]);
@@ -146,7 +147,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
 
                 {/* List */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '0' }}>
-                    {loading && viewTab === 'history' && <div style={{ padding: '20px', textAlign: 'center' }}>Loading history…</div>}
+                    {loading && viewTab === 'history' && <Cargando texto="Loading history…" />}
                     {!loading && activeList.length === 0 && (
                         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
                             {viewTab === 'history' ? 'No history found (RW mode required)' : 'No bookmarked queries yet. Star ⭐ queries from the History tab.'}

@@ -128,7 +128,7 @@ const EntornoDbt = ({ condaEnvs = [], condaPath = null, valor, onCambio, compact
             )}
             {!compacto && valor !== 'amoxsql' && comprobado && (
                 comprobado === 'mirando'
-                    ? <span className="dbt-subtle-text"><LuLoader size={11} className="dbt-spin" /> Looking for dbt…</span>
+                    ? <span className="dbt-subtle-text"><LuLoader size={11} className="girando" /> Looking for dbt…</span>
                     : comprobado.encontrado
                         ? <span className="dbt-subtle-text"><LuCheck size={11} /> {`dbt ${comprobado.version} found`}</span>
                         : <span className="dbt-subtle-text dbt-entorno-falta"><LuCircleAlert size={11} /> {comprobado.error || 'dbt was not found in this environment.'}</span>
@@ -147,7 +147,7 @@ const EntornoDbt = ({ condaEnvs = [], condaPath = null, valor, onCambio, compact
                         {`AmoxSQL downloads dbt ${propio?.versiones?.['dbt-core'] || ''}, its DuckDB adapter and DuckDB ${motor || ''} once, from the internet, into its own folder. Your other Python environments are not touched.`}
                     </span>
                     {pythons === null ? (
-                        <div className="dbt-loading"><LuLoader size={12} className="dbt-spin" /> Looking for Python…</div>
+                        <div className="dbt-loading"><LuLoader size={12} className="girando" /> Looking for Python…</div>
                     ) : pythons.length === 0 ? (
                         <div className="dbt-hint"><LuCircleAlert size={12} /><span>No Python was found on this computer. Install Python 3.10 to 3.13 and try again.</span></div>
                     ) : (
@@ -164,7 +164,7 @@ const EntornoDbt = ({ condaEnvs = [], condaPath = null, valor, onCambio, compact
                                 <div className="dbt-hint"><LuCircleAlert size={12} /><span>{pythons[0]?.motivo || 'No supported Python was found.'} Install Python 3.13 and try again.</span></div>
                             )}
                             <button className="dbt-btn dbt-btn--primary" onClick={crear} disabled={creando || !python}>
-                                {creando ? <><LuLoader size={12} className="dbt-spin" /> Setting up…</> : <><LuDownload size={12} /> Set up</>}
+                                {creando ? <><LuLoader size={12} className="girando" /> Setting up…</> : <><LuDownload size={12} /> Set up</>}
                             </button>
                         </>
                     )}

@@ -7,6 +7,7 @@ import {
 
 import { API_BASE } from '../../api.js';
 import { openTour, hasSeenTour, ofrecerTour } from '../onboarding/tourRegistry';
+import { Cargando, Vacio } from '../base/Estados';
 const PAGE_SIZE = 50;
 
 /**
@@ -217,17 +218,11 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
             {/* Entry list */}
             <div className="vault-list">
                 {loading && entries.length === 0 && (
-                    <div className="vault-loading">Loading…</div>
+                    <Cargando />
                 )}
 
                 {!loading && entries.length === 0 && (
-                    <div className="vault-empty">
-                        <LuPackage size={40} strokeWidth={1} />
-                        <p className="vault-empty-title">No saved analyses</p>
-                        <p className="vault-empty-subtitle">
-                            Analyses saved from AI conversations will appear here.
-                        </p>
-                    </div>
+                    <Vacio icono={LuPackage} titulo="No saved analyses" texto="Analyses you save from a conversation with the Assistant appear here." />
                 )}
 
                 {entries.map(entry => (

@@ -215,18 +215,6 @@
   transform: translateX(2px);
 }
 
-/* ── Empty & Progress ── */
-.chart-gallery-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 48px 24px;
-  color: var(--text-tertiary);
-  gap: 12px;
-  text-align: center;
-}
-
 .chart-gallery-generate-prompt {
   display: flex;
   flex-direction: column;
@@ -302,9 +290,6 @@
 }
 
 /* Spinning animation for refresh icon */
-.spinning {
-  animation: spin 1s linear infinite;
-}
 
 /* ─────────────────────────────────────────
    AI Context Settings Tab (.stg-ctx-*)

@@ -7,6 +7,7 @@ import { API_BASE } from '../api.js';
 import { useState, useEffect } from 'react';
 import { LuEye, LuX, LuFileSpreadsheet } from 'react-icons/lu';
 
+import { Cargando } from './base/Estados';
 const FilePreviewModal = ({ filePath, onClose }) => {
     const [data, setData] = useState([]);
     const [columns, setColumns] = useState([]);
@@ -115,8 +116,7 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                 <div style={{ flex: 1, overflow: 'auto', transform: 'translateZ(0)', contain: 'layout paint' }}>
                     {loading && (
                         <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)', gap: '8px' }}>
-                            <LuEye size={20} style={{ opacity: 0.5 }} />
-                            Loading preview…
+                            <Cargando texto="Loading preview…" />
                         </div>
                     )}
                     {error && (

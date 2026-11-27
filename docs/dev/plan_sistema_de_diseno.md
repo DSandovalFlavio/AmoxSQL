@@ -8,7 +8,7 @@
 |---|---|---|
 | S1 | Capas y elevación | **Hecha** (2026-11-26) |
 | S2 | Textos de la interfaz | **Hecha** (2026-11-26) |
-| S3 | Estados: cargando, vacío, error | Pendiente |
+| S3 | Estados: cargando, vacío, error | **Hecha** (2026-11-26) |
 | S4 | Cómo se ven los datos | Pendiente |
 | S5 | Iconos | Pendiente |
 | S6 | Componentes base | Pendiente |
@@ -58,8 +58,30 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
   tocan: es el título que guarda el servidor.
 - `scripts/probarTextos.mjs`: con el código de antes falla en las tres cuentas.
 
+## S3 · Estados — hecha
+
+- `components/base/Estados.jsx`: `Cargando`, `Vacio`, `Fallo`; su CSS al final de
+  `24-seis.css`, con la retícula (texto en la línea de contenido, fallo en la de caja).
+- **Giro**: 97 usos de doce clases pasan a `.girando`; se van las doce reglas y cuatro
+  `@keyframes` repetidos (queda `spin`). `sp-spin` conserva su color; `stg-spin--muted`
+  pasa a `girando texto-tenue`.
+- **Cargando**: 36 sitios pasan a `<Cargando>` (paneles, listas, diálogos, los
+  `Suspense` de App y del editor). Quedan fuera, a propósito, la pantalla de arranque
+  del motor de IA, el «Thinking…» del chat y la carga de un gráfico dentro de una
+  lámina (contenido).
+- **Error**: 8 sitios pasan a `<Fallo>`, 3 con «Retry» (la carpeta del explorador,
+  Operations, la ficha de una ejecución); el `color: 'red'` del explorador se va.
+  Los errores de validación de formularios se quedan como texto bajo el campo.
+- **Vacío**: 15 pasan a `<Vacio>` (la carpeta vacía del explorador con sus dos
+  botones, Data, Saved, conversaciones, historial de ejecuciones, registro de Data Flow,
+  memorias, skills, galería, comparar, dbt, Functions). Quedan 64 clases propias, con
+  techo en la prueba.
+- 22 reglas CSS que se quedaron sin uso, fuera.
+- Con el código de antes, `probarEstados` falla en seis de sus siete comprobaciones.
+
 ## Bitácora
 
 - 2026-11-26 — Auditoría de las siete; el autor elige el orden recomendado.
 - 2026-11-26 — S1 hecha.
 - 2026-11-26 — S2 hecha.
+- 2026-11-26 — S3 hecha.

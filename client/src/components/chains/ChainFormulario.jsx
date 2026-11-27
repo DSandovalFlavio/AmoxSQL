@@ -127,7 +127,7 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
                     ))}
                     <div className="cf-acciones">
                         <button type="submit" className="cf-correr" disabled={estado === 'corre'}>
-                            {estado === 'corre' ? <><LuLoader size={15} className="lote-gira" /> Running… {duracion(ahora - desde)}</> : <><LuPlay size={15} /> Run</>}
+                            {estado === 'corre' ? <><LuLoader size={15} className="girando" /> Running… {duracion(ahora - desde)}</> : <><LuPlay size={15} /> Run</>}
                         </button>
                     </div>
                     {error && <p className="cf-error-general" role="alert">{error}</p>}

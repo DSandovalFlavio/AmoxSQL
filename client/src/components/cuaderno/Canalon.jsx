@@ -105,7 +105,7 @@ const Canalon = ({
                             disabled={corriendo || analisis?.vacia}
                             title="Run (Ctrl+Enter)"
                         >
-                            {corriendo ? <LuLoaderCircle size={13} className="spin" /> : <LuPlay size={12} />}
+                            {corriendo ? <LuLoaderCircle size={13} className="girando" /> : <LuPlay size={12} />}
                         </button>
                     </div>
                 </div>

@@ -21,6 +21,7 @@ import { esPropuesta } from './propuestas';
 import { resumenDelTrabajo } from './trabajo.js';
 import StreamingMarkdown, { MarkdownChunk } from './StreamingMarkdown';
 
+import { Cargando, Fallo } from '../base/Estados';
 /**
  * Markdown renderers for chat prose. Module-level factory so the object can be
  * memoized per message (stable identity keeps memoized markdown chunks alive).
@@ -150,8 +151,8 @@ export function QueryAuditModal({ queryId, onClose }) {
                     <button className="query-audit-close" onClick={onClose}><LuX size={14} /></button>
                 </div>
 
-                {loading && <div className="query-audit-loading">Loading…</div>}
-                {error   && <div className="query-audit-error">Error: {error}</div>}
+                {loading && <Cargando />}
+                {error   && <Fallo titulo="Couldn't read this query" detalle={error} />}
 
                 {data && (
                     <>

@@ -65,7 +65,7 @@ export function NuevoLago({ onClose }) {
             </div>
             {error && <p className="lago-error">{error}</p>}
             <div className="lago-pie">
-                <button className="lote-correr" disabled={ocupado || !nombre.trim()} onClick={crear}>{ocupado ? <LuLoader size={13} className="lote-gira" /> : null} Create lake</button>
+                <button className="lote-correr" disabled={ocupado || !nombre.trim()} onClick={crear}>{ocupado ? <LuLoader size={13} className="girando" /> : null} Create lake</button>
             </div>
         </Modal>
     );
@@ -115,7 +115,7 @@ function Mantenimiento({ onClose, onHecho }) {
             {error && <p className="lago-error">{error}</p>}
             <div className="lago-pie">
                 <button className={`lote-correr${borra ? ' lago-peligro' : ''}`} disabled={ocupado || !vista} onClick={hacer}>
-                    {ocupado ? <LuLoader size={13} className="lote-gira" /> : null}{borra ? 'Compact and remove' : 'Compact'}
+                    {ocupado ? <LuLoader size={13} className="girando" /> : null}{borra ? 'Compact and remove' : 'Compact'}
                 </button>
             </div>
         </Modal>

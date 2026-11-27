@@ -429,7 +429,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
                     {!isReadOnly && (
                         <button className="axp-btn" onClick={() => executeQuery(currentQuery)} disabled={isLoading || !currentQuery.trim()}
                             title="Run the query again with the latest data">
-                            <LuRefreshCw size={12} className={isLoading ? 'spin' : ''} /> Refresh
+                            <LuRefreshCw size={12} className={isLoading ? 'girando' : ''} /> Refresh
                         </button>
                     )}
                 </div>
@@ -526,7 +526,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
             {/* ── El gráfico ── */}
             <div className="axp-figura">
                 {isLoading && !data && (
-                    <div className="axp-estado"><LuLoader size={18} className="spin" /> Executing query…</div>
+                    <div className="axp-estado"><LuLoader size={18} className="girando" /> Executing query…</div>
                 )}
 
                 {error && <div className="axp-error">{error}</div>}

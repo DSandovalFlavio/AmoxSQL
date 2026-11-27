@@ -17,6 +17,7 @@ import { LuPin, LuPinOff, LuExternalLink, LuInfo, LuCopy, LuCheck } from 'react-
 import { NODE_TYPES } from './chainNodeTypes';
 import { API_BASE as _API } from '../../api.js';
 
+import { Cargando } from '../base/Estados';
 const API_BASE = `${_API}/api/chains`;
 const HEADERS = { 'Content-Type': 'application/json' };
 
@@ -159,7 +160,7 @@ const ChainInspector = ({
 
                 {/* Lo que cambia segun la pestana ocupa el hueco de la derecha,
                     en vez de una segunda barra propia debajo. */}
-                {activeTab === 'data' && loading && <span className="chain-inspector-hint">Loading…</span>}
+                {activeTab === 'data' && loading && <Cargando enLinea />}
                 {activeTab === 'data' && !loading && previewData?.available && (
                     <span className="chain-inspector-rows">{Number(previewData.totalRows || 0).toLocaleString()}</span>
                 )}

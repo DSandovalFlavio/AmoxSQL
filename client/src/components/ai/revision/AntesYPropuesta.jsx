@@ -40,7 +40,7 @@ export default function AntesYPropuesta({
                     <LuX size={12} /> Reject
                 </button>
                 <button type="button" className="amx-rev-btn amx-rev-btn--ok" onClick={aceptar} disabled={ocupada} title="Accept — apply it (not saved to disk until you save)">
-                    {ocupada ? <LuLoader size={12} className="spin" /> : <LuCheck size={12} />} Accept
+                    {ocupada ? <LuLoader size={12} className="girando" /> : <LuCheck size={12} />} Accept
                 </button>
                 {total > 1 && (
                     <button type="button" className="amx-rev-btn amx-rev-btn--fant" onClick={onSiguiente} title="Next proposal">

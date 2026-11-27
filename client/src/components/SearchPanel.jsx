@@ -109,7 +109,7 @@ export default function SearchPanel({ onOpenFile, projectPath }) {
                     spellCheck={false}
                     autoComplete="off"
                 />
-                {cargando && <LuLoaderCircle size={12} className="sp-spin" />}
+                {cargando && <LuLoaderCircle size={12} className="sp-spin girando" />}
             </div>
 
             <div className="sp-ambito">

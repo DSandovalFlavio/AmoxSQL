@@ -506,7 +506,7 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
                     <button className="wsv-btn wsv-btn--pri" type="button" onClick={ajustes}><LuPlus size={13} />New {e.s}</button>
                 </div>
                 {error && <p className="wsx-error">{error}</p>}
-                {!datos && !error ? <LuLoader size={16} className="stg-spin" /> : principal}
+                {!datos && !error ? <LuLoader size={16} className="girando" /> : principal}
                 {aviso && <div className="wsv-aviso" role="status">{aviso}</div>}
                 {desdePaquete && <DesdePaquete onClose={() => setDesdePaquete(false)} onAbrir={(raiz) => { setDesdePaquete(false); onAbrir?.(raiz); }} />}
             </main>

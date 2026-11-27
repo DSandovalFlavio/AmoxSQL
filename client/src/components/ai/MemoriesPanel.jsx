@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { LuBrain, LuTrash2, LuPencil, LuCheck, LuX, LuRefreshCw } from 'react-icons/lu';
 import { API_BASE as API } from '../../api.js';
 
+import { Cargando, Vacio } from '../base/Estados';
 const CATEGORY_LABELS = {
     global_rule: 'Rule',
     personal_fact: 'Fact',
@@ -73,9 +74,7 @@ const MemoriesPanel = () => {
 
     if (isLoading) {
         return (
-            <div style={{ padding: '24px', color: 'var(--text-muted)', textAlign: 'center' }}>
-                Loading memories…
-            </div>
+            <Cargando texto="Loading memories…" />
         );
     }
 
@@ -97,13 +96,7 @@ const MemoriesPanel = () => {
             </div>
 
             {memories.length === 0 ? (
-                <div className="mem-panel__empty">
-                    <LuBrain size={28} style={{ color: 'var(--text-muted)', marginBottom: 8 }} />
-                    <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>No memories yet.</p>
-                    <p style={{ margin: '4px 0 0', fontSize: 11, color: 'var(--text-tertiary)' }}>
-                        Memories are extracted automatically from your conversations.
-                    </p>
-                </div>
+                <Vacio icono={LuBrain} titulo="No memories yet" texto="Memories are taken from your conversations as you work." />
             ) : (
                 <div className="mem-panel__list">
                     {memories.map(memory => (

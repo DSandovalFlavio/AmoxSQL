@@ -67,7 +67,7 @@ const ToolCallBlock = ({ toolName, args, result, isLoading = false }) => {
             >
                 <span className="ai-tool-icon">
                     {isLoading ? (
-                        <LuLoader size={13} className="ai-tool-spinner" />
+                        <LuLoader size={13} className="girando" />
                     ) : hasError ? (
                         <LuX size={13} />
                     ) : (

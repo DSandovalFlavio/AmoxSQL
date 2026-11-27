@@ -125,7 +125,7 @@ const BarraModelo = ({ archivo, onRunSql, version = 0, contenido = '', onOpenFil
     const n = info.nombre;
     const boton = (clave, icono, etiqueta, accion, titulo) => (
         <button type="button" className="dbt-modelo-btn" onClick={accion} disabled={!!ocupado} title={titulo}>
-            {ocupado === clave ? <LuLoader size={12} className="dbt-spin" /> : icono}<span>{etiqueta}</span>
+            {ocupado === clave ? <LuLoader size={12} className="girando" /> : icono}<span>{etiqueta}</span>
         </button>
     );
 

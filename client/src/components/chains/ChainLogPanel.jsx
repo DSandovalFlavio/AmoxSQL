@@ -2,7 +2,8 @@
  * ChainLogPanel — Real-time execution log panel.
  * Shows structured logs per node: SQL executed, timing, row counts, errors.
  */
-import { useRef, useEffect, useState } from 'react';
+import { useRef, useEffect, useState } from 'react';
+
 
 // La hora de una línea: hh:mm:ss.mmm. Con sólo `fractionalSecondDigits`, el
 // navegador escribía sólo los milisegundos («679») (6.0, M10 · T3).
@@ -16,6 +17,7 @@ import {
     LuInfo, LuCheck, LuTriangleAlert, LuChevronRight,
 } from 'react-icons/lu';
 
+import { Cargando, Vacio } from '../base/Estados';
 const LOG_TYPE_STYLES = {
     info: { color: 'var(--text-secondary)', Icon: LuInfo },
     success: { color: 'var(--color-success)', Icon: LuCheck },
@@ -123,9 +125,7 @@ const ChainLogPanel = ({ logs = [], isRunning, onClear, collapsed, onToggleColla
 
             <div className="chain-log-body" ref={containerRef} onScroll={handleScroll}>
                 {filteredLogs.length === 0 ? (
-                    <div className="chain-log-empty">
-                        {isRunning ? 'Waiting for execution events…' : 'No logs yet. Run the chain to see logs.'}
-                    </div>
+                    isRunning ? <Cargando texto="Waiting for the first step…" /> : <Vacio compacto titulo="No logs yet" texto="Run the process to see what each step does." />
                 ) : (
                     filteredLogs.map((log) => {
                         const style = LOG_TYPE_STYLES[log.type] || LOG_TYPE_STYLES.info;

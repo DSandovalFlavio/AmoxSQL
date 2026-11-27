@@ -32,6 +32,7 @@ const DataVisualizer = lazy(() => import('../DataVisualizer'));
 
 import { LienzoCtx } from './contexto.js';
 
+import { Cargando } from '../base/Estados';
 export { LienzoCtx };
 
 const PALABRAS = /\b(SELECT|FROM|WHERE|GROUP|BY|ORDER|HAVING|LIMIT|JOIN|LEFT|RIGHT|INNER|FULL|OUTER|CROSS|ON|USING|AS|AND|OR|NOT|IN|IS|NULL|CASE|WHEN|THEN|ELSE|END|WITH|UNION|ALL|DISTINCT|BETWEEN|LIKE|ILIKE|DESC|ASC|QUALIFY|OVER|PARTITION|EXCLUDE|REPLACE)\b/gi;
@@ -174,7 +175,7 @@ export const TarjetaDatos = memo(({ id, data, selected }) => {
                     </span>
                 )}
                 <button type="button" className="lz-correr nodrag" disabled={corriendo || !!problema} onClick={() => ctx.correr(id)} title={problema || 'Run (Ctrl+Enter)'}>
-                    {corriendo ? <LuLoaderCircle size={12} className="spin" /> : <LuPlay size={11} />}
+                    {corriendo ? <LuLoaderCircle size={12} className="girando" /> : <LuPlay size={11} />}
                 </button>
             </div>
             {esSource && (
@@ -301,7 +302,7 @@ function CabeceraVisual({ id, t, Icono, estado, ctx, onEditar, corriendo }) {
             {t.desde && <span className="lz-chip" title={`It shows "${t.desde}"`}>{t.desde}</span>}
             <button type="button" className="lz-modos-uno nodrag" onClick={onEditar} title="Configure"><LuPencil size={11} /></button>
             <button type="button" className="lz-correr nodrag" disabled={corriendo || !t.desde} onClick={() => ctx.correr(id)} title={t.desde ? 'Run' : 'Connect a card to it first'}>
-                {corriendo ? <LuLoaderCircle size={12} className="spin" /> : <LuPlay size={11} />}
+                {corriendo ? <LuLoaderCircle size={12} className="girando" /> : <LuPlay size={11} />}
             </button>
         </div>
     );
@@ -325,7 +326,7 @@ export const TarjetaGrafico = memo(({ id, data, selected }) => {
             <CabeceraVisual id={id} t={t} Icono={LuChartBar} estado={estado} ctx={ctx} corriendo={!!data.corriendo} onEditar={() => ctx.editarGrafico(id)} />
             {!t.desde ? sinOrigen : res?.error ? <div className="lz-error nowheel nodrag">{res.error}</div> : filas.length ? (
                 <div className="lz-grafico nodrag nowheel" onDoubleClick={() => ctx.editarGrafico(id)}>
-                    <Suspense fallback={<div className="lz-vacio"><LuLoaderCircle size={12} className="spin" /> Loading the chart…</div>}>
+                    <Suspense fallback={<Cargando texto="Loading the chart…" />}>
                         <DataVisualizer key={data.version} data={filas} initialChartConfig={t.grafico || null} isReportMode chrome="none" />
                     </Suspense>
                 </div>

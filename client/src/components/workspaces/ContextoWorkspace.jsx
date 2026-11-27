@@ -119,7 +119,7 @@ export default function ContextoWorkspace({ workspace, onClose }) {
 
                 <div className="wsx-contexto">
                     <nav className="wsx-contexto-lista" aria-label="Context files">
-                        {archivos === null && <LuLoader size={14} className="stg-spin" />}
+                        {archivos === null && <LuLoader size={14} className="girando" />}
                         {lista.map(a => (
                             <button key={a.ruta} type="button"
                                 className={`wsx-contexto-archivo ${a.ruta === ruta ? 'wsx-contexto-archivo--on' : ''} ${a.existe ? '' : 'wsx-contexto-archivo--vacio'}`}

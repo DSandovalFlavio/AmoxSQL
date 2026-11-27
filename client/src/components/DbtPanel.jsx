@@ -15,6 +15,7 @@ import { LuCalendarClock } from 'react-icons/lu';
 const ChainProgramar = lazy(() => import('./chains/ChainProgramar'));
 import { API_BASE as _API } from '../api.js';
 import { emitir } from '../eventos.js';
+import { Vacio } from './base/Estados';
 const API = `${_API}/api`;
 
 const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
@@ -614,11 +615,11 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                             <div className="dbt-card-header">
                                 <span>Environment</span>
                                 <button className="dbt-icon-btn" onClick={checkEnv} disabled={envLoading} title="Refresh">
-                                    <LuRefreshCw size={13} className={envLoading ? 'dbt-spin' : ''} />
+                                    <LuRefreshCw size={13} className={envLoading ? 'girando' : ''} />
                                 </button>
                             </div>
                             {envLoading && !envStatus ? (
-                                <div className="dbt-loading"><LuLoader size={16} className="dbt-spin" /> Checking…</div>
+                                <div className="dbt-loading"><LuLoader size={16} className="girando" /> Checking…</div>
                             ) : envStatus ? (
                                 <div className="dbt-env-grid">
                                     <div className="dbt-env-item">
@@ -630,7 +631,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                         <div className={`dbt-env-dot ${(envDbtVersion || envStatus.dbt) ? 'dbt-env-dot--ok' : 'dbt-env-dot--fail'}`} />
                                         <span>DBT</span>
                                         {envDbtLoading ? (
-                                            <span className="dbt-env-version"><LuLoader size={10} className="dbt-spin" /> checking env…</span>
+                                            <span className="dbt-env-version"><LuLoader size={10} className="girando" /> checking env…</span>
                                         ) : (
                                             <span className="dbt-env-version">
                                                 {envDbtVersion ? `v${envDbtVersion} (env)` : (envStatus.dbt ? `v${envStatus.dbtVersion} (sys)` : 'Not found')}
@@ -676,13 +677,13 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                                     title="Refresh environment detection"
                                                     style={{ padding: '2px' }}
                                                 >
-                                                    <LuRefreshCw size={11} className={envLoading || condaEnvsLoading ? 'dbt-spin' : ''} />
+                                                    <LuRefreshCw size={11} className={envLoading || condaEnvsLoading ? 'girando' : ''} />
                                                 </button>
                                             </div>
                                         </div>
                                         {condaEnvsLoading ? (
                                             <div className="dbt-loading" style={{ padding: '4px 0' }}>
-                                                <LuLoader size={12} className="dbt-spin" /> Scanning envs…
+                                                <LuLoader size={12} className="girando" /> Scanning envs…
                                             </div>
                                         ) : (
                                             <EntornoDbt condaEnvs={condaEnvs} condaPath={condaPath} valor={selectedCondaEnv} onCambio={(v) => setSelectedCondaEnv(v)} showToast={showToast} />
@@ -698,7 +699,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                             <div className="dbt-card-header">
                                 <span>Project</span>
                                 <button className="dbt-icon-btn" onClick={detectProject} disabled={projectLoading} title="Refresh">
-                                    <LuRefreshCw size={13} className={projectLoading ? 'dbt-spin' : ''} />
+                                    <LuRefreshCw size={13} className={projectLoading ? 'girando' : ''} />
                                 </button>
                             </div>
                             {projectInfo?.exists ? (
@@ -732,7 +733,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                         onClick={handleInitProject}
                                         disabled={initLoading || !initName.trim()}
                                     >
-                                        {initLoading ? <LuLoader size={13} className="dbt-spin" /> : <LuSparkles size={13} />}
+                                        {initLoading ? <LuLoader size={13} className="girando" /> : <LuSparkles size={13} />}
                                         Initialize Project
                                     </button>
                                 </div>
@@ -759,17 +760,14 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                 {activeSection === 'config' && (
                     <div className="dbt-section-content">
                         {!projectInfo?.exists ? (
-                            <div className="dbt-empty-state">
-                                <LuCircleAlert size={24} />
-                                <p>No DBT project found. Go to Setup to initialize one.</p>
-                            </div>
+                            <Vacio icono={LuCircleAlert} titulo="No dbt project here" texto="Go to Setup to initialize one." />
                         ) : (
                             <>
                                 {/* profiles.yml Editor */}
                                 <div className="dbt-card">
                                     <div className="dbt-card-header">
                                         <span>profiles.yml</span>
-                                        {configLoading && <LuLoader size={13} className="dbt-spin" />}
+                                        {configLoading && <LuLoader size={13} className="girando" />}
                                     </div>
                                     <div className="dbt-form-field">
                                         <label>Profile name</label>
@@ -821,10 +819,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                 {activeSection === 'models' && (
                     <div className="dbt-section-content">
                         {!projectInfo?.exists ? (
-                            <div className="dbt-empty-state">
-                                <LuCircleAlert size={24} />
-                                <p>Initialize a DBT project first.</p>
-                            </div>
+                            <Vacio icono={LuCircleAlert} titulo="No dbt project here" texto="Initialize one in Setup first." />
                         ) : (
                             <div className="dbt-card">
                                 <div className="dbt-card-header"><span>New model</span></div>
@@ -879,7 +874,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                             </div>
                                         )}
                                         <button className="dbt-btn dbt-btn--primary" onClick={handleCreateSnapshot} disabled={modelCreating || !modelName.trim()}>
-                                            {modelCreating ? <LuLoader size={13} className="dbt-spin" /> : <LuFileCode size={13} />}
+                                            {modelCreating ? <LuLoader size={13} className="girando" /> : <LuFileCode size={13} />}
                                             Create Snapshot
                                         </button>
                                     </>
@@ -916,7 +911,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                     onClick={handleCreateModel}
                                     disabled={modelCreating || !modelName.trim()}
                                 >
-                                    {modelCreating ? <LuLoader size={13} className="dbt-spin" /> : <LuFileCode size={13} />}
+                                    {modelCreating ? <LuLoader size={13} className="girando" /> : <LuFileCode size={13} />}
                                     Create Model
                                 </button>
                                 </>)}
@@ -997,7 +992,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                     onClick={handleCreateSource}
                                     disabled={sourceCreating || !sourceName.trim()}
                                 >
-                                    {sourceCreating ? <LuLoader size={13} className="dbt-spin" /> : <LuFolderOpen size={13} />}
+                                    {sourceCreating ? <LuLoader size={13} className="girando" /> : <LuFolderOpen size={13} />}
                                     Create Source
                                 </button>
 
@@ -1100,7 +1095,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                         disabled={execRunning || !puedeCorrer}
                                         title={puedeCorrer ? 'Execute command' : "dbt was not found in this environment — choose another one, or set up AmoxSQL's dbt"}
                                     >
-                                        {execRunning ? <LuLoader size={13} className="dbt-spin" /> : <LuSquareTerminal size={13} />}
+                                        {execRunning ? <LuLoader size={13} className="girando" /> : <LuSquareTerminal size={13} />}
                                         {execRunning ? 'Running…' : 'Execute'}
                                     </button>
                                 </div>
@@ -1160,7 +1155,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                     ))}
                                     {execRunning && (
                                         <div className="dbt-output-line dbt-output-line--running">
-                                            <LuLoader size={12} className="dbt-spin" /> Running…
+                                            <LuLoader size={12} className="girando" /> Running…
                                         </div>
                                     )}
                                 </div>

@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { LuX, LuPlus, LuMinus, LuEqual, LuPencil } from 'react-icons/lu';
 
+import { Vacio } from './base/Estados';
 const igual = (x, y) => (x === null || x === undefined ? y === null || y === undefined : String(x) === String(y));
 
 /**
@@ -29,7 +30,7 @@ const computeDiff = (a, b, keyCol) => {
 };
 
 const MiniTable = ({ rows, columns, colorClass }) => {
-    if (!rows || rows.length === 0) return <div className="cr-empty">No rows in this section</div>;
+    if (!rows || rows.length === 0) return <Vacio compacto titulo="No rows in this section" />;
     return (
         <div className="cr-mini-table-wrap">
             <table className="cr-mini-table">

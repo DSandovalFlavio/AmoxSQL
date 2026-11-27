@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useEscape } from '../hooks/useEscape';
 
+import { Fallo } from './base/Estados';
 const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = false }) => {
     useEscape(onClose, isOpen);
     const [tableName, setTableName] = useState('');
@@ -103,7 +104,7 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                         </div>
 
                         {loading && <div style={{ padding: '12px', textAlign: 'center', color: 'var(--accent-color-user)' }}>Importing…</div>}
-                        {error && <div style={{ padding: '12px', backgroundColor: 'var(--feedback-error-bg)', color: 'var(--feedback-error-text)', borderRadius: '4px', marginBottom: '8px', fontSize: '12px', border: '1px solid var(--feedback-error-border)' }}>{error}</div>}
+                        {error && <Fallo titulo="The import failed" detalle={error} />}
 
                         {!loading && (
                             <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

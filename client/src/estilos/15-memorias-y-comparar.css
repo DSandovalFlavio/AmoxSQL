@@ -28,15 +28,6 @@
   background: var(--hover-bg);
 }
 
-.mem-panel__empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 20px;
-  text-align: center;
-}
-
 .mem-panel__list {
   display: flex;
   flex-direction: column;
@@ -400,13 +391,6 @@
 /* Una celda que cambió: el valor de A tachado y el de B al lado. */
 .cr-cambio { color: var(--feedback-warning-text, var(--text-primary)); }
 .cr-cambio s { color: var(--text-tertiary); }
-
-.cr-empty {
-  padding: 24px;
-  text-align: center;
-  color: var(--text-tertiary);
-  font-size: 12px;
-}
 
 /* ═══════════════════════════════════════════════════════════════════
    Fase 2 — SettingsModal stg-save-btn (used in Formatter section)

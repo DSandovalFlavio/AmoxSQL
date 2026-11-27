@@ -59,8 +59,7 @@
 
 .sp-input::placeholder { color: var(--text-disabled); }
 
-@keyframes sp-spin { to { transform: rotate(360deg); } }
-.sp-spin { animation: sp-spin 0.9s linear infinite; color: var(--text-tertiary); flex-shrink: 0; }
+.sp-spin { color: var(--text-tertiary); flex-shrink: 0; }
 
 /* ── Ámbito ── */
 .sp-ambito {

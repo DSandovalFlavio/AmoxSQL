@@ -12,6 +12,7 @@ import { LuGitCompareArrows, LuX, LuPlus, LuMinus, LuPencil, LuTriangleAlert, Lu
 import { API_BASE } from '../api.js';
 import { useEscape } from '../hooks/useEscape';
 
+import { Vacio } from './base/Estados';
 const cuando = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
 const num = (n) => Number(n || 0).toLocaleString();
 
@@ -23,7 +24,7 @@ async function pedir(ruta, cuerpo) {
 }
 
 function Tabla({ filas, columnas, cambios = false }) {
-    if (!filas?.length) return <div className="cr-empty">No rows in this section</div>;
+    if (!filas?.length) return <Vacio compacto titulo="No rows in this section" />;
     const cols = columnas || Object.keys(filas[0]).filter(c => c !== '__cambiaron' && !/ \(before\)$/.test(c));
     return (
         <div className="cr-mini-table-wrap">
@@ -113,7 +114,7 @@ export default function CompararEntrega({ copia, onClose }) {
                         </div>
                     )}
 
-                    {ocupado && !r && <p className="fnt-nota"><LuLoader size={13} className="spin" /> Comparing…</p>}
+                    {ocupado && !r && <p className="fnt-nota"><LuLoader size={13} className="girando" /> Comparing…</p>}
                     {r && (
                         <>
                             <p className="cpe-resumen">

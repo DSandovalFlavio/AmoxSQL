@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useEscape } from '../hooks/useEscape';
 
+import { Fallo } from './base/Estados';
 const SaveToDbModal = ({ isOpen, onClose, onSave }) => {
     useEscape(onClose, isOpen);
     const [name, setName] = useState('');
@@ -83,7 +84,7 @@ const SaveToDbModal = ({ isOpen, onClose, onSave }) => {
                     /* Form View */
                     <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         {saving && <div style={{ padding: '12px', textAlign: 'center', color: 'var(--accent-color-user)' }}>Saving…</div>}
-                        {error && <div style={{ padding: '12px', backgroundColor: 'var(--feedback-error-bg)', color: 'var(--feedback-error-text)', borderRadius: '4px', marginBottom: '8px', fontSize: '12px', border: '1px solid var(--feedback-error-border)' }}>{error}</div>}
+                        {error && <Fallo titulo="Couldn't save the results" detalle={error} />}
 
                         {!saving && (
                             <>

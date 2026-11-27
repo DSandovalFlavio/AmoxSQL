@@ -150,7 +150,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                 <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px', transform: 'translateZ(0)', contain: 'layout paint' }}>
                     {loading && (
                         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                            <LuLoader size={24} className="spin" />
+                            <LuLoader size={24} className="girando" />
                             Running quality checks…
                         </div>
                     )}

@@ -167,7 +167,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
     if (loading) {
         return (
             <div className="dbt-loading" style={{ padding: '40px', textAlign: 'center' }}>
-                <LuLoader size={20} className="dbt-spin" /> Loading lineage…
+                <LuLoader size={20} className="girando" /> Loading lineage…
             </div>
         );
     }
@@ -181,7 +181,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                     terminar, amox_dbt_cambio recarga el linaje. */}
                 <div className="fila dbt-linaje-acciones">
                     <button className="btn-primario btn--peq" onClick={() => dbt.correr('dbt compile')} disabled={!!dbt.ocupado}>
-                        {dbt.ocupado ? <LuLoader size={13} className="dbt-spin" /> : <LuPlay size={13} />} {dbt.ocupado ? 'Compiling…' : 'Compile'}
+                        {dbt.ocupado ? <LuLoader size={13} className="girando" /> : <LuPlay size={13} />} {dbt.ocupado ? 'Compiling…' : 'Compile'}
                     </button>
                     <button className="btn-texto btn--peq" onClick={fetchManifest} disabled={!!dbt.ocupado}>
                         <LuRefreshCw size={13} /> Retry
@@ -423,7 +423,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                                 <div className="lin-panel-acciones">
                                     {node.path && <button type="button" onClick={() => onFileOpen && onFileOpen(node.path)}><LuFileCode size={12} /> Open</button>}
                                     <button type="button" disabled={!!dbt.ocupado} onClick={() => dbt.correr(`dbt build --select ${sel}+`)} title={`This and what depends on it: dbt build --select ${sel}+`}>
-                                        {dbt.ocupado ? <LuLoader size={12} className="dbt-spin" /> : <LuPlay size={12} />} Run from here
+                                        {dbt.ocupado ? <LuLoader size={12} className="girando" /> : <LuPlay size={12} />} Run from here
                                     </button>
                                     <button type="button" disabled={!!dbt.ocupado} onClick={() => dbt.correr(`dbt build --select +${sel}`)} title={`This and everything it needs: dbt build --select +${sel}`}>
                                         <LuChevronsLeft size={12} /> Build up to here

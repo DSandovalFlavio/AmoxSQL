@@ -91,7 +91,7 @@ const ScriptRunSummary = ({ scriptRun, compact = false }) => {
                                 padding: '8px 12px',
                                 borderTop: step.index === 0 ? 'none' : '1px solid var(--border-subtle, #2a2a30)',
                             }}>
-                                <Icon size={14} className={spin ? 'ext-spin' : ''} style={{ color, marginTop: '1px', flexShrink: 0 }} />
+                                <Icon size={14} className={spin ? 'girando' : ''} style={{ color, marginTop: '1px', flexShrink: 0 }} />
                                 <div style={{ minWidth: 0, flex: 1 }}>
                                     <code style={{
                                         display: 'block',

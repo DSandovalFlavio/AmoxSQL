@@ -1189,7 +1189,7 @@ const CuadernoEditor = ({
                                 disabled={!!sacando}
                                 title="A document that travels: it gets commented on, signed, attached"
                             >
-                                {sacando === 'word' ? <LuLoaderCircle size={12} className="spin" /> : <LuFileType2 size={12} />}
+                                {sacando === 'word' ? <LuLoaderCircle size={12} className="girando" /> : <LuFileType2 size={12} />}
                                 Word
                             </button>
                             <button
@@ -1199,7 +1199,7 @@ const CuadernoEditor = ({
                                 disabled={!!sacando}
                                 title="Take the text and the figures to a Report Flow deck"
                             >
-                                {sacando === 'tablero' ? <LuLoaderCircle size={12} className="spin" /> : <LuPresentation size={12} />}
+                                {sacando === 'tablero' ? <LuLoaderCircle size={12} className="girando" /> : <LuPresentation size={12} />}
                                 Deck
                             </button>
                         </div>

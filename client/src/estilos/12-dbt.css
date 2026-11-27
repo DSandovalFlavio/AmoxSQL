@@ -798,9 +798,6 @@
 
 /* Spinner (keyframe `spin` consolidated near :root) */
 
-.dbt-spin {
-  animation: spin 1s linear infinite;
-}
 
 /* Empty State */
 .dbt-empty-state {

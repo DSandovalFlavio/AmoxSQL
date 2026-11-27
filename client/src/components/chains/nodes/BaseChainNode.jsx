@@ -21,7 +21,7 @@ import { NODE_TYPES, STATUS_COLORS, RESULT_TYPE_LABELS } from '../chainNodeTypes
 
 const statusIcons = {
     pending: null,
-    running: <LuLoader size={12} className="chain-node-spin" />,
+    running: <LuLoader size={12} className="girando" />,
     success: <LuCheck size={12} />,
     failed: <LuX size={12} />,
     skipped: <LuMinus size={12} />,

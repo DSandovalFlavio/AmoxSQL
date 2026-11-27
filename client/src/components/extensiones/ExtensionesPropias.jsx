@@ -96,7 +96,7 @@ export default function ExtensionesPropias({ onCambio }) {
                     onChange={(e) => (e.target.checked ? setConfirmando(true) : cambiar(false))}
                 />
                 <span>Allow unsigned extensions</span>
-                {ocupado === 'ajuste' && <LuLoader size={11} className="ext-spin" />}
+                {ocupado === 'ajuste' && <LuLoader size={11} className="girando" />}
             </label>
 
             {confirmando && (
@@ -127,7 +127,7 @@ export default function ExtensionesPropias({ onCambio }) {
             )}
 
             <button className="btn-secundario btn--peq ext-propias-boton" disabled={!!ocupado} onClick={instalarArchivo}>
-                {ocupado === 'archivo' ? <LuLoader size={12} className="ext-spin" /> : <LuFileUp size={12} />}
+                {ocupado === 'archivo' ? <LuLoader size={12} className="girando" /> : <LuFileUp size={12} />}
                 Install from file…
             </button>
         </div>

@@ -13,6 +13,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { LuLoaderCircle, LuTriangleAlert, LuRefreshCw, LuImage, LuFolder } from 'react-icons/lu';
 import { API_BASE } from '../../../api.js';
 
+import { Cargando } from '../../base/Estados';
 const IMAGE_EXTENSIONS = ['.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp'];
 
 function splitPath(path) {
@@ -46,15 +47,12 @@ const ImagesPanel = ({ onInsertImage }) => {
             <div className="deck-panel-row">
                 <p className="deck-panel-hint">Click an image to add it to the current slide's text.</p>
                 <button type="button" className="deck-panel-refresh" onClick={load} title="Refresh list">
-                    <LuRefreshCw size={13} className={state.status === 'loading' ? 'spin' : ''} />
+                    <LuRefreshCw size={13} className={state.status === 'loading' ? 'girando' : ''} />
                 </button>
             </div>
 
             {state.status === 'loading' && (
-                <div className="deck-panel-status">
-                    <LuLoaderCircle size={16} className="spin" />
-                    <span>Loading images…</span>
-                </div>
+                <Cargando texto="Loading images…" />
             )}
 
             {state.status === 'error' && (

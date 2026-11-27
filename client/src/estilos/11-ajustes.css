@@ -1461,14 +1461,7 @@
 }
 
 /* ── Settings: Spin (keyframe `spin` consolidated near :root) ── */
-.stg-spin {
-  animation: spin 2s linear infinite;
-}
 
-.stg-spin--muted {
-  animation: spin 2s linear infinite;
-  color: var(--text-tertiary);
-}
 
 /* Enhanced resizer handle */
 

@@ -2,6 +2,7 @@ import { API_BASE } from '../api.js';
 import { useState, useEffect, memo, useDeferredValue } from 'react';
 import { LuClipboard, LuStar, LuRefreshCw, LuSearch, LuX, LuFilePlus, LuHistory } from "react-icons/lu";
 
+import { Cargando } from './base/Estados';
 /**
  * QueryHistoryPanel — Sidebar panel for browsing query history and bookmarks.
  */
@@ -251,7 +252,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
             {/* Query List */}
             <div style={{ flex: 1, overflowY: 'auto', paddingTop: '6px' }}>
                 {loading && viewTab === 'history' && (
-                    <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-tertiary)', fontSize: '11px' }}>Loading…</div>
+                    <Cargando texto="Loading history…" />
                 )}
 
                 {!loading && activeList.length === 0 && (

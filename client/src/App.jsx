@@ -52,7 +52,7 @@ const WorkspaceWizard = lazy(() => import('./components/WorkspaceWizard'));
 const FichaEjecucion = lazy(() => import('./components/FichaEjecucion'));
 const ExportarProyecto = lazy(() => import('./components/paquete/ExportarProyecto'));
 const Ayuda = lazy(() => import('./components/ayuda/Ayuda'));
-const PanelCargando = <div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading…</div>;
+const PanelCargando = <Cargando />;
 // Lazy: pulls react-markdown (for the curated docs' GFM tables) into its own chunk.
 const FunctionReference   = lazy(() => import('./components/FunctionReference'));
 import OnboardingHost from './components/onboarding/OnboardingHost';
@@ -66,6 +66,7 @@ import { escribirAmoxvis } from './components/DataVisualizer/vega/figura';
 import { focoDe } from './utils/memoriaDePestana';
 import { emitir, escuchar } from './eventos.js';
 
+import { Cargando } from './components/base/Estados';
 /** Una entrada del menú de una pestaña: icono, texto y, si lo tiene, su atajo. */
 function EntradaMenuPestana({ icono: Icono, texto, atajo, onClick }) {
   return (
@@ -1505,7 +1506,7 @@ function Shell() {
 
             {visitedSidebarTabs.has('functions') && (
               <div className={activeSidebarTab === 'functions' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: activeSidebarTab === 'functions' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
-                <Suspense fallback={<div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading…</div>}>
+                <Suspense fallback={<Cargando />}>
                   <FunctionReference />
                 </Suspense>
               </div>
@@ -1519,7 +1520,7 @@ function Shell() {
 
             {visitedSidebarTabs.has('vault') && (
               <div className={activeSidebarTab === 'vault' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: activeSidebarTab === 'vault' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
-                <Suspense fallback={<div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading…</div>}>
+                <Suspense fallback={<Cargando />}>
                   <AnalysisVault
                     onOpenInEditor={handleCreateSqlTab}
                     onClose={handleVaultClose}

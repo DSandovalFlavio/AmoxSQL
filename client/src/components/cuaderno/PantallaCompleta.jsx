@@ -183,7 +183,7 @@ const PantallaCompleta = ({
                             disabled={corriendo || analisis?.vacia}
                             title="Run (Ctrl+Enter)"
                         >
-                            {corriendo ? <LuLoaderCircle size={12} className="spin" /> : <LuPlay size={12} />}
+                            {corriendo ? <LuLoaderCircle size={12} className="girando" /> : <LuPlay size={12} />}
                             Run
                         </button>
                     </div>

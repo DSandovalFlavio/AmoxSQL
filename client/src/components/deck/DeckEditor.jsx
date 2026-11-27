@@ -577,7 +577,7 @@ const DeckEditor = ({
                                 onClick={handleRefreshAll}
                                 disabled={isRefreshing}
                             >
-                                <LuRefreshCw size={13} className={isRefreshing ? 'spin' : ''} /> Refresh all
+                                <LuRefreshCw size={13} className={isRefreshing ? 'girando' : ''} /> Refresh all
                             </button>
                         </div>
 
@@ -616,7 +616,7 @@ const DeckEditor = ({
                                         onClick={() => handleExportPptx('native')}
                                         disabled={isExportingPptx}
                                     >
-                                        {isExportingPptx ? <LuLoaderCircle size={13} className="spin" /> : <LuMonitorPlay size={13} />}
+                                        {isExportingPptx ? <LuLoaderCircle size={13} className="girando" /> : <LuMonitorPlay size={13} />}
                                         {isExportingPptx ? 'Exporting…' : 'Export PowerPoint'}
                                     </button>
                                     <button className="ep-action-chevron" onClick={() => setShowPptxMenu((v) => !v)}>

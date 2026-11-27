@@ -414,35 +414,6 @@
   padding: 6px 0;
 }
 
-.vault-loading,
-.vault-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px 16px;
-  color: var(--text-tertiary);
-  text-align: center;
-  gap: 8px;
-}
-
-.vault-empty svg {
-  opacity: 0.3;
-}
-
-.vault-empty-title {
-  font-weight: var(--weight-semibold);
-  font-size: var(--text-sm);
-  margin: 4px 0 0;
-  color: var(--text-secondary);
-}
-
-.vault-empty-subtitle {
-  font-size: var(--text-xs);
-  margin: 0;
-  color: var(--text-tertiary);
-}
-
 /* Entry — matches sidebar item pattern */
 .vault-entry {
   padding: 8px 16px;
@@ -766,36 +737,6 @@
   padding: 6px 0;
   transform: translateZ(0);
   contain: layout paint;
-}
-
-.db-loading {
-  padding: 12px;
-  color: var(--text-tertiary);
-  font-size: var(--text-sm);
-}
-
-.db-empty {
-  padding: 32px 20px;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-}
-
-.db-empty-icon {
-  opacity: 0.35;
-  color: var(--text-tertiary);
-}
-
-.db-empty-title {
-  font-size: var(--text-sm);
-  color: var(--text-tertiary);
-}
-
-.db-empty-hint {
-  font-size: var(--text-xs);
-  color: var(--text-disabled);
 }
 
 /* ── Database Explorer Schema Groups ── */

@@ -429,7 +429,7 @@ const DataProfiler = ({ data, isActive, query }) => {
     if (isCalculating || processedQueryRef !== query) {
         return (
             <div className="dp-espera">
-                <LuLoader size={22} className="dbt-spin" style={{ color: 'var(--accent-primary)' }} />
+                <LuLoader size={22} className="girando" style={{ color: 'var(--accent-primary)' }} />
                 <span>Profiling the result…</span>
                 <small>It reads the whole query, which can take a while with large files.</small>
                 <button type="button" onClick={() => { setDetenido(query); peticionRef.current?.abort(); }}>Cancel</button>

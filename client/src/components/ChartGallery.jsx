@@ -17,6 +17,7 @@ import {
 } from 'react-icons/lu';
 import { useToast } from './ToastProvider';
 
+import { Cargando, Vacio } from './base/Estados';
 // ─── Category Filters ────────────────────────────────────────────────────────
 const CATEGORIES = [
     { key: 'all', label: 'All' },
@@ -170,7 +171,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
                         onClick={regenerateAll}
                         disabled={generating}
                     >
-                        <LuRefreshCw size={14} className={generating ? 'spinning' : ''} />
+                        <LuRefreshCw size={14} className={generating ? 'girando' : ''} />
                         Regenerate
                     </button>
                 )}
@@ -191,10 +192,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
 
             {/* Loading State */}
             {loading && (
-                <div className="chart-gallery-empty">
-                    <LuLoader size={32} className="spinning" />
-                    <p>Loading gallery…</p>
-                </div>
+                <Cargando texto="Loading the gallery…" />
             )}
 
             {/* Generate Prompt */}
@@ -292,9 +290,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
 
             {/* Empty filtered state */}
             {!loading && !generating && filteredCharts.length === 0 && charts.length > 0 && (
-                <div className="chart-gallery-empty">
-                    <p>No charts in this category</p>
-                </div>
+                <Vacio compacto titulo="No charts in this category" />
             )}
         </div>
     );

@@ -797,7 +797,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                                     onClick={() => { if (!exportingAction) item.fn(); }}
                                                     aria-disabled={isBusy}
                                                 >
-                                                    {isBusy ? <LuLoader size={13} className="spin" /> : item.icon} {isBusy ? 'Exporting…' : item.label}
+                                                    {isBusy ? <LuLoader size={13} className="girando" /> : item.icon} {isBusy ? 'Exporting…' : item.label}
                                                 </div>
                                             );
                                         })}

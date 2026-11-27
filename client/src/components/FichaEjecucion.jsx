@@ -19,6 +19,7 @@ import { marcarVistas } from './operacion/Atencion';
 import CompararEntrega from './CompararEntrega';
 import { useEscape } from '../hooks/useEscape';
 
+import { Cargando, Fallo } from './base/Estados';
 /** `C:\…\tienda\flujos\x.sqlchain` en el proyecto `C:\…\tienda` → `flujos/x.sqlchain`. */
 const rutaEnProyecto = (ruta, proyecto) => {
     if (!ruta) return '';
@@ -85,12 +86,12 @@ export default function FichaEjecucion({ runId, onClose, onAbrirProceso }) {
                     <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={15} /></button>
                 </div>
                 <div className="cvp-cuerpo">
-                    {!d && !error && <p className="cvp-nota"><LuLoader size={12} className="lote-gira" /> Loading…</p>}
-                    {error && <p className="chain-config-hint-error">{error}</p>}
+                    {!d && !error && <Cargando texto="Loading the run…" />}
+                    {error && <Fallo titulo="Couldn't load this run" detalle={error} onReintentar={() => cargar(runId)} />}
                     {e && (
                         <>
                             <div className={`fej-estado fej-estado--${ok ? 'ok' : e.estado === 'en_curso' ? 'curso' : 'mal'}`}>
-                                {ok ? <LuCircleCheck size={18} /> : e.estado === 'en_curso' ? <LuLoader size={18} className="lote-gira" /> : <LuCircleAlert size={18} />}
+                                {ok ? <LuCircleCheck size={18} /> : e.estado === 'en_curso' ? <LuLoader size={18} className="girando" /> : <LuCircleAlert size={18} />}
                                 <div>
                                     <strong>{ESTADO[e.estado] || e.estado}{d.dbt && res?.estado === 'aviso' ? ` with ${res.tests?.warn === 1 ? '1 warning' : `${res.tests?.warn} warnings`}` : ''}{res?.duracionMs != null ? ` in ${duracion(res.duracionMs)}` : ''}</strong>
                                     {!ok && res?.fallo && <p>{res.fallo.paso ? <>The step <b>{res.fallo.paso}</b> failed: </> : null}{String(res.fallo.error || e.error || '').split('\n')[0]}</p>}
@@ -164,7 +165,7 @@ export default function FichaEjecucion({ runId, onClose, onAbrirProceso }) {
                                     ? <button type="button" className="cf-editar" onClick={() => { onAbrirProceso(d.procesoEnProyecto); onClose(); }}><LuPencil size={13} /> Open the process</button>
                                     : <span className="cvp-nota">{e.proyecto ? `Project: ${e.proyecto}` : ''}</span>}
                                 <button type="button" className="lote-correr" disabled={repitiendo || e.estado === 'en_curso'} onClick={repetir}>
-                                    {repitiendo ? <LuLoader size={13} className="lote-gira" /> : <LuRotateCcw size={13} />} Run again
+                                    {repitiendo ? <LuLoader size={13} className="girando" /> : <LuRotateCcw size={13} />} Run again
                                 </button>
                             </div>
                         </>

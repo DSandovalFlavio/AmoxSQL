@@ -26,6 +26,7 @@ import FEATURED_EXTENSIONS from '../data/featuredExtensions';
 import { openTour, hasSeenTour, ofrecerTour } from './onboarding/tourRegistry';
 import ExtensionesPropias from './extensiones/ExtensionesPropias.jsx';
 
+import { Cargando } from './base/Estados';
 // Core extensions known to ship with DuckDB — never need FROM community
 const KNOWN_CORE = new Set([
     'autocomplete', 'avro', 'aws', 'azure', 'core_functions', 'delta', 'excel',
@@ -266,7 +267,7 @@ const ExtensionExplorer = () => {
                         onClick={fetchExtensions}
                         title="Refresh extensions"
                     >
-                        <LuRefreshCw size={13} className={loading ? 'ext-spin' : ''} />
+                        <LuRefreshCw size={13} className={loading ? 'girando' : ''} />
                     </button>
                 </div>
             </div>
@@ -297,7 +298,7 @@ const ExtensionExplorer = () => {
                             className="btn-primario btn--peq"
                         >
                             {busyExt === query.trim()
-                                ? <LuLoader size={12} className="ext-spin" />
+                                ? <LuLoader size={12} className="girando" />
                                 : <LuDownload size={12} />}
                             Install
                         </button>
@@ -328,10 +329,7 @@ const ExtensionExplorer = () => {
             {/* Gallery */}
             <div className="ext-gallery">
                 {loading && (
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px', color: 'var(--text-tertiary)' }}>
-                        <LuLoader size={16} className="ext-spin" style={{ marginRight: '8px' }} />
-                        Loading extensions…
-                    </div>
+                    <Cargando texto="Loading extensions…" />
                 )}
 
                 {error && (
@@ -505,7 +503,7 @@ const FeaturedCard = ({ feat, busy, onInstall, onLoad, onContextMenu }) => {
                         className="btn-secundario btn--peq"
                     >
                         {busy
-                            ? <LuLoader size={10} className="ext-spin" />
+                            ? <LuLoader size={10} className="girando" />
                             : feat.postInstall
                                 ? <LuZap size={10} />
                                 : <LuDownload size={10} />}
@@ -518,7 +516,7 @@ const FeaturedCard = ({ feat, busy, onInstall, onLoad, onContextMenu }) => {
                         disabled={busy}
                         className="btn-secundario btn--peq"
                     >
-                        {busy ? <LuLoader size={10} className="ext-spin" /> : <LuPlay size={10} />}
+                        {busy ? <LuLoader size={10} className="girando" /> : <LuPlay size={10} />}
                         Load
                     </button>
                 )}
@@ -579,7 +577,7 @@ const ExtCard = ({ ext, core, busy, onInstall, onLoad, onContextMenu }) => {
                         disabled={busy}
                         className="btn-secundario btn--peq"
                     >
-                        {busy ? <LuLoader size={10} className="ext-spin" /> : <LuDownload size={10} />}
+                        {busy ? <LuLoader size={10} className="girando" /> : <LuDownload size={10} />}
                         Install
                     </button>
                 )}
@@ -589,7 +587,7 @@ const ExtCard = ({ ext, core, busy, onInstall, onLoad, onContextMenu }) => {
                         disabled={busy}
                         className="btn-secundario btn--peq"
                     >
-                        {busy ? <LuLoader size={10} className="ext-spin" /> : <LuPlay size={10} />}
+                        {busy ? <LuLoader size={10} className="girando" /> : <LuPlay size={10} />}
                         Load
                     </button>
                 )}

@@ -26,6 +26,7 @@ import { anidarRelacionados } from '../utils/anidarArchivos';
 import { TIPOS_DE_FILTRO, buscarEnProyecto, carpetasConCambios } from '../utils/filtroDeArchivos';
 import { EditoresAbiertos, Favoritos } from './explorador/SeccionesExplorador';
 
+import { Cargando, Fallo, Vacio } from './base/Estados';
 /**
  * A partir de aquí se pregunta antes de abrir en el editor.
  *
@@ -1196,27 +1197,17 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 />
             </div>
             <ul className="file-list" ref={listaRef}>
-                {loading && <div style={{ padding: '12px', color: 'var(--text-muted)' }}>Loading…</div>}
-                {error && <div style={{ color: 'red', padding: '12px' }}>{error}</div>}
+                {loading && <Cargando />}
+                {error && <Fallo titulo="Couldn't read this folder" detalle={error} onReintentar={() => fetchFiles(currentPath)} />}
                 {!loading && !error && files.length === 0 && (
-                    <div style={{ padding: '32px 20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                        <LuFolder size={32} color="var(--text-muted)" style={{ opacity: 0.4 }} />
-                        <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>This folder is empty</span>
-                        <div style={{ display: 'flex', gap: '6px' }}>
-                            <button
-                                onClick={() => onNewFile(currentPath, 'sql')}
-                                style={{ fontSize: '11px', padding: '4px 12px', backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', fontWeight: '600' }}
-                            >
-                                New SQL file
-                            </button>
-                            <button
-                                onClick={() => onNewFolder(currentPath)}
-                                style={{ fontSize: '11px', padding: '4px 12px' }}
-                            >
-                                New folder
-                            </button>
-                        </div>
-                    </div>
+                    <Vacio
+                        icono={LuFolder}
+                        titulo="This folder is empty"
+                        accion={<>
+                            <button type="button" className="btn-primario btn--peq" onClick={() => onNewFile(currentPath, 'sql')}>New SQL file</button>
+                            <button type="button" className="btn-secundario btn--peq" onClick={() => onNewFolder(currentPath)}>New folder</button>
+                        </>}
+                    />
                 )}
                 {!loading && !error && (() => {
                     // Con flecha: en árbol, o si en esta carpeta hay algún .sql con gráficos (alinea los nombres).
@@ -1431,7 +1422,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                                 onClick={() => createNotebookFromSelection(getSelectedFileObjects())}
                                 className="context-menu-item"
                             >
-                                {creatingNotebook ? <LuLoader size={14} className="spin" /> : <LuBookOpen size={14} />} Create Notebook from Selection ({selectedFiles.size})
+                                {creatingNotebook ? <LuLoader size={14} className="girando" /> : <LuBookOpen size={14} />} Create Notebook from Selection ({selectedFiles.size})
                             </div>
                             <div style={{ height: '1px', backgroundColor: 'var(--border-default)', margin: '4px 8px' }} />
                         </>
@@ -1520,7 +1511,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             className="context-menu-item"
                             style={copyingColumns ? { cursor: 'wait' } : undefined}
                         >
-                            {copyingColumns ? <LuLoader size={14} className="spin" /> : <LuColumns3 size={14} />} {copyingColumns ? 'Reading…' : 'Copy column names'}
+                            {copyingColumns ? <LuLoader size={14} className="girando" /> : <LuColumns3 size={14} />} {copyingColumns ? 'Reading…' : 'Copy column names'}
                         </div>
                     )}
                     {contextMenu.file.name.match(/\.(csv|tsv|txt|json|parquet|xlsx|xls)$/i) && (
@@ -1560,7 +1551,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             }}
                             className="context-menu-item"
                         >
-                            {exportSqlLoading ? <LuLoader size={14} className="spin" /> : <LuFileSpreadsheet size={14} />} Export results…
+                            {exportSqlLoading ? <LuLoader size={14} className="girando" /> : <LuFileSpreadsheet size={14} />} Export results…
                         </div>
                     )}
                     {/* .sql — Fase 3 reverse lookup: which charts point back at this query */}
@@ -1590,7 +1581,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             }}
                             className="context-menu-item"
                         >
-                            {linkedChartsLoading ? <LuLoader size={14} className="spin" /> : <LuChartBar size={14} />} Charts using this query…
+                            {linkedChartsLoading ? <LuLoader size={14} className="girando" /> : <LuChartBar size={14} />} Charts using this query…
                         </div>
                     )}
                     {contextMenu.file.isDirectory && (

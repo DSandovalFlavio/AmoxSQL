@@ -2,6 +2,7 @@ import { API_BASE } from '../api.js';
 import { useState, useEffect } from 'react';
 import { LuSearch, LuX } from "react-icons/lu";
 
+import { Cargando } from './base/Estados';
 const TablePreviewModal = ({ tableName, schema, onClose }) => {
     const [data, setData] = useState([]);
     const [columns, setColumns] = useState([]);
@@ -122,7 +123,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                 <div style={{ flex: 1, overflow: 'auto', padding: '0' }}>
                     {loading && (
                         <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)' }}>
-                            Loading preview…
+                            <Cargando texto="Loading preview…" />
                         </div>
                     )}
 

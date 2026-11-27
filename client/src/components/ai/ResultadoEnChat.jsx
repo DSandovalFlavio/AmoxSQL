@@ -48,7 +48,7 @@ const celda = (v) => (v === null || v === undefined ? <span className="ai-null-v
 export function ResultadoEnChat({ estado, onCerrar, onAbrirEnEditor }) {
     if (!estado) return null;
     if (estado.cargando) {
-        return <div className="ai-chat-resultado ai-chat-resultado--cargando"><LuLoader size={12} className="ai-tool-spinner" /> Running…</div>;
+        return <div className="ai-chat-resultado ai-chat-resultado--cargando"><LuLoader size={12} className="girando" /> Running…</div>;
     }
     const pie = (
         <span className="ai-chat-resultado-acciones">

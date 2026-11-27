@@ -2,7 +2,6 @@
    git-* — GitPanel (Source Control sidebar)
 ═══════════════════════════════════════════════════════════════ */
 
-.git-spin { animation: spin 1s linear infinite; }
 
 .git-panel {
   display: flex;

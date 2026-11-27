@@ -703,7 +703,7 @@ export default function IA({
                         <div className="stg-row stg-row--mb8">
                             <div className="stg-flex">
                                 <h3 className="stg-section-heading" style={{marginBottom: 0}}>Model tiers</h3>
-                                {isLoadingModels && <LuLoader size={14} className="stg-spin--muted" />}
+                                {isLoadingModels && <LuLoader size={14} className="girando texto-tenue" />}
                             </div>
                             <span className="stg-stat-label--muted">Drag models to override tier</span>
                         </div>

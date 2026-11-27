@@ -266,9 +266,6 @@
 }
 
 /* Spin animation */
-.chain-node-spin {
-  animation: spin 1s linear infinite;
-}
 
 /* ── Node action bar (Fase 1 — docs/dev/auditoria_dataflow_ux.md) ──
    Floats above the node on hover/select: the actions the user needs live
@@ -1275,14 +1272,6 @@
   padding: 8px;
 }
 
-.chain-history-loading,
-.chain-history-empty {
-  text-align: center;
-  padding: 24px;
-  color: var(--text-tertiary);
-  font-size: 12px;
-}
-
 .chain-history-run {
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
@@ -1667,14 +1656,6 @@
   padding: 4px 0;
   font-family: var(--font-mono);
   font-size: 11px;
-}
-
-.chain-log-empty {
-  padding: 20px;
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 12px;
-  font-family: var(--font-sans);
 }
 
 .chain-log-entry {

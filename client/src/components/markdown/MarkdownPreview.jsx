@@ -23,6 +23,7 @@ import {
 import { nodeToText, remarkAlerts, isExternalHref, cleanRelPath, rutasDeEnlace, INTERNAL_LINK_RE } from './markdownUtils';
 import { isLightTheme } from '../../theme.js';
 
+import { Cargando } from '../base/Estados';
 // ── Fullscreen zoom/pan viewer (portal) ─────────────────────────────────────
 function FullscreenViewer({ onClose, children }) {
     const [scale, setScale] = useState(1);
@@ -300,7 +301,7 @@ function FileLink({ href, children, onOpenFile, baseDir }) {
                     <span style={{ fontWeight: 600, marginBottom: 8, color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: 6 }}>
                         {isSql ? <LuFileCode2 size={14} /> : <LuEye size={14} />} Preview: {href.split('/').pop()}
                     </span>
-                    {loading ? <span style={{ opacity: 0.7, display: 'block' }}>Loading preview…</span> : isSql && typeof previewContent === 'string' ? (
+                    {loading ? <Cargando texto="Loading preview…" enLinea /> : isSql && typeof previewContent === 'string' ? (
                         <span style={{ margin: 0, padding: 8, background: 'var(--surface-base)', borderRadius: 4, fontSize: 11, fontFamily: 'var(--font-mono)', border: '1px solid var(--border-default)', display: 'block', whiteSpace: 'pre-wrap' }}>
                             {previewContent}
                         </span>

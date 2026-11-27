@@ -221,7 +221,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
                         <LuX size={12} /> Reject
                     </button>
                     <button type="button" className="ai-edit-proposal__btn ai-edit-proposal__btn--accept" onClick={aceptar} disabled={ocupada}>
-                        {ocupada ? <LuLoader size={12} className="ai-tool-spinner" /> : <LuCheck size={12} />} Accept
+                        {ocupada ? <LuLoader size={12} className="girando" /> : <LuCheck size={12} />} Accept
                     </button>
                 </div>
                 {error && <div className="ai-propuesta__error">{error}</div>}
@@ -258,7 +258,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
                         <LuX size={12} /> Dismiss
                     </button>
                     <button type="button" className="ai-edit-proposal__btn ai-edit-proposal__btn--accept" onClick={aceptar} disabled={ocupada} title="Create the file and open it">
-                        {ocupada ? <LuLoader size={12} className="ai-tool-spinner" /> : <LuCheck size={12} />} Create
+                        {ocupada ? <LuLoader size={12} className="girando" /> : <LuCheck size={12} />} Create
                     </button>
                 </div>
             </div>

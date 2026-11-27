@@ -235,7 +235,7 @@ export default function WorkspacesPanel() {
             {error && <p className="stg-row-desc" role="alert" style={{ color: 'var(--feedback-error-text)' }}>{error}</p>}
 
             <div className="stg-group">
-                {activos === null && <div className="stg-row"><LuLoader size={14} className="stg-spin" /></div>}
+                {activos === null && <div className="stg-row"><LuLoader size={14} className="girando" /></div>}
                 {activos && activos.length === 0 && editando !== 'nuevo' && (
                     <div className="stg-row"><p className="stg-row-desc">No {e.p} yet.</p></div>
                 )}

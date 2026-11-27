@@ -63,7 +63,7 @@ export function FuentesEnDbt({ showToast = () => {} }) {
                         ))}
                     </ul>
                     <button className="dbt-btn dbt-btn--primary" disabled={!cambiado || guardando} onClick={guardar}>
-                        {guardando ? <LuLoader size={13} className="dbt-spin" /> : <LuCheck size={13} />} Save to {e.archivo}
+                        {guardando ? <LuLoader size={13} className="girando" /> : <LuCheck size={13} />} Save to {e.archivo}
                     </button>
                 </>
             )}
@@ -106,7 +106,7 @@ export function PromoverAModelo({ sql, origen, onOpenFile, onCerrar }) {
                     </select>
                     <input value={nombre} onChange={e => setNombre(e.target.value)} placeholder="model_name" aria-label="Model name" />
                     <button type="button" className="dbt-modelo-btn" disabled={ocupado || !nombre.trim()} onClick={promover}>
-                        {ocupado ? <LuLoader size={12} className="dbt-spin" /> : null} Create model
+                        {ocupado ? <LuLoader size={12} className="girando" /> : null} Create model
                     </button>
                 </>
             ) : (

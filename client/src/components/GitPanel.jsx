@@ -269,7 +269,7 @@ function GitPanel({ projectPath, onFileClick }) {
     if (gitAvailable === null) {
         return (
             <div className="git-panel git-panel--center">
-                <LuLoader size={18} className="git-spin" />
+                <LuLoader size={18} className="girando" />
             </div>
         );
     }
@@ -297,7 +297,7 @@ function GitPanel({ projectPath, onFileClick }) {
                     onClick={handleInit}
                     disabled={initing}
                 >
-                    {initing ? <LuLoader size={14} className="git-spin" /> : <LuGitBranch size={14} />}
+                    {initing ? <LuLoader size={14} className="girando" /> : <LuGitBranch size={14} />}
                     {initing ? 'Initializing…' : 'Initialize repository'}
                 </button>
             </div>
@@ -352,7 +352,7 @@ function GitPanel({ projectPath, onFileClick }) {
                         </button>
                     )}
                     <button className="git-icon-btn" onClick={refresh} title="Refresh" disabled={loading}>
-                        <LuRefreshCw size={13} className={loading ? 'amox-spin' : ''} />
+                        <LuRefreshCw size={13} className={loading ? 'girando' : ''} />
                     </button>
                 </div>
             </div>
@@ -386,7 +386,7 @@ function GitPanel({ projectPath, onFileClick }) {
                         <button className="git-commit-btn" onClick={handleCommit} disabled={!canCommit}
                             title={amendMode ? 'Amend last commit (Ctrl+Enter)' : 'Commit staged changes (Ctrl+Enter)'}
                         >
-                            {committing ? <LuLoader size={13} className="git-spin" /> : <LuCheck size={13} />}
+                            {committing ? <LuLoader size={13} className="girando" /> : <LuCheck size={13} />}
                             {committing ? 'Committing…' : `Commit${staged.length ? ` (${staged.length})` : ''}`}
                         </button>
                         <button

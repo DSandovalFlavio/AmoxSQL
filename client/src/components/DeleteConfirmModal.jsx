@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useEscape } from '../hooks/useEscape';
 
+import { Fallo } from './base/Estados';
 const DeleteConfirmModal = ({ isOpen, onClose, onConfirm, itemName, itemType }) => {
     useEscape(onClose, isOpen);
     const [loading, setLoading] = useState(false);
@@ -49,7 +50,7 @@ const DeleteConfirmModal = ({ isOpen, onClose, onConfirm, itemName, itemType }) 
                     {itemType === 'Table' && <div style={{ marginTop: '8px', color: 'var(--color-destructive)', fontWeight: 'bold' }}>This action cannot be undone.</div>}
                 </div>
 
-                {error && <div style={{ padding: '12px', backgroundColor: 'var(--feedback-error-bg)', color: 'var(--feedback-error-text)', borderRadius: '4px', marginBottom: '16px', fontSize: '12px', border: '1px solid var(--feedback-error-border)' }}>{error}</div>}
+                {error && <Fallo titulo="Couldn't delete" detalle={error} />}
 
                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px' }}>
                     <button type="button" onClick={onClose} disabled={loading} style={{

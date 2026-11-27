@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { LuTable, LuX } from "react-icons/lu";
 import { useEscape } from '../hooks/useEscape';
 
+import { Cargando } from './base/Estados';
 const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
     useEscape(onClose, isOpen);
     const [activeTab, setActiveTab] = useState('schema'); // schema, details, preview, ddl
@@ -283,7 +284,7 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                 <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
                     {loading && (
                         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--surface-base) 80%, transparent)', zIndex: 10 }}>
-                            Loading details…
+                            <Cargando texto="Loading details…" />
                         </div>
                     )}
                     {error && (

@@ -10,6 +10,7 @@ import { useApariencia } from '../shell/Apariencia.jsx';
 import { modeClassFor } from '../theme.js';
 import { emitir } from '../eventos.js';
 
+import { Cargando } from './base/Estados';
 // Cada sección vive en settings/ y se carga la primera vez que se abre (6.0, M8).
 const SeccionApariencia = lazy(() => import('./settings/Apariencia'));
 const SeccionEditor = lazy(() => import('./settings/Editor'));
@@ -70,7 +71,7 @@ function WorkspaceSettingsPanel() {
         }
     };
 
-    if (!status) return <div className="stg-section" style={{ color: 'var(--text-muted)', fontSize: 13 }}>Loading…</div>;
+    if (!status) return <Cargando />;
 
     const hasMissing = (status.folders || []).some(f => !f.exists);
 

@@ -10,10 +10,11 @@ import {
 import { RESULT_TYPE_LABELS } from './chainNodeTypes';
 
 import { API_BASE as _API } from '../../api.js';
+import { Cargando, Vacio } from '../base/Estados';
 const API_BASE = `${_API}/api/chains`;
 
 const statusIcons = {
-    running: <LuLoader size={12} className="chain-node-spin" style={{ color: 'var(--color-info)' }} />,
+    running: <LuLoader size={12} className="girando" style={{ color: 'var(--color-info)' }} />,
     completed: <LuCheck size={12} style={{ color: 'var(--color-success)' }} />,
     failed: <LuCircleAlert size={12} style={{ color: 'var(--color-error)' }} />,
     cancelled: <LuMinus size={12} style={{ color: 'var(--text-tertiary)' }} />,
@@ -97,10 +98,10 @@ const ChainHistoryPanel = ({ chainFile, isOpen, onClose, onResumeRun }) => {
             </div>
 
             <div className="chain-history-body">
-                {loading && <div className="chain-history-loading">Loading…</div>}
+                {loading && <Cargando texto="Loading runs…" />}
 
                 {!loading && runs.length === 0 && (
-                    <div className="chain-history-empty">No executions yet</div>
+                    <Vacio compacto titulo="No runs yet" texto="Run the process to see its history here." />
                 )}
 
                 {runs.map(run => (

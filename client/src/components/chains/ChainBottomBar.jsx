@@ -259,7 +259,7 @@ const ChainBottomBar = ({
                     title="Ask Assist (Enter): the change comes as a proposal on the canvas"
                     aria-label="Ask Assist"
                 >
-                    {aiLoading ? <LuLoader size={12} className="chain-node-spin" /> : <LuSparkles size={12} />}
+                    {aiLoading ? <LuLoader size={12} className="girando" /> : <LuSparkles size={12} />}
                 </button>
             </div>
         </div>

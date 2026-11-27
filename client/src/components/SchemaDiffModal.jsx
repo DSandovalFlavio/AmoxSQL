@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { LuX, LuGitCompare, LuPlus, LuMinus, LuPencil } from 'react-icons/lu';
 import { useEscape } from '../hooks/useEscape';
 
+import { Cargando } from './base/Estados';
 /**
  * SchemaDiffModal — Compare schemas of two tables side by side.
  * Shows added, removed, and type-changed columns.
@@ -125,7 +126,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
 
                 {/* Content */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '12px 20px' }}>
-                    {loading && <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>Loading schemas…</div>}
+                    {loading && <Cargando texto="Loading schemas…" />}
 
                     {!loading && diffRows.length > 0 && (
                         <>

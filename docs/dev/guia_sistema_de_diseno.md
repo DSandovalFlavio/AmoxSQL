@@ -107,7 +107,45 @@ escaparon «guardado» / «sin guardar».
 
 ## 3. Estados — cargando, vacío, error
 
-*Pendiente.*
+Cada sitio que espera datos tiene tres momentos además del normal. Se resuelven con
+tres componentes de `client/src/components/base/Estados.jsx`, no con un `<div>` hecho
+a mano.
+
+### Cargando
+
+`<Cargando texto="Loading the schema…" />` en el sitio de lo que llega: el icono que
+gira y qué se está cargando. `enLinea` dentro de una fila o un texto. Un botón
+ocupado no lo usa: cambia su propio texto («Saving…») y se desactiva.
+
+**Un solo giro**: la clase `.girando` (`01-base.css`, 0.9 s). Antes había doce
+(`spin`, `dbt-spin`, `ext-spin`, `stg-spin`…) con duraciones de 0.9 a 2 s y cuatro
+animaciones iguales con otro nombre.
+
+### Vacío
+
+`<Vacio icono={LuInbox} titulo="No snippets yet" texto="…" accion={…} />`: qué
+falta (título en frase, sin punto) y, si se puede, el botón que lo resuelve (un
+`btn-primario` y, si hace falta, un `btn-secundario`). `compacto` dentro de una lista
+o una sección. Sin «No X found.»: «No tables yet», «No functions match "x"».
+
+### Error
+
+`<Fallo titulo="Couldn't read this folder" detalle={error} onReintentar={cargar} />`:
+qué pasó en una línea (desde el punto de vista del usuario), el detalle técnico debajo
+(plegado si es largo) y qué hacer («Retry», o una `accion`). Color de
+`--color-error`, nunca un literal. Lo usa también el error de la acción de un diálogo
+(«Couldn't save», «The import failed»).
+
+Un error de **validación junto a un campo** de un formulario no es un `<Fallo>`: es
+el texto de error bajo el campo.
+
+### Cómo se comprueba
+
+`scripts/probarEstados.mjs` (rápida): los tres componentes existen; una sola
+animación de giro y ninguna clase vieja; ningún «Loading…» suelto fuera de
+`<Cargando>` (salvo la pantalla de arranque del motor de IA y una `<option>`); ningún
+error con `color: 'red'`; y un techo para las clases propias de estado vacío que
+quedan (64), que baja al convertir cada una a `<Vacio>`.
 
 ## 4. Cómo se ven los datos
 

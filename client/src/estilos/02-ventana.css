@@ -453,9 +453,6 @@
 }
 
 /* ── Generic spin class (keyframe `spin` defined once near :root) ── */
-.spin {
-  animation: spin 1s linear infinite;
-}
 
 
 /* 6.0 (M11): el menú de una pestaña, con su atajo a la derecha. */

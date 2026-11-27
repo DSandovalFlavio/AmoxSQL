@@ -318,9 +318,6 @@
 .lote-run--fallo .lote-estado { color: var(--color-error-text); }
 .lote-icono { display: inline-flex; justify-content: center; color: var(--text-tertiary); }
 .lote-punto { width: 6px; height: 6px; border-radius: 50%; background: var(--border-default); }
-.lote-gira { animation: lote-giro 1s linear infinite; }
-@keyframes lote-giro { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .lote-gira { animation: none; } }
 @media (max-width: 560px) {
   .cvp-fila { grid-template-columns: 1fr 1fr; }
   .cvp-fila--cab { display: none; }
@@ -688,8 +685,7 @@
 }
 .opx-icono:hover { color: var(--accent-primary); border-color: var(--accent-primary); background: transparent; }
 .opx-cuerpo { padding: 20px 24px 32px; display: flex; flex-direction: column; gap: 16px; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; }
-.opx-error, .opx-cargando { margin: 16px 24px; }
-.opx-cargando { display: flex; align-items: center; gap: 8px; color: var(--text-tertiary); font-size: 13px; }
+
 .opx-pausa {
   display: flex;
   align-items: center;
@@ -1073,6 +1069,4 @@
 /* Dentro de la vista de workspaces: el cuerpo sin su propio relleno lateral,
    que ya lo pone .wsv-principal. */
 .opx-incrustada .opx-cuerpo { padding: 20px 0 0; max-width: none; }
-.opx-incrustada .opx-error,
-.opx-incrustada .opx-cargando { margin: 16px 0; }
 

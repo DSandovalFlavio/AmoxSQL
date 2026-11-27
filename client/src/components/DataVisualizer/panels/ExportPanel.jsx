@@ -85,7 +85,7 @@ const ExportPanel = memo(({ onExport, onExportSvg, onExportPptx, isExportingPptx
                         <button onClick={onExportPptx} disabled={isExportingPptx} style={{ ...btnStyle, opacity: isExportingPptx ? 0.6 : 1 }} className="dv-export-item">
                             <span>
                                 {isExportingPptx
-                                    ? <LuLoaderCircle size={12} style={iconStyle} className="spin" />
+                                    ? <LuLoaderCircle size={12} style={iconStyle} className="girando" />
                                     : <LuMonitorPlay size={12} style={iconStyle} />}
                                 {isExportingPptx ? 'Exporting…' : 'PowerPoint (editable)'}
                             </span>

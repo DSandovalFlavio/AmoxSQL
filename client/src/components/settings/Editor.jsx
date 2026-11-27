@@ -293,7 +293,7 @@ export default function Editor({
                     <div className="stg-card-header">
                         <h4 className="stg-card-title">DuckDB function catalog</h4>
                         <button onClick={handleRefreshCatalog} disabled={isRefreshingCatalog} className="stg-btn">
-                            {isRefreshingCatalog && <LuLoader size={12} className="stg-spin" />}
+                            {isRefreshingCatalog && <LuLoader size={12} className="girando" />}
                             {catalogStats.cacheExists ? 'Refresh cache' : 'Generate cache'}
                         </button>
                     </div>

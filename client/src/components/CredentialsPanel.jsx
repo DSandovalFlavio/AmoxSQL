@@ -65,7 +65,7 @@ export default function CredentialsPanel() {
     };
 
     if (estado.cargando) {
-        return <div className="stg-section"><LuLoader size={14} className="stg-spin" /> Reading the keychain…</div>;
+        return <div className="stg-section"><LuLoader size={14} className="girando" /> Reading the keychain…</div>;
     }
 
     return (

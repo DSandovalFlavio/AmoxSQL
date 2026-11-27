@@ -504,7 +504,7 @@ svg[stroke="currentColor"][fill="none"][stroke-width="2"][width="17"] {
     scroll-behavior: auto !important;
   }
   /* Keep loaders legible: slow, non-jarring rotation instead of frozen */
-  .amox-spin,
+  .girando,
   [class*="spin"] {
     animation-duration: 1.4s !important;
     animation-iteration-count: infinite !important;
@@ -514,13 +514,16 @@ svg[stroke="currentColor"][fill="none"][stroke-width="2"][width="17"] {
 /* ═══════════════════════════════════════════════════════════════
    SHARED SPINNER — single keyframe + utility class
    Replaces the per-feature spin keyframes (ai-spin, ext-spin, …).
-   Usage: <LuLoader className="amox-spin" /> or compose the keyframe
+   Usage: <LuLoader className="girando" /> or compose the keyframe
    with `animation: spin <dur> linear infinite`.
    ═══════════════════════════════════════════════════════════════ */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
-.amox-spin {
+/* La ÚNICA clase de giro (sistema de diseño S3): un icono que gira mientras algo
+   pasa. Antes había doce (spin, dbt-spin, ext-spin, stg-spin…) con duraciones de
+   0.9 a 2 s. `probarEstados` no deja crear otra. */
+.girando {
   animation: spin 0.9s linear infinite;
 }
 

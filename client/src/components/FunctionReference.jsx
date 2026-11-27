@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { LuSearch, LuCopy, LuCheck, LuX, LuBookOpen, LuTriangleAlert, LuSquareFunction, LuChevronDown, LuChevronRight, LuInfo, LuStar, LuTrendingUp, LuClock, LuCompass } from "react-icons/lu";
 import { TYPES, STAGES, stageFor, isHidden, STARTERS, discoveryPicks } from './functionTaxonomy';
+import { Cargando, Vacio } from './base/Estados';
 import './FunctionReference.css';
 
 /**
@@ -358,7 +359,7 @@ export default function FunctionReference() {
             )}
 
             {loading ? (
-                <div className="fnref-empty">Loading DuckDB functions…</div>
+                <Cargando texto="Loading DuckDB functions…" />
             ) : error ? (
                 <div className="fnref-empty fnref-error"><LuTriangleAlert size={15} /> {error}</div>
             ) : (
@@ -437,7 +438,7 @@ export default function FunctionReference() {
                                 {fn.function_type && <span className="fnref-item-type">{TYPE_LABEL[fn.function_type] || fn.function_type}</span>}
                             </button>
                         ))}
-                        {filtered.length === 0 && <div className="fnref-empty">No matches for “{q}”.</div>}
+                        {filtered.length === 0 && <Vacio compacto titulo={<>No functions match “{q}”</>} />}
                     </div>
 
                     {selected && (

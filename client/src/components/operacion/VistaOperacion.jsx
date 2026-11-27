@@ -23,6 +23,7 @@ import { API_BASE } from '../../api.js';
 import { useEtiqueta } from '../../etiqueta';
 import { emitir } from '../../eventos.js';
 
+import { Cargando, Fallo } from '../base/Estados';
 async function pedir(metodo, ruta, cuerpo) {
     const r = await fetch(`${API_BASE}${ruta}`, { method: metodo, headers: cuerpo ? { 'Content-Type': 'application/json' } : undefined, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
     const d = await r.json().catch(() => ({}));
@@ -99,8 +100,8 @@ export default function VistaOperacion({ onClose, incrustada = false }) {
     const refrescar = <button type="button" className="opx-icono" onClick={cargar} title="Refresh" aria-label="Refresh"><LuRefreshCw size={14} /></button>;
     const contenido = (
         <>
-            {error && <p className="chain-config-hint-error opx-error">{error}</p>}
-            {!d && !error && <p className="opx-cargando"><LuLoader size={14} className="lote-gira" /> Loading…</p>}
+            {error && <Fallo titulo="Couldn't load Operations" detalle={error} onReintentar={cargar} />}
+            {!d && !error && <Cargando />}
 
             {d && (
                 <div className="opx-cuerpo">
@@ -203,7 +204,7 @@ export default function VistaOperacion({ onClose, incrustada = false }) {
                                                     </small>
                                                 </div>
                                                 <button type="button" className="edd-boton" title="Run now" aria-label={`Run ${p.nombre} now`} disabled={ocupado === p.id}
-                                                    onClick={() => accion(p.id, () => pedir('POST', `/api/programaciones/${p.id}/correr`))}>{ocupado === p.id ? <LuLoader size={13} className="lote-gira" /> : <LuPlay size={13} />}</button>
+                                                    onClick={() => accion(p.id, () => pedir('POST', `/api/programaciones/${p.id}/correr`))}>{ocupado === p.id ? <LuLoader size={13} className="girando" /> : <LuPlay size={13} />}</button>
                                                 {quieta
                                                     ? <button type="button" className="edd-boton" title="Resume" aria-label={`Resume ${p.nombre}`} onClick={() => accion(`p${p.id}`, () => pedir('POST', `/api/programaciones/${p.id}/pausar`, { reanudar: true }))}><LuCirclePlay size={13} /></button>
                                                     : <button type="button" className="edd-boton" title="Pause" aria-label={`Pause ${p.nombre}`} onClick={() => accion(`p${p.id}`, () => pedir('POST', `/api/programaciones/${p.id}/pausar`, {}))}><LuCirclePause size={13} /></button>}

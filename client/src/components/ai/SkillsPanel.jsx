@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { LuZap, LuRefreshCw, LuChevronDown, LuChevronRight, LuTag } from 'react-icons/lu';
 import { API_BASE as API } from '../../api.js';
 
+import { Cargando, Vacio } from '../base/Estados';
 /**
  * SkillsPanel — Read-only list of available AI skills loaded from agent/skills/.
  * Shows name, description, keywords, and expandable content preview.
@@ -51,9 +52,7 @@ const SkillsPanel = () => {
 
     if (isLoading) {
         return (
-            <div style={{ padding: '24px', color: 'var(--text-muted)', textAlign: 'center' }}>
-                Loading skills…
-            </div>
+            <Cargando texto="Loading skills…" />
         );
     }
 
@@ -75,13 +74,7 @@ const SkillsPanel = () => {
             </div>
 
             {skills.length === 0 ? (
-                <div className="mem-panel__empty">
-                    <LuZap size={28} style={{ color: 'var(--text-muted)', marginBottom: 8 }} />
-                    <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>No skills found.</p>
-                    <p style={{ margin: '4px 0 0', fontSize: 11, color: 'var(--text-tertiary)' }}>
-                        Add skill files to <code style={{ fontSize: 11 }}>agent/skills/</code> in your project.
-                    </p>
-                </div>
+                <Vacio icono={LuZap} titulo="No skills yet" texto={<>Add skill files to <code>agent/skills/</code> in your project.</>} />
             ) : (
                 <div className="mem-panel__list">
                     {skills.map(skill => {
@@ -144,7 +137,7 @@ const SkillsPanel = () => {
                                         border: '1px solid var(--border-subtle)',
                                     }}>
                                         {loadingContent === skill.id ? (
-                                            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Loading…</span>
+                                            <Cargando enLinea />
                                         ) : (
                                             <pre style={{
                                                 margin: 0,

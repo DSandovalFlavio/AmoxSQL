@@ -88,7 +88,7 @@ export default function TasksPanel({ onOpenFile, currentPath, reloadToken = 0, e
                     <span>Project tasks</span>
                     <span className="mde-tasks-count">{loading ? '…' : cuenta}</span>
                     <button className="mde-tasks-reload" title="Volver a escanear" onClick={load} disabled={loading}>
-                        {loading ? <LuLoaderCircle size={12} className="mde-spin" /> : <LuRefreshCw size={12} />}
+                        {loading ? <LuLoaderCircle size={12} className="girando" /> : <LuRefreshCw size={12} />}
                     </button>
                 </div>
             )}

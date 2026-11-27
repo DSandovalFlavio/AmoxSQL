@@ -32,6 +32,7 @@ import { reescribirLambdas, esErrorDeFlecha } from '../utils/lambdas';
 import { editorDe } from '../utils/memoriaDePestana';
 import { emitir } from '../eventos.js';
 
+import { Cargando } from './base/Estados';
 // Discreet fallback while a lazy pane chunk loads (matches ChainEditor's style)
 /**
  * Los resultados de UNA pestaña. La configuración del gráfico se toma al
@@ -50,7 +51,7 @@ const ResultadosDePestana = ({ tab, ...resto }) => {
 };
 
 const PaneLoading = ({ label = 'Loading…' }) => (
-    <div style={{ padding: 24, color: 'var(--text-tertiary)' }}>{label}</div>
+    <Cargando texto={label} />
 );
 
 const formatTimeAgo = (date) => {
@@ -669,7 +670,7 @@ const EditorPane = ({
                     </div>
                 ) : isChain ? (
                     <div className={`ep-notebook-wrapper${isActive ? ' active' : ''}`}>
-                        <Suspense fallback={<div style={{ padding: 24, color: 'var(--text-tertiary)' }}>Loading chain editor…</div>}>
+                        <Suspense fallback={<Cargando texto="Loading Data Flow…" />}>
                             <ChainEditor
                                 key={activeTab.id}
                                 content={activeTab.content}

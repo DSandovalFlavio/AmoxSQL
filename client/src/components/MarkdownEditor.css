@@ -139,8 +139,6 @@
 .mde-tasks-reload:hover:not(:disabled) { color: var(--text-primary); }
 .mde-tasks-reload:disabled { opacity: 0.5; cursor: default; }
 
-@keyframes mde-spin { to { transform: rotate(360deg); } }
-.mde-spin { animation: mde-spin 0.9s linear infinite; }
 
 .mde-tasks-filters {
     display: flex;
