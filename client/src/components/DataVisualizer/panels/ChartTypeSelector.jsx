@@ -313,7 +313,7 @@ const ChartTypeSelector = memo(({ currentType, onTypeChange }) => {
                                             style={{
                                                 display: 'flex', flexDirection: 'column',
                                                 alignItems: 'center', justifyContent: 'center',
-                                                gap: '3px', padding: '6px 4px',
+                                                gap: '4px', padding: '6px 4px',
                                                 background: isActive
                                                     ? 'var(--accent-color-user)'
                                                     : 'var(--panel-section-bg)',

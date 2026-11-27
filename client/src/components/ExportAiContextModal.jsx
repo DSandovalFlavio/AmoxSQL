@@ -162,7 +162,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
             >
                 {/* Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 600, color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: 8 }}>
                         <LuSparkles size={16} /> Metadata for AI
                     </h3>
                     <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
@@ -177,7 +177,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
 
                 {/* Excel sheet selector */}
                 {excelMode && (
-                    <div style={{ marginBottom: 14 }}>
+                    <div style={{ marginBottom: 16 }}>
                         <label style={{ fontSize: 12, color: 'var(--text-muted)', fontWeight: 500, display: 'block', marginBottom: 6 }}>
                             Excel sheet
                         </label>
@@ -186,7 +186,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
                             onChange={(e) => { setSelectedSheet(e.target.value); setResult(null); }}
                             disabled={loadingSheets}
                             style={{
-                                width: '100%', padding: '8px 10px', fontSize: 13,
+                                width: '100%', padding: '8px 12px', fontSize: 13,
                                 backgroundColor: 'var(--input-bg)', color: 'var(--text-active)',
                                 border: '1px solid var(--border-color)', borderRadius: 6, cursor: 'pointer',
                             }}
@@ -199,7 +199,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
                 )}
 
                 {/* Options */}
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginBottom: 16 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 16, marginBottom: 16 }}>
                     {/* Sample rows slider */}
                     <div>
                         <label style={{ fontSize: 12, color: 'var(--text-muted)', display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
@@ -217,7 +217,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
                     </div>
 
                     {/* Profile toggle */}
-                    <label style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer', fontSize: 13, color: 'var(--text-secondary)' }}>
+                    <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, color: 'var(--text-secondary)' }}>
                         <input
                             type="checkbox" checked={includeProfile}
                             onChange={(e) => { setIncludeProfile(e.target.checked); setResult(null); }}
@@ -237,7 +237,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
                     onClick={handleGenerate}
                     disabled={loading || !effectiveQuery || (excelMode && loadingSheets)}
                     style={{
-                        width: '100%', padding: '10px', borderRadius: 6, cursor: loading ? 'wait' : 'pointer',
+                        width: '100%', padding: '12px', borderRadius: 6, cursor: loading ? 'wait' : 'pointer',
                         backgroundColor: 'var(--accent-primary)', color: 'var(--button-text-color)',
                         border: '1px solid var(--accent-primary)', fontSize: 13, fontWeight: 600,
                         opacity: (loading || !effectiveQuery) ? 0.6 : 1,
@@ -248,22 +248,22 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
 
                 {/* Error */}
                 {error && (
-                    <div style={{ marginTop: 14, padding: '10px 12px', background: 'var(--color-error-bg)', border: '1px solid color-mix(in srgb, var(--color-error) 30%, transparent)', borderRadius: 6, fontSize: 13, color: 'var(--color-error)' }}>
+                    <div style={{ marginTop: 16, padding: '12px 12px', background: 'var(--color-error-bg)', border: '1px solid color-mix(in srgb, var(--color-error) 30%, transparent)', borderRadius: 6, fontSize: 13, color: 'var(--color-error)' }}>
                         {error}
                     </div>
                 )}
 
                 {/* Result */}
                 {result && (
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 16 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginTop: 16 }}>
                         {/* Metadata strip */}
-                        <div style={{ display: 'flex', gap: 10, fontSize: 12, color: 'var(--text-muted)', alignItems: 'center', flexWrap: 'wrap' }}>
+                        <div style={{ display: 'flex', gap: 8, fontSize: 12, color: 'var(--text-muted)', alignItems: 'center', flexWrap: 'wrap' }}>
                             <span>{result.columnCount} columns</span>
                             <span>·</span>
                             <span>{Number(result.rowCount).toLocaleString()} rows in total</span>
                             <span>·</span>
                             <span style={{ color: sizeWarn ? 'var(--color-warning)' : 'inherit' }}>
-                                {sizeWarn && <LuTriangleAlert size={12} style={{ marginRight: 3, verticalAlign: 'middle' }} />}
+                                {sizeWarn && <LuTriangleAlert size={12} style={{ marginRight: 4, verticalAlign: 'middle' }} />}
                                 ≈ {sizeKb} KB
                                 {sizeWarn && ' — may exceed the limit of some chats'}
                             </span>
@@ -272,7 +272,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
                         {/* Preview */}
                         <div style={{
                             background: 'var(--input-bg)', border: '1px solid var(--border-color)', borderRadius: 6,
-                            padding: '10px 12px', fontFamily: "'JetBrains Mono', monospace", fontSize: 11, lineHeight: 1.5,
+                            padding: '12px 12px', fontFamily: "'JetBrains Mono', monospace", fontSize: 11, lineHeight: 1.5,
                             maxHeight: 180, overflow: 'auto', whiteSpace: 'pre-wrap', color: 'var(--text-secondary)', userSelect: 'text',
                         }}>
                             {result.markdown.slice(0, 1200)}{result.markdown.length > 1200 ? '\n…' : ''}

@@ -28,7 +28,7 @@
     background-color: var(--surface-raised);
     border-top: 1px solid var(--border-default);
     font-family: var(--font-mono);
-    font-size: var(--text-mini);
+    font-size: var(--text-xs);
     color: var(--text-tertiary);
     flex-wrap: wrap;
 }
@@ -52,10 +52,10 @@
 
 .mde-status kbd {
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
     background-color: var(--surface-inset);
     border: 1px solid var(--border-subtle);
-    border-radius: 3px;
+    border-radius: 4px;
     padding: 0 4px;
 }
 
@@ -107,8 +107,8 @@
 .mde-tasks-head {
     display: flex;
     align-items: center;
-    gap: 7px;
-    padding: 0 12px 10px;
+    gap: 8px;
+    padding: 0 12px 12px;
     font-size: var(--text-xs);
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -118,12 +118,12 @@
 .mde-tasks-count {
     margin-left: auto;
     font-family: var(--font-mono);
-    font-size: var(--text-mini);
+    font-size: var(--text-xs);
     color: var(--text-secondary);
     background-color: var(--surface-inset);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-full);
-    padding: 1px 7px;
+    padding: 1px 8px;
     letter-spacing: 0;
 }
 
@@ -145,12 +145,12 @@
 .mde-tasks-filters {
     display: flex;
     gap: 4px;
-    padding: 0 12px 10px;
+    padding: 0 12px 12px;
 }
 
 .mde-tasks-filter {
     flex: 1;
-    padding: 3px 0;
+    padding: 4px 0;
     font-family: var(--font-sans);
     font-size: var(--text-xs);
     color: var(--text-tertiary);
@@ -171,14 +171,14 @@
 .mde-tasks-empty {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     padding: 6px 12px;
     font-size: var(--text-xs);
     color: var(--text-tertiary);
     font-style: italic;
 }
 
-.mde-tasks-group { margin-bottom: 10px; }
+.mde-tasks-group { margin-bottom: 8px; }
 
 .mde-tasks-doc {
     display: flex;
@@ -202,15 +202,15 @@
 .mde-tasks-doc-count {
     margin-left: auto;
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
     color: var(--text-disabled);
 }
 
 .mde-tasks-item {
     display: flex;
     align-items: flex-start;
-    gap: 7px;
-    padding: 3px 12px 3px 22px;
+    gap: 8px;
+    padding: 4px 12px 4px 24px;
     font-size: var(--text-sm);
     color: var(--text-secondary);
     cursor: pointer;
@@ -224,9 +224,9 @@
     width: 11px;
     height: 11px;
     flex-shrink: 0;
-    margin-top: 3px;
+    margin-top: 4px;
     border: 1px solid var(--border-strong);
-    border-radius: 3px;
+    border-radius: 4px;
 }
 
 .mde-tasks-box.on {
@@ -247,7 +247,7 @@
 .mde-tasks-due {
     flex-shrink: 0;
     font-family: var(--font-mono);
-    font-size: var(--text-2xs);
+    font-size: var(--text-xs);
     color: var(--text-disabled);
     display: flex;
     align-items: center;
@@ -295,7 +295,7 @@
     display: flex;
     align-items: center;
     gap: 1px;
-    padding: 3px;
+    padding: 4px;
     background-color: var(--surface-overlay);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
@@ -306,7 +306,7 @@
 .mde-overlay-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     height: 24px;
     padding: 0 6px;
     border: none;
@@ -332,7 +332,7 @@
     width: 1px;
     height: 15px;
     background-color: var(--border-default);
-    margin: 0 3px;
+    margin: 0 4px;
     flex-shrink: 0;
 }
 
@@ -707,7 +707,7 @@
     color: var(--color-error);
     font-family: var(--font-mono);
     font-size: 12px;
-    padding: 10px;
+    padding: 12px;
     border: 1px solid var(--color-error);
     border-radius: 4px;
 }
@@ -778,7 +778,7 @@
     display: flex;
     justify-content: flex-end;
     gap: 6px;
-    padding: 10px 14px;
+    padding: 12px 16px;
     flex-shrink: 0;
 }
 .mde-fs-toolbar button {
@@ -836,12 +836,13 @@
 /* ── Barra de sesión ──
    Cinco controles permanentes donde antes había veintiuno. */
 .mde-topbar {
+    box-sizing: border-box;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-shrink: 0;
-    height: 38px;
-    padding: 0 10px 0 12px;
+    height: var(--alto-cabecera);
+    padding: 0 12px;
     border-bottom: 1px solid var(--border-subtle);
     background-color: var(--surface-base);
 }
@@ -866,7 +867,7 @@
 .mde-topbar-state {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     font-size: var(--text-xs);
     color: var(--text-tertiary);
     white-space: nowrap;
@@ -895,7 +896,7 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 9px;
+    padding: 4px 8px;
     background: none;
     border: none;
     border-radius: var(--radius-md);
@@ -907,7 +908,7 @@
     transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.mde-top-icon { padding: 5px; color: var(--text-tertiary); }
+.mde-top-icon { padding: 6px; color: var(--text-tertiary); }
 
 .mde-top-icon:hover,
 .mde-top-ghost:hover {
@@ -922,7 +923,7 @@
 
 .mde-top-ghost kbd {
     font-family: var(--font-mono);
-    font-size: var(--text-mini);
+    font-size: var(--text-xs);
     color: var(--text-tertiary);
     opacity: 0.8;
 }
@@ -940,8 +941,8 @@
 .mde-seg button {
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 3px 9px;
+    gap: 4px;
+    padding: 4px 8px;
     background: none;
     border: none;
     border-radius: var(--radius-sm);
@@ -1025,7 +1026,7 @@
        estado, que se sale del panel a proposito. */
     contain: layout;
     overflow-y: auto;
-    padding: 18px 10px 18px 14px;
+    padding: 20px 12px 20px 16px;
     border-right: 1px solid var(--border-subtle);
     scrollbar-width: thin;
     min-width: 0;
@@ -1036,13 +1037,13 @@
     align-items: center;
     gap: 8px;
     margin-bottom: 12px;
-    padding-left: 11px;
+    padding-left: 12px;
     color: var(--text-disabled);
 }
 
 .mde-rail-head > span:first-child {
-    font-size: var(--text-mini);
-    letter-spacing: 0.13em;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     font-weight: var(--weight-semibold);
     flex: 1;
@@ -1061,7 +1062,7 @@
 .mde-rail-plegar:hover { background-color: var(--hover-bg); color: var(--text-primary); }
 
 .mde-rail-empty {
-    padding: 6px 11px;
+    padding: 6px 12px;
     font-size: var(--text-base);
     color: var(--text-disabled);
     font-style: italic;
@@ -1070,8 +1071,8 @@
 .mde-rail-item {
     display: flex;
     align-items: center;
-    gap: 5px;
-    padding: 5px 6px 5px 11px;
+    gap: 4px;
+    padding: 6px 6px 6px 12px;
     border-left: 2px solid transparent;
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     color: var(--text-secondary);
@@ -1081,9 +1082,9 @@
     transition: background-color var(--transition-fast), color var(--transition-fast);
 }
 
-.mde-rail-item.l2 { padding-left: 23px; color: var(--text-tertiary); }
-.mde-rail-item.l3 { padding-left: 35px; color: var(--text-tertiary); font-size: var(--text-sm); }
-.mde-rail-item.l4 { padding-left: 45px; color: var(--text-disabled); font-size: var(--text-sm); }
+.mde-rail-item.l2 { padding-left: 24px; color: var(--text-tertiary); }
+.mde-rail-item.l3 { padding-left: 32px; color: var(--text-tertiary); font-size: var(--text-sm); }
+.mde-rail-item.l4 { padding-left: 48px; color: var(--text-disabled); font-size: var(--text-sm); }
 
 .mde-rail-item:hover { background-color: var(--hover-bg); color: var(--text-primary); }
 
@@ -1156,7 +1157,7 @@
 .mde-rail-git .menos { color: var(--color-error); font-weight: var(--weight-normal); }
 
 .mde-outline-git-off {
-    font-size: var(--text-mini);
+    font-size: var(--text-xs);
     color: var(--text-disabled);
     font-style: italic;
     text-transform: none;
@@ -1166,20 +1167,20 @@
 /* El progreso como barra de 2 px: se ve de reojo, sin leer un número. */
 .mde-rail-bar {
     height: 2px;
-    margin: 2px 6px 2px 13px;
-    border-radius: 2px;
+    margin: 2px 6px 2px 12px;
+    border-radius: 4px;
     background-color: var(--border-default);
     overflow: hidden;
 }
 
-.mde-rail-bar.l2 { margin-left: 25px; }
-.mde-rail-bar.l3 { margin-left: 37px; }
-.mde-rail-bar.l4 { margin-left: 47px; }
+.mde-rail-bar.l2 { margin-left: 24px; }
+.mde-rail-bar.l3 { margin-left: 40px; }
+.mde-rail-bar.l4 { margin-left: 48px; }
 
 .mde-rail-bar i {
     display: block;
     height: 100%;
-    border-radius: 2px;
+    border-radius: 4px;
     background-color: var(--accent-primary);
 }
 
@@ -1192,9 +1193,9 @@
 .mde-rail-link {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     width: 100%;
-    padding: 5px 8px;
+    padding: 6px 8px;
     background: none;
     border: none;
     border-radius: var(--radius-sm);
@@ -1214,15 +1215,15 @@
 .mde-panel {
     contain: layout;
     overflow-y: auto;
-    padding: 16px 14px 20px;
+    padding: 16px 16px 20px;
     border-left: 1px solid var(--border-subtle);
     scrollbar-width: thin;
     min-width: 0;
 }
 
 .mde-panel-grp {
-    padding-bottom: 15px;
-    margin-bottom: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
     border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -1236,9 +1237,9 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 10px;
-    font-size: var(--text-mini);
-    letter-spacing: 0.13em;
+    margin-bottom: 8px;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     font-weight: var(--weight-semibold);
     color: var(--text-disabled);
@@ -1256,9 +1257,9 @@
 .mde-panel-vacio {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
     width: 100%;
-    padding: 7px 8px;
+    padding: 8px 8px;
     background: none;
     border: 1px dashed var(--border-default);
     border-radius: var(--radius-md);
@@ -1306,7 +1307,7 @@
     display: flex;
     gap: 8px;
     align-items: flex-start;
-    padding: 5px 6px;
+    padding: 6px 6px;
     border-radius: var(--radius-sm);
     font-size: var(--text-base);
     line-height: 1.45;
@@ -1333,7 +1334,7 @@
     padding: 0;
     background: none;
     border: 1.5px solid var(--border-strong);
-    border-radius: 3.5px;
+    border-radius: 4px;
     color: var(--surface-base);
     cursor: pointer;
 }
@@ -1348,7 +1349,7 @@
 .mde-panel-tarea-txt { min-width: 0; }
 
 .mde-panel-owner {
-    margin-left: 5px;
+    margin-left: 4px;
     color: var(--accent-primary);
     font-weight: var(--weight-medium);
 }
@@ -1369,7 +1370,7 @@
     align-items: center;
     gap: 8px;
     width: 100%;
-    padding: 5px 6px;
+    padding: 6px 6px;
     background: none;
     border: none;
     border-radius: var(--radius-sm);
@@ -1398,7 +1399,7 @@
 .mde-panel-act {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
     width: 100%;
     padding: 6px;
     background: none;
@@ -1446,10 +1447,10 @@
     grid-template-columns: 72px minmax(0, 1fr);
     align-items: center;
     gap: 8px;
-    padding: 3px 0;
+    padding: 4px 0;
 }
 
-.mde-dh-row--top { align-items: flex-start; padding-top: 5px; }
+.mde-dh-row--top { align-items: flex-start; padding-top: 6px; }
 
 .mde-dh-k {
     font-size: var(--text-xs);
@@ -1460,7 +1461,7 @@
     background: none;
     border: 1px solid transparent;
     border-radius: var(--radius-sm);
-    padding: 2px 5px;
+    padding: 2px 6px;
     color: var(--text-primary);
     font-family: inherit;
     font-size: var(--text-sm);
@@ -1477,11 +1478,11 @@
 .mde-dh-estado {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 3px 9px;
+    gap: 4px;
+    padding: 4px 8px;
     background-color: var(--surface-inset);
     border: 1px solid var(--border-subtle);
-    border-radius: 20px;
+    border-radius: var(--radius-full);
     color: var(--text-secondary);
     font-family: inherit;
     font-size: var(--text-sm);
@@ -1516,7 +1517,7 @@
 }
 
 .mde-dh-menu-item {
-    padding: 5px 8px;
+    padding: 6px 8px;
     border-radius: var(--radius-sm);
     color: var(--text-secondary);
     font-size: var(--text-sm);
@@ -1528,7 +1529,7 @@
 .mde-dh-fecha {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     font-size: var(--text-sm);
     color: var(--text-secondary);
 }
@@ -1567,11 +1568,11 @@
 .mde-dh-tag {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    padding: 2px 5px 2px 8px;
+    gap: 4px;
+    padding: 2px 6px 2px 8px;
     background-color: var(--surface-inset);
     border: 1px solid var(--border-subtle);
-    border-radius: 20px;
+    border-radius: var(--radius-full);
     color: var(--text-secondary);
     font-size: var(--text-sm);
 }
@@ -1590,7 +1591,7 @@
 
 .mde-dh-tag-add {
     display: flex;
-    padding: 3px;
+    padding: 4px;
     background: none;
     border: 1px dashed var(--border-default);
     border-radius: 50%;
@@ -1605,7 +1606,7 @@
     background-color: var(--surface-inset);
     border: 1px solid var(--accent-muted);
     border-radius: var(--radius-sm);
-    padding: 1px 5px;
+    padding: 1px 6px;
     color: var(--text-primary);
     font-family: inherit;
     font-size: var(--text-xs);
@@ -1648,7 +1649,7 @@
     width: 270px;
     max-height: 340px;
     overflow-y: auto;
-    padding: 5px;
+    padding: 6px;
     background-color: var(--surface-overlay);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-lg);
@@ -1657,7 +1658,7 @@
 }
 
 .mde-insert-hint {
-    padding: 7px 9px 9px;
+    padding: 8px 8px 8px;
     font-size: var(--text-sm);
     color: var(--text-tertiary);
     border-bottom: 1px solid var(--border-subtle);
@@ -1668,15 +1669,15 @@
     font-family: var(--font-mono);
     background-color: var(--surface-inset);
     border: 1px solid var(--border-default);
-    border-radius: 3px;
+    border-radius: 4px;
     padding: 0 4px;
     color: var(--text-primary);
 }
 
 .mde-insert-group {
-    padding: 8px 9px 4px;
-    font-size: var(--text-mini);
-    letter-spacing: 0.12em;
+    padding: 8px 8px 4px;
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     font-weight: var(--weight-semibold);
     color: var(--text-disabled);
@@ -1685,8 +1686,8 @@
 .mde-insert-item {
     display: flex;
     align-items: center;
-    gap: 9px;
-    padding: 5px 9px;
+    gap: 8px;
+    padding: 6px 8px;
     border-radius: var(--radius-sm);
     color: var(--text-secondary);
     font-size: var(--text-base);
@@ -1731,7 +1732,7 @@
     position: sticky; top: 8px; z-index: 3; margin: 8px auto 0; width: fit-content; max-width: calc(100% - 24px);
     display: flex; align-items: center; gap: 8px; padding: 6px 8px 6px 12px;
     background: var(--surface-overlay); border: 1px solid var(--accent-primary); border-radius: 8px;
-    box-shadow: var(--shadow-md); font-size: 12.5px; color: var(--text-secondary);
+    box-shadow: var(--shadow-md); font-size: 13px; color: var(--text-secondary);
 }
 .mde-asistente-aviso svg { color: var(--accent-primary); flex: none; }
-.mde-asistente-aviso button { border: none; border-radius: 6px; padding: 3px 10px; background: var(--accent-primary); color: var(--button-text-color); font: inherit; font-weight: 600; cursor: pointer; }
+.mde-asistente-aviso button { border: none; border-radius: 6px; padding: 4px 12px; background: var(--accent-primary); color: var(--button-text-color); font: inherit; font-weight: 600; cursor: pointer; }

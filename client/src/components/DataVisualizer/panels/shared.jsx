@@ -165,14 +165,14 @@ export const SimpleColorPicker = memo(({ color, onChange, swatches }) => {
                 <div style={{
                     position: 'absolute', top: '100%', left: 0, zIndex: 1000,
                     backgroundColor: 'var(--tooltip-bg)', border: '1px solid var(--border-color)',
-                    padding: '10px', borderRadius: '6px',
+                    padding: '12px', borderRadius: '6px',
                     boxShadow: 'var(--shadow-md)',
                     width: '260px', marginTop: '4px',
                     display: 'flex', flexDirection: 'column', gap: '8px'
                 }}>
                     <div style={{ overflowY: 'auto', maxHeight: '180px', paddingRight: '4px' }}>
                         {swatches ? (
-                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px' }}>
+                            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                                 {swatches.map(c => (
                                     <div
                                         key={c}
@@ -181,7 +181,7 @@ export const SimpleColorPicker = memo(({ color, onChange, swatches }) => {
                                             width: '18px', height: '18px',
                                             backgroundColor: c, cursor: 'pointer',
                                             border: color === c ? '2px solid var(--text-primary)' : '1px solid var(--border-subtle)',
-                                            borderRadius: '3px', boxSizing: 'border-box',
+                                            borderRadius: '4px', boxSizing: 'border-box',
                                             transition: 'transform 0.1s',
                                         }}
                                         className="dv-color-swatch"
@@ -192,10 +192,10 @@ export const SimpleColorPicker = memo(({ color, onChange, swatches }) => {
                         ) : (
                             Object.entries(COLOR_PALETTES).map(([category, colors]) => (
                                 <div key={category} style={{ marginBottom: '6px' }}>
-                                    <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '3px' }}>
+                                    <div style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '4px' }}>
                                         {category}
                                     </div>
-                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '3px' }}>
+                                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                                         {colors.map(c => (
                                             <div
                                                 key={c}
@@ -204,7 +204,7 @@ export const SimpleColorPicker = memo(({ color, onChange, swatches }) => {
                                                     width: '18px', height: '18px',
                                                     backgroundColor: c, cursor: 'pointer',
                                                     border: color === c ? '2px solid var(--text-primary)' : '1px solid var(--border-subtle)',
-                                                    borderRadius: '3px', boxSizing: 'border-box',
+                                                    borderRadius: '4px', boxSizing: 'border-box',
                                                     transition: 'transform 0.1s',
                                                 }}
                                                 className="dv-color-swatch"
@@ -217,7 +217,7 @@ export const SimpleColorPicker = memo(({ color, onChange, swatches }) => {
                         )}
                     </div>
                     <div style={{
-                        display: 'flex', alignItems: 'center', gap: '5px',
+                        display: 'flex', alignItems: 'center', gap: '4px',
                         borderTop: '1px solid var(--border-color)', paddingTop: '8px'
                     }}>
                         <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>Hex:</span>
@@ -229,7 +229,7 @@ export const SimpleColorPicker = memo(({ color, onChange, swatches }) => {
                                 flex: 1, background: 'var(--input-bg)',
                                 border: '1px solid var(--border-color)',
                                 color: 'var(--text-active)', fontSize: '11px',
-                                padding: '4px', minWidth: 0, borderRadius: '3px',
+                                padding: '4px', minWidth: 0, borderRadius: '4px',
                             }}
                         />
                     </div>

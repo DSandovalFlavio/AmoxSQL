@@ -46,7 +46,7 @@
   flex-direction: column;
   width: min(560px, 100%);
   max-height: 100%;
-  border-radius: 14px;
+  border-radius: 12px;
   overflow: hidden;
   background: var(--surface-raised);
   border: 1px solid var(--node-accent, var(--accent-primary));
@@ -66,7 +66,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 13px 9px;
+  padding: 12px 12px 8px;
 }
 
 .chain-config-surface-icon {
@@ -76,7 +76,7 @@
 }
 
 .chain-config-surface-name {
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--text-primary);
 }
@@ -102,7 +102,7 @@
 }
 
 .chain-config-surface-desc {
-  padding: 0 13px 9px;
+  padding: 0 12px 8px;
   font-size: 11px;
   color: var(--text-tertiary);
 }
@@ -118,8 +118,8 @@
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 9px;
-  padding: 10px 13px;
+  gap: 8px;
+  padding: 12px 12px;
   border-top: 1px solid var(--border-subtle);
   font-size: 11px;
 }
@@ -127,9 +127,9 @@
 .chain-config-surface-test {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px;
-  border-radius: 7px;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 8px;
   color: var(--text-secondary);
   background: var(--surface-overlay);
   border: 1px solid var(--border-subtle);
@@ -144,8 +144,8 @@
 
 .chain-config-surface-done {
   margin-left: auto;
-  padding: 5px 14px;
-  border-radius: 7px;
+  padding: 6px 16px;
+  border-radius: 8px;
   font-weight: 600;
   color: var(--accent-contrast, var(--surface-base));
   background: var(--accent-primary);
@@ -163,7 +163,7 @@
   display: flex;
   flex-direction: column;
   width: min(680px, calc(100% - 40px));
-  border-radius: 13px;
+  border-radius: 12px;
   background: color-mix(in oklch, var(--surface-overlay) 93%, transparent);
   border: 1px solid var(--border-default);
   box-shadow: var(--shadow-lg);
@@ -173,7 +173,7 @@
 .chain-bottombar-row {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   padding: 6px 8px;
 }
 
@@ -185,7 +185,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   min-width: 28px;
   height: 26px;
   padding: 0 8px;
@@ -240,7 +240,7 @@
 .chain-bb-gap { margin-left: auto; }
 
 .chain-bb-zoom {
-  padding: 0 3px;
+  padding: 0 4px;
   font-size: 11px;
   color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
@@ -252,7 +252,7 @@
   bottom: calc(100% + 4px);
   width: 158px;
   padding: 4px;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--surface-overlay);
   border: 1px solid var(--border-default);
   box-shadow: var(--shadow-lg);
@@ -283,19 +283,19 @@
   background: var(--border-subtle);
 }
 
-.chain-bottombar-ai { gap: 7px; }
+.chain-bottombar-ai { gap: 8px; }
 
 .chain-bb-ai-icon {
   flex: none;
-  margin-left: 3px;
+  margin-left: 4px;
   color: var(--accent-primary);
 }
 
 .chain-bb-ai-input {
   flex: 1;
   min-width: 0;
-  padding: 3px 4px;
-  font-size: 11.5px;
+  padding: 4px 4px;
+  font-size: 12px;
   font-family: inherit;
   color: var(--text-primary);
   background: transparent;
@@ -311,7 +311,7 @@
   place-items: center;
   width: 24px;
   height: 24px;
-  border-radius: 7px;
+  border-radius: 8px;
   color: var(--accent-contrast, var(--surface-base));
   background: var(--accent-primary);
 }
@@ -325,9 +325,9 @@
    edita lo dice la pestaña del archivo, asi que aqui solo va el estudio. */
 .chain-bb-studio {
   padding-left: 4px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent-primary);
   white-space: nowrap;
@@ -361,7 +361,7 @@
 
 /* ── Dónde viven los pasos intermedios (5.9) ── */
 .chain-bb-base {
-  gap: 5px;
+  gap: 4px;
   /* Cede su ancho antes que los botones: en una barra estrecha se queda en
      el icono y lo que quepa; el texto entero está en el title y en el menú. */
   flex: 0 1 auto;
@@ -383,8 +383,8 @@
   flex: none;
   padding: 0 4px;
   border-radius: 4px;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-secondary);
   background: var(--hover-bg);
@@ -399,8 +399,8 @@
 
 .chain-bb-menu-title {
   padding: 6px 8px 4px;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-tertiary);
 }
@@ -443,12 +443,12 @@
 .chain-inspector-tabs {
   display: flex;
   gap: 1px;
-  margin-left: 3px;
+  margin-left: 4px;
 }
 
 .chain-inspector-tab {
-  padding: 2px 7px;
-  border-radius: 5px;
+  padding: 2px 8px;
+  border-radius: 6px;
   font-size: 11px;
   color: var(--text-tertiary);
 }
@@ -612,7 +612,7 @@
   max-height: min(520px, calc(100vh - 80px));
   display: flex;
   flex-direction: column;
-  padding: 14px;
+  padding: 16px;
   border-radius: var(--radius-lg);
   background: var(--surface-overlay);
   border: 1px solid var(--border-default);
@@ -622,7 +622,7 @@
 .ssp-head {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
   color: var(--text-primary);
@@ -638,8 +638,8 @@
 .ssp-search {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 9px;
+  gap: 8px;
+  padding: 8px 8px;
   border-radius: var(--radius-md);
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
@@ -659,13 +659,13 @@
 .ssp-list {
   flex: 1;
   min-height: 0;
-  margin: 10px -4px 0;
+  margin: 8px -4px 0;
   padding: 0 4px;
   overflow-y: auto;
 }
 
 .ssp-empty {
-  padding: 18px 4px;
+  padding: 20px 4px;
   text-align: center;
   font-size: var(--text-sm);
   color: var(--text-tertiary);
@@ -676,7 +676,7 @@
   align-items: baseline;
   gap: 8px;
   width: 100%;
-  padding: 7px 9px;
+  padding: 8px 8px;
   border: none;
   border-radius: var(--radius-md);
   background: transparent;
@@ -741,8 +741,8 @@
 .ssp-back:hover { background: var(--hover-bg); color: var(--text-primary); }
 
 .ssp-error {
-  margin: 0 0 10px;
-  padding: 7px 9px;
+  margin: 0 0 8px;
+  padding: 8px 8px;
   border-radius: var(--radius-md);
   background: var(--feedback-error-bg, transparent);
   border: 1px solid var(--feedback-error);
@@ -753,9 +753,9 @@
 .ssp-stmt {
   display: flex;
   align-items: baseline;
-  gap: 9px;
+  gap: 8px;
   width: 100%;
-  padding: 8px 9px;
+  padding: 8px 8px;
   border: none;
   border-radius: var(--radius-md);
   background: transparent;
@@ -779,3 +779,60 @@
   white-space: nowrap;
 }
 
+
+/* ══ Arquitectura visual F2: todos los paneles del lateral, como Files ══════
+   docs/dev/guia_arquitectura_visual.md §6.1. Cada panel trae sus clases por
+   razones históricas; aquí se igualan sin tocar el JSX:
+   - cabecera de 36 con el título en la línea de contenido (16) y los
+     botones a 8 del borde;
+   - el buscador 12 por debajo, con la caja en la línea de 8 y 28 de alto;
+   - la lista sin relleno propio arriba: el aire lo trae su primera etiqueta
+     o su primera fila (12);
+   - filas de 28 con el fondo en la línea de caja.                           */
+.db-header,
+.vault-header,
+.git-panel-header,
+.dbt-panel-header {
+  box-sizing: border-box;
+  height: var(--alto-cabecera);
+  min-height: var(--alto-cabecera);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 var(--linea-caja) 0 var(--linea-contenido);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.db-header-title,
+.vault-header-title {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+  color: var(--text-primary);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.vault-header-title svg { color: var(--text-secondary); }
+
+
+/* Buscadores: 28 de alto (el relleno de su envoltorio ya está en su archivo). */
+.db-search-input,
+.vault-search-input,
+.vault-tag-filter { box-sizing: border-box; height: var(--alto-control); padding-top: 0; padding-bottom: 0; font-size: var(--text-sm); padding-left: calc(var(--space-2) + 12px + var(--space-2)); }
+
+/* Listas: el aire de arriba lo trae lo primero que contienen. */
+.ai-conv-list,
+.db-tree { padding: var(--space-3) 0; }
+.ai-conv-group { padding: var(--space-3) var(--linea-contenido) var(--space-1); }
+.ai-conv-list > .ai-conv-group:first-child { padding-top: 0; }
+
+/* El árbol de Data: filas de 28, fondo en la línea de caja, la flecha en la
+   línea de contenido. */
+.db-schema-row,
+.db-table-row {
+  box-sizing: border-box;
+  min-height: var(--alto-fila);
+  padding: 0 var(--space-2) 0 var(--space-2);
+  margin: 0 var(--linea-caja);
+  border-radius: var(--radius-md);
+}
+.db-chevron { width: 14px; justify-content: flex-start; flex-shrink: 0; }
+.db-schema-name { font-size: var(--text-base); }

@@ -24,7 +24,7 @@ const AlertDialog = ({ isOpen, onClose, title = 'Notification', message, type = 
                 border: '1px solid var(--border-default)', boxShadow: 'var(--shadow-lg)',
                 color: 'var(--text-secondary)', fontFamily: 'inherit'
             }}>
-                <h3 style={{ marginTop: 0, color: 'var(--text-active)', fontSize: '16px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <h3 style={{ marginTop: 0, color: 'var(--text-active)', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     {title}
                 </h3>
 
@@ -34,7 +34,7 @@ const AlertDialog = ({ isOpen, onClose, title = 'Notification', message, type = 
 
                 <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
                     <button type="button" onClick={onClose} autoFocus style={{
-                        backgroundColor: 'var(--accent-color-user)', padding: '6px 20px', borderRadius: '3px',
+                        backgroundColor: 'var(--accent-color-user)', padding: '6px 20px', borderRadius: '4px',
                         border: 'none', color: 'var(--button-text-color)', fontWeight: 'bold', cursor: 'pointer'
                     }}>
                         OK

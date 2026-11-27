@@ -151,7 +151,8 @@ Seis papeles, cada uno con UNA receta. Ningún otro tamaño:
 | Secundario | 12 (`--text-sm`) | 400 | `--text-secondary` | Descripción, subtítulo |
 | Meta | 11 (`--text-xs`) | 400–500 | `--text-tertiary` | Tamaño, fecha, contadores |
 
-Sólo estos tamaños existen en la interfaz: **11, 12, 13, 14, 16, 20, 24** (las
+Sólo estos tamaños existen en la interfaz: **11, 12, 13, 14, 16, 20, 24**, y **32**
+para una cifra grande (un KPI) (las
 pantallas de bienvenida y las miniaturas de Settings siguen exentas, como en
 `probarTamanoMinimo`). Nada de medios píxeles.
 
@@ -214,15 +215,19 @@ Meta y kebab a la derecha, alineados a 16 px. Seleccionada: fondo del acento
 
 ### 6.3 Barra de herramientas (sobre el editor, sobre los resultados)
 
-`alto 36 · relleno 0 8 · grupos separados por 8, botones dentro de un grupo por 4`.
+`alto 36 · relleno 0 12 · grupos separados por 8, botones dentro de un grupo por 4`.
+(La guía decía 0 8; al aplicarla, el cuaderno y la barra general ya usaban 12 y la
+barra suele empezar con texto —el nombre del archivo—, que a 8 queda pegado.)
 A la izquierda lo que dice *dónde estoy* (ruta, nombre), a la derecha lo que
 *hago*. Un solo botón primario por vista (`guia_estilos` §3.2 ter).
 
 ### 6.4 Diálogo
 
-`radio 12 · cabecera 48 (ya canónica, §7.6) · cuerpo con relleno 20 · pie 56 con
-relleno 0 20 y los botones a la derecha, separados por 8`. Entre grupos de campos
-24; entre una etiqueta y su control 6; entre campos 16.
+`radio 12 · título 14 semibold`. Un diálogo grande lleva la cabecera canónica de 48
+(`guia_estilos` §7.6) y el cuerpo con relleno 20; uno compacto (confirmar, guardar,
+exportar), sin cabecera, lleva relleno 24 en todo el panel — los 23 `.modal-panel`
+ya lo hacían. Botones a la derecha, separados por 8. Entre grupos de campos 24;
+entre una etiqueta y su control 6; entre campos 16.
 
 ### 6.5 Formulario y Settings
 
@@ -245,15 +250,20 @@ Como `probarEstilosEnLinea` y `probarTamanoMinimo`: un script rápido con
 - valores de espaciado fuera de la escala (§1);
 - tamaños de letra fuera de §4;
 - radios fuera de §5;
-- reglas en mayúsculas que no son `.etiqueta-seccion`.
+- texto en mayúsculas que no sigue la receta de la etiqueta (11 px · 0.06em).
 
-Cada fase del plan baja los techos; un valor nuevo fuera de la escala hace fallar
-la suite. Y cada fase se mira en la app real, en un tema oscuro y uno claro, con
+Tras F6 los techos están en lo que queda a propósito: 4 espacios (el canalón del
+cuaderno y el hueco de los semáforos de la ventana en Mac, ambos en `calc()`), un
+tamaño (el icono de soltar archivos) y un radio (la caja con forma de almacén del
+diagrama). Un valor nuevo fuera de la escala hace fallar la suite. Y cada fase se mira en la app real, en un tema oscuro y uno claro, con
 captura de antes y después.
 
 ## 8. Qué no se toca
 
 - La pantalla de bienvenida (intocable, decisión del autor).
-- El contenido de documentos que el usuario diseña: láminas de Report Flow,
-  gráficos de Story Flow, Markdown renderizado. Esta guía es para el *chrome*.
+- El contenido de documentos que el usuario diseña: láminas de Report Flow y su
+  presentación, la tarjeta del gráfico de Story Flow (título, idea, nota al pie),
+  Markdown renderizado. Esta guía es para el *chrome*. La suite los excluye con
+  la misma lista (`CONTENIDO`: `deck-slide…`, `mde-preview-body`, lo que mide en
+  `--u`).
 - Monaco por dentro.

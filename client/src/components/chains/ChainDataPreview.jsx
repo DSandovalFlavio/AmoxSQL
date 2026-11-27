@@ -98,7 +98,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                 {/* Body */}
                 <div style={{ flex: 1, overflow: 'auto', padding: 0 }}>
                     {loading && (
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 10, padding: 40, color: 'var(--text-muted)' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, padding: 40, color: 'var(--text-muted)' }}>
                             <LuLoader size={22} className="chain-node-spin" />
                             <span style={{ fontSize: 13 }}>Loading preview...</span>
                         </div>
@@ -115,9 +115,9 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                         <table style={{ borderCollapse: 'collapse', width: '100%', fontSize: 12, fontFamily: 'var(--font-mono)' }}>
                             <thead>
                                 <tr>
-                                    <th style={{ position: 'sticky', top: 0, background: 'var(--surface-raised)', border: '1px solid var(--border-default)', padding: '5px 8px', color: 'var(--text-muted)', width: 40, textAlign: 'center', zIndex: 1 }}>#</th>
+                                    <th style={{ position: 'sticky', top: 0, background: 'var(--surface-raised)', border: '1px solid var(--border-default)', padding: '6px 8px', color: 'var(--text-muted)', width: 40, textAlign: 'center', zIndex: 1 }}>#</th>
                                     {data.columns.map(col => (
-                                        <th key={col.name} style={{ position: 'sticky', top: 0, background: 'var(--surface-raised)', border: '1px solid var(--border-default)', padding: '5px 8px', textAlign: 'left', whiteSpace: 'nowrap', zIndex: 1 }}>
+                                        <th key={col.name} style={{ position: 'sticky', top: 0, background: 'var(--surface-raised)', border: '1px solid var(--border-default)', padding: '6px 8px', textAlign: 'left', whiteSpace: 'nowrap', zIndex: 1 }}>
                                             <span style={{ display: 'block', fontWeight: 600, color: 'var(--text-active)' }}>{col.name}</span>
                                             <span style={{ display: 'block', fontSize: 11, color: 'var(--text-muted)', fontWeight: 400 }}>{col.type}</span>
                                         </th>
@@ -142,7 +142,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
 
                 {/* Footer */}
                 {data && data.totalRows > data.rows.length && (
-                    <div style={{ padding: '6px 14px', borderTop: '1px solid var(--border-default)', background: 'var(--surface-raised)', fontSize: 11, color: 'var(--text-muted)', flexShrink: 0 }}>
+                    <div style={{ padding: '6px 16px', borderTop: '1px solid var(--border-default)', background: 'var(--surface-raised)', fontSize: 11, color: 'var(--text-muted)', flexShrink: 0 }}>
                         Showing first {data.rows.length} of {Number(data.totalRows).toLocaleString()} rows
                     </div>
                 )}

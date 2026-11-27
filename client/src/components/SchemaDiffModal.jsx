@@ -105,7 +105,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
                 </div>
 
                 {/* Table Selection */}
-                <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', gap: '10px', alignItems: 'center' }}>
+                <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <select value={leftTable} onChange={e => setLeftTable(e.target.value)}
                         style={{ flex: 1, padding: '6px', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '12px' }}>
                         <option value="">Select left table...</option>
@@ -118,7 +118,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
                         {tables.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}
                     </select>
                     <button onClick={handleCompare} disabled={!leftTable || !rightTable}
-                        style={{ padding: '6px 14px', fontSize: '12px', fontWeight: 600, backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', borderRadius: '4px', cursor: 'pointer', opacity: (!leftTable || !rightTable) ? 0.5 : 1 }}>
+                        style={{ padding: '6px 16px', fontSize: '12px', fontWeight: 600, backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', borderRadius: '4px', cursor: 'pointer', opacity: (!leftTable || !rightTable) ? 0.5 : 1 }}>
                         Compare
                     </button>
                 </div>

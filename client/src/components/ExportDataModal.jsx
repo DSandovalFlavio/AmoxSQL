@@ -97,7 +97,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
 
                 {/* Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-                    <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 600, color: 'var(--text-active)' }}>
+                    <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-active)' }}>
                         <LuDownload size={16} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                         Export Data
                     </h3>
@@ -111,7 +111,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                     <label style={{ fontSize: '11px', color: 'var(--text-muted)', fontWeight: 500, display: 'block', marginBottom: '4px' }}>Source Query</label>
                     <div style={{
                         backgroundColor: 'var(--input-bg)', border: '1px solid var(--border-color)',
-                        borderRadius: '6px', padding: '8px 10px', fontSize: '11px',
+                        borderRadius: '6px', padding: '8px 12px', fontSize: '11px',
                         fontFamily: "'JetBrains Mono', monospace", color: 'var(--text-secondary)',
                         maxHeight: '80px', overflowY: 'auto', whiteSpace: 'pre-wrap', lineHeight: 1.4,
                     }}>
@@ -156,7 +156,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                                 key={opt.value}
                                 onClick={() => setFormat(opt.value)}
                                 style={{
-                                    flex: 1, padding: '10px 8px', borderRadius: '8px', cursor: 'pointer',
+                                    flex: 1, padding: '12px 8px', borderRadius: '8px', cursor: 'pointer',
                                     backgroundColor: format === opt.value ? 'var(--accent-primary)' : 'var(--input-bg)',
                                     color: format === opt.value ? 'var(--button-text-color)' : 'var(--text-secondary)',
                                     border: format === opt.value ? '1px solid var(--accent-primary)' : '1px solid var(--border-color)',
@@ -183,12 +183,12 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                                 style={{
                                     flex: 1, backgroundColor: 'var(--input-bg)', color: 'var(--text-active)',
                                     border: '1px solid var(--border-color)', borderRight: 'none',
-                                    borderRadius: '6px 0 0 6px', padding: '8px 10px', fontSize: '12px', outline: 'none',
+                                    borderRadius: '6px 0 0 6px', padding: '8px 12px', fontSize: '12px', outline: 'none',
                                 }}
                             />
                             <div style={{
                                 backgroundColor: 'var(--panel-section-bg)', border: '1px solid var(--border-color)',
-                                borderRadius: '0 6px 6px 0', padding: '8px 10px', fontSize: '12px',
+                                borderRadius: '0 6px 6px 0', padding: '8px 12px', fontSize: '12px',
                                 color: 'var(--text-muted)', display: 'flex', alignItems: 'center',
                             }}>
                                 {extensions[format]}
@@ -206,7 +206,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                                 value={cloudProvider}
                                 onChange={(e) => setCloudProvider(e.target.value)}
                                 style={{
-                                    width: '100%', padding: '8px 10px', fontSize: '12px', backgroundColor: 'var(--input-bg)',
+                                    width: '100%', padding: '8px 12px', fontSize: '12px', backgroundColor: 'var(--input-bg)',
                                     color: 'var(--text-active)', border: '1px solid var(--border-color)', borderRadius: '6px', outline: 'none'
                                 }}
                             >
@@ -223,7 +223,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                                 placeholder={cloudProvider === 's3' ? "s3://my-bucket/path/data-export" + (extensions[format] || '.csv') : "gs://my-bucket/path/data-export" + (extensions[format] || '.csv')}
                                 style={{
                                     width: '100%', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)',
-                                    border: '1px solid var(--border-color)', borderRadius: '6px', padding: '8px 10px', fontSize: '12px', outline: 'none', fontFamily: 'monospace'
+                                    border: '1px solid var(--border-color)', borderRadius: '6px', padding: '8px 12px', fontSize: '12px', outline: 'none', fontFamily: 'monospace'
                                 }}
                             />
                             <div style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginTop: '4px' }}>
@@ -252,7 +252,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                     onClick={handleExport}
                     disabled={exporting || !query}
                     style={{
-                        width: '100%', padding: '10px', borderRadius: '8px', cursor: exporting ? 'wait' : 'pointer',
+                        width: '100%', padding: '12px', borderRadius: '8px', cursor: exporting ? 'wait' : 'pointer',
                         backgroundColor: exporting ? 'var(--accent-muted)' : 'var(--accent-primary)',
                         color: 'var(--button-text-color)', border: 'none', fontSize: '13px', fontWeight: 600,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',

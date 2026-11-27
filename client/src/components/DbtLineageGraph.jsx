@@ -215,7 +215,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             {/* Toolbar */}
-            <div style={{ display: 'flex', gap: '6px', padding: '6px 10px', borderBottom: '1px solid var(--border-subtle)', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '6px', padding: '6px 12px', borderBottom: '1px solid var(--border-subtle)', alignItems: 'center' }}>
                 <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom In"><LuZoomIn size={14} /></button>
                 <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.2, z - 0.15))} title="Zoom Out"><LuZoomOut size={14} /></button>
                 <button className="dbt-icon-btn" onClick={resetView} title="Reset View"><LuMaximize2 size={14} /></button>
@@ -360,7 +360,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                         <div style={{
                             position: 'absolute', bottom: '12px', left: '12px',
                             background: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                            borderRadius: '8px', padding: '10px 14px', fontSize: '11px',
+                            borderRadius: '8px', padding: '12px 16px', fontSize: '11px',
                             color: 'var(--text-primary)',
                             boxShadow: 'var(--shadow-lg)', maxWidth: '300px', zIndex: 10,
                             pointerEvents: 'none',
@@ -458,8 +458,8 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                     fontSize: '11px', color: 'var(--text-tertiary)',
                 }}>
                     {Object.entries(TYPE_COLORS).map(([type, colors]) => (
-                        <span key={type} style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                            <div style={{ width: '8px', height: '8px', borderRadius: '2px', background: colors.border }} />
+                        <span key={type} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <div style={{ width: '8px', height: '8px', borderRadius: '4px', background: colors.border }} />
                             {type}
                         </span>
                     ))}

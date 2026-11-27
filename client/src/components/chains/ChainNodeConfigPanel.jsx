@@ -1216,7 +1216,7 @@ const GroupAggregateConfig = ({ config, onChange, columnOptions = [] }) => {
                         const hint = columnOptions.find(o => o.value === name)?.hint;
                         const checked = groupColumns.includes(name);
                         return (
-                            <label key={name} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '3px 6px', fontSize: 12, cursor: 'pointer', borderRadius: 4 }}>
+                            <label key={name} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 6px', fontSize: 12, cursor: 'pointer', borderRadius: 4 }}>
                                 <input
                                     type="checkbox"
                                     checked={checked}

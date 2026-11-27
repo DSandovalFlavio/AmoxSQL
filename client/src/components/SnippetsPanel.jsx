@@ -179,7 +179,7 @@ const SnippetsPanel = ({ onInsert }) => {
             </div>
 
             {/* Search */}
-            <div style={{ padding: '14px 14px 8px' }}>
+            <div className="fe-nav-section">
                 <div className="fe-search">
                     <LuSearch size={13} className="fe-search-icon" />
                     <input
@@ -194,7 +194,7 @@ const SnippetsPanel = ({ onInsert }) => {
 
             {/* Add Custom Form */}
             {showAddForm && (
-                <div style={{ padding: '8px 14px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     <input
                         type="text"
                         placeholder="Snippet name..."
@@ -221,7 +221,7 @@ const SnippetsPanel = ({ onInsert }) => {
                     )}
                     <button
                         onClick={handleAddCustom}
-                        style={{ padding: '4px 10px', fontSize: '11px', fontWeight: '600', backgroundColor: 'var(--accent-color-user)', color: 'var(--button-text-color)', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+                        style={{ padding: '4px 12px', fontSize: '11px', fontWeight: '600', backgroundColor: 'var(--accent-color-user)', color: 'var(--button-text-color)', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
                     >
                         Save Snippet
                     </button>
@@ -239,7 +239,7 @@ const SnippetsPanel = ({ onInsert }) => {
                             <div
                                 onClick={() => toggleCategory(cat.category)}
                                 style={{
-                                    padding: '10px 14px 4px', display: 'flex', alignItems: 'center', gap: '6px',
+                                    padding: '12px 16px 4px', display: 'flex', alignItems: 'center', gap: '6px',
                                     cursor: 'pointer', fontSize: '11px', fontWeight: 600,
                                     color: 'var(--text-disabled)', textTransform: 'uppercase', letterSpacing: '0.5px',
                                 }}
@@ -254,7 +254,7 @@ const SnippetsPanel = ({ onInsert }) => {
                                     key={`${cat.category}-${idx}`}
                                     className="file-item"
                                     style={{
-                                        padding: '8px 14px 8px 28px', display: 'flex', flexDirection: 'column', gap: '3px',
+                                        padding: '8px 16px 8px 32px', display: 'flex', flexDirection: 'column', gap: '4px',
                                         cursor: 'pointer', fontSize: '12px',
                                     }}
                                     onClick={() => handleInsert(snip.sql)}
@@ -283,7 +283,7 @@ const SnippetsPanel = ({ onInsert }) => {
                                         </div>
                                     </div>
                                     {snip.description && (
-                                        <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', paddingLeft: '18px' }}>{snip.description}</span>
+                                        <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', paddingLeft: '20px' }}>{snip.description}</span>
                                     )}
                                 </div>
                             ))}

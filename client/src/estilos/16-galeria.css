@@ -28,8 +28,8 @@
   flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 12px;
+  gap: 4px;
+  padding: 6px 12px;
   border-radius: 6px;
   border: 1px solid var(--border-default);
   background: transparent;
@@ -55,7 +55,7 @@
 
 .chart-gallery-filter-pill {
   padding: 4px 12px;
-  border-radius: 20px;
+  border-radius: var(--radius-full);
   border: 1px solid var(--border-subtle);
   background: transparent;
   color: var(--text-tertiary);
@@ -80,12 +80,12 @@
 .chart-gallery-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 /* ── Card ── */
 .chart-gallery-card {
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid var(--border-subtle);
   background: var(--surface-raised);
   overflow: hidden;
@@ -160,17 +160,17 @@
 
 /* Card info */
 .chart-gallery-card__info {
-  padding: 10px 12px 8px;
+  padding: 12px 12px 8px;
 }
 
 .chart-gallery-card__type {
   display: inline-block;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
   color: var(--accent-primary);
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .chart-gallery-card__title {
@@ -235,13 +235,13 @@
   border: 2px dashed var(--border-subtle);
   border-radius: 12px;
   text-align: center;
-  gap: 10px;
+  gap: 8px;
   color: var(--text-secondary);
 }
 
 .chart-gallery-generate-prompt h4 {
   margin: 0;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -313,8 +313,8 @@
 .stg-ctx-hero {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 18px 0 20px;
+  gap: 16px;
+  padding: 20px 0 20px;
   border-bottom: 1px solid var(--border-subtle);
   margin-bottom: 20px;
 }
@@ -325,7 +325,7 @@
 }
 
 .stg-ctx-hero-title {
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
   margin: 0 0 4px;
@@ -348,7 +348,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .stg-ctx-status-ok {
@@ -388,7 +388,7 @@
   align-items: center;
   gap: 8px;
   font-size: 12px;
-  padding: 3px 0;
+  padding: 4px 0;
 }
 
 .stg-ctx-file-dot {
@@ -446,7 +446,7 @@
   gap: 8px;
   font-size: 13px;
   color: var(--text-muted);
-  padding: 10px 0;
+  padding: 12px 0;
 }
 
 /* ── Checklist (file selection before create) ── */
@@ -461,8 +461,8 @@
 .stg-ctx-check-row {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 12px 12px;
   border-radius: var(--radius-sm, 6px);
   border: 1px solid var(--border-subtle);
   cursor: pointer;
@@ -522,9 +522,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
+  gap: 8px;
   width: 100%;
-  padding: 10px 16px;
+  padding: 12px 16px;
   border-radius: var(--radius-sm, 6px);
   border: none;
   background: var(--accent-primary);
@@ -552,18 +552,18 @@
 }
 
 .stg-ctx-how > p {
-  font-size: 12px;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
 
 .stg-ctx-how-step {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
   padding: 8px 0;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -609,8 +609,8 @@
 .stg-ctx-tip {
   display: flex;
   align-items: flex-start;
-  gap: 9px;
-  padding: 10px 12px;
+  gap: 8px;
+  padding: 12px 12px;
   border-radius: var(--radius-sm, 6px);
   background: color-mix(in srgb, var(--accent-primary) 7%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent-primary) 25%, transparent);

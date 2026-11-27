@@ -192,7 +192,7 @@ export default function Integraciones({
                         <div>
                             <div className="stg-field-label">Service Account Email</div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <code className="stg-input stg-input--mono" style={{ flex: 1, padding: '8px 10px', background: 'var(--surface-inset)', border: '1px solid var(--border-default)', borderRadius: 6, fontSize: '11px' }}>
+                                <code className="stg-input stg-input--mono" style={{ flex: 1, padding: '8px 12px', background: 'var(--surface-inset)', border: '1px solid var(--border-default)', borderRadius: 6, fontSize: '11px' }}>
                                     {gsheetsEmail}
                                 </code>
                                 <button
@@ -226,7 +226,7 @@ export default function Integraciones({
             </div>
 
             {gsheetsTestResult && (
-                <div className={`stg-alert stg-alert--${gsheetsTestResult.type}`} style={{ marginTop: 10 }}>
+                <div className={`stg-alert stg-alert--${gsheetsTestResult.type}`} style={{ marginTop: 8 }}>
                     {gsheetsTestResult.type === 'success' ? <LuCheck size={14} /> : <LuX size={14} />}
                     {gsheetsTestResult.text}
                 </div>

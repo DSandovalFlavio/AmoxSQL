@@ -111,36 +111,36 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
             }} onClick={e => e.stopPropagation()}>
 
                 {/* Header */}
-                <div style={{ padding: '15px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--surface-raised)' }}>
+                <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--surface-raised)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <h2 style={{ margin: 0, fontSize: '16px', color: 'var(--text-active)' }}>
+                        <h2 style={{ margin: 0, fontSize: '14px', color: 'var(--text-active)' }}>
                             {viewTab === 'history' ? 'Query History' : 'Bookmarked Queries'}
                         </h2>
                         {/* Tab Switcher */}
                         <div style={{ display: 'flex', backgroundColor: 'var(--input-bg)', borderRadius: '4px', padding: '2px', border: '1px solid var(--border-color)' }}>
                             <button
                                 onClick={() => setViewTab('history')}
-                                style={{ padding: '3px 10px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: '600', backgroundColor: viewTab === 'history' ? 'var(--accent-color-user)' : 'transparent', color: viewTab === 'history' ? 'var(--button-text-color)' : 'var(--text-muted)', borderRadius: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                                style={{ padding: '4px 12px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: '600', backgroundColor: viewTab === 'history' ? 'var(--accent-color-user)' : 'transparent', color: viewTab === 'history' ? 'var(--button-text-color)' : 'var(--text-muted)', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}
                             >
                                 <LuHistory size={12} /> History
                             </button>
                             <button
                                 onClick={() => setViewTab('bookmarks')}
-                                style={{ padding: '3px 10px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: '600', backgroundColor: viewTab === 'bookmarks' ? 'var(--accent-color-user)' : 'transparent', color: viewTab === 'bookmarks' ? 'var(--button-text-color)' : 'var(--text-muted)', borderRadius: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                                style={{ padding: '4px 12px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: '600', backgroundColor: viewTab === 'bookmarks' ? 'var(--accent-color-user)' : 'transparent', color: viewTab === 'bookmarks' ? 'var(--button-text-color)' : 'var(--text-muted)', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}
                             >
                                 <LuBookmark size={12} /> Bookmarks{bookmarks.length > 0 ? ` (${bookmarks.length})` : ''}
                             </button>
                         </div>
                     </div>
-                    <div style={{ display: 'flex', gap: '10px' }}>
+                    <div style={{ display: 'flex', gap: '8px' }}>
                         <input
                             type="text"
                             placeholder="Search..."
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            style={{ padding: '5px 10px', borderRadius: '4px', border: '1px solid var(--border-color)', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', fontSize: '13px' }}
+                            style={{ padding: '6px 12px', borderRadius: '4px', border: '1px solid var(--border-color)', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', fontSize: '13px' }}
                         />
-                        <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '18px' }}>✕</button>
+                        <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>✕</button>
                     </div>
                 </div>
 
@@ -164,7 +164,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                                 borderBottom: '1px solid var(--border-color)',
                                 display: 'flex',
                                 flexDirection: 'column',
-                                gap: '5px',
+                                gap: '4px',
                                 cursor: 'pointer',
                                 transition: 'background 0.2s'
                             }}
@@ -223,7 +223,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                 </div>
 
                 {/* Footer */}
-                <div style={{ padding: '10px 20px', borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--surface-raised)', fontSize: '12px', color: 'var(--text-tertiary)', textAlign: 'right' }}>
+                <div style={{ padding: '12px 20px', borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--surface-raised)', fontSize: '12px', color: 'var(--text-tertiary)', textAlign: 'right' }}>
                     {viewTab === 'history'
                         ? 'Auto-prunes records older than 30 days. Click to insert query. ⭐ to bookmark.'
                         : `${bookmarks.length} bookmarked quer${bookmarks.length !== 1 ? 'ies' : 'y'}. Click to insert.`

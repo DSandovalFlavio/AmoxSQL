@@ -93,7 +93,7 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                     flexShrink: 0,
                 }}>
                     <div>
-                        <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-active)', marginBottom: 2 }}>
+                        <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-active)', marginBottom: 2 }}>
                             Start from Template
                         </div>
                         <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
@@ -121,8 +121,8 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                                 key={tpl.id}
                                 onClick={() => onSelect(tpl.definition)}
                                 style={{
-                                    display: 'flex', alignItems: 'center', gap: 14,
-                                    padding: '12px 14px',
+                                    display: 'flex', alignItems: 'center', gap: 16,
+                                    padding: '12px 16px',
                                     background: 'var(--surface-raised)',
                                     border: '1px solid var(--border-default)',
                                     borderRadius: 8,
@@ -142,13 +142,13 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                                     <Icon size={20} />
                                 </div>
                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-active)', marginBottom: 3 }}>
+                                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-active)', marginBottom: 4 }}>
                                         {tpl.name}
                                     </div>
                                     <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: 6 }}>
                                         {tpl.description}
                                     </div>
-                                    <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+                                    <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                                         <span style={{ fontSize: 11, color: 'var(--text-muted)', background: 'var(--hover-bg)', padding: '2px 6px', borderRadius: 8 }}>
                                             {tpl.nodeCount} nodes
                                         </span>
@@ -176,7 +176,7 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                     <button
                         onClick={() => onSelect(null)}
                         style={{
-                            padding: '6px 18px',
+                            padding: '6px 20px',
                             background: 'none',
                             border: '1px solid var(--border-default)',
                             borderRadius: 6,

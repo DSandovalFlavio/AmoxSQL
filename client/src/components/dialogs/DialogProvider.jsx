@@ -146,13 +146,13 @@ export function DialogProvider({ children }) {
                             maxWidth: '480px',
                             background: 'var(--surface-raised, #1f1f26)',
                             border: '1px solid var(--border-subtle, #33333c)',
-                            borderRadius: '10px',
+                            borderRadius: '8px',
                             boxShadow: 'var(--shadow-lg)',
-                            padding: '20px 22px 18px',
+                            padding: '20px 24px 20px',
                             fontFamily: 'inherit',
                         }}
                     >
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                             {dialog.destructive && (
                                 <LuTriangleAlert size={18} color="var(--color-error, #f87171)" />
                             )}
@@ -160,7 +160,7 @@ export function DialogProvider({ children }) {
                                 id="amox-dialog-title"
                                 style={{
                                     margin: 0,
-                                    fontSize: '15px',
+                                    fontSize: '16px',
                                     fontWeight: 600,
                                     color: 'var(--text-active, #e5e5e5)',
                                 }}
@@ -170,7 +170,7 @@ export function DialogProvider({ children }) {
                         </div>
                         {dialog.message && (
                             <p style={{
-                                margin: '0 0 14px 0',
+                                margin: '0 0 16px 0',
                                 fontSize: '13px',
                                 color: 'var(--text-primary, #bdbdc4)',
                                 lineHeight: 1.5,
@@ -196,7 +196,7 @@ export function DialogProvider({ children }) {
                                 aria-invalid={!!errorPrompt}
                                 style={{
                                     width: '100%',
-                                    padding: '8px 10px',
+                                    padding: '8px 12px',
                                     background: 'var(--surface-base, #141418)',
                                     border: '1px solid var(--border-subtle, #33333c)',
                                     borderRadius: '6px',
@@ -222,12 +222,12 @@ export function DialogProvider({ children }) {
                                             display: 'block',
                                             width: '100%',
                                             textAlign: 'left',
-                                            padding: '10px 12px',
+                                            padding: '12px 12px',
                                             background: opt.primary
                                                 ? 'var(--accent-primary, #22d3ee)'
                                                 : 'var(--surface-base, #141418)',
                                             border: `1px solid ${opt.primary ? 'transparent' : 'var(--border-subtle, #33333c)'}`,
-                                            borderRadius: '7px',
+                                            borderRadius: '8px',
                                             color: opt.primary
                                                 ? 'var(--surface-base, #141418)'
                                                 : 'var(--text-active, #e5e5e5)',
@@ -243,7 +243,7 @@ export function DialogProvider({ children }) {
                                         {opt.description && (
                                             <span style={{
                                                 display: 'block',
-                                                marginTop: '3px',
+                                                marginTop: '4px',
                                                 fontSize: '11px',
                                                 fontWeight: 400,
                                                 color: opt.primary ? 'var(--surface-base, #141418)' : 'var(--text-tertiary, #8a8a93)',
@@ -277,7 +277,7 @@ export function DialogProvider({ children }) {
                             <button
                                 onClick={() => close(cancelValue(dialog))}
                                 style={{
-                                    padding: '6px 14px',
+                                    padding: '6px 16px',
                                     background: 'transparent',
                                     border: '1px solid var(--border-subtle, #33333c)',
                                     borderRadius: '6px',
@@ -298,7 +298,7 @@ export function DialogProvider({ children }) {
                                     }}
                                     disabled={dialog.kind === 'prompt' && !(inputValue ?? '').trim()}
                                     style={{
-                                        padding: '6px 14px',
+                                        padding: '6px 16px',
                                         background: dialog.destructive
                                             ? 'var(--color-error, #dc2626)'
                                             : 'var(--accent-primary, #22d3ee)',

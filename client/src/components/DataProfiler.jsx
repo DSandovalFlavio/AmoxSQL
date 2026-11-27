@@ -192,14 +192,14 @@ const Sparkline = ({ col }) => {
     return (
         <div style={{ display: 'flex', alignItems: 'flex-end', gap: 2, width: 70, height: 18 }}>
             {bars.slice(0, 6).map((b, i) => (
-                <div key={i} style={{ flex: 1, height: `${Math.max(8, (b / max) * 100)}%`, background: 'var(--accent-primary)', opacity: 0.55, borderRadius: 1 }} />
+                <div key={i} style={{ flex: 1, height: `${Math.max(8, (b / max) * 100)}%`, background: 'var(--accent-primary)', opacity: 0.55, borderRadius: 4 }} />
             ))}
         </div>
     );
 };
 
 const StatBlock = ({ label, value }) => (
-    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '5px 0', borderBottom: '1px solid var(--border-subtle)', fontSize: '12px' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0', borderBottom: '1px solid var(--border-subtle)', fontSize: '12px' }}>
         <span style={{ color: 'var(--text-tertiary)' }}>{label}</span>
         <span style={{ color: 'var(--text-primary)', fontVariantNumeric: 'tabular-nums', fontWeight: 500 }}>{value}</span>
     </div>
@@ -247,9 +247,9 @@ const ColumnDetail = ({ col, onPlot }) => {
         };
     }, [col.dtype]);
     return (
-        <div style={{ padding: '18px 20px', display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '28px', borderTop: '1px solid var(--border-subtle)', background: 'var(--surface-base)' }}>
+        <div style={{ padding: '20px 20px', display: 'grid', gridTemplateColumns: '1.4fr 1fr', gap: '24px', borderTop: '1px solid var(--border-subtle)', background: 'var(--surface-base)' }}>
             <div style={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                     <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-secondary)' }}>
                         {col.dtype === 'numeric' ? 'Value distribution' : col.keys ? 'Keys (in how many rows, and their types)' : 'Top values'}
                     </div>
@@ -257,7 +257,7 @@ const ColumnDetail = ({ col, onPlot }) => {
                         <button
                             onClick={onPlot}
                             title="Open this result in the chart builder"
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', background: 'transparent', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', padding: '3px 9px', fontSize: '11px', cursor: 'pointer' }}
+                            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'transparent', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', padding: '4px 8px', fontSize: '11px', cursor: 'pointer' }}
                         >
                             <LuChartColumnBig size={13} /> Plot
                         </button>
@@ -520,34 +520,34 @@ const DataProfiler = ({ data, isActive, query }) => {
             {/* Header */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px', gap: '16px' }}>
                 <div>
-                    <h2 style={{ fontSize: '18px', margin: '0 0 2px 0', color: 'var(--text-primary)', fontWeight: 600 }}>Data profile</h2>
+                    <h2 style={{ fontSize: '16px', margin: '0 0 2px 0', color: 'var(--text-primary)', fontWeight: 600 }}>Data profile</h2>
                     <span style={{ fontSize: '12px', color: 'var(--text-tertiary)' }}>Exploratory analysis of your query result</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
                     <button
                         onClick={narrateWithAi}
                         title="Ask the AI assistant to narrate this profile"
-                        style={{ padding: '5px 11px', background: 'var(--accent-subtle, rgba(0,187,170,0.12))', border: '1px solid var(--border-default)', color: 'var(--text-active)', borderRadius: 'var(--radius-md, 6px)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
+                        style={{ padding: '6px 12px', background: 'var(--accent-subtle, rgba(0,187,170,0.12))', border: '1px solid var(--border-default)', color: 'var(--text-active)', borderRadius: 'var(--radius-md, 6px)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
                     >
                         <LuSparkles size={14} /> Narrate with AI
                     </button>
                     <button
                         onClick={exportHtml}
                         title="Download as a standalone HTML file"
-                        style={{ padding: '5px 11px', background: 'var(--panel-bg)', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
+                        style={{ padding: '6px 12px', background: 'var(--panel-bg)', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
                     >
                         <LuDownload size={14} /> HTML
                     </button>
                     <button
                         onClick={exportPdf}
                         title="Open a print view to save as PDF"
-                        style={{ padding: '5px 11px', background: 'var(--panel-bg)', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
+                        style={{ padding: '6px 12px', background: 'var(--panel-bg)', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
                     >
                         <LuDownload size={14} /> PDF
                     </button>
                     <button
                         onClick={() => setIsFullScreen(!isFullScreen)}
-                        style={{ padding: '5px 11px', background: 'var(--panel-bg)', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
+                        style={{ padding: '6px 12px', background: 'var(--panel-bg)', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '6px', fontSize: '12px' }}
                     >
                         {isFullScreen ? <LuMinimize size={14} /> : <LuMaximize size={14} />}
                         {isFullScreen ? 'Exit full screen' : 'Full screen'}
@@ -557,14 +557,14 @@ const DataProfiler = ({ data, isActive, query }) => {
 
             {/* Headline verdict */}
             {headline && (
-                <div style={{ ...card, padding: '14px 16px', marginBottom: '14px', display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                <div style={{ ...card, padding: '16px 16px', marginBottom: '16px', display: 'flex', gap: '8px', alignItems: 'flex-start' }}>
                     <LuLightbulb size={16} style={{ color: 'var(--accent-primary)', flexShrink: 0, marginTop: '2px' }} />
-                    <p style={{ margin: 0, fontSize: '13.5px', lineHeight: 1.55, color: 'var(--text-primary)' }}>{headline}</p>
+                    <p style={{ margin: 0, fontSize: '14px', lineHeight: 1.55, color: 'var(--text-primary)' }}>{headline}</p>
                 </div>
             )}
 
             {/* Scorecard */}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px', marginBottom: '16px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '8px', marginBottom: '16px' }}>
                 {[
                     { label: 'Rows', value: fmt(globalStats?.totalRows) },
                     { label: 'Columns', value: globalStats?.cols },
@@ -572,7 +572,7 @@ const DataProfiler = ({ data, isActive, query }) => {
                     { label: 'Duplicate rows', value: fmt(globalStats?.duplicateRows), tone: globalStats?.duplicateRows > 0 ? 'warning' : 'good' },
                     { label: 'Findings', value: findings.length, tone: sevCounts.critical ? 'critical' : sevCounts.warning ? 'warning' : 'good' },
                 ].map((s, i) => (
-                    <div key={i} style={{ ...card, padding: '12px 14px' }}>
+                    <div key={i} style={{ ...card, padding: '12px 16px' }}>
                         <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-tertiary)', marginBottom: '4px' }}>{s.label}</div>
                         <div style={{ fontSize: '20px', fontWeight: 600, fontVariantNumeric: 'tabular-nums', color: s.tone === 'critical' ? 'var(--color-error)' : s.tone === 'warning' ? 'var(--color-warning)' : 'var(--text-primary)' }}>{s.value}</div>
                     </div>
@@ -580,24 +580,24 @@ const DataProfiler = ({ data, isActive, query }) => {
             </div>
 
             {/* Findings */}
-            <div style={{ marginBottom: '18px' }}>
+            <div style={{ marginBottom: '16px' }}>
                 <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     Findings
                     {findings.length > 0 && <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>({findings.length})</span>}
                 </div>
                 {findings.length === 0 ? (
-                    <div style={{ ...card, padding: '12px 14px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)', fontSize: '13px' }}>
+                    <div style={{ ...card, padding: '12px 16px', display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--text-secondary)', fontSize: '13px' }}>
                         <LuCircleCheck size={16} style={{ color: 'var(--color-success)' }} /> No data-quality issues detected.
                     </div>
                 ) : (
                     // Cards flow into as many columns as fit: a long findings list used to be
                     // one item per row, wasting most of the width in full screen. auto-fill
                     // collapses back to a single column when the panel is docked and narrow.
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', gap: '7px', alignItems: 'start' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(380px, 1fr))', gap: '8px', alignItems: 'start' }}>
                         {findings.map((f, i) => {
                             const c = SEV[f.severity].color;
                             return (
-                                <div key={i} style={{ ...card, padding: '10px 13px', display: 'flex', gap: '10px', alignItems: 'flex-start', height: '100%' }}>
+                                <div key={i} style={{ ...card, padding: '12px 12px', display: 'flex', gap: '8px', alignItems: 'flex-start', height: '100%' }}>
                                     {f.severity === 'info'
                                         ? <LuInfo size={15} style={{ color: c, flexShrink: 0, marginTop: '1px' }} />
                                         : <LuTriangleAlert size={15} style={{ color: c, flexShrink: 0, marginTop: '1px' }} />}
@@ -617,8 +617,8 @@ const DataProfiler = ({ data, isActive, query }) => {
 
             {/* Columns overview (compact, expandable) */}
             <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '8px' }}>Columns ({profile.length})</div>
-            <div style={{ ...card, overflow: 'hidden', marginBottom: '18px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: '16px 1.6fr 110px 80px 1fr 80px 16px', gap: '12px', alignItems: 'center', padding: '8px 13px', borderBottom: '1px solid var(--border-subtle)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-tertiary)', background: 'var(--panel-bg)' }}>
+            <div style={{ ...card, overflow: 'hidden', marginBottom: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: '16px 1.6fr 110px 80px 1fr 80px 16px', gap: '12px', alignItems: 'center', padding: '8px 12px', borderBottom: '1px solid var(--border-subtle)', fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-tertiary)', background: 'var(--panel-bg)' }}>
                     <span />
                     <span>Column</span>
                     <span>Type</span>
@@ -636,7 +636,7 @@ const DataProfiler = ({ data, isActive, query }) => {
                         <div key={col.column} style={{ borderTop: idx ? '1px solid var(--border-subtle)' : 'none' }}>
                             <div
                                 onClick={() => setExpanded(open ? null : col.column)}
-                                style={{ display: 'grid', gridTemplateColumns: '16px 1.6fr 110px 80px 1fr 80px 16px', gap: '12px', alignItems: 'center', padding: '9px 13px', cursor: 'pointer' }}
+                                style={{ display: 'grid', gridTemplateColumns: '16px 1.6fr 110px 80px 1fr 80px 16px', gap: '12px', alignItems: 'center', padding: '8px 12px', cursor: 'pointer' }}
                             >
                                 <span style={{ width: 8, height: 8, borderRadius: '50%', background: sev ? SEV[sev].color : 'var(--color-success)', justifySelf: 'center' }} title={sev ? SEV[sev].label : 'OK'} />
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
@@ -646,7 +646,7 @@ const DataProfiler = ({ data, isActive, query }) => {
                                 <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>{col.semantic.label}</span>
                                 <Sparkline col={col} />
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                    <div style={{ flex: 1, height: 5, background: 'var(--panel-bg)', borderRadius: 3, overflow: 'hidden' }}>
+                                    <div style={{ flex: 1, height: 5, background: 'var(--panel-bg)', borderRadius: 4, overflow: 'hidden' }}>
                                         <div style={{ width: `${Math.min(100, nullPctNum)}%`, height: '100%', background: nullPctNum > 20 ? 'var(--color-warning)' : 'var(--text-muted)' }} />
                                     </div>
                                     <span style={{ fontSize: '11px', color: nullPctNum > 20 ? 'var(--color-warning)' : 'var(--text-tertiary)', width: 38, textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}>{col.nullPct}%</span>
@@ -662,11 +662,11 @@ const DataProfiler = ({ data, isActive, query }) => {
 
             {/* Correlations */}
             {correlations.length > 0 && (
-                <div style={{ marginBottom: '18px' }}>
+                <div style={{ marginBottom: '16px' }}>
                     <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-secondary)', marginBottom: '8px' }}>Relationships</div>
-                    <div style={{ ...card, padding: '12px 14px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    <div style={{ ...card, padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         {[...correlations].sort((a, b) => Math.abs(b.score) - Math.abs(a.score)).slice(0, 6).map((p, i) => (
-                            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontSize: '12.5px' }}>
+                            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '13px' }}>
                                 <span style={{ fontVariantNumeric: 'tabular-nums', fontWeight: 600, width: 46, color: Math.abs(p.score) > 0.7 ? 'var(--accent-primary)' : 'var(--text-secondary)' }}>{p.score.toFixed(2)}</span>
                                 <span style={{ color: 'var(--text-primary)' }}>{p.col1}</span>
                                 <span style={{ color: 'var(--text-tertiary)' }}>↔</span>

@@ -267,7 +267,7 @@ const ChatResultsBlock = ({ chartConfig, allMessages, isDiving, onExportNotebook
             </div>
 
             {/* Chart Area */}
-            <div id={`${chartDOMId}-area`} className={`ai-chart-area${isExpandedMode ? ' ai-chart-area--expanded' : ''}`} style={{ padding: '10px 0' }}>
+            <div id={`${chartDOMId}-area`} className={`ai-chart-area${isExpandedMode ? ' ai-chart-area--expanded' : ''}`} style={{ padding: '12px 0' }}>
                 <ChartErrorBoundary>
                     {spec && (
                         <FiguraVega

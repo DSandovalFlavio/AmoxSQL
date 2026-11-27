@@ -48,8 +48,8 @@ const PhaseBar = ({ plan, metrics }) => {
     ].filter((s) => s.v > 0);
     const tot = segs.reduce((a, s) => a + s.v, 0) || 1;
     return (
-        <div style={{ padding: '7px 14px', borderBottom: '1px solid var(--border-subtle)', backgroundColor: 'var(--surface-base)', flexShrink: 0 }}>
-            <div style={{ display: 'flex', height: '8px', borderRadius: '4px', overflow: 'hidden', marginBottom: '5px', gap: '1px' }}>
+        <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--border-subtle)', backgroundColor: 'var(--surface-base)', flexShrink: 0 }}>
+            <div style={{ display: 'flex', height: '8px', borderRadius: '4px', overflow: 'hidden', marginBottom: '4px', gap: '1px' }}>
                 {segs.map((s, i) => (
                     <div key={i} style={{ width: `${(s.v / tot) * 100}%`, background: s.c }} title={`${s.label}: ${fmtMs(s.v)}`} />
                 ))}
@@ -57,7 +57,7 @@ const PhaseBar = ({ plan, metrics }) => {
             <div style={{ display: 'flex', gap: '16px', fontSize: '11px', color: 'var(--text-muted)' }}>
                 {segs.map((s, i) => (
                     <span key={i} style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
-                        <span style={{ width: 8, height: 8, background: s.c, borderRadius: 2 }} />
+                        <span style={{ width: 8, height: 8, background: s.c, borderRadius: 4 }} />
                         {s.label} <span style={{ color: 'var(--text-color)', fontVariantNumeric: 'tabular-nums' }}>{fmtMs(s.v)}</span>
                     </span>
                 ))}
@@ -156,7 +156,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
             }}>
                 {/* Header */}
                 <div style={{
-                    padding: '8px 14px',
+                    padding: '8px 16px',
                     borderBottom: '1px solid var(--border-subtle)',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -165,7 +165,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                     flexShrink: 0,
                     gap: '12px'
                 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                         <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>Query Execution Plan</h3>
                         <div className="seg">
                             <button
@@ -185,22 +185,22 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                         </div>
                         {loading && <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Analyzing…</span>}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <button
                             onClick={askAi}
                             title="Send the query and its plan to the AI assistant for optimization tips"
                             style={{
-                                display: 'inline-flex', alignItems: 'center', gap: '5px',
+                                display: 'inline-flex', alignItems: 'center', gap: '4px',
                                 background: 'var(--accent-subtle, rgba(0,187,170,0.12))',
                                 border: '1px solid var(--border-default)', color: 'var(--text-active)',
-                                fontSize: '12px', cursor: 'pointer', padding: '4px 9px', borderRadius: 'var(--radius-md, 6px)'
+                                fontSize: '12px', cursor: 'pointer', padding: '4px 8px', borderRadius: 'var(--radius-md, 6px)'
                             }}
                         >
                             <LuSparkles size={13} /> Optimize with AI
                         </button>
                         <button
                             onClick={onClose}
-                            style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', fontSize: '18px', cursor: 'pointer' }}
+                            style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', fontSize: '16px', cursor: 'pointer' }}
                         >
                             ×
                         </button>
@@ -210,7 +210,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                 {/* Warning note (e.g. ANALYZE blocked on a non-read-only query) */}
                 {note && (
                     <div style={{
-                        padding: '6px 14px', fontSize: '11px', flexShrink: 0,
+                        padding: '6px 16px', fontSize: '11px', flexShrink: 0,
                         color: 'var(--color-warning)',
                         backgroundColor: 'var(--surface-raised)',
                         borderBottom: '1px solid var(--border-subtle)'
@@ -222,7 +222,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                 {/* Real-run metrics strip */}
                 {mode === 'analyze' && metrics && (
                     <div style={{
-                        display: 'flex', gap: '22px', padding: '8px 14px', flexWrap: 'wrap',
+                        display: 'flex', gap: '20px', padding: '8px 16px', flexWrap: 'wrap',
                         borderBottom: '1px solid var(--border-subtle)',
                         backgroundColor: 'var(--surface-base)', flexShrink: 0
                     }}>
@@ -277,7 +277,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                         <div style={{
                             flex: 1,
                             overflow: 'auto',
-                            padding: '10px',
+                            padding: '12px',
                             backgroundColor: 'var(--input-bg)'
                         }}>
                             <pre style={{

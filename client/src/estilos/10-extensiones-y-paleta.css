@@ -14,7 +14,7 @@
 /* Legacy — replaced by ext-search-section */
 
 .ext-search-section {
-  padding: 14px 14px 8px;
+  padding: var(--space-3) var(--linea-caja) var(--space-2);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -37,11 +37,11 @@
 /* ===== QUERY HISTORY PANEL ===== */
 
 .qh-group-header {
-  padding: 10px 14px 6px;
-  font-size: 11px;
+  padding: 12px 16px 6px;
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
   color: var(--text-disabled);
   position: sticky;
   top: 0;
@@ -51,7 +51,7 @@
 }
 
 .qh-item {
-  padding: 10px 14px;
+  padding: 12px 16px;
   cursor: pointer;
   font-size: 11px;
   transition: background-color var(--transition-fast);
@@ -115,7 +115,7 @@
 }
 
 .qh-footer {
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-top: 1px solid var(--border-subtle);
   font-size: 11px;
   color: var(--text-tertiary);
@@ -127,8 +127,8 @@
   background-color: var(--surface-inset);
   border: 1px solid var(--border-subtle);
   border-radius: 8px;
-  padding: 10px 12px;
-  margin: 0 6px 10px 6px;
+  padding: 12px 12px;
+  margin: 0 6px 8px 6px;
   transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
   cursor: default;
 }
@@ -165,13 +165,13 @@
 .ext-badge-core {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   padding: 1px 6px;
   border-radius: 8px;
-  font-size: var(--text-xxs);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.06em;
   background-color: var(--feedback-success-bg);
   color: var(--feedback-success-text);
   border: 1px solid var(--feedback-success-border);
@@ -182,13 +182,13 @@
 .ext-badge-community {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   padding: 1px 6px;
   border-radius: 8px;
-  font-size: var(--text-xxs);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.06em;
   background-color: var(--feedback-info-bg);
   color: oklch(0.68 0.16 300);  /* purple accent */
   border: 1px solid color-mix(in oklch, oklch(0.68 0.16 300) 20%, transparent);
@@ -200,8 +200,8 @@
 .ext-status-installed {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-size: var(--text-mini);
+  gap: 4px;
+  font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: var(--feedback-success-text);
 }
@@ -209,8 +209,8 @@
 .ext-status-loaded {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  font-size: var(--text-mini);
+  gap: 4px;
+  font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   color: var(--accent-primary);
 }
@@ -338,7 +338,7 @@
 }
 
 .command-palette-input {
-  padding: 14px 16px;
+  padding: 16px 16px;
   border: none !important;
   border-bottom: 1px solid var(--border-subtle) !important;
   border-radius: 0 !important;
@@ -363,7 +363,7 @@
 .command-palette-item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   padding: 8px 12px;
   border-radius: 6px;
   cursor: pointer;
@@ -416,7 +416,7 @@
   font-weight: var(--weight-semibold);
   color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: var(--tracking-wide);
+  letter-spacing: 0.06em;
 }
 
 /* El detalle dice DONDE esta el resultado: la ruta de un archivo, el esquema de
@@ -438,8 +438,8 @@
    no lo adivina. */
 .command-palette-hint {
   display: flex;
-  gap: 14px;
-  padding: 7px 14px;
+  gap: 16px;
+  padding: 8px 16px;
   border-top: 1px solid var(--border-subtle);
   font-size: 11px;
   color: var(--text-tertiary);
@@ -537,7 +537,7 @@
 .ext-propias {
   flex-shrink: 0;
   border-top: 1px solid var(--border-subtle);
-  padding: 10px 14px 12px;
+  padding: 12px 16px 12px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -546,10 +546,10 @@
 }
 
 .ext-propias-titulo {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.06em;
   color: var(--text-disabled);
 }
 
@@ -565,7 +565,7 @@
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border-radius: 6px;
   border: 1px solid var(--feedback-warning-border, var(--border-subtle));
   background: var(--feedback-warning-bg, transparent);

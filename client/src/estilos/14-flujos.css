@@ -82,7 +82,7 @@
 .chain-node {
   background: var(--surface-raised);
   border: 1px solid var(--node-border-override, var(--border-default));
-  border-radius: 10px;
+  border-radius: 8px;
   padding: 8px 12px;
   min-width: 180px;
   max-width: 260px;
@@ -154,7 +154,7 @@
 .chain-node-status {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   font-size: 11px;
 }
 
@@ -190,7 +190,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  padding: 3px 6px;
+  padding: 4px 6px;
   background: var(--surface-inset);
   border-radius: 4px;
   margin-top: 4px;
@@ -206,10 +206,10 @@
 }
 
 .chain-node-result-type {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--color-success-text);
-  text-transform: uppercase;
+  text-transform: uppercase; letter-spacing: 0.06em;
 }
 
 .chain-node-result-detail {
@@ -222,17 +222,17 @@
 .chain-node-stale-badge {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 1px 5px;
+  gap: 4px;
+  padding: 1px 6px;
   border-radius: 4px;
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.2px;
+  letter-spacing: 0.06em;
   color: var(--color-warning-text);
   background: var(--color-warning-bg);
   width: 100%;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 .chain-node-error {
@@ -281,10 +281,10 @@
   display: flex;
   align-items: center;
   gap: 1px;
-  padding: 3px;
+  padding: 4px;
   background: var(--surface-overlay);
   border: 1px solid var(--border-strong);
-  border-radius: 7px;
+  border-radius: 8px;
   box-shadow: var(--shadow-lg);
   white-space: nowrap;
   z-index: 20;
@@ -294,7 +294,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 7px;
+  padding: 4px 8px;
   border: none;
   background: transparent;
   border-radius: 4px;
@@ -379,10 +379,10 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 6px 9px;
+  padding: 6px 8px;
   border: none;
   background: transparent;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 12px;
   color: var(--text-secondary);
   cursor: pointer;
@@ -427,7 +427,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 9px;
+  padding: 8px 8px;
   flex-shrink: 0;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-tertiary);
@@ -450,18 +450,18 @@
 }
 
 .chain-typepicker-empty {
-  padding: 14px 10px;
+  padding: 16px 12px;
   text-align: center;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-tertiary);
 }
 
 .chain-typepicker-cat {
-  font-size: 11px;
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--text-tertiary);
-  padding: 7px 8px 3px;
+  padding: 8px 8px 4px;
 }
 
 .chain-typepicker-item {
@@ -469,10 +469,10 @@
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 5px 8px;
+  padding: 6px 8px;
   border: none;
   background: transparent;
-  border-radius: 5px;
+  border-radius: 6px;
   font-size: 12px;
   color: var(--text-secondary);
   cursor: pointer;
@@ -490,7 +490,7 @@
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 5px;
+  border-radius: 6px;
   background: var(--surface-inset);
   flex-shrink: 0;
 }
@@ -555,9 +555,9 @@
 .node-doc-header {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 12px;
-  padding-right: 28px;
+  padding-right: 32px;
 }
 
 .node-doc-icon {
@@ -597,7 +597,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   background: var(--surface-overlay);
   border-radius: 8px;
   margin-bottom: 12px;
@@ -613,10 +613,10 @@
 .node-doc-io-out { color: var(--color-success-text); flex-shrink: 0; }
 
 .node-doc-io-label {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--text-tertiary);
   min-width: 44px;
 }
@@ -631,10 +631,10 @@
 }
 
 .node-doc-section-title {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--text-tertiary);
   margin-bottom: 6px;
 }
@@ -649,7 +649,7 @@
 .node-doc-option dt {
   font-weight: 600;
   color: var(--text-primary);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 
 .node-doc-option dd {
@@ -717,11 +717,11 @@
 
 .chain-config-field label,
 .chain-config-section label {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.06em;
 }
 
 .chain-config-input {
@@ -892,14 +892,14 @@
 .chain-config-snippet-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px;
+  gap: 4px;
 }
 
 .chain-config-chip-btn {
-  padding: 2px 7px;
+  padding: 2px 8px;
   background: var(--surface-overlay);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: 8px;
   color: var(--text-secondary);
   font-size: 11px;
   font-family: var(--font-mono, monospace);
@@ -961,7 +961,7 @@
   padding: 0;
   background: transparent;
   border: 1px solid transparent;
-  border-radius: 3px;
+  border-radius: 4px;
   color: var(--text-tertiary);
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, opacity 120ms ease, transform 120ms ease, box-shadow 120ms ease;
@@ -985,7 +985,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   background: var(--surface-overlay);
   color: var(--text-secondary);
   font-size: 11px;
@@ -1002,12 +1002,12 @@
 .chain-config-sql-copy {
   display: flex;
   align-items: center;
-  gap: 3px;
+  gap: 4px;
   margin-left: auto;
   padding: 2px 6px;
   background: transparent;
   border: 1px solid var(--border-subtle);
-  border-radius: 3px;
+  border-radius: 4px;
   color: var(--text-tertiary);
   font-size: 11px;
   cursor: pointer;
@@ -1022,7 +1022,7 @@
 
 .chain-config-sql-preview-code {
   margin: 0;
-  padding: 8px 10px;
+  padding: 8px 12px;
   font-family: 'Cascadia Code', 'Fira Code', monospace;
   font-size: 11px;
   line-height: 1.5;
@@ -1035,7 +1035,7 @@
 }
 
 .chain-config-sql-preview-empty {
-  padding: 8px 10px;
+  padding: 8px 12px;
   font-size: 11px;
   color: var(--text-tertiary);
   font-style: italic;
@@ -1074,7 +1074,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   padding: 24px;
   color: var(--text-tertiary);
   text-align: center;
@@ -1082,7 +1082,7 @@
 
 .chain-inspector-empty p {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
 }
 
@@ -1090,13 +1090,13 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 6px 9px;
+  padding: 6px 8px;
   flex-shrink: 0;
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .chain-inspector-title {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text-primary);
   overflow: hidden;
@@ -1108,7 +1108,7 @@
   font-size: 11px;
   color: var(--accent-primary);
   border: 1px solid var(--accent-primary);
-  border-radius: 3px;
+  border-radius: 4px;
   padding: 0 4px;
   flex-shrink: 0;
 }
@@ -1123,7 +1123,7 @@
 
 .chain-inspector-hint {
   margin: 0;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--text-tertiary);
   line-height: 1.5;
 }
@@ -1136,7 +1136,7 @@
 .chain-inspector-table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 11.5px;
+  font-size: 12px;
   font-family: var(--font-mono);
 }
 
@@ -1144,7 +1144,7 @@
   position: sticky;
   top: 0;
   text-align: left;
-  padding: 5px 9px;
+  padding: 6px 8px;
   background: var(--surface-inset);
   color: var(--text-active);
   border-bottom: 1px solid var(--border-default);
@@ -1153,7 +1153,7 @@
 }
 
 .chain-inspector-table tbody td {
-  padding: 4px 9px;
+  padding: 4px 8px;
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-secondary);
   max-width: 220px;
@@ -1172,19 +1172,19 @@
 }
 
 .chain-inspector-schema {
-  padding: 10px 12px;
+  padding: 12px 12px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .chain-inspector-schema-section label {
   display: block;
-  font-size: 11px;
+  font-size: var(--text-xs);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   color: var(--text-tertiary);
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .chain-inspector-schema-row {
@@ -1193,7 +1193,7 @@
   gap: 8px;
   padding: 4px 8px;
   border-radius: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-family: var(--font-mono);
   color: var(--text-active);
 }
@@ -1212,7 +1212,7 @@
   margin: 0;
   padding: 12px;
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.65;
   color: var(--text-secondary);
   white-space: pre;
@@ -1262,7 +1262,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
+  padding: 12px 12px;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 13px;
   font-weight: 600;
@@ -1294,7 +1294,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 10px;
+  padding: 8px 12px;
   cursor: pointer;
   transition: background 120ms ease;
   font-size: 11px;
@@ -1317,9 +1317,9 @@
 .chain-history-run-mode {
   color: var(--text-tertiary);
   font-size: 11px;
-  padding: 1px 5px;
+  padding: 1px 6px;
   background: var(--surface-inset);
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .chain-history-run-count {
@@ -1335,10 +1335,10 @@
 }
 
 .chain-history-run-legacy {
-  padding: 0 5px;
+  padding: 0 6px;
   border-radius: 4px;
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-tertiary);
   border: 1px solid var(--border-subtle);
@@ -1351,7 +1351,7 @@
   color: var(--text-disabled);
   cursor: pointer;
   padding: 2px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .chain-history-run-delete:hover {
@@ -1510,7 +1510,7 @@
   background: var(--surface-raised);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  padding: 8px 10px;
+  padding: 8px 12px;
   min-width: 200px;
   max-width: 280px;
   box-shadow: var(--shadow-md);
@@ -1520,10 +1520,10 @@
 .chain-node-validation-item {
   display: flex;
   align-items: flex-start;
-  gap: 5px;
+  gap: 4px;
   font-size: 11px;
   line-height: 1.4;
-  margin-bottom: 3px;
+  margin-bottom: 4px;
 }
 
 /* ── Chain: Node preview button ── */
@@ -1566,7 +1566,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-bottom: 1px solid var(--border-default);
   flex-shrink: 0;
 }
@@ -1588,7 +1588,7 @@
   font-size: 11px;
   background: var(--surface-overlay);
   color: var(--text-muted);
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: 8px;
   font-weight: 500;
 }
@@ -1642,7 +1642,7 @@
 .chain-log-filter-option {
   display: block;
   width: 100%;
-  padding: 6px 14px;
+  padding: 6px 16px;
   text-align: left;
   border: none;
   background: transparent;
@@ -1681,7 +1681,7 @@
   display: flex;
   align-items: baseline;
   gap: 6px;
-  padding: 2px 10px;
+  padding: 2px 12px;
   line-height: 1.4;
 }
 
@@ -1734,7 +1734,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 10px;
+  padding: 4px 12px;
   background: var(--surface-overlay);
   border: 1px solid var(--border-default);
   border-radius: 12px;

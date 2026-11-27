@@ -21,7 +21,7 @@
 .git-panel--empty {
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 8px;
   padding: 32px 20px;
   text-align: center;
   color: var(--text-muted);
@@ -46,7 +46,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-bottom: 1px solid var(--border-subtle);
   background: transparent;
   flex-shrink: 0;
@@ -80,8 +80,8 @@
 .git-error-bar {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 6px 12px;
   background: color-mix(in oklch, var(--color-error) 15%, transparent);
   color: var(--color-error);
   font-size: 11px;
@@ -98,10 +98,10 @@
 
 /* Commit area */
 .git-commit-area {
-  padding: 8px 10px;
+  padding: 8px 12px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   border-bottom: 1px solid var(--border-subtle);
 }
 
@@ -110,7 +110,7 @@
   box-sizing: border-box;
   background: var(--surface-inset);
   border: 1px solid var(--border-default);
-  border-radius: 5px;
+  border-radius: 6px;
   color: var(--text-primary);
   font-size: 12px;
   font-family: inherit;
@@ -130,9 +130,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: 5px;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: 6px;
   border: none;
   background: var(--accent-primary);
   color: var(--surface-base);
@@ -152,7 +152,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 7px 14px;
+  padding: 8px 16px;
   border-radius: 6px;
   border: 1px solid var(--accent-primary);
   background: color-mix(in oklch, var(--accent-primary) 12%, transparent);
@@ -176,10 +176,10 @@
   cursor: pointer;
   user-select: none;
   color: var(--text-secondary);
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   background: var(--surface-raised);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -194,7 +194,7 @@
   font-weight: 600;
   min-width: 16px;
   height: 14px;
-  border-radius: 7px;
+  border-radius: 8px;
   padding: 0 4px;
   display: flex;
   align-items: center;
@@ -212,7 +212,7 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 3px 10px 3px 20px;
+  padding: 4px 12px 4px 20px;
   cursor: default;
   border-bottom: 1px solid transparent;
 }
@@ -238,8 +238,8 @@
 .git-branch-row {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 4px 10px 4px 20px;
+  gap: 4px;
+  padding: 4px 12px 4px 20px;
   cursor: pointer;
   color: var(--text-secondary);
   font-size: 12px;
@@ -249,13 +249,13 @@
 
 .git-branch-row-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .git-branch-current-badge {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   background: color-mix(in oklch, var(--accent-primary) 15%, transparent);
   color: var(--accent-primary);
-  border-radius: 3px;
+  border-radius: 4px;
   padding: 1px 4px;
 }
 .git-branch-label {
@@ -272,7 +272,7 @@
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  padding: 5px 10px 5px 20px;
+  padding: 6px 12px 6px 20px;
   border-bottom: 1px solid var(--border-subtle);
 }
 .git-log-row:hover { background: var(--surface-overlay); }
@@ -285,7 +285,7 @@
   color: var(--text-muted);
   flex-shrink: 0;
   background: var(--surface-inset);
-  border-radius: 3px;
+  border-radius: 4px;
   padding: 1px 4px;
 }
 
@@ -324,8 +324,8 @@
   font-size: 11px;
   font-weight: 700;
   flex-shrink: 0;
-  padding: 0 3px;
-  border-radius: 3px;
+  padding: 0 4px;
+  border-radius: 4px;
   line-height: 14px;
 }
 .fe-git-badge--M { color: var(--color-warning); }
@@ -354,13 +354,13 @@
 .git-ignore-popover {
   position: absolute; top: 100%; right: 0; z-index: 9999;
   background: var(--surface-overlay); border: 1px solid var(--border-default);
-  border-radius: 10px; padding: 10px; min-width: 200px;
+  border-radius: 8px; padding: 12px; min-width: 200px;
   box-shadow: var(--shadow-lg);
   display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px;
 }
 .git-ignore-popover-title {
-  width: 100%; font-size: 11px; font-weight: 700; text-transform: uppercase;
-  letter-spacing: 0.05em; color: var(--text-muted); margin-bottom: 2px;
+  width: 100%; font-size: var(--text-xs); font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.06em; color: var(--text-muted); margin-bottom: 2px;
 }
 .git-ignore-pill {
   display: flex; align-items: center; gap: 4px;

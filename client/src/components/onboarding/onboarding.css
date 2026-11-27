@@ -60,10 +60,10 @@
 .ob-badge {
   background: var(--accent-subtle);
   color: var(--accent-primary);
-  font-size: var(--text-mini);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   letter-spacing: var(--tracking-wide);
-  padding: 1px 7px;
+  padding: 1px 8px;
   border-radius: var(--radius-full);
 }
 .ob-counter {
@@ -87,7 +87,7 @@
 .ob-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: var(--text-sm);
   color: var(--text-secondary);
   margin-bottom: 4px;
@@ -112,7 +112,7 @@
   font-size: var(--text-sm);
   line-height: var(--leading-normal);
 }
-.ob-points li { margin-bottom: 3px; }
+.ob-points li { margin-bottom: 4px; }
 .ob-when {
   font-size: var(--text-sm);
   color: var(--text-secondary);
@@ -122,7 +122,7 @@
 .ob-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
   margin-bottom: 16px;
 }
 .ob-chip {
@@ -131,7 +131,7 @@
   background: var(--surface-inset);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-full);
-  padding: 2px 9px;
+  padding: 2px 8px;
 }
 
 /* ── Progress bars ── */
@@ -160,12 +160,12 @@
 .ob-btn {
   font-size: var(--text-sm);
   border-radius: var(--radius-md);
-  padding: 6px 14px;
+  padding: 6px 16px;
   cursor: pointer;
   border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   transition: background var(--transition-fast),
               border-color var(--transition-fast),
               color var(--transition-fast),
@@ -197,7 +197,7 @@
 .ob-guide-title {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   font-size: var(--text-md);
   font-weight: var(--weight-semibold);
   color: var(--text-primary);
@@ -219,9 +219,9 @@
   z-index: 900;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   max-width: min(262px, calc(100vw - 90px));   /* over the file list, not over a panel */
-  padding: 7px 8px 7px 12px;
+  padding: 8px 8px 8px 12px;
   font-size: var(--text-sm);
   color: var(--text-primary);
   background: var(--surface-overlay);
@@ -239,7 +239,7 @@
   background: var(--accent-subtle);
   border: none;
   border-radius: var(--radius-sm);
-  padding: 4px 10px;
+  padding: 4px 12px;
   cursor: pointer;
   white-space: nowrap;
 }

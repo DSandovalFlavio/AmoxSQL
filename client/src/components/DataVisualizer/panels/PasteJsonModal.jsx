@@ -139,7 +139,7 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
             >
                 {/* Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 600, color: 'var(--text-active)' }}>Paste a chart</h3>
+                    <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-active)' }}>Paste a chart</h3>
                     <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
                         <LuX size={18} />
                     </button>
@@ -163,7 +163,7 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                             fontFamily: "'JetBrains Mono', monospace",
                             fontSize: 12,
                             lineHeight: 1.5,
-                            padding: '10px 12px',
+                            padding: '12px 12px',
                             background: 'var(--input-bg)',
                             border: `1px solid ${error ? 'color-mix(in srgb, var(--color-error) 50%, transparent)' : 'var(--border-color)'}`,
                             borderRadius: 6,
@@ -195,11 +195,11 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                 </div>
 
                 {/* Footer */}
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 16 }}>
                     <button
                         onClick={onClose}
                         style={{
-                            padding: '8px 14px', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 600,
+                            padding: '8px 16px', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 600,
                             background: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)',
                         }}
                     >
@@ -209,7 +209,7 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                         onClick={handleApply}
                         disabled={!json.trim()}
                         style={{
-                            padding: '8px 14px', borderRadius: 6, cursor: json.trim() ? 'pointer' : 'not-allowed', fontSize: 13, fontWeight: 600,
+                            padding: '8px 16px', borderRadius: 6, cursor: json.trim() ? 'pointer' : 'not-allowed', fontSize: 13, fontWeight: 600,
                             background: 'var(--accent-primary)', color: 'var(--button-text-color)', border: '1px solid var(--accent-primary)',
                             display: 'flex', alignItems: 'center', gap: 6, opacity: json.trim() ? 1 : 0.6,
                         }}

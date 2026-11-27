@@ -88,9 +88,9 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                     borderTopLeftRadius: '12px', borderTopRightRadius: '12px',
                     flexShrink: 0,
                 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <LuFileSpreadsheet size={18} color="var(--accent-primary, #00DDDD)" />
-                        <span style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text-primary)' }}>
+                        <span style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)' }}>
                             Preview:{' '}
                             <span style={{ color: 'var(--accent-primary, #00DDDD)', fontFamily: 'monospace' }}>
                                 {fileName}
@@ -114,7 +114,7 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                 {/* Content */}
                 <div style={{ flex: 1, overflow: 'auto', transform: 'translateZ(0)', contain: 'layout paint' }}>
                     {loading && (
-                        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)', gap: '10px' }}>
+                        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)', gap: '8px' }}>
                             <LuEye size={20} style={{ opacity: 0.5 }} />
                             Loading preview…
                         </div>

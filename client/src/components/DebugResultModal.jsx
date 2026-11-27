@@ -19,11 +19,11 @@ const DebugResultModal = ({ isOpen, onClose, cteName, result, query }) => {
                 boxShadow: 'var(--shadow-lg)', border: '1px solid var(--border-default)'
             }}>
                 <div style={{
-                    padding: '15px 20px', borderBottom: '1px solid var(--border-subtle)',
+                    padding: '16px 20px', borderBottom: '1px solid var(--border-subtle)',
                     display: 'flex', justifyContent: 'space-between', alignItems: 'center',
                     backgroundColor: 'var(--surface-raised)'
                 }}>
-                    <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '16px' }}>
+                    <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>
                         Debugging CTE: <span style={{ color: 'var(--accent-color-user)' }}>{cteName}</span>
                     </h3>
                     <button
@@ -37,7 +37,7 @@ const DebugResultModal = ({ isOpen, onClose, cteName, result, query }) => {
                     </button>
                 </div>
 
-                <div style={{ flex: 1, overflow: 'hidden', padding: '10px' }}>
+                <div style={{ flex: 1, overflow: 'hidden', padding: '12px' }}>
                     {result ? (
                         <>
                             {result.error ? (

@@ -67,7 +67,7 @@ const ScriptRunSummary = ({ scriptRun, compact = false }) => {
                 <LuListChecks size={14} style={{ color: 'var(--accent-primary, #22d3ee)' }} />
                 <span style={{ fontWeight: 600, color: 'var(--text-active, #e5e5e5)' }}>Script</span>
                 <span style={{ color: headerColor, fontWeight: 500 }}>{headerState}</span>
-                <span style={{ marginLeft: 'auto', color: 'var(--text-tertiary, #8a8a93)', display: 'flex', gap: '10px' }}>
+                <span style={{ marginLeft: 'auto', color: 'var(--text-tertiary, #8a8a93)', display: 'flex', gap: '8px' }}>
                     <span>{okCount}/{total ?? steps.length} ok{failCount > 0 ? ` · ${failCount} failed` : ''}</span>
                     {totalMs != null && <span>{totalMs} ms</span>}
                 </span>
@@ -87,7 +87,7 @@ const ScriptRunSummary = ({ scriptRun, compact = false }) => {
                         const { Icon, color, spin } = STATUS_ICON[step.status] || STATUS_ICON.running;
                         return (
                             <div key={step.index} style={{
-                                display: 'flex', alignItems: 'flex-start', gap: '10px',
+                                display: 'flex', alignItems: 'flex-start', gap: '8px',
                                 padding: '8px 12px',
                                 borderTop: step.index === 0 ? 'none' : '1px solid var(--border-subtle, #2a2a30)',
                             }}>

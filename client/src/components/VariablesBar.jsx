@@ -12,7 +12,7 @@ export const VariablesToggle = ({ count, isExpanded, onToggle, onAdd }) => {
                 className={`ep-action-btn${isExpanded ? ' active' : ''}`}
                 onClick={onToggle}
                 title="Toggle Variables"
-                style={{ gap: '5px' }}
+                style={{ gap: '4px' }}
             >
                 <LuVariable size={13} />
                 <span>Variables</span>

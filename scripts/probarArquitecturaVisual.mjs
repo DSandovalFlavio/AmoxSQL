@@ -4,14 +4,15 @@
  *
  * `docs/dev/guia_arquitectura_visual.md` fija lo único que se puede escribir:
  * espacios de la escala de 4 px (2 y 6 dentro de un control), siete tamaños de
- * letra, cinco radios y una sola etiqueta de sección en mayúsculas. Hoy la app
+ * letra, cinco radios y una sola receta para lo que va en mayúsculas. Hoy la app
  * tiene mucho fuera de eso; no se persigue de golpe. Esta suite es el
  * trinquete, como `probarEstilosEnLinea`: cada cuenta tiene un techo; si sube,
  * falla; si baja, dice el número nuevo para bajar el techo. Cada fase del plan
  * (`plan_arquitectura_visual.md`) baja los techos.
  *
- * Fuera: la pantalla de bienvenida (no se toca) y las miniaturas de Settings
- * que dibujan una ventana en pequeño.
+ * Fuera: la pantalla de bienvenida (no se toca), las miniaturas de Settings
+ * que dibujan una ventana en pequeño y el contenido del usuario (láminas,
+ * Markdown renderizado).
  *
  *   node scripts/probarArquitecturaVisual.mjs            las cuentas y los techos
  *   node scripts/probarArquitecturaVisual.mjs --lista    además, dónde está cada caso
@@ -21,18 +22,21 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const TECHOS = {
-    espacio: 911,
-    letra: 219,
-    radio: 158,
-    mayusculas: 105,
+    espacio: 4,
+    letra: 1,
+    radio: 1,
+    mayusculas: 0,
 };
 
 const ESPACIOS = new Set([0, 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48]);
-const LETRAS = new Set([11, 12, 13, 14, 16, 20, 24]);
-const TOKENS_DE_LETRA_FUERA = new Set(['2xs', 'xxs', 'mini', '3xl', '4xl']);
+const LETRAS = new Set([11, 12, 13, 14, 16, 20, 24, 32]);   // 32: una cifra grande (KPI)
+const TOKENS_DE_LETRA_FUERA = new Set(['2xs', 'xxs', 'mini', '4xl']);
 const RADIOS = new Set([0, 4, 6, 8, 12]);
 const EXENTOS = [/(^|[\s,>+~])\.ws-/, /\.stg-theme-preview/, /\.stg-layout-preview/];
-const ARCHIVOS_EXENTOS = new Set(['estilos/13-bienvenida.css']);
+const ARCHIVOS_EXENTOS = new Set(['estilos/13-bienvenida.css', 'components/deck/deckShow.css']);
+// El contenido que diseña el usuario no es chrome (guía §8): las láminas de
+// Report Flow (lo que mide en `--u`), el Markdown renderizado, las miniaturas.
+const CONTENIDO = /deck-(slide|show|present|portada|kpi|cifra|paso|rank|fila|col|cita|tabla|nota|lamina|titulo|texto|grafico|pie|eyebrow)|mde-preview-body|\.dlp-|\.dsh-/;
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(RAIZ, 'client', 'src');
@@ -56,7 +60,7 @@ for (const f of archivos) {
     let m;
     while ((m = re.exec(texto))) {
         const selector = m[1].trim().replace(/\s+/g, ' ');
-        if (selector.startsWith('@') || EXENTOS.some((x) => x.test(selector))) continue;
+        if (selector.startsWith('@') || EXENTOS.some((x) => x.test(selector)) || CONTENIDO.test(selector) || /var\(--u\)/.test(m[2])) continue;
         const donde = `${rel}:${texto.slice(0, m.index + m[1].length).split('\n').length}  ${selector.slice(0, 70)}`;
         for (const d of m[2].split(';')) {
             const i = d.indexOf(':');
@@ -74,9 +78,14 @@ for (const f of archivos) {
             } else if (/^border(-(top|bottom)-(left|right))?-radius$/.test(prop)) {
                 const fuera = px(valor).filter((n) => !RADIOS.has(n) && n < 99);
                 if (fuera.length) casos.radio.push(`${donde}  ${valor}`);
-            } else if (prop === 'text-transform' && /uppercase/.test(valor) && !/etiqueta-seccion/.test(selector)) {
-                casos.mayusculas.push(donde);
             }
+        }
+        // Las MAYÚSCULAS siguen la receta de la etiqueta de sección: 11 px y 0.06em.
+        const cuerpo = m[2];
+        if (/text-transform\s*:\s*uppercase/.test(cuerpo) && !/etiqueta-seccion/.test(selector)) {
+            const tam = /(?:^|[;\s])font-size\s*:\s*([^;!]+)/.exec(cuerpo)?.[1].trim();
+            const esp = /letter-spacing\s*:\s*([^;!]+)/.exec(cuerpo)?.[1].trim();
+            if ((tam && tam !== 'var(--text-xs)' && tam !== '11px') || esp !== '0.06em') casos.mayusculas.push(`${donde}  ${tam || '-'} · ${esp || '-'}`);
         }
     }
 }
@@ -85,7 +94,7 @@ const QUE = {
     espacio: 'espacios fuera de la escala (2·4·6·8·12·16·20·24·32…)',
     letra: 'tamaños de letra fuera de 11·12·13·14·16·20·24',
     radio: 'radios fuera de 4·6·8·12·redondo',
-    mayusculas: 'reglas en MAYÚSCULAS que no son .etiqueta-seccion',
+    mayusculas: 'MAYÚSCULAS fuera de la receta de la etiqueta (11 px · 0.06em)',
 };
 const lista = process.argv.includes('--lista');
 let mal = 0;

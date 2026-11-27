@@ -127,3 +127,33 @@ la 6.1 o repartidas.
   árbol va en la línea de contenido; la barra de actividad queda fuera (sus botones
   con nombre miden 43). Lo que cambia también fuera de Files (sin relleno arriba en
   el lateral, título a 13) deja a Data y Library a medias hasta F2.
+- 2026-11-26 — **F2 hecha.** Las cabeceras de Data, Source Control, Saved, dbt,
+  Search y Functions a 36 con el título a 13 primario (bloque al final de
+  `19-flujos-reparto.css`; Search y Functions en su propio CSS, que se carga
+  después); los buscadores 12 bajo la cabecera, en la línea de caja y de 28
+  (Snippets y History dejan su `style` por `.fe-nav-section`); el árbol de Data
+  con filas de 28. **Library**: sus pestañas son la cabecera de 36 del grupo y la
+  cabecera de cada panel de dentro queda sin línea. Medido: todas las cabeceras
+  36, el buscador 12 por debajo.
+- 2026-11-26 — **F3 hecha.** Las barras de SQL, Markdown, `.amoxvis`, Canvas y
+  diagrama a 36 con 12 a los lados (las medí: 36 todas); la barra de resultados con
+  36 de mínimo. El cuaderno ya estaba (`.cdn-cab` 36). Report Flow se parte en dos
+  filas cuando no cabe, como antes. La guía pasa a «relleno 0 12» en las barras.
+- 2026-11-26 — **F4 hecha.** Los 23 `.modal-panel` ya compartían radio 12 y relleno
+  24; sus títulos pasan de 16 a 14 (11 diálogos). Settings ya seguía la cabecera
+  canónica.
+- 2026-11-26 — **F5 y F6 hechas, de una vez**, con un convertidor
+  (`scripts/normalizarEscala.mjs`, idempotente: se puede volver a pasar): cada `padding` / `margin` / `gap` / `font-size` / `border-radius` en px
+  del CSS y de los `style={{…}}` del JSX va al paso de la escala más cercano
+  (empate: relleno hacia arriba, hueco y margen hacia abajo; 14 → 16 porque es la
+  línea de contenido); los tokens de 8–10 px (`--text-2xs/xxs/mini`) a 11; todo
+  lo que va en mayúsculas a la receta de la etiqueta. Nunca dentro de `calc()`,
+  ni en la bienvenida, ni en el contenido del usuario. ≈1 200 espacios, ≈300
+  tamaños, ≈200 radios y 99 reglas en mayúsculas. Los píldoras de 20 px pasan a
+  `--radius-full`. Techos finales: espacio 4 · letra 1 · radio 1 · mayúsculas 0.
+  Primer intento descartado: cambiaba números que no eran estilos (el `padding`
+  de `fitView`) y perdía `!important`; el bueno sólo toca dentro de `style={{…}}`.
+- Queda fuera, a propósito: la barra de actividad (sus botones con nombre miden
+  43), el canalón del cuaderno y los semáforos de Mac (en `calc()`), y los 1 373
+  `style={{…}}` que siguen en el JSX (ya con valores de la escala; pasan a clases
+  al tocar cada componente, como dice `probarEstilosEnLinea`).

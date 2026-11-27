@@ -127,7 +127,7 @@ export default function Apariencia({
                     value={currentInterfaceFont}
                     onChange={e => onInterfaceFontChange?.(e.target.value)}
                     style={{
-                        width: '100%', maxWidth: 300, padding: '8px 10px',
+                        width: '100%', maxWidth: 300, padding: '8px 12px',
                         background: 'var(--input-bg)',
                         color: 'var(--text-primary)',
                         border: '1px solid var(--border-color)',

@@ -134,7 +134,7 @@
   transform: translateY(-50%);
   width: 3px;
   height: 0;
-  border-radius: 2px;
+  border-radius: 4px;
   background-color: var(--accent-primary);
   transition: height var(--transition-fast);
 }
@@ -171,10 +171,10 @@
   width: 58px;
   height: 50px;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 .activity-bar-nombre {
-  font-size: var(--text-xxs);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   line-height: 1;
   white-space: nowrap;
@@ -182,17 +182,23 @@
 }
 
 /* Library's tabs, above its panel */
+/* Las pestañas de Library SON la cabecera del grupo: 36, con su línea; la
+   cabecera de cada panel de dentro queda como su título, sin otra línea. */
 .sidebar-pestanas {
   display: flex;
+  align-items: center;
   gap: 2px;
-  padding: 0 8px 6px;
+  box-sizing: border-box;
+  height: var(--alto-cabecera);
+  padding: 0 var(--linea-caja);
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
+.sidebar-pestanas ~ * :is(.sidebar-header, .vault-header, .fnref-title, .db-header, .git-panel-header) { border-bottom: none; }
 .sidebar-pestana {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font: inherit;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
@@ -200,7 +206,8 @@
   background: transparent;
   border: none;
   border-radius: var(--radius-sm, 4px);
-  padding: 5px 4px;
+  height: 24px;
+  padding: 0 4px;
   flex: 1 1 0;
   justify-content: center;
   min-width: 0;
@@ -242,9 +249,9 @@
   width: 100%;
   padding: 8px 12px;
   font: inherit;
-  font-size: var(--text-mini);
+  font-size: var(--text-xs);
   font-weight: var(--weight-bold, 700);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-tertiary);
   background: transparent;
@@ -563,7 +570,7 @@
 }
 .fe-header-menu-item svg { color: var(--text-secondary); flex-shrink: 0; }
 .fe-header-menu-item:hover { background: var(--accent-subtle); }
-.fe-header-menu-sep { height: 1px; background: var(--border-subtle); margin: 3px 2px; }
+.fe-header-menu-sep { height: 1px; background: var(--border-subtle); margin: 4px 2px; }
 /* 6.0 (M3, U4): the file name comes first. Size and age show on hover, or
    always when the sidebar is wide enough for them not to cut the name. */
 .fe-raiz { container-type: inline-size; container-name: explorador; }
@@ -575,9 +582,9 @@
 }
 .fe-header-menu-titulo {
   padding: 4px 8px 2px;
-  font-size: var(--text-mini);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-tertiary);
 }
@@ -708,7 +715,8 @@
   border-radius: var(--radius-md);
   box-sizing: border-box;
   height: var(--alto-control);
-  padding: 0 var(--space-2) 0 28px;
+  /* el texto deja sitio a la lupa: 8 hasta ella, 12 de icono, 8 de aire */
+  padding: 0 var(--space-2) 0 calc(var(--space-2) + 12px + var(--space-2));
   font-size: var(--text-sm);
   outline: none;
   transition: border-color var(--transition-fast);
@@ -729,13 +737,13 @@
    full-round pills (those are reserved for badges/counters/avatars).
    ═══════════════════════════════════════════════════════════════ */
 .seg-wrap {
-  padding: 8px 14px 0;
+  padding: var(--space-3) var(--linea-caja) 0;
   flex-shrink: 0;
 }
 .seg {
   display: flex;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -755,8 +763,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 5px 11px;
+  gap: 4px;
+  padding: 6px 12px;
   border: none;
   background: transparent;
   color: var(--text-tertiary);
@@ -781,12 +789,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 8px 16px;
 }
 .seg-chip {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 4px 12px;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   color: var(--text-tertiary);
@@ -819,7 +827,7 @@
 /* ── Toolbar — Linear: compact, minimal chrome ── */
 .toolbar {
   height: 36px;
-  padding: 0 10px;
+  padding: 0 12px;
   background-color: var(--surface-base);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
@@ -872,7 +880,7 @@
 
 .toolbar-dropdown-item .shortcut {
   margin-left: auto;
-  font-size: var(--text-mini);
+  font-size: var(--text-xs);
   color: var(--text-disabled);
 }
 
@@ -882,7 +890,7 @@
   left: auto;
   right: 0;
   width: 240px;
-  padding: 10px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -919,9 +927,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   width: 100%;
-  padding: 6px 10px;
+  padding: 6px 12px;
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   background: var(--accent-primary);
@@ -1085,7 +1093,7 @@
 
 .tab-item .tab-dirty {
   color: var(--accent-primary);
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   flex-shrink: 0;
 }
 
@@ -1153,7 +1161,7 @@
 .tab-bar-lista-menu {
   position: absolute; top: calc(100% + 4px); right: 0; z-index: 60;
   width: 300px; max-height: 420px; overflow: auto;
-  display: flex; flex-direction: column; gap: 1px; padding: 5px;
+  display: flex; flex-direction: column; gap: 1px; padding: 6px;
   background: var(--surface-overlay); border: 1px solid var(--border-default);
   border-radius: var(--radius-md); box-shadow: var(--shadow-md);
 }
@@ -1230,10 +1238,10 @@
 .fe-seccion-quitar:hover { color: var(--text-primary); background: var(--hover-bg); }
 
 /* 6.0 (M11): filtrar por tipo, buscar en todo el proyecto, cambios de git en carpetas. */
-.fe-search .fe-search-input { padding-right: 34px; }
+.fe-search .fe-search-input { padding-right: 32px; }
 .fe-filtro { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
 .fe-filtro-boton {
-  display: flex; align-items: center; gap: 3px; padding: 3px 5px; border: none; border-radius: 4px;
+  display: flex; align-items: center; gap: 4px; padding: 4px 6px; border: none; border-radius: 4px;
   background: none; color: var(--text-tertiary); cursor: pointer; font-size: var(--text-xs);
 }
 .fe-filtro-boton:hover { color: var(--text-primary); background: var(--hover-bg); }
@@ -1244,11 +1252,11 @@
 }
 .fe-filtro-titulo { padding: 4px 8px; font-size: var(--text-xs); color: var(--text-tertiary); }
 .fe-filtro-opcion {
-  display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border: none; border-radius: 5px;
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: none; border-radius: 6px;
   background: none; color: var(--text-secondary); cursor: pointer; font-size: var(--text-sm); text-align: left;
 }
 .fe-filtro-opcion:hover { background: var(--hover-bg); color: var(--text-primary); }
-.fe-filtro-opcion--limpiar { border-top: 1px solid var(--border-subtle); margin-top: 2px; border-radius: 0 0 5px 5px; }
+.fe-filtro-opcion--limpiar { border-top: 1px solid var(--border-subtle); margin-top: 2px; border-radius: 0 0 6px 6px; }
 .fe-carpeta-pista {
   flex: 1; min-width: 0; margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-size: var(--text-xs); color: var(--text-tertiary);

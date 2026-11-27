@@ -579,7 +579,7 @@ const AiAssistantPanel = ({
 
             {status === 'LOADING' && (
                 <div className="ai-loading">
-                    <LuLoader size={30} style={{ marginBottom: '15px', animation: 'spin 2s linear infinite', color: 'var(--accent-primary)' }} />
+                    <LuLoader size={30} style={{ marginBottom: '16px', animation: 'spin 2s linear infinite', color: 'var(--accent-primary)' }} />
                     <h3>Loading AI Engine...</h3>
                 </div>
             )}

@@ -792,7 +792,7 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                                 fontSize: '11px', padding: '1px 6px',
                                 backgroundColor: 'var(--sidebar-item-active-bg)',
                                 border: '1px solid var(--border-color)',
-                                borderRadius: '3px', color: 'var(--accent-color-user)',
+                                borderRadius: '4px', color: 'var(--accent-color-user)',
                                 fontFamily: "'Cascadia Code', 'Consolas', monospace",
                             }}>
                                 {table}
@@ -820,7 +820,7 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                                     <button
                                         onClick={() => onOpenFile(tc.result.path)}
                                         style={{
-                                            padding: '3px 10px', fontSize: '11px',
+                                            padding: '4px 12px', fontSize: '11px',
                                             backgroundColor: 'var(--accent-color-user)',
                                             color: 'var(--button-text-color)',
                                             border: 'none', borderRadius: '4px', cursor: 'pointer',

@@ -83,7 +83,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
 
                 {/* Header */}
                 <div style={{
-                    padding: '15px 20px',
+                    padding: '16px 20px',
                     borderBottom: '1px solid var(--border-subtle)',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -92,12 +92,12 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                     borderTopLeftRadius: '12px',
                     borderTopRightRadius: '12px'
                 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <LuSearch size={18} />
-                        <h2 style={{ margin: 0, fontSize: '16px', fontWeight: '500' }}>
+                        <h2 style={{ margin: 0, fontSize: '14px', fontWeight: '500' }}>
                             Preview: <span style={{ color: 'var(--accent-color-user)', fontFamily: 'monospace' }}>{tableName}</span>
                         </h2>
-                        <span style={{ fontSize: '12px', color: 'var(--text-tertiary)', marginLeft: '10px' }}>
+                        <span style={{ fontSize: '12px', color: 'var(--text-tertiary)', marginLeft: '8px' }}>
                             (First 50 rows)
                         </span>
                     </div>
@@ -109,7 +109,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                             color: 'var(--text-secondary)',
                             fontSize: '20px',
                             cursor: 'pointer',
-                            padding: '0 5px',
+                            padding: '0 6px',
                             display: 'flex',
                             alignItems: 'center'
                         }}

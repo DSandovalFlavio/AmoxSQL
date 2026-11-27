@@ -217,7 +217,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
             </div>
 
             {/* Search — always directly under the header */}
-            <div style={{ padding: '14px 14px 8px' }}>
+            <div className="fe-nav-section">
                 <div className="fe-search">
                     <LuSearch size={12} className="fe-search-icon" />
                     <input
@@ -281,7 +281,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
 
                 {/* Hidden items note */}
                 {hiddenCount > 0 && (
-                    <div style={{ padding: '8px 14px', textAlign: 'center', fontSize: '11px', color: 'var(--text-tertiary)' }}>
+                    <div style={{ padding: '8px 16px', textAlign: 'center', fontSize: '11px', color: 'var(--text-tertiary)' }}>
                         +{hiddenCount} more — use search to find older queries
                     </div>
                 )}

@@ -188,12 +188,12 @@ const ChainInspector = ({
                 {activeTab === 'data' && (
                     <>
                         {!loading && !previewData?.available && (
-                            <p className="chain-inspector-hint" style={{ padding: '10px 12px' }}>
+                            <p className="chain-inspector-hint" style={{ padding: '12px 12px' }}>
                                 {previewData?.reason || previewData?.error || 'No data available yet — connect an upstream source.'}
                             </p>
                         )}
                         {!loading && previewData?.available && (previewData.rows || []).length === 0 && (
-                            <p className="chain-inspector-hint" style={{ padding: '10px 12px' }}>Output is empty (0 rows).</p>
+                            <p className="chain-inspector-hint" style={{ padding: '12px 12px' }}>Output is empty (0 rows).</p>
                         )}
                         {!loading && previewData?.available && (previewData.rows || []).length > 0 && (
                             <div className="chain-inspector-table-wrap">
@@ -244,7 +244,7 @@ const ChainInspector = ({
                 {activeTab === 'sql' && (
                     <>
                         {!sqlInfo?.sql ? (
-                            <p className="chain-inspector-hint" style={{ padding: '10px 12px' }}>{sqlInfo?.reason || 'No SQL available yet.'}</p>
+                            <p className="chain-inspector-hint" style={{ padding: '12px 12px' }}>{sqlInfo?.reason || 'No SQL available yet.'}</p>
                         ) : (
                             <pre className="chain-inspector-sql">{sqlInfo.sql}</pre>
                         )}
@@ -254,7 +254,7 @@ const ChainInspector = ({
                 {activeTab === 'log' && (
                     <div className="chain-inspector-log">
                         {nodeLogs.length === 0 ? (
-                            <p className="chain-inspector-hint" style={{ padding: '10px 12px' }}>No log lines for this node yet — run the chain (or from/to this node).</p>
+                            <p className="chain-inspector-hint" style={{ padding: '12px 12px' }}>No log lines for this node yet — run the chain (or from/to this node).</p>
                         ) : nodeLogs.map((l) => (
                             <div key={l.id} className={`chain-inspector-log-line chain-inspector-log-${l.type}`}>
                                 <span className="chain-inspector-log-time">{l.timestamp ? new Date(l.timestamp).toLocaleTimeString() : ''}</span>

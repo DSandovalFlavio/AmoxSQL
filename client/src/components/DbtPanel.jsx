@@ -561,7 +561,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                         className="dbt-icon-btn"
                         onClick={onOpenDbtLineage}
                         title="Open in full tab"
-                        style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', padding: '3px 8px' }}
+                        style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '4px', fontSize: '11px', padding: '4px 8px' }}
                     >
                         <LuSquareTerminal size={12} />
                         <span>Open in tab</span>
@@ -643,7 +643,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                         <span className="dbt-env-version">{envStatus.conda ? `v${envStatus.condaVersion}` : 'Not found'}</span>
                                     </div>
                                     {envStatus.conda && envStatus.condaPath && envStatus.condaPath !== 'conda' && (
-                                        <div style={{ paddingLeft: '14px', fontSize: '11px', color: 'var(--text-tertiary)', wordBreak: 'break-all', display: 'flex', gap: 4, alignItems: 'flex-start' }}>
+                                        <div style={{ paddingLeft: '16px', fontSize: '11px', color: 'var(--text-tertiary)', wordBreak: 'break-all', display: 'flex', gap: 4, alignItems: 'flex-start' }}>
                                             <LuTriangleAlert size={11} style={{ flexShrink: 0, marginTop: 1 }} /> <span>Not in PATH — found at: {envStatus.condaPath}</span>
                                         </div>
                                     )}

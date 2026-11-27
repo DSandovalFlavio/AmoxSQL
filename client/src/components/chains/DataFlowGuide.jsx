@@ -74,8 +74,8 @@ export const DataFlowGuide = memo(() => (
         {DATA_FLOW_STAGES.map((s, i) => {
             const Icon = s.icon;
             return (
-                <div key={s.key} style={{ display: 'flex', gap: '12px', padding: '10px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
-                    <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '7px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
+                <div key={s.key} style={{ display: 'flex', gap: '12px', padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
+                    <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '8px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
                         <Icon size={15} />
                     </div>
                     <div>
@@ -92,17 +92,17 @@ export const DataFlowGuide = memo(() => (
             );
         })}
 
-        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '18px 0 8px' }}>
+        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '16px 0 8px' }}>
             Pipeline principles
         </h3>
         {DATA_FLOW_PRINCIPLES.map((p, i) => (
             <div key={i} style={{ marginBottom: '8px' }}>
-                <div style={{ color: 'var(--text-active)', fontWeight: 600, fontSize: '12.5px' }}>{p.title}</div>
+                <div style={{ color: 'var(--text-active)', fontWeight: 600, fontSize: '13px' }}>{p.title}</div>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{p.desc}</div>
             </div>
         ))}
 
-        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '18px 0 8px' }}>
+        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '16px 0 8px' }}>
             Tip
         </h3>
         <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>

@@ -72,8 +72,8 @@ const Combobox = ({ value = '', onChange, options = [], placeholder, className, 
                         key={`${o.value}-${i}`}
                         onMouseDown={(e) => { e.preventDefault(); pick(String(o.value)); }}
                         style={{
-                            display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-                            padding: '6px 9px', cursor: 'pointer', fontSize: 12.5, borderRadius: 5,
+                            display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8,
+                            padding: '6px 8px', cursor: 'pointer', fontSize: 12.5, borderRadius: 6,
                             color: 'var(--text-active)',
                             background: selected ? 'var(--surface-raised)' : 'transparent',
                         }}

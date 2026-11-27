@@ -283,7 +283,7 @@ function ExternalSkillsSection() {
     };
 
     return (
-        <div style={{ marginTop: 28 }}>
+        <div style={{ marginTop: 24 }}>
             <h3 className="stg-section-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                 <LuSparkles size={14} /> External AI Skills
             </h3>
@@ -305,7 +305,7 @@ function ExternalSkillsSection() {
                     </p>
                     <button
                         className="stg-btn stg-btn--primary"
-                        style={{ marginTop: 10, width: '100%' }}
+                        style={{ marginTop: 8, width: '100%' }}
                         onClick={() => downloadSkill('basic')}
                     >
                         <LuDownload size={12} style={{ marginRight: 6 }} />
@@ -321,7 +321,7 @@ function ExternalSkillsSection() {
                     </p>
                     <button
                         className="stg-btn stg-btn--primary"
-                        style={{ marginTop: 10, width: '100%' }}
+                        style={{ marginTop: 8, width: '100%' }}
                         onClick={() => downloadSkill('advanced')}
                     >
                         <LuDownload size={12} style={{ marginRight: 6 }} />
@@ -420,7 +420,7 @@ export default function IA({
                     <div className="stg-card">
                         <div className="stg-card-title">Assist <span style={{ color: 'var(--text-muted)', fontWeight: 400 }}>· Ctrl+L</span></div>
                         <p className="stg-card-desc" style={{ marginTop: '4px' }}><strong>Your copilot in the editor.</strong></p>
-                        <ul className="stg-card-desc" style={{ margin: '8px 0 0', paddingLeft: '18px' }}>
+                        <ul className="stg-card-desc" style={{ margin: '8px 0 0', paddingLeft: '20px' }}>
                             <li>Lives in the sidebar, bound to the open <code className="stg-code">.sql</code>/<code className="stg-code">.sqlnb</code> file.</li>
                             <li>Generate, fix or explain the current query; build a chart for the result.</li>
                             <li>Reactive and compact — you drive, it helps.</li>
@@ -430,7 +430,7 @@ export default function IA({
                     <div className="stg-card">
                         <div className="stg-card-title">Deep Dive</div>
                         <p className="stg-card-desc" style={{ marginTop: '4px' }}><strong>Your autonomous analyst.</strong></p>
-                        <ul className="stg-card-desc" style={{ margin: '8px 0 0', paddingLeft: '18px' }}>
+                        <ul className="stg-card-desc" style={{ margin: '8px 0 0', paddingLeft: '20px' }}>
                             <li>Full-screen tab over the whole local database.</li>
                             <li>Plans steps, explores on its own, narrates findings and can build a notebook.</li>
                             <li>Proactive — you delegate the question.</li>
@@ -707,7 +707,7 @@ export default function IA({
                             </div>
                             <span className="stg-stat-label--muted">Drag models to override tier</span>
                         </div>
-                        <div className="stg-cloud-grid" style={{gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px'}}>
+                        <div className="stg-cloud-grid" style={{gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px'}}>
                             {['low', 'medium', 'high'].map(tierLevel => {
                                 const tierModels = installedModels.filter(m => {
                                     const userTier = modelTierOverrides[m.name.toLowerCase()];
@@ -841,7 +841,7 @@ export default function IA({
                         </div>
 
                         {/* Per-model thinking control */}
-                        <div style={{ marginTop: 10 }}>
+                        <div style={{ marginTop: 8 }}>
                             <h4 className="stg-section-heading stg-section-heading--mb4">Reasoning (thinking) per model</h4>
                             <p className="stg-row-desc" style={{ marginBottom: 8 }}>
                                 "Thinking" improves complex answers but adds latency (the model writes before it answers you). <strong>Auto</strong> uses the recommended default for each model.
@@ -854,7 +854,7 @@ export default function IA({
                                     const fixed = mech === 'always';
                                     const val = fixed ? 'always' : (ollamaThinkOverrides[m.name] || 'auto');
                                     return (
-                                        <div key={m.name} className="stg-row" style={{ padding: '5px 0' }}>
+                                        <div key={m.name} className="stg-row" style={{ padding: '6px 0' }}>
                                             <div className="stg-flex-1" style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
                                                 <LuBrain size={12} style={{ color: 'var(--accent-primary)' }} />
                                                 {m.name}
@@ -911,8 +911,8 @@ export default function IA({
                                 title={duckdbDocsUpdate === 'off' ? 'Switch it to Manual or Automatic to update' : 'Download the latest documentation'}
                             >
                                 {docsRefreshing
-                                    ? <><LuLoader size={13} style={{ animation: 'spin 1s linear infinite', marginRight: 5, verticalAlign: '-2px' }} />Updating…</>
-                                    : <><LuDownload size={13} style={{ marginRight: 5, verticalAlign: '-2px' }} />Update now</>}
+                                    ? <><LuLoader size={13} style={{ animation: 'spin 1s linear infinite', marginRight: 4, verticalAlign: '-2px' }} />Updating…</>
+                                    : <><LuDownload size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />Update now</>}
                             </button>
                         </div>
 

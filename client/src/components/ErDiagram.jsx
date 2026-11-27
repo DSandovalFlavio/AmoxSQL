@@ -216,7 +216,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             {/* Toolbar */}
             <div style={{
-                display: 'flex', gap: '6px', padding: '6px 10px',
+                display: 'flex', gap: '6px', padding: '6px 12px',
                 borderBottom: '1px solid var(--border-subtle)', alignItems: 'center',
                 flexShrink: 0,
             }}>
@@ -412,11 +412,11 @@ const ErDiagram = ({ onCreateTab, schema }) => {
                                 {table.columns.some(c => c.fk) && ` · ${table.columns.filter(c => c.fk).length} FK`}
                             </div>
                             <div style={{ display: 'flex', gap: '4px' }}>
-                                <button className="dbt-btn dbt-btn--ghost" onClick={handleCopyDDL} style={{ fontSize: '11px', padding: '3px 8px' }}>
+                                <button className="dbt-btn dbt-btn--ghost" onClick={handleCopyDDL} style={{ fontSize: '11px', padding: '4px 8px' }}>
                                     {copied ? <LuCheck size={10} /> : <LuCopy size={10} />} Copy DDL
                                 </button>
                                 {onCreateTab && (
-                                    <button className="dbt-btn dbt-btn--ghost" onClick={handleOpenDDL} style={{ fontSize: '11px', padding: '3px 8px' }}>
+                                    <button className="dbt-btn dbt-btn--ghost" onClick={handleOpenDDL} style={{ fontSize: '11px', padding: '4px 8px' }}>
                                         <LuDatabase size={10} /> Open in Editor
                                     </button>
                                 )}

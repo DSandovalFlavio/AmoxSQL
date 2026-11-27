@@ -16,7 +16,7 @@
 .ww-card {
   background: var(--surface-raised);
   border: 1px solid var(--border-default);
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: var(--shadow-lg, 0 24px 48px oklch(0 0 0 / .45));
   width: 540px;
   max-width: 92vw;
@@ -31,7 +31,7 @@
 .ww-header {
   display: flex;
   align-items: flex-start;
-  gap: 14px;
+  gap: 16px;
   padding: 24px 24px 20px;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -39,7 +39,7 @@
 .ww-header-icon {
   width: 38px;
   height: 38px;
-  border-radius: 9px;
+  border-radius: 8px;
   background: color-mix(in oklch, var(--accent-primary) 14%, transparent);
   border: 1px solid color-mix(in oklch, var(--accent-primary) 30%, transparent);
   display: flex;
@@ -58,7 +58,7 @@
   font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
-  margin: 0 0 5px;
+  margin: 0 0 4px;
 }
 
 .ww-subtitle {
@@ -74,7 +74,7 @@
   cursor: pointer;
   color: var(--text-muted);
   padding: 4px;
-  border-radius: 5px;
+  border-radius: 6px;
   display: flex;
   align-items: center;
   transition: color 120ms, background 120ms;
@@ -97,8 +97,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 12px 14px;
-  border-radius: 9px;
+  padding: 12px 16px;
+  border-radius: 8px;
   border: 1px solid var(--border-subtle);
   background: var(--surface-inset);
   cursor: pointer;
@@ -168,8 +168,8 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 10px;
-  padding: 16px 24px 22px;
+  gap: 8px;
+  padding: 16px 24px 24px;
   border-top: 1px solid var(--border-subtle);
 }
 
@@ -191,12 +191,12 @@
 .ww-btn-create {
   display: flex;
   align-items: center;
-  gap: 7px;
-  padding: 9px 18px;
+  gap: 8px;
+  padding: 8px 20px;
   background: var(--accent-primary);
   color: var(--surface-base);
   border: none;
-  border-radius: 7px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 13px;
   font-weight: 600;
@@ -216,7 +216,7 @@
   flex-direction: column;
   align-items: center;
   gap: 12px;
-  padding: 32px 24px 28px;
+  padding: 32px 24px 32px;
   text-align: center;
 }
 
@@ -233,7 +233,7 @@
 }
 
 .ww-done-title {
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--text-primary);
   margin: 0;
@@ -242,13 +242,13 @@
 .ww-done-list {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
   max-height: 200px;
   overflow-y: auto;
   width: 100%;
   background: var(--surface-inset);
   border-radius: 8px;
-  padding: 10px 14px;
+  padding: 12px 16px;
 }
 
 .ww-done-item {
@@ -287,7 +287,7 @@
   max-width: 1440px;
   margin: 0;
   max-height: 100%;
-  border-radius: 14px;
+  border-radius: 12px;
   box-shadow: var(--shadow-lg, 0 24px 48px oklch(0 0 0 / .45));
   display: flex;
   flex-direction: column;
@@ -310,7 +310,7 @@
   color: var(--text-primary);
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 
 .cgm-close-btn {

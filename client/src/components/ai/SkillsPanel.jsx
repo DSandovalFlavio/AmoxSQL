@@ -105,11 +105,11 @@ const SkillsPanel = () => {
                                             {skill.id}
                                         </span>
                                     </div>
-                                    <p className="mem-item__content" style={{ marginLeft: 19, marginBottom: skill.keywords?.length ? 6 : 0 }}>
+                                    <p className="mem-item__content" style={{ marginLeft: 20, marginBottom: skill.keywords?.length ? 6 : 0 }}>
                                         {skill.description}
                                     </p>
                                     {skill.keywords?.length > 0 && (
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', marginLeft: 19 }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', marginLeft: 20 }}>
                                             <LuTag size={10} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
                                             {skill.keywords.slice(0, 8).map(kw => (
                                                 <span
@@ -117,7 +117,7 @@ const SkillsPanel = () => {
                                                     style={{
                                                         fontSize: 11,
                                                         padding: '1px 6px',
-                                                        borderRadius: 3,
+                                                        borderRadius: 4,
                                                         background: 'var(--surface-overlay)',
                                                         color: 'var(--text-muted)',
                                                         border: '1px solid var(--border-subtle)',
@@ -138,7 +138,7 @@ const SkillsPanel = () => {
                                 {isExpanded && (
                                     <div style={{
                                         marginTop: 8,
-                                        padding: '10px 12px',
+                                        padding: '12px 12px',
                                         background: 'var(--surface-raised)',
                                         borderRadius: 4,
                                         border: '1px solid var(--border-subtle)',

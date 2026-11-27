@@ -1196,22 +1196,22 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 />
             </div>
             <ul className="file-list" ref={listaRef}>
-                {loading && <div style={{ padding: '10px', color: 'var(--text-muted)' }}>Loading...</div>}
-                {error && <div style={{ color: 'red', padding: '10px' }}>{error}</div>}
+                {loading && <div style={{ padding: '12px', color: 'var(--text-muted)' }}>Loading...</div>}
+                {error && <div style={{ color: 'red', padding: '12px' }}>{error}</div>}
                 {!loading && !error && files.length === 0 && (
-                    <div style={{ padding: '32px 20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ padding: '32px 20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                         <LuFolder size={32} color="var(--text-muted)" style={{ opacity: 0.4 }} />
                         <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>This folder is empty</span>
                         <div style={{ display: 'flex', gap: '6px' }}>
                             <button
                                 onClick={() => onNewFile(currentPath, 'sql')}
-                                style={{ fontSize: '11px', padding: '4px 10px', backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', fontWeight: '600' }}
+                                style={{ fontSize: '11px', padding: '4px 12px', backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', fontWeight: '600' }}
                             >
                                 New SQL File
                             </button>
                             <button
                                 onClick={() => onNewFolder(currentPath)}
-                                style={{ fontSize: '11px', padding: '4px 10px' }}
+                                style={{ fontSize: '11px', padding: '4px 12px' }}
                             >
                                 New Folder
                             </button>
@@ -1277,7 +1277,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                                         background: 'var(--input-bg)',
                                         color: 'var(--text-active)',
                                         border: '1px solid var(--accent-color-user)',
-                                        borderRadius: '2px',
+                                        borderRadius: '4px',
                                         padding: '1px 4px',
                                         fontSize: '13px',
                                         outline: 'none',
@@ -1341,7 +1341,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                                         </span>
                                     )}
                                     <span
-                                        style={{ marginLeft: 'auto', flexShrink: 0, fontSize: '12px', color: 'var(--text-muted)', cursor: 'context-menu', padding: '0 0 0 5px', display: 'flex', alignItems: 'center' }}
+                                        style={{ marginLeft: 'auto', flexShrink: 0, fontSize: '12px', color: 'var(--text-muted)', cursor: 'context-menu', padding: '0 0 0 6px', display: 'flex', alignItems: 'center' }}
                                         onClick={(e) => { e.stopPropagation(); handleContextMenu(e, file); }}
                                     >
                                         <LuEllipsisVertical size={14} />
@@ -1754,7 +1754,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         </div>
                         <button
                             onClick={() => setMoveToModal(null)}
-                            style={{ marginTop: 10, padding: '6px 16px', fontSize: 12, background: 'var(--surface-inset)', border: '1px solid var(--border-default)', borderRadius: 6, color: 'var(--text-primary)', cursor: 'pointer' }}
+                            style={{ marginTop: 8, padding: '6px 16px', fontSize: 12, background: 'var(--surface-inset)', border: '1px solid var(--border-default)', borderRadius: 6, color: 'var(--text-primary)', cursor: 'pointer' }}
                         >
                             Cancel
                         </button>

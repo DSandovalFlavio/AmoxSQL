@@ -328,7 +328,7 @@ const ExtensionExplorer = () => {
             {/* Gallery */}
             <div className="ext-gallery">
                 {loading && (
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '30px', color: 'var(--text-tertiary)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '32px', color: 'var(--text-tertiary)' }}>
                         <LuLoader size={16} className="ext-spin" style={{ marginRight: '8px' }} />
                         Loading extensions...
                     </div>
@@ -353,7 +353,7 @@ const ExtensionExplorer = () => {
                                         width: '100%',
                                         background: 'transparent',
                                         border: 'none',
-                                        padding: '10px 14px 4px',
+                                        padding: '12px 16px 4px',
                                         cursor: 'pointer',
                                         display: 'flex',
                                         alignItems: 'center',
@@ -406,7 +406,7 @@ const ExtensionExplorer = () => {
                             return groups.map(group => (
                                 <div key={group.label}>
                                     <div style={{
-                                        padding: '10px 14px 4px',
+                                        padding: '12px 16px 4px',
                                         fontSize: '11px',
                                         fontWeight: '600',
                                         textTransform: 'uppercase',
@@ -482,7 +482,7 @@ const FeaturedCard = ({ feat, busy, onInstall, onLoad, onContextMenu }) => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
                     <span className="ext-card-name">{feat.name}</span>
                     <span style={{
-                        fontSize: '11px', fontWeight: '600', padding: '1px 5px',
+                        fontSize: '11px', fontWeight: '600', padding: '1px 6px',
                         borderRadius: '6px', background: `color-mix(in oklch, ${categoryColor} 15%, transparent)`,
                         color: categoryColor, border: `1px solid color-mix(in oklch, ${categoryColor} 25%, transparent)`,
                     }}>
@@ -530,7 +530,7 @@ const FeaturedCard = ({ feat, busy, onInstall, onLoad, onContextMenu }) => {
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{
-                        marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '3px',
+                        marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '4px',
                         fontSize: '11px', color: 'var(--text-tertiary)', textDecoration: 'none',
                     }}
                     title="Open documentation"
@@ -559,7 +559,7 @@ const ExtCard = ({ ext, core, busy, onInstall, onLoad, onContextMenu }) => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0 }}>
                     <span className="ext-card-name">{ext.extension_name}</span>
                     {ext.extension_version && (
-                        <span className="badge badge-neutral" style={{ fontSize: '11px', padding: '1px 5px' }}>
+                        <span className="badge badge-neutral" style={{ fontSize: '11px', padding: '1px 6px' }}>
                             v{ext.extension_version}
                         </span>
                     )}
@@ -609,7 +609,7 @@ const ExtCard = ({ ext, core, busy, onInstall, onLoad, onContextMenu }) => {
                         target="_blank"
                         rel="noopener noreferrer"
                         style={{
-                            marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '3px',
+                            marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: '4px',
                             fontSize: '11px', color: 'var(--text-tertiary)', textDecoration: 'none',
                         }}
                         onClick={(e) => e.stopPropagation()}

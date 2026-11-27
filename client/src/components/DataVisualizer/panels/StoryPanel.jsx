@@ -175,7 +175,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                 </div>
 
                 {storyError && (
-                    <div style={{ marginTop: '6px', fontSize: '11px', color: 'var(--color-error, #e05555)', padding: '4px 6px', background: 'var(--surface-raised)', borderRadius: '3px' }}>
+                    <div style={{ marginTop: '6px', fontSize: '11px', color: 'var(--color-error, #e05555)', padding: '4px 6px', background: 'var(--surface-raised)', borderRadius: '4px' }}>
                         {storyError}
                     </div>
                 )}
@@ -223,7 +223,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                             onBlur={e => setField('signature', { ...signature, author: e.target.value })}
                             style={panelStyles.input}
                         />
-                        <div style={{ fontSize: '11px', color: 'var(--text-disabled)', marginTop: '3px' }}>
+                        <div style={{ fontSize: '11px', color: 'var(--text-disabled)', marginTop: '4px' }}>
                             Shows “{signature.author ? `Made by ${signature.author} with AmoxSQL` : 'Made with AmoxSQL'}” in the caption.
                         </div>
                     </div>
@@ -493,15 +493,15 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                         </div>
                     )}
                     {(annotations || []).map((a, i) => (
-                        <div key={a.id || i} style={{ border: '1px solid var(--border-color)', borderRadius: '5px', padding: '6px', marginBottom: '6px' }}>
-                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '5px' }}>
+                        <div key={a.id || i} style={{ border: '1px solid var(--border-color)', borderRadius: '6px', padding: '6px', marginBottom: '6px' }}>
+                            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
                                 <span style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.3px' }}>{a.type}</span>
                                 <button onClick={() => removeAnnotation(i)} title="Remove"
                                     style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '12px', lineHeight: 1 }}>✕</button>
                             </div>
                             <input type="text" value={a.text} onChange={e => updateAnnotation(i, 'text', e.target.value)}
-                                placeholder="Annotation text..." style={{ ...panelStyles.input, marginBottom: '5px' }} />
-                            <div style={{ display: 'flex', gap: '5px', marginBottom: '5px' }}>
+                                placeholder="Annotation text..." style={{ ...panelStyles.input, marginBottom: '4px' }} />
+                            <div style={{ display: 'flex', gap: '4px', marginBottom: '4px' }}>
                                 <select value={a.x} onChange={e => updateAnnotation(i, 'x', e.target.value)} style={{ ...panelStyles.select, flex: 1 }}>
                                     {xValues.map(v => <option key={String(v)} value={v}>{String(v)}</option>)}
                                 </select>
@@ -512,13 +512,13 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                                 )}
                             </div>
                             {a.type === 'box' ? (
-                                <div style={{ display: 'flex', gap: '5px', marginBottom: '5px' }}>
+                                <div style={{ display: 'flex', gap: '4px', marginBottom: '4px' }}>
                                     <input type="number" value={a.y} onChange={e => updateAnnotation(i, 'y', e.target.value)} placeholder="Y min" style={{ ...panelStyles.input, flex: 1 }} />
                                     <input type="number" value={a.y2} onChange={e => updateAnnotation(i, 'y2', e.target.value)} placeholder="Y max" style={{ ...panelStyles.input, flex: 1 }} />
                                 </div>
                             ) : (
                                 <input type="number" value={a.y} onChange={e => updateAnnotation(i, 'y', e.target.value)}
-                                    placeholder="Y value (auto if empty)" style={{ ...panelStyles.input, marginBottom: '5px' }} />
+                                    placeholder="Y value (auto if empty)" style={{ ...panelStyles.input, marginBottom: '4px' }} />
                             )}
                             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                                 <SimpleColorPicker color={a.color} onChange={v => updateAnnotation(i, 'color', v)} />

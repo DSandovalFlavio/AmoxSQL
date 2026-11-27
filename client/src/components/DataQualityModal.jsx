@@ -149,7 +149,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                 {/* Content */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px', transform: 'translateZ(0)', contain: 'layout paint' }}>
                     {loading && (
-                        <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+                        <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
                             <LuLoader size={24} className="spin" />
                             Running quality checks...
                         </div>
@@ -196,7 +196,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                                             <td style={tdStyle}>
                                                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                                                     {col.checks.map((ch, i) => (
-                                                        <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '3px' }} title={ch.detail}>
+                                                        <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title={ch.detail}>
                                                             {statusIcon[ch.status]}
                                                             <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>{ch.name}</span>
                                                         </span>
