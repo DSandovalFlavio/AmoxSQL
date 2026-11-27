@@ -113,7 +113,7 @@
 }
 .sf-cabecera-btn:hover { color: var(--text-primary); }
 /* E4: Auto Story como propuesta (V3). */
-.sf-sugerencia { margin-top: 8px; padding: 7px 8px; border: 1px solid var(--border-default); border-left: 3px solid var(--accent-primary); border-radius: 5px; background: var(--surface-overlay); display: flex; flex-direction: column; gap: 5px; font-size: 11px; }
+.sf-sugerencia { margin-top: 8px; padding: 7px 8px; border: 1px solid color-mix(in srgb, var(--accent-primary) 28%, transparent); border-radius: 5px; background: var(--accent-subtle); display: flex; flex-direction: column; gap: 5px; font-size: 11px; }
 .sf-sugerencia-cab { display: flex; align-items: center; gap: 4px; color: var(--accent-primary); font-weight: 600; }
 .sf-sugerencia-fila { display: flex; flex-direction: column; gap: 1px; }
 .sf-sugerencia-clave { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }

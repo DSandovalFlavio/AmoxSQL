@@ -365,8 +365,7 @@ body.mode-light .deck-slide[data-tone="dark"] .deck-slide-eyebrow {
 .dlp-nota {
     height: 12px;
     border-radius: 2px;
-    border-left: 2px solid var(--color-warning);
-    background-color: var(--surface-inset);
+    background-color: color-mix(in srgb, var(--color-warning) 22%, var(--surface-inset));
 }
 
 /* ── Piezas que suben de la figura a la lámina ───────────────────────────

@@ -138,13 +138,8 @@
   background-color: var(--surface-overlay);
 }
 
-.ext-card-loaded {
-  border-left: 2px solid var(--accent-primary);
-}
-
-.ext-card-installed:not(.ext-card-loaded) {
-  border-left: 2px solid var(--feedback-success-text);
-}
+/* Sin franja de estado a la izquierda: sobre la tarjeta redondeada se doblaba
+   en una «C»; el estado ya se lee en «Installed / Loaded» al pie. */
 
 .ext-card-name {
   font-weight: var(--weight-semibold);

@@ -1164,10 +1164,13 @@
 }
 .fe-flecha--abierta { transform: rotate(90deg); }
 .fe-flecha--hueco { visibility: hidden; }
+/* El archivo abierto: sólo el fondo del acento. Nada de franja a la izquierda:
+   sobre una fila redondeada se dobla y queda una «C». */
 .file-item--activo {
   color: var(--text-primary);
-  box-shadow: inset 2px 0 0 var(--accent-primary);
+  background-color: color-mix(in oklch, var(--accent-primary) 14%, transparent);
 }
+.file-item--activo:hover { background-color: color-mix(in oklch, var(--accent-primary) 20%, transparent); }
 .fe-hueco-icono {
   display: inline-block;
   width: 13px;
