@@ -20,6 +20,7 @@ import LecturaExcel from '../excel/LecturaExcel';
 import { lecturaRecordada } from '../excel/api';
 import { archivosDeLaCarpeta, elegirCarpeta, credencialesDeNube, explorarLago } from './api';
 
+import { Celda, claseDeCelda } from '../base/Celda';
 const FORMATOS = { xlsx: 'Excel', csv: 'CSV', parquet: 'Parquet', json: 'JSON' };
 
 export default function EditorDeFuente({ fuente = null, workspaceId = null, workspaceNombre = null, enProyecto = true, onClose }) {
@@ -467,7 +468,7 @@ export default function EditorDeFuente({ fuente = null, workspaceId = null, work
                                     <thead><tr>{vista.columnas.map(c => <th key={c.nombre} title={c.tipo}>{c.nombre}<small>{c.tipo.toLowerCase()}</small></th>)}</tr></thead>
                                     <tbody>
                                         {vista.filas.map((f, i) => (
-                                            <tr key={i}>{vista.columnas.map(c => <td key={c.nombre}>{f[c.nombre] === null || f[c.nombre] === undefined ? <span className="fnt-nulo">null</span> : String(f[c.nombre])}</td>)}</tr>
+                                            <tr key={i}>{vista.columnas.map(c => <td key={c.nombre} className={claseDeCelda(c.tipo)}><Celda valor={f[c.nombre]} tipo={c.tipo} /></td>)}</tr>
                                         ))}
                                     </tbody>
                                 </table>

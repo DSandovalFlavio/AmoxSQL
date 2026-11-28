@@ -22,6 +22,7 @@ import { resumenDelTrabajo } from './trabajo.js';
 import StreamingMarkdown, { MarkdownChunk } from './StreamingMarkdown';
 
 import { Cargando, Fallo } from '../base/Estados';
+import { Celda, claseDeCelda } from '../base/Celda';
 /**
  * Markdown renderers for chat prose. Module-level factory so the object can be
  * memoized per message (stable identity keeps memoized markdown chunks alive).
@@ -166,7 +167,7 @@ export function QueryAuditModal({ queryId, onClose }) {
                                     <thead>
                                         <tr>
                                             {data.columns.map(c => (
-                                                <th key={c.name}>{c.name}</th>
+                                                <th key={c.name} className={claseDeCelda(c.type)}>{c.name}</th>
                                             ))}
                                         </tr>
                                     </thead>
@@ -174,7 +175,7 @@ export function QueryAuditModal({ queryId, onClose }) {
                                         {data.data.slice(0, 20).map((row, ri) => (
                                             <tr key={ri}>
                                                 {data.columns.map(c => (
-                                                    <td key={c.name}>{String(row[c.name] ?? '')}</td>
+                                                    <td key={c.name} className={claseDeCelda(c.type)}><Celda valor={row[c.name]} tipo={c.type} /></td>
                                                 ))}
                                             </tr>
                                         ))}
@@ -688,10 +689,8 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                                                         {tc.result.data.slice(0, 50).map((row, ri) => (
                                                             <tr key={ri}>
                                                                 {cols.map((col, ci) => (
-                                                                    <td key={ci}>
-                                                                        {row[col.name] === null || row[col.name] === undefined
-                                                                            ? <span className="ai-null-value">NULL</span>
-                                                                            : String(row[col.name])}
+                                                                    <td key={ci} className={claseDeCelda(col.type)}>
+                                                                        <Celda valor={row[col.name]} tipo={col.type} />
                                                                     </td>
                                                                 ))}
                                                             </tr>

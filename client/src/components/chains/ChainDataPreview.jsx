@@ -9,6 +9,7 @@ import { LuX, LuLoader, LuTable2 } from 'react-icons/lu';
 import { API_BASE as _API } from '../../api.js';
 import { useEscape } from '../../hooks/useEscape';
 import { Cargando } from '../base/Estados';
+import { Celda } from '../base/Celda';
 const API_BASE = `${_API}/api/chains`;
 
 const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) => {
@@ -34,11 +35,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
             .finally(() => setLoading(false));
     }, [tableName, chainFile, base]);
 
-    const formatCell = (value) => {
-        if (value === null || value === undefined) return <span style={{ color: 'var(--text-muted)', fontStyle: 'italic', fontSize: 11 }}>null</span>;
-        if (typeof value === 'object') return JSON.stringify(value);
-        return String(value);
-    };
+    const formatCell = (value, tipo) => <Celda valor={value} tipo={tipo} />;
 
     const modal = (
         <div
@@ -130,7 +127,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                                         <td style={{ border: '1px solid var(--border-default)', padding: '4px 8px', color: 'var(--text-muted)', textAlign: 'center', background: 'var(--surface-raised)' }}>{ri + 1}</td>
                                         {data.columns.map(col => (
                                             <td key={col.name} style={{ border: '1px solid var(--border-default)', padding: '4px 8px', color: 'var(--text-secondary)', maxWidth: 200, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                                                {formatCell(row[col.name])}
+                                                {formatCell(row[col.name], col.type)}
                                             </td>
                                         ))}
                                     </tr>

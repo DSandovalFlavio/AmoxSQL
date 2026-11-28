@@ -645,16 +645,6 @@ tr:hover .rt-td--pinned {
   word-break: break-word;
 }
 
-.rt-null {
-  color: var(--text-disabled);
-  font-style: italic;
-}
-
-.rt-float {
-  cursor: help;
-  border-bottom: 1px dotted var(--text-disabled);
-}
-
 .rt-empty {
   text-align: center;
   padding: 20px;
@@ -700,3 +690,18 @@ tr:hover .rt-td--pinned {
   max-width: 280px;
 }
 
+/* ── Una celda de datos, en cualquier tabla (sistema de diseño S4;
+   components/base/Celda.jsx). Los números a la derecha y con cifras de
+   ancho fijo; NULL siempre igual. ── */
+.celda-num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.celda-nula {
+  color: var(--text-disabled);
+  font-style: italic;
+}
+/* La cabecera de una columna numérica también a la derecha, encima de sus
+   cifras; el fijar y el orden pasan a su izquierda. */
+.rt-th.celda-num .rt-th-inner { flex-direction: row-reverse; }
+.rt-th.celda-num .rt-th-col { align-items: flex-end; text-align: right; }

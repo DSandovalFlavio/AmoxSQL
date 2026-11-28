@@ -8,6 +8,8 @@ import { useState, useEffect } from 'react';
 import { LuEye, LuX, LuFileSpreadsheet } from 'react-icons/lu';
 
 import { Cargando } from './base/Estados';
+import { Celda, claseDeCelda } from './base/Celda';
+import { esNumerica, tiposDeColumnas } from '../utils/celda';
 const FilePreviewModal = ({ filePath, onClose }) => {
     const [data, setData] = useState([]);
     const [columns, setColumns] = useState([]);
@@ -56,6 +58,8 @@ const FilePreviewModal = ({ filePath, onClose }) => {
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [onClose]);
 
+    // Sistema de diseño S4: la vista previa no trae el tipo; se deduce de los valores.
+    const tipos = tiposDeColumnas(data, columns);
     return (
         <div
             role="dialog" aria-modal="true"
@@ -135,7 +139,7 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                                 <tr>
                                     {columns.map(col => (
                                         <th key={col} style={{
-                                            textAlign: 'left', padding: '8px 12px',
+                                            textAlign: esNumerica(tipos[col]) ? 'right' : 'left', padding: '8px 12px',
                                             borderBottom: '1px solid var(--border-subtle)',
                                             backgroundColor: 'var(--surface-raised)',
                                             color: 'var(--accent-primary, #00DDDD)',
@@ -150,15 +154,12 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                                 {data.map((row, idx) => (
                                     <tr key={idx} style={{ backgroundColor: idx % 2 === 0 ? 'transparent' : 'var(--surface-raised, rgba(255,255,255,0.02))' }}>
                                         {columns.map(col => (
-                                            <td key={`${idx}-${col}`} style={{
+                                            <td key={`${idx}-${col}`} className={claseDeCelda(tipos[col])} style={{
                                                 padding: '6px 12px',
                                                 borderBottom: '1px solid var(--border-subtle)',
                                                 whiteSpace: 'nowrap', maxWidth: '320px',
-                                                overflow: 'hidden', textOverflow: 'ellipsis',
-                                                color: row[col] === null ? 'var(--text-tertiary)' : 'var(--text-primary)',
-                                                fontStyle: row[col] === null ? 'italic' : 'normal',
-                                            }}>
-                                                {row[col] === null ? 'NULL' : String(row[col])}
+                                                overflow: 'hidden', textOverflow: 'ellipsis', color: 'var(--text-primary)' }}>
+                                                <Celda valor={row[col]} tipo={tipos[col]} />
                                             </td>
                                         ))}
                                     </tr>

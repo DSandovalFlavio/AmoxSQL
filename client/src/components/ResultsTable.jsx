@@ -11,6 +11,8 @@ import DataVisualizer from './DataVisualizer';
 import DataProfiler from './DataProfiler';
 import { useToast } from './ToastProvider';
 
+import { Celda } from './base/Celda';
+import { esNumerica } from '../utils/celda';
 // Rendered-cell budget: with results this wide (a real case hit 2700 columns from
 // an Excel import), rendering every cell of every row freezes the UI — 50 rows ×
 // 2700 cols is 135k <td>s, each doing its own JSON.stringify for the tooltip.
@@ -573,33 +575,8 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
         }
     };
 
-    const formatValue = (val, col) => {
-        try {
-            if (val === null || val === undefined) return <span className="rt-null">NULL</span>;
-
-            // 6.0 (M1, F5): por el tipo de la columna; un DECIMAL o un BIGINT llegan como
-            // texto y se veían sin separador de miles al lado de un DOUBLE que sí lo tenía.
-            const numero = formatearNumero(val, types?.[col]);
-            if (numero !== null) {
-                return typeof val === 'number' && !Number.isInteger(val)
-                    ? <span title={String(val)} className="rt-float">{numero}</span>
-                    : numero;
-            }
-
-            if (typeof val === 'string') {
-                if (/^\d{4}-\d{2}-\d{2}T00:00:00(\.000)?Z?$/.test(val)) {
-                    return val.split('T')[0];
-                }
-                if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{3})?Z?$/.test(val)) {
-                    return val.replace('T', ' ').replace(/(\.000)?Z$/, '');
-                }
-            }
-            if (typeof val === 'object') return JSON.stringify(val);
-            return String(val);
-        } catch (e) {
-            return String(val);
-        }
-    };
+    // Sistema de diseño S4: la misma celda que todas las tablas (components/base/Celda.jsx).
+    const formatValue = (val, col) => <Celda valor={val} tipo={types?.[col]} />;
 
     return (
         <div className="rt-container amox-fade-in">
@@ -900,7 +877,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                     return (
                                         <th
                                             key={col}
-                                            className={`rt-th${isPinned ? ' rt-th--pinned' : ''}`}
+                                            className={`rt-th${isPinned ? ' rt-th--pinned' : ''}${esNumerica(types?.[col]) ? ' celda-num' : ''}`}
                                             onContextMenu={(e) => {
                                                 e.preventDefault();
                                                 e.stopPropagation();
@@ -977,7 +954,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                         {visibleColumns.map((col) => (
                                             <td
                                                 key={`${rowIndex}-${col}`}
-                                                className={`rt-td${stickyOffsets[col] ? ' rt-td--pinned' : ''}`}
+                                                className={`rt-td${stickyOffsets[col] ? ' rt-td--pinned' : ''}${esNumerica(types?.[col]) ? ' celda-num' : ''}`}
                                                 style={pinStyleFor(col, undefined)}
                                                 // Triple-click opens the cell peek: long text (an LLM answer, a
                                                 // JSON blob) is unreadable in a one-line ellipsised cell.

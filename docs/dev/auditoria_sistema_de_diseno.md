@@ -216,7 +216,7 @@ confunda con un texto vacío.
 
 | Dónde | Número | NULL |
 |---|---|---|
-| Resultados (`ResultsTable`) | por el **tipo** de la columna (`formatoCelda.js`): miles, decimales del DECIMAL, a la derecha, cifras de ancho fijo | «NULL» gris cursiva |
+| Resultados (`ResultsTable`) | por el **tipo** de la columna (`formatoCelda.js`): miles, decimales del DECIMAL — pero **a la izquierda** y sin cifras de ancho fijo (al aplicar S4 se vio que esta línea de la auditoría estaba mal) | «NULL» gris cursiva |
 | Vista previa de una tabla (`TablePreviewModal`) | `String(valor)` tal cual, **a la izquierda**, sin miles | «NULL» en color tenue |
 | Vista previa de un paso de Data Flow (`ChainDataPreview`) | sin formato | «null» en **minúsculas**, cursiva, 11 px |
 | Tarjeta del Canvas (`lienzo/Tarjetas`) | `toLocaleString` con hasta 4 decimales (otro criterio) | «NULL» con su clase |

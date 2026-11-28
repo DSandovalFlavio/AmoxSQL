@@ -33,6 +33,8 @@ const DataVisualizer = lazy(() => import('../DataVisualizer'));
 import { LienzoCtx } from './contexto.js';
 
 import { Cargando } from '../base/Estados';
+import { Celda, claseDeCelda } from '../base/Celda';
+import { tipoDeColumna } from '../../utils/celda';
 export { LienzoCtx };
 
 const PALABRAS = /\b(SELECT|FROM|WHERE|GROUP|BY|ORDER|HAVING|LIMIT|JOIN|LEFT|RIGHT|INNER|FULL|OUTER|CROSS|ON|USING|AS|AND|OR|NOT|IN|IS|NULL|CASE|WHEN|THEN|ELSE|END|WITH|UNION|ALL|DISTINCT|BETWEEN|LIKE|ILIKE|DESC|ASC|QUALIFY|OVER|PARTITION|EXCLUDE|REPLACE)\b/gi;
@@ -60,12 +62,6 @@ function SqlPintado({ sql }) {
     return <pre className="lz-sql">{partes.length ? partes : <span className="lz-co">-- empty</span>}</pre>;
 }
 
-const fmt = (v) => {
-    if (v === null || v === undefined) return <span className="lz-null">NULL</span>;
-    if (typeof v === 'number') return v.toLocaleString(undefined, { maximumFractionDigits: 4 });
-    if (typeof v === 'object') return JSON.stringify(v);
-    return String(v);
-};
 
 /**
  * Las filas de una tarjeta: las del último resultado de esta sesión, o las de
@@ -81,13 +77,15 @@ function Filas({ resultado, foto }) {
         ? resultado.data.slice(0, 50).map(f => columnas.map(c => f[c]))
         : (foto?.muestra || []);
     if (!columnas.length) return <div className="lz-vacio">No rows yet</div>;
+    // El tipo de cada columna: el que trae el resultado o, en la foto guardada, deducido.
+    const tiposTabla = columnas.map((c, j) => (vivo && resultado.types?.[c]) || tipoDeColumna(filas, j));
     return (
         <div className="lz-tabla nowheel nodrag">
             <table>
-                <thead><tr>{columnas.map(c => <th key={c}>{c}</th>)}</tr></thead>
+                <thead><tr>{columnas.map((c, j) => <th key={c} className={claseDeCelda(tiposTabla[j]) || undefined}>{c}</th>)}</tr></thead>
                 <tbody>
                     {filas.map((f, i) => (
-                        <tr key={i}>{f.map((v, j) => <td key={j} className={typeof v === 'number' ? 'n' : undefined}>{fmt(v)}</td>)}</tr>
+                        <tr key={i}>{f.map((v, j) => <td key={j} className={claseDeCelda(tiposTabla[j]) || undefined}><Celda valor={v} tipo={tiposTabla[j]} /></td>)}</tr>
                     ))}
                 </tbody>
             </table>

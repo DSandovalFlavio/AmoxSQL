@@ -506,12 +506,6 @@
   overflow-y: auto;
 }
 
-.ai-null-value {
-  color: var(--text-muted);
-  font-style: italic;
-  font-size: 0.9em;
-}
-
 .ai-msg-inline-table-hint {
   font-size: var(--text-xs);
   color: var(--text-tertiary);

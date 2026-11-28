@@ -1163,11 +1163,6 @@
   background: var(--hover-bg);
 }
 
-.chain-inspector-null {
-  opacity: 0.45;
-  font-style: italic;
-}
-
 .chain-inspector-schema {
   padding: 12px 12px;
   display: flex;

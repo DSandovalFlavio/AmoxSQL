@@ -13,6 +13,8 @@ import { API_BASE } from '../api.js';
 import { useEscape } from '../hooks/useEscape';
 
 import { Vacio } from './base/Estados';
+import { Celda, claseDeCelda } from './base/Celda';
+import { tiposDeColumnas } from '../utils/celda';
 const cuando = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
 const num = (n) => Number(n || 0).toLocaleString();
 
@@ -26,19 +28,20 @@ async function pedir(ruta, cuerpo) {
 function Tabla({ filas, columnas, cambios = false }) {
     if (!filas?.length) return <Vacio compacto titulo="No rows in this section" />;
     const cols = columnas || Object.keys(filas[0]).filter(c => c !== '__cambiaron' && !/ \(before\)$/.test(c));
+    const tipos = tiposDeColumnas(filas, cols);
     return (
         <div className="cr-mini-table-wrap">
             <table className="cr-mini-table">
-                <thead><tr>{cols.map(c => <th key={c} className="cr-mini-th">{c}</th>)}</tr></thead>
+                <thead><tr>{cols.map(c => <th key={c} className={`cr-mini-th ${claseDeCelda(tipos[c])}`}>{c}</th>)}</tr></thead>
                 <tbody>
                     {filas.map((f, i) => (
                         <tr key={i} className="cr-mini-row">
                             {cols.map(c => {
                                 const cambio = cambios && f.__cambiaron?.includes(c);
                                 return (
-                                    <td key={c} className={`cr-mini-td${cambio ? ' cpe-cambio' : ''}`}>
-                                        {cambio && <span className="cpe-antes">{f[`${c} (before)`] ?? 'NULL'}</span>}
-                                        {f[c] == null ? <span className="cr-null">NULL</span> : String(f[c])}
+                                    <td key={c} className={`cr-mini-td ${claseDeCelda(tipos[c])}${cambio ? ' cpe-cambio' : ''}`}>
+                                        {cambio && <span className="cpe-antes"><Celda valor={f[`${c} (before)`]} tipo={tipos[c]} /></span>}
+                                        <Celda valor={f[c]} tipo={tipos[c]} />
                                     </td>
                                 );
                             })}

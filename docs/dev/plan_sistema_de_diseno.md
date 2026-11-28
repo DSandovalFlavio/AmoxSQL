@@ -9,7 +9,7 @@
 | S1 | Capas y elevación | **Hecha** (2026-11-26) |
 | S2 | Textos de la interfaz | **Hecha** (2026-11-26) |
 | S3 | Estados: cargando, vacío, error | **Hecha** (2026-11-26) |
-| S4 | Cómo se ven los datos | Pendiente |
+| S4 | Cómo se ven los datos | **Hecha** (2026-11-27) |
 | S5 | Iconos | Pendiente |
 | S6 | Componentes base | Pendiente |
 | S7 | Accesibilidad y teclado | Pendiente |
@@ -79,9 +79,30 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
 - 22 reglas CSS que se quedaron sin uso, fuera.
 - Con el código de antes, `probarEstados` falla en seis de sus siete comprobaciones.
 
+## S4 · Cómo se ven los datos — hecha
+
+- `utils/celda.js` (puro: `textoDeCelda`, `esNumerica`, `tipoDeColumna`,
+  `tiposDeColumnas`) y `components/base/Celda.jsx` (`Celda`, `claseDeCelda`); CSS
+  `celda-num` / `celda-nula` al final de `05-resultados.css`.
+- **13 tablas** pasan a `<Celda>`: resultados, vista previa de una tabla y de un
+  archivo (con el tipo deducido), los dos de Data Flow (vista previa de un paso e
+  inspector), la tarjeta del Canvas, tres del chat (resultado, auditoría de una
+  consulta, actividad SQL), las dos de comparar, la vista previa de una fuente y la
+  lectura de Excel.
+- **Corrección a la auditoría**: decía que la tabla de resultados ya alineaba a la
+  derecha; no: formateaba por tipo pero alineaba todo a la izquierda. Ahora sus
+  columnas numéricas (celdas y cabecera, con el fijar y el orden a su izquierda) van
+  a la derecha con cifras de ancho fijo. Comprobado en la app: 88 celdas numéricas
+  en una consulta de 22 filas, `text-align: right` y `tabular-nums`.
+- 6 clases de NULL propias (`rt-null`, `ai-null-value`, `cr-null`,
+  `chain-inspector-null`, `lz-null`, `fnt-nulo`) y `rt-float`, fuera.
+- `scripts/probarDatos.mjs`: con el código de antes encuentra 11 tablas que pintaban
+  su propio NULL o `String(valor)`.
+
 ## Bitácora
 
 - 2026-11-26 — Auditoría de las siete; el autor elige el orden recomendado.
 - 2026-11-26 — S1 hecha.
 - 2026-11-26 — S2 hecha.
 - 2026-11-26 — S3 hecha.
+- 2026-11-27 — S4 hecha.

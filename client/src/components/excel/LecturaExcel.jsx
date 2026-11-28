@@ -12,6 +12,7 @@ import { LuCheck, LuTriangleAlert, LuLoader, LuArrowDownToLine } from 'react-ico
 import SelectorDeRango from './SelectorDeRango';
 import { probarLectura } from './api';
 
+import { Celda, claseDeCelda } from '../base/Celda';
 export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones, onOpciones, onResultado }) {
     const [resultado, setResultado] = useState(null);
     const [error, setError] = useState(null);
@@ -92,7 +93,7 @@ export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones
                             <thead><tr>{resultado.columnas.map(c => <th key={c.nombre} title={c.tipo}>{c.nombre}<small>{c.tipo.toLowerCase()}</small></th>)}</tr></thead>
                             <tbody>
                                 {resultado.filas.map((f, i) => (
-                                    <tr key={i}>{resultado.columnas.map(c => <td key={c.nombre}>{f[c.nombre] === null || f[c.nombre] === undefined ? <span className="fnt-nulo">null</span> : String(f[c.nombre])}</td>)}</tr>
+                                    <tr key={i}>{resultado.columnas.map(c => <td key={c.nombre} className={claseDeCelda(c.tipo)}><Celda valor={f[c.nombre]} tipo={c.tipo} /></td>)}</tr>
                                 ))}
                             </tbody>
                         </table>

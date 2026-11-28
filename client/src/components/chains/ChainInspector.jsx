@@ -18,6 +18,7 @@ import { NODE_TYPES } from './chainNodeTypes';
 import { API_BASE as _API } from '../../api.js';
 
 import { Cargando } from '../base/Estados';
+import { Celda, claseDeCelda } from '../base/Celda';
 const API_BASE = `${_API}/api/chains`;
 const HEADERS = { 'Content-Type': 'application/json' };
 
@@ -26,11 +27,7 @@ const SOURCE_LABEL = {
     materialized: { text: 'From last run', cls: 'chain-inspector-dot-mat' },
 };
 
-const formatCell = (v) => {
-    if (v === null || v === undefined) return <span className="chain-inspector-null">null</span>;
-    if (typeof v === 'object') return JSON.stringify(v);
-    return String(v);
-};
+const formatCell = (v, tipo) => <Celda valor={v} tipo={tipo} />;
 
 const ChainInspector = ({
     node, chainDefinition, chainFile, logs = [],
@@ -207,7 +204,7 @@ const ChainInspector = ({
                                     <tbody>
                                         {previewData.rows.map((row, ri) => (
                                             <tr key={ri}>
-                                                {previewData.columns.map(c => <td key={c.name}>{formatCell(row[c.name])}</td>)}
+                                                {previewData.columns.map(c => <td key={c.name} className={claseDeCelda(c.type)}>{formatCell(row[c.name], c.type)}</td>)}
                                             </tr>
                                         ))}
                                     </tbody>

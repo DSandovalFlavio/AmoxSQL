@@ -149,7 +149,36 @@ quedan (64), que baja al convertir cada una a `<Vacio>`.
 
 ## 4. Cómo se ven los datos
 
-*Pendiente.*
+En una app de datos lo que más se mira son números. Un valor se lee igual en todas
+las tablas: resultados, vista previa de una tabla o un archivo, pasos de Data Flow,
+tarjetas del Canvas, el chat, comparar.
+
+### La regla
+
+- **Una sola celda**: `<Celda valor tipo />` (`components/base/Celda.jsx`) sobre
+  `utils/celda.js`, que usa `utils/formatoCelda.js`. Nunca `String(valor)` ni un
+  «NULL» escrito a mano en una tabla.
+- **El número, por el tipo de su columna**: separador de miles de la máquina, los
+  decimales de su DECIMAL, un BIGINT que no cabe en JavaScript sin perder cifras; un
+  DOUBLE redondeado lleva el valor exacto en el título.
+- **A la derecha y con cifras de ancho fijo** (`claseDeCelda(tipo)` → `celda-num`),
+  también la cabecera de esa columna: así las cifras se comparan de un vistazo.
+- **NULL siempre igual**: «NULL», tenue y en cursiva (`celda-nula`); un texto vacío
+  se ve vacío.
+- **Fechas**: una a medianoche, sin la hora; una marca de tiempo, sin la «T» ni la
+  zona.
+- **Cuando la tabla no sabe el tipo** (una vista previa, la foto guardada de una
+  tarjeta del Canvas), `tiposDeColumnas` lo deduce de los valores: enteros → BIGINT,
+  decimales con la misma escala → DECIMAL(38,n), números con decimales → DOUBLE.
+
+Las tablas de metadatos (el detalle de una tabla, comparar esquemas, Operations) no
+son datos: no usan `Celda`.
+
+### Cómo se comprueba
+
+`scripts/probarDatos.mjs` (rápida): el formato por tipo, qué es numérico, la
+deducción del tipo, y que ningún componente pinte su propio NULL ni `String(valor)`
+en una celda.
 
 ## 5. Iconos
 

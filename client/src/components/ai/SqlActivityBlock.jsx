@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LuCheck, LuChevronDown, LuChevronRight, LuDownload, LuMessageSquareQuote } from 'react-icons/lu';
 import SqlBlock from './SqlBlock';
 
+import { Celda, claseDeCelda } from '../base/Celda';
 const PREVIEW_ROWS = 50;
 
 /** Build and download a CSV from a query result. */
@@ -89,10 +90,8 @@ function SqlActivityBlock({ tc, onRunSql, onAskAbout, abierto = false }) {
                                 {rows.map((row, ri) => (
                                     <tr key={ri}>
                                         {cols.map((col, ci) => (
-                                            <td key={ci}>
-                                                {row[col.name] === null || row[col.name] === undefined
-                                                    ? <span className="ai-null-value">NULL</span>
-                                                    : String(row[col.name])}
+                                            <td key={ci} className={claseDeCelda(col.type)}>
+                                                <Celda valor={row[col.name]} tipo={col.type} />
                                             </td>
                                         ))}
                                     </tr>

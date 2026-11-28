@@ -968,7 +968,6 @@
 .fnt-vista-tabla th { position: sticky; top: 0; background: var(--surface-raised); color: var(--text-primary); font-weight: 600; }
 .fnt-vista-tabla th small { display: block; font-weight: 400; color: var(--text-tertiary); font-family: var(--font-mono); font-size: 11px; }
 .fnt-vista-tabla td { color: var(--text-secondary); font-family: var(--font-mono); }
-.fnt-nulo { color: var(--text-tertiary); font-style: italic; }
 
 .fnt-error { display: flex; align-items: flex-start; gap: 6px; overflow-wrap: anywhere; }
 .fnt-error svg { flex: none; margin-top: 2px; }

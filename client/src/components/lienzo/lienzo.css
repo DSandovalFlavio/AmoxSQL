@@ -153,8 +153,6 @@
 .lz-tabla table { width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 11px; font-variant-numeric: tabular-nums; }
 .lz-tabla th { position: sticky; top: 0; z-index: 1; background: var(--surface-raised); text-align: left; font-weight: 600; color: var(--text-secondary); padding: 6px 12px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; }
 .lz-tabla td { padding: 4px 12px; border-bottom: 1px solid var(--border-subtle); white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
-.lz-tabla td.n { text-align: right; }
-.lz-null { color: var(--text-tertiary); font-style: italic; }
 .lz-vacio { padding: 12px; font-size: 12px; color: var(--text-tertiary); display: flex; align-items: center; gap: 6px; }
 .lz-error { flex: 1; min-height: 0; overflow: auto; padding: 8px 12px; font-family: var(--font-mono); font-size: 12px; color: var(--color-error-text); white-space: pre-wrap; }
 .lz-problema { display: flex; align-items: center; gap: 6px; padding: 6px 12px; font-size: 12px; color: var(--color-warning-text); border-bottom: 1px solid var(--border-subtle); }

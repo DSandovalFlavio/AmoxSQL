@@ -383,11 +383,6 @@
   background: transparent;
 }
 
-.cr-null {
-  color: var(--text-tertiary);
-  font-style: italic;
-}
-
 /* Una celda que cambió: el valor de A tachado y el de B al lado. */
 .cr-cambio { color: var(--feedback-warning-text, var(--text-primary)); }
 .cr-cambio s { color: var(--text-tertiary); }
