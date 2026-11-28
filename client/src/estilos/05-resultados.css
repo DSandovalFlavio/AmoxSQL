@@ -524,6 +524,10 @@ tr:hover .rt-td {
 /* Row hover is a translucent token, so compose it over the opaque base as a
    background-image instead of replacing background-color. */
 tr:hover .rt-td--pinned {
+  /* `tr:hover .rt-td` pone un fondo translúcido y, por especificidad, le ganaba
+     al opaco de arriba: al desplazar en horizontal se veía lo de debajo a través
+     del número de fila. Aquí vuelve el opaco y el hover va encima. */
+  background-color: var(--surface-base);
   background-image: linear-gradient(var(--hover-bg), var(--hover-bg));
 }
 
