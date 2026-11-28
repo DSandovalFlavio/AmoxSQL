@@ -1224,7 +1224,16 @@
 /* El icono de una fila empieza en la línea de contenido; su hueco de 16 sigue
    alineando los nombres aunque un icono sea más estrecho. */
 .file-item > .icon,
-.fe-seccion-fila > .icon { text-align: left; }
+.fe-seccion-fila > .icon {
+  /* El icono, centrado en la fila como el nombre. Como texto (inline), el dibujo
+     se apoyaba en la línea base y quedaba 2.75 px más arriba que las letras. */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  align-self: stretch;
+}
+.file-item > .icon > svg,
+.fe-seccion-fila > .icon > svg { display: block; flex-shrink: 0; }
 .fe-seccion-fila:hover { background: var(--hover-bg); color: var(--text-primary); }
 .fe-seccion-fila--activa { color: var(--text-primary); background: var(--active-bg); }
 .fe-seccion-nombre { overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 2em; }
