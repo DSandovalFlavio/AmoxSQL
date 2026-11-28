@@ -14,6 +14,7 @@ import {
 import { API_BASE as API } from '../api.js';
 import { CambiosDeProceso } from './CambiosDeProceso';
 
+import Menu from './base/Menu';
 /* ── Status badge helpers ─────────────────────────────────────── */
 const STATUS_META = {
     M: { label: 'M', title: 'Modified',  color: 'var(--color-warning)',  Icon: LuFilePen  },
@@ -504,7 +505,7 @@ function GitPanel({ projectPath, onFileClick }) {
 
             {/* ── Context Menu ── */}
             {contextMenu && (
-                <div ref={ctxRef} className="git-ctx-menu" style={{ top: contextMenu.y, left: contextMenu.x }}>
+                <Menu x={contextMenu.x} y={contextMenu.y} onCerrar={() => setContextMenu(null)} ref={ctxRef} className="git-ctx-menu">
                     <div className="context-menu-item" onClick={() => { handleViewDiff(contextMenu.file, contextMenu.staged); setContextMenu(null); }}>
                         <LuFile size={14} /> View diff
                     </div>
@@ -530,7 +531,7 @@ function GitPanel({ projectPath, onFileClick }) {
                     }}>
                         <LuEyeOff size={14} /> Add to .gitignore
                     </div>
-                </div>
+                </Menu>
             )}
 
             {/* ── Diff Modal ── */}

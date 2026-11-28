@@ -144,13 +144,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                 <div style={{ display: 'flex', gap: '6px', marginTop: '4px' }}>
                     <button
                         onClick={applyTexts}
-                        style={{
-                            flex: 1, padding: '6px',
-                            background: 'var(--accent-color-user)',
-                            color: 'var(--button-text-color)',
-                            border: 'none', borderRadius: '4px',
-                            cursor: 'pointer', fontSize: '11px', fontWeight: '500',
-                        }}
+                        className="btn-primario btn--peq" style={{ flex: 1 }}
                     >
                         Apply
                     </button>

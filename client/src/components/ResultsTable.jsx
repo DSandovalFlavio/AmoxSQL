@@ -13,6 +13,7 @@ import { useToast } from './ToastProvider';
 
 import { Celda } from './base/Celda';
 import { esNumerica } from '../utils/celda';
+import Menu from './base/Menu';
 // Rendered-cell budget: with results this wide (a real case hit 2700 columns from
 // an Excel import), rendering every cell of every row freezes the UI — 50 rows ×
 // 2700 cols is 135k <td>s, each doing its own JSON.stringify for the tooltip.
@@ -1038,11 +1039,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
 
             {/* Column Context Menu */}
             {contextMenu && (
-                <div
-                    className="column-context-menu"
-                    style={{ position: 'fixed', top: contextMenu.y, left: contextMenu.x, zIndex: 'var(--z-menu)' }}
-                    onClick={(e) => e.stopPropagation()}
-                >
+                <Menu x={contextMenu.x} y={contextMenu.y} onCerrar={() => setContextMenu(null)} className="column-context-menu">
                     <div className="column-context-menu-item" onClick={() => { navigator.clipboard.writeText(contextMenu.column); setContextMenu(null); }}>
                         <LuClipboardCopy size={14} /> Copy column name
                     </div>
@@ -1062,7 +1059,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                     <div className="column-context-menu-item" onClick={() => { setSortConfig({ key: contextMenu.column, direction: 'desc' }); setContextMenu(null); }}>
                         <LuChevronDown size={14} /> Sort descending
                     </div>
-                </div>
+                </Menu>
             )}
 
             {/* Cell Peek — full, selectable, multi-line view of one cell's value.

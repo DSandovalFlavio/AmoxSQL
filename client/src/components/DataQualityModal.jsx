@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { LuX, LuShieldCheck, LuCircleAlert, LuCircleCheck, LuLoader } from 'react-icons/lu';
 import { useEscape } from '../hooks/useEscape';
 
+import Dialogo from './base/Dialogo';
 /**
  * DataQualityModal — Runs automated quality checks on a table using DuckDB.
  * Checks: null%, duplicate rows, cardinality, data type consistency, outliers.
@@ -124,16 +125,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
     };
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-dialogo)',
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', width: '700px', maxHeight: '600px',
-                borderRadius: '12px', border: '1px solid var(--border-default)',
-                display: 'flex', flexDirection: 'column', overflow: 'hidden',
-                boxShadow: 'var(--shadow-lg)'
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="700px" altoMaximo="600px">
 
                 {/* Header */}
                 <div className="amox-modal-header">
@@ -210,8 +202,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                         </>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

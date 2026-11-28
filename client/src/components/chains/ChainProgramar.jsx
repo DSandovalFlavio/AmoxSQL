@@ -14,6 +14,7 @@ import { LuCalendarClock, LuCirclePause, LuCirclePlay, LuPlay, LuTrash2, LuX } f
 import { API_BASE } from '../../api.js';
 import { useEscape } from '../../hooks/useEscape';
 
+import Dialogo from '../base/Dialogo';
 async function pedir(metodo, ruta, cuerpo) {
     const r = await fetch(`${API_BASE}${ruta}`, { method: metodo, headers: cuerpo ? { 'Content-Type': 'application/json' } : undefined, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
     const d = await r.json().catch(() => ({}));
@@ -84,8 +85,7 @@ export default function ChainProgramar({ chainDefinition, filePath, onClose }) {
     const toggleDia = (d) => cambiar({ dias: form.dias.includes(d) ? form.dias.filter(x => x !== d) : [...form.dias, d].sort() });
 
     return createPortal(
-        <div className="modal-overlay cvp-fondo" onClick={onClose}>
-            <div className="modal-panel cvp-panel cpg-panel" role="dialog" aria-labelledby="cpg-titulo" onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera claseVelo="cvp-fondo" encima relleno={false} etiquetadoPor="cpg-titulo" className="cvp-panel cpg-panel">
                 <div className="cvp-cabecera">
                     <div className="cvp-titulo"><LuCalendarClock size={16} /><span id="cpg-titulo">Schedule {chainDefinition.name || 'this process'}</span></div>
                     <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
@@ -258,8 +258,7 @@ export default function ChainProgramar({ chainDefinition, filePath, onClose }) {
                         </small>
                     </footer>
                 </div>
-            </div>
-        </div>,
+            </Dialogo>,
         document.body
     );
 }

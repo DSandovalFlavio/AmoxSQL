@@ -5,6 +5,7 @@ import { API_BASE as API } from '../../api.js';
 import { useDialog } from '../dialogs/DialogProvider';
 import { emitir } from '../../eventos.js';
 import { Cargando, Vacio } from '../base/Estados';
+import Menu from '../base/Menu';
 const PAGE_SIZE = 20;
 
 /**
@@ -293,15 +294,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
             </div>
 
             {menu && (
-                <div
-                    onClick={(e) => e.stopPropagation()}
-                    style={{
-                        position: 'fixed', top: menu.y, left: menu.x,
-                        backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                        borderRadius: '8px', boxShadow: 'var(--shadow-md)', zIndex: 'var(--z-menu)',
-                        minWidth: '170px', padding: '4px',
-                    }}
-                >
+                <Menu x={menu.x} y={menu.y} onCerrar={() => setMenu(null)}>
                     <div className="context-menu-item" onClick={(e) => { startRename(e, menu.conv); setMenu(null); }}>
                         <LuPencil size={14} /> Rename
                     </div>
@@ -311,7 +304,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                     <div className="context-menu-item" style={{ color: 'var(--color-error-text)' }} onClick={(e) => { const conv = menu.conv; setMenu(null); handleDelete(e, conv); }}>
                         <LuTrash2 size={14} /> Delete
                     </div>
-                </div>
+                </Menu>
             )}
         </div>
     );

@@ -10,6 +10,7 @@ import { API_BASE as _API } from '../../api.js';
 import { useEscape } from '../../hooks/useEscape';
 import { Cargando } from '../base/Estados';
 import { Celda } from '../base/Celda';
+import Dialogo from '../base/Dialogo';
 const API_BASE = `${_API}/api/chains`;
 
 const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) => {
@@ -38,32 +39,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
     const formatCell = (value, tipo) => <Celda valor={value} tipo={tipo} />;
 
     const modal = (
-        <div
-            className="modal-overlay"
-            style={{
-                position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                backgroundColor: 'var(--overlay-bg)',
-                zIndex: 'var(--z-dialogo)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-
-            }}
-            onClick={onClose}
-        >
-            <div
-                className="modal-panel"
-                style={{
-                    width: 'min(92vw, 900px)',
-                    height: '70vh',
-                    backgroundColor: 'var(--surface-overlay)',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    overflow: 'hidden',
-                    boxShadow: 'var(--shadow-lg)',
-                    border: '1px solid var(--border-default)',
-                }}
-                onClick={e => e.stopPropagation()}
-            >
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="min(92vw, 900px)" alto="70vh">
                 {/* Header */}
                 <div style={{
                     padding: '12px 16px',
@@ -143,8 +119,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                         Showing first {data.rows.length} of {Number(data.totalRows).toLocaleString()} rows
                     </div>
                 )}
-            </div>
-        </div>
+            </Dialogo>
     );
 
     return createPortal(modal, document.body);

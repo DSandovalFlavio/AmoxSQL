@@ -12,6 +12,7 @@ import { LuFolderOpen, LuSend, LuX } from 'react-icons/lu';
 import { guardarDestino, elegirCarpeta, avisarCambioDestinos, NOMBRE_VALIDO } from './api';
 import { useEscape } from '../../hooks/useEscape';
 
+import Dialogo from '../base/Dialogo';
 const hoyCon = (plantilla) => {
     const d = new Date();
     const dos = (n) => String(n).padStart(2, '0');
@@ -52,8 +53,7 @@ export default function EditorDeDestino({ destino = null, workspaceId = null, wo
     };
 
     return createPortal(
-        <div className="modal-overlay cvp-fondo" onClick={onClose}>
-            <form className="modal-panel cvp-panel edd-panel" role="dialog" aria-labelledby="edd-titulo" onClick={e => e.stopPropagation()} onSubmit={guardar}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera claseVelo="cvp-fondo" encima relleno={false} etiquetadoPor="edd-titulo" como="form" onSubmit={guardar} className="cvp-panel edd-panel">
                 <div className="cvp-cabecera">
                     <div className="cvp-titulo"><LuSend size={16} /><span id="edd-titulo">{destino ? `Destination ${destino.nombre}` : 'New destination'}</span></div>
                     <button type="button" className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
@@ -101,8 +101,7 @@ export default function EditorDeDestino({ destino = null, workspaceId = null, wo
                         <button type="submit" className="lote-correr" disabled={guardando || !nombre || nombreMalo}>{destino ? 'Save' : 'Create destination'}</button>
                     </div>
                 </div>
-            </form>
-        </div>,
+            </Dialogo>,
         document.body
     );
 }

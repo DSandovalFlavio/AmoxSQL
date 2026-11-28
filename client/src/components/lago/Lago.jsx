@@ -6,6 +6,7 @@ import { useToast } from '../ToastProvider';
 import { useEscape } from '../../hooks/useEscape';
 import { emitir } from '../../eventos.js';
 
+import Dialogo from '../base/Dialogo';
 /**
  * DuckLake de primera clase (5.12, fase 8; I8, Dec-33): crear un lago, ver sus versiones,
  * consultar una tabla «como estaba» y qué cambió, y el mantenimiento con lo que borra a
@@ -25,15 +26,13 @@ const mb = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max
 function Modal({ titulo, onClose, children }) {
     useEscape(onClose);
     return createPortal(
-        <div className="modal-overlay cvp-fondo" onClick={onClose}>
-            <div className="modal-panel cvp-panel lago-modal" role="dialog" onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera claseVelo="cvp-fondo" encima relleno={false} className="cvp-panel lago-modal">
                 <div className="cvp-cabecera">
                     <div className="cvp-titulo"><LuWaves size={16} /><span>{titulo}</span></div>
                     <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
                 </div>
                 <div className="cvp-cuerpo">{children}</div>
-            </div>
-        </div>,
+            </Dialogo>,
         document.body,
     );
 }

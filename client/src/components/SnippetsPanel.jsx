@@ -219,9 +219,9 @@ const SnippetsPanel = ({ onInsert }) => {
                             </select>
                         </label>
                     )}
-                    <button
+                    <button className="btn-primario"
                         onClick={handleAddCustom}
-                        style={{ padding: '4px 12px', fontSize: '11px', fontWeight: '600', backgroundColor: 'var(--accent-color-user)', color: 'var(--button-text-color)', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+                       
                     >
                         Save snippet
                     </button>

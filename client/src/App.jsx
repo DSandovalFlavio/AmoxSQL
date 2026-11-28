@@ -67,6 +67,8 @@ import { focoDe } from './utils/memoriaDePestana';
 import { emitir, escuchar } from './eventos.js';
 
 import { Cargando } from './components/base/Estados';
+import Menu from './components/base/Menu';
+import Tooltips from './components/base/Tooltips';
 /** Una entrada del menú de una pestaña: icono, texto y, si lo tiene, su atajo. */
 function EntradaMenuPestana({ icono: Icono, texto, atajo, onClick }) {
   return (
@@ -103,10 +105,11 @@ const PESTANAS_BIBLIOTECA = [
 // La ventana emergente de resultados pinta sólo eso (y aplica el tema por su
 // cuenta); la principal es el shell, dentro de su apariencia (6.0, M8).
 function App() {
-  if (isPopoutMode) return <PopoutResultsPage />;
+  if (isPopoutMode) return <><PopoutResultsPage /><Tooltips /></>;
   return (
     <AparienciaProvider>
       <Shell />
+      <Tooltips />
     </AparienciaProvider>
   );
 }
@@ -390,7 +393,7 @@ function Shell() {
       // o sus sugerencias (Monaco no deja pasar esos).
       if (e.key === 'Escape') {
         if (appPhase === PHASE.IDE
-          && !document.querySelector('.modal-overlay, .ww-backdrop, .command-palette-overlay, .ob-overlay, [role="dialog"]:not(.monaco-editor *)')) {
+          && !document.querySelector('.dialogo-velo, .ww-backdrop, .command-palette-overlay, .ob-overlay, [role="dialog"]:not(.monaco-editor *)')) {
           layoutRef.current?.cancelarActiva();
         }
         return;
@@ -1653,11 +1656,7 @@ function Shell() {
               const hasSavedTabs = (paneTabs || []).some(t => t.path && !t.dirty && !t.fijada);
               const canReveal = !!(meta?.path && window.electronAPI?.showItemInFolder);
               return (
-                <div
-                  className="column-context-menu"
-                  style={{ position: 'fixed', top: tabContextMenu.y, left: tabContextMenu.x, zIndex: 'var(--z-menu)' }}
-                  onClick={(e) => e.stopPropagation()}
-                >
+                <Menu x={tabContextMenu.x} y={tabContextMenu.y} onCerrar={() => setTabContextMenu(null)} className="column-context-menu">
                   {/* 6.0 (M11): en inglés, como el resto de la interfaz, y con
                       los atajos de utils/atajos.js al lado. */}
                   <EntradaMenuPestana icono={LuPencil} texto="Rename…" onClick={() => handleTabMenuAction('rename')} />
@@ -1677,7 +1676,7 @@ function Shell() {
                   {hasOtherTabs && <EntradaMenuPestana icono={LuX} texto="Close all" onClick={() => handleTabMenuAction('closeAll')} />}
                   <div className="column-context-menu-separator" />
                   <EntradaMenuPestana icono={LuHistory} texto="Reopen closed tab" atajo={teclasDe('reabrir')} onClick={() => handleTabMenuAction('reopen')} />
-                </div>
+                </Menu>
               );
             })()}
 

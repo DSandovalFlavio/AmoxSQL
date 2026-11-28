@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useEscape } from '../hooks/useEscape';
 
 import { Fallo } from './base/Estados';
+import Dialogo from './base/Dialogo';
 const DeleteConfirmModal = ({ isOpen, onClose, onConfirm, itemName, itemType }) => {
     useEscape(onClose, isOpen);
     const [loading, setLoading] = useState(false);
@@ -30,16 +31,7 @@ const DeleteConfirmModal = ({ isOpen, onClose, onConfirm, itemName, itemType }) 
     };
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-dialogo)',
-
-        }}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', padding: '24px', borderRadius: '12px', width: '400px',
-                border: '1px solid var(--border-default)', boxShadow: 'var(--shadow-lg)',
-                color: 'var(--text-secondary)', fontFamily: 'inherit'
-            }}>
+        <Dialogo ancho="400px">
                 <h3 style={{ marginTop: 0, color: 'var(--text-active)', fontSize: '14px' }}>
                     Delete {itemType}
                 </h3>
@@ -66,8 +58,7 @@ const DeleteConfirmModal = ({ isOpen, onClose, onConfirm, itemName, itemType }) 
                         {loading ? 'Deleting…' : 'Delete'}
                     </button>
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

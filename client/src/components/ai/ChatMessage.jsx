@@ -817,14 +817,9 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                                     Notebook created: <strong>{tc.result.fileName}</strong> ({tc.result.cellCount} cells)
                                 </span>
                                 {onOpenFile && (
-                                    <button
+                                    <button className="btn-primario"
                                         onClick={() => onOpenFile(tc.result.path)}
-                                        style={{
-                                            padding: '4px 12px', fontSize: '11px',
-                                            backgroundColor: 'var(--accent-color-user)',
-                                            color: 'var(--button-text-color)',
-                                            border: 'none', borderRadius: '4px', cursor: 'pointer',
-                                        }}
+                                       
                                     >
                                         Open
                                     </button>

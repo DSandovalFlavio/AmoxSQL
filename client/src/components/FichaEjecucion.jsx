@@ -20,6 +20,7 @@ import CompararEntrega from './CompararEntrega';
 import { useEscape } from '../hooks/useEscape';
 
 import { Cargando, Fallo } from './base/Estados';
+import Dialogo from './base/Dialogo';
 /** `C:\…\tienda\flujos\x.sqlchain` en el proyecto `C:\…\tienda` → `flujos/x.sqlchain`. */
 const rutaEnProyecto = (ruta, proyecto) => {
     if (!ruta) return '';
@@ -79,8 +80,8 @@ export default function FichaEjecucion({ runId, onClose, onAbrirProceso }) {
     const nombre = res?.nombre || (e?.proceso || '').split(/[\\/]/).pop()?.replace(/\.sqlchain$/i, '') || 'Process';
 
     return createPortal(
-        <div className="modal-overlay cvp-fondo" onClick={onClose}>
-            <div className="modal-panel cvp-panel fej-panel" role="dialog" aria-labelledby="fej-titulo" onClick={ev => ev.stopPropagation()}>
+        <>
+            <Dialogo onCerrar={onClose} cerrarAlPulsarFuera claseVelo="cvp-fondo" encima relleno={false} etiquetadoPor="fej-titulo" className="cvp-panel fej-panel">
                 <div className="cvp-cabecera">
                     <div className="cvp-titulo"><LuHistory size={16} /><span id="fej-titulo">{nombre}</span></div>
                     <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
@@ -171,9 +172,9 @@ export default function FichaEjecucion({ runId, onClose, onAbrirProceso }) {
                         </>
                     )}
                 </div>
-            </div>
+            </Dialogo>
             {comparando && <CompararEntrega copia={comparando} onClose={() => setComparando(null)} />}
-        </div>,
+        </>,
         document.body
     );
 }

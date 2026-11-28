@@ -27,6 +27,7 @@ import { openTour, hasSeenTour, ofrecerTour } from './onboarding/tourRegistry';
 import ExtensionesPropias from './extensiones/ExtensionesPropias.jsx';
 
 import { Cargando } from './base/Estados';
+import Menu from './base/Menu';
 // Core extensions known to ship with DuckDB — never need FROM community
 const KNOWN_CORE = new Set([
     'autocomplete', 'avro', 'aws', 'azure', 'core_functions', 'delta', 'excel',
@@ -629,79 +630,48 @@ const ContextMenu = forwardRef(({ x, y, ext, isAutoload, onLoad, onForget, onCop
     const docsUrl = featuredMeta?.docsUrl ||
         (ext.extension_name ? `https://duckdb.org/docs/extensions/${ext.extension_name}` : null);
 
-    // Adjust if near bottom/right of screen
-    const style = {
-        position: 'fixed',
-        top: Math.min(y, window.innerHeight - 160),
-        left: Math.min(x, window.innerWidth - 180),
-        zIndex: 'var(--z-menu)',
-        background: 'var(--surface-raised)',
-        border: '1px solid var(--border-default)',
-        borderRadius: '8px',
-        boxShadow: 'var(--shadow-md)',
-        padding: '4px',
-        minWidth: '160px',
-    };
 
-    const itemStyle = {
-        display: 'flex', alignItems: 'center', gap: '8px',
-        padding: '6px 10px', borderRadius: '5px', cursor: 'pointer',
-        fontSize: '12px', color: 'var(--text-secondary)',
-        background: 'transparent', border: 'none', width: '100%', textAlign: 'left',
-    };
 
     return (
-        <div ref={ref} style={style}>
-            <button style={itemStyle} onClick={() => onCopyName(ext.extension_name)}
-                onMouseEnter={e => e.currentTarget.style.background = 'var(--hover-bg)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+        <Menu x={x} y={y} onCerrar={onClose} ref={ref}>
+            <button className="menu-item" onClick={() => onCopyName(ext.extension_name)}>
                 <LuCopy size={12} /> Copy name
             </button>
 
             {installed && !loaded && (
-                <button style={itemStyle} onClick={() => onLoad(ext.extension_name)}
-                    onMouseEnter={e => e.currentTarget.style.background = 'var(--hover-bg)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                <button className="menu-item" onClick={() => onLoad(ext.extension_name)}>
                     <LuPlay size={12} /> Load
                 </button>
             )}
             {loaded && (
-                <button style={itemStyle} onClick={() => onLoad(ext.extension_name)}
-                    onMouseEnter={e => e.currentTarget.style.background = 'var(--hover-bg)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                <button className="menu-item" onClick={() => onLoad(ext.extension_name)}>
                     <LuRefreshCw size={12} /> Reload
                 </button>
             )}
 
             {isAutoload && (
-                <button style={itemStyle} onClick={() => onForget(extName)}
-                    onMouseEnter={e => e.currentTarget.style.background = 'var(--hover-bg)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                <button className="menu-item" onClick={() => onForget(extName)}>
                     <LuCircleSlash size={12} /> Remove from startup
                 </button>
             )}
 
             {docsUrl && (
-                <button style={itemStyle} onClick={() => onOpenDocs(docsUrl)}
-                    onMouseEnter={e => e.currentTarget.style.background = 'var(--hover-bg)'}
-                    onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                <button className="menu-item" onClick={() => onOpenDocs(docsUrl)}>
                     <LuExternalLink size={12} /> Open docs
                 </button>
             )}
 
-            <div style={{ margin: '4px 0', borderTop: '1px solid var(--border-subtle)' }} />
-            <button style={{ ...itemStyle, fontSize: '11px', color: 'var(--text-tertiary)' }}
+            <div className="menu-sep" />
+            <button className="menu-item texto-tenue"
                 onClick={() => {
                     navigator.clipboard.writeText(
                         `INSTALL "${ext.extension_name}";\nLOAD "${ext.extension_name}";`
                     );
                     onClose();
-                }}
-                onMouseEnter={e => e.currentTarget.style.background = 'var(--hover-bg)'}
-                onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
+                }}>
                 <LuCopy size={12} /> Copy SQL commands
             </button>
-        </div>
+        </Menu>
     );
 });
 ContextMenu.displayName = 'ContextMenu';

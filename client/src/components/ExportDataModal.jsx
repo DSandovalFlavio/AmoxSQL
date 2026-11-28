@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { LuX, LuDownload, LuFileSpreadsheet, LuFile, LuCloud, LuHardDrive } from 'react-icons/lu';
 import { useEscape } from '../hooks/useEscape';
 
+import Dialogo from './base/Dialogo';
 /**
  * ExportDataModal — Export query results to CSV, Parquet, or Excel (XLSX)
  * Uses DuckDB's native COPY TO for high-performance export.
@@ -83,17 +84,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
     ];
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', inset: 0, zIndex: 'var(--z-dialogo)',
-            backgroundColor: 'var(--overlay-bg)',
-            display: 'flex', justifyContent: 'center', alignItems: 'center',
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                borderRadius: '12px', padding: '24px', width: '440px',
-                boxShadow: 'var(--shadow-lg)', maxHeight: '80vh', overflowY: 'auto',
-                transform: 'translateZ(0)', contain: 'layout paint',
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera ancho="440px" altoMaximo="80vh">
 
                 {/* Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
@@ -262,8 +253,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                     <LuDownload size={16} />
                     {exporting ? 'Exporting…' : `Export as ${format.toUpperCase()}`}
                 </button>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

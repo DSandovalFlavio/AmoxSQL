@@ -210,7 +210,52 @@ tamaño fuera de la escala ni un trazo cambiado. Con `--aplicar` corrige solo.
 
 ## 6. Componentes base
 
-*Pendiente.*
+Lo que se repite en toda la app es una sola pieza, en `client/src/components/base/`,
+para que se comporte igual en todas partes.
+
+### Diálogo — `Dialogo.jsx`
+
+`<Dialogo onCerrar cerrarAlPulsarFuera ancho alto altoMaximo encima relleno etiqueta etiquetadoPor como="form">`.
+El velo en su capa; el foco entra al abrir, **no sale con Tab** y vuelve a donde
+estaba al cerrar; Escape cierra el de encima. `relleno` (por defecto): panel de 24 con
+desplazamiento; `relleno={false}`: una columna con cabecera, cuerpo y pie propios.
+Nunca más un `modal-overlay` / `modal-panel` montado a mano.
+
+### Menú — `Menu.jsx`
+
+`<Menu x y onCerrar>` con elementos `.menu-item` (o `role="menuitem"`) y `.menu-sep`.
+Se coloca sin salirse de la ventana, en `--z-menu`; se cierra con Escape, al pulsar
+fuera o con Tab; **↑ ↓ Inicio Fin** recorren, Enter y Espacio activan. Todas las
+clases de elemento que había se ven igual dentro de un `.menu`.
+
+### Tooltip — `Tooltips.jsx`
+
+Montado **una vez** en `App` (ventana principal y emergente). Basta con poner `title`:
+el componente lo enseña con el aspecto de la app, a los 400 ms y también al llegar con
+el teclado; «Run (Ctrl+Enter)» enseña el atajo como tecla. El `title` se aparta
+mientras se ve y vuelve al irse; si el elemento no tiene nombre accesible, el texto
+pasa a `aria-label`. Fuera: Monaco y los gráficos, que tienen los suyos.
+
+### Desplegable — el `<select>` nativo, con `color-scheme`
+
+La lista de un `<select>`, el calendario de una fecha y las barras de desplazamiento
+sin estilo los pinta Chromium, y siguen al tema sólo si se declara `color-scheme`:
+`.mode-dark { color-scheme: dark }`, `.mode-light { color-scheme: light }`
+(`03-temas.css`). Sin eso, en un tema oscuro la lista salía blanca. La auditoría
+proponía un desplegable propio; con `color-scheme` no hace falta.
+
+### Botón — las tres clases
+
+`btn-primario` (relleno de acento, **uno por vista**), `btn-secundario` (borde),
+`btn-texto`, más `btn--peq` (`25-botones.css`). Un `<button>` sin clase se ve como
+secundario. Nunca un botón pintado a mano con el acento.
+
+### Cómo se comprueba
+
+`scripts/probarComponentes.mjs` (rápida): las piezas existen y hacen lo suyo (foco,
+Escape, flechas); `Tooltips` montado en App; ningún `modal-overlay` / `modal-panel`
+en el JSX; menús con su propia capa en línea con techo (4: desplegables pegados a su
+control); `color-scheme` por modo; ningún botón primario pintado a mano.
 
 ## 7. Accesibilidad y teclado
 

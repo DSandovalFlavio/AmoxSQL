@@ -11,7 +11,7 @@
 | S3 | Estados: cargando, vacío, error | **Hecha** (2026-11-26) |
 | S4 | Cómo se ven los datos | **Hecha** (2026-11-27) |
 | S5 | Iconos | **Hecha** (2026-11-27) |
-| S6 | Componentes base | Pendiente |
+| S6 | Componentes base | **Hecha** (2026-11-27) |
 | S7 | Accesibilidad y teclado | Pendiente |
 
 Cómo se trabaja cada una (como la arquitectura visual): la regla y su prueba primero;
@@ -111,6 +111,26 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
   el logo de la barra de título (no es un icono).
 - Con el código de antes, `probarIconos` encuentra los 837 y los 49.
 
+## S6 · Componentes base — hecha
+
+- **`color-scheme`** por modo: la lista de los 121 `<select>`, los calendarios y las
+  barras de desplazamiento del sistema siguen al tema. No se hizo el desplegable propio
+  que proponía la auditoría: con esto ya no hace falta.
+- **`Dialogo`**: 23 diálogos migrados (22 con un convertidor que empareja velo y
+  panel y saca medidas, capa y cierre; la ficha de una ejecución a mano). Todos
+  retienen el foco y lo devuelven; los que se cerraban al pulsar fuera lo siguen
+  haciendo (ahora al pulsar, no al soltar, para no cerrar al arrastrar una selección).
+- **`Menu`**: 9 menús contextuales migrados (pestañas, columnas de resultados,
+  archivos, «charts using this query», Data, fuentes, Git, conversaciones,
+  extensiones). Un solo aspecto para las cuatro familias de elemento que había.
+  Quedan 4 desplegables pegados a su control con su capa en línea (techo).
+- **`Tooltips`**: los 756 `title=` salen ya con el aspecto de la app, sin tocarlos.
+- **Botones**: 12 primarios pintados a mano pasan a `btn-primario`.
+- De paso: «N elementos» en el diálogo de borrar varios archivos (español) → «N items».
+- Comprobado en la app: el menú de una tabla en Data abre con el foco en su primer
+  elemento; ↓ y Enter abren la vista previa; el diálogo tiene el foco dentro, Tab no
+  sale, Escape lo cierra; un tooltip sale en la capa 1300 y su `title` vuelve al irse.
+
 ## Bitácora
 
 - 2026-11-26 — Auditoría de las siete; el autor elige el orden recomendado.
@@ -119,3 +139,4 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
 - 2026-11-26 — S3 hecha.
 - 2026-11-27 — S4 hecha.
 - 2026-11-27 — S5 hecha.
+- 2026-11-27 — S6 hecha.

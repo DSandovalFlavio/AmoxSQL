@@ -22,6 +22,7 @@ import { VersionesDelLago, NuevoLago, ComoEstaba, esLago } from './lago/Lago';
 import { LuWaves, LuPuzzle, LuHistory as LuVersiones } from 'react-icons/lu';
 
 import { Cargando, Vacio } from './base/Estados';
+import Menu from './base/Menu';
 /**
  * Builds a schema-qualified name: "schema"."table" for non-main schemas, just "table" for main.
  */
@@ -577,7 +578,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
 
             {/* Custom Context Menu */}
             {contextMenu && (
-                <div className="ctx-menu" ref={dentro} style={{ top: contextMenu.y, left: contextMenu.x }}>
+                <Menu x={contextMenu.x} y={contextMenu.y} onCerrar={() => setContextMenu(null)} ref={dentro} className="ctx-menu">
                     <div className="ctx-menu-item" onClick={() => {
                         const qName = qualifiedName(contextMenu.schema, contextMenu.tableName);
                         if (onSelectQuery) onSelectQuery(`SELECT * FROM ${qName} LIMIT 100; `);
@@ -641,7 +642,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                     }}>
                         <LuTrash2 size={14} /> {contextMenu.esVista ? 'Drop view…' : 'Drop table…'}
                     </div>
-                </div>
+                </Menu>
             )}
 
             {menuEsquema && (

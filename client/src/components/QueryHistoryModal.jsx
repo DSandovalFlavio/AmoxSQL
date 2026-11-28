@@ -4,6 +4,7 @@ import { LuX, LuClipboard, LuStar, LuHistory, LuBookmark } from "react-icons/lu"
 import { useEscape } from '../hooks/useEscape';
 
 import { Cargando } from './base/Estados';
+import Dialogo from './base/Dialogo';
 const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
     useEscape(onClose, isOpen);
     const [history, setHistory] = useState([]);
@@ -99,17 +100,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
     const activeList = viewTab === 'history' ? filteredHistory : filteredBookmarks;
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-dialogo)',
-
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', width: '800px', height: '600px',
-                borderRadius: '12px', border: '1px solid var(--border-default)',
-                display: 'flex', flexDirection: 'column', overflow: 'hidden',
-                color: 'var(--text-secondary)', fontFamily: 'inherit', boxShadow: 'var(--shadow-lg)'
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="800px" alto="600px">
 
                 {/* Header */}
                 <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--surface-raised)' }}>
@@ -230,8 +221,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                         : `${bookmarks.length} bookmarked quer${bookmarks.length !== 1 ? 'ies' : 'y'}. Click to insert.`
                     }
                 </div>
-            </div>
-        </div >
+            </Dialogo>
     );
 };
 

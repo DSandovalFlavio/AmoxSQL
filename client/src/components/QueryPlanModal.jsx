@@ -4,6 +4,7 @@ import QueryPlanViewer from './QueryPlanViewer';
 import { useEscape } from '../hooks/useEscape';
 import { emitir } from '../eventos.js';
 
+import Dialogo from './base/Dialogo';
 const fmtMs = (s) => {
     if (s == null) return '—';
     const ms = s * 1000;
@@ -132,28 +133,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
     if (!isOpen) return null;
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed',
-            top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            zIndex: 'var(--z-dialogo)',
-
-        }}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)',
-                width: '90%',
-                height: '82%',
-                maxHeight: 'calc(100vh - 80px)',
-                borderRadius: '12px',
-                display: 'flex',
-                flexDirection: 'column',
-                boxShadow: 'var(--shadow-lg)',
-                border: '1px solid var(--border-default)',
-                overflow: 'hidden'
-            }}>
+        <Dialogo relleno={false} ancho="90%" alto="82%" altoMaximo="calc(100vh - 80px)">
                 {/* Header */}
                 <div style={{
                     padding: '8px 16px',
@@ -360,8 +340,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

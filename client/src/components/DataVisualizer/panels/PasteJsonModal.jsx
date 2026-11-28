@@ -3,6 +3,7 @@ import { LuX, LuCheck, LuTriangleAlert } from 'react-icons/lu';
 import { esSpecVega } from '../vega/figura';
 import { useEscape } from '../../../hooks/useEscape';
 
+import Dialogo from '../../base/Dialogo';
 /** Los campos que nombra un spec de Vega-Lite (encodings, capas, facetas). */
 function camposDe(spec, fuera = new Set()) {
     if (!spec || typeof spec !== 'object') return fuera;
@@ -119,24 +120,7 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
     };
 
     return (
-        <div
-            className="modal-overlay"
-            style={{
-                position: 'fixed', inset: 0, zIndex: 'var(--z-dialogo)',
-                backgroundColor: 'var(--overlay-bg)',
-                display: 'flex', justifyContent: 'center', alignItems: 'center',
-            }}
-            onClick={onClose}
-        >
-            <div
-                className="modal-panel"
-                style={{
-                    backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                    borderRadius: '12px', padding: '24px', width: '520px',
-                    boxShadow: 'var(--shadow-lg)', maxHeight: '85vh', overflowY: 'auto',
-                }}
-                onClick={(e) => e.stopPropagation()}
-            >
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera ancho="520px" altoMaximo="85vh">
                 {/* Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                     <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-active)' }}>Paste a chart</h3>
@@ -208,17 +192,12 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                     <button
                         onClick={handleApply}
                         disabled={!json.trim()}
-                        style={{
-                            padding: '8px 16px', borderRadius: 6, cursor: json.trim() ? 'pointer' : 'not-allowed', fontSize: 13, fontWeight: 600,
-                            background: 'var(--accent-primary)', color: 'var(--button-text-color)', border: '1px solid var(--accent-primary)',
-                            display: 'flex', alignItems: 'center', gap: 6, opacity: json.trim() ? 1 : 0.6,
-                        }}
+                        className="btn-primario fila"
                     >
                         <LuCheck size={14} /> {revisado ? 'Apply anyway' : 'Apply'}
                     </button>
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

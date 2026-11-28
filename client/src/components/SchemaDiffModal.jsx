@@ -4,6 +4,7 @@ import { LuX, LuGitCompare, LuPlus, LuMinus, LuPencil } from 'react-icons/lu';
 import { useEscape } from '../hooks/useEscape';
 
 import { Cargando } from './base/Estados';
+import Dialogo from './base/Dialogo';
 /**
  * SchemaDiffModal — Compare schemas of two tables side by side.
  * Shows added, removed, and type-changed columns.
@@ -82,17 +83,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
     const statusIcons = { added: <LuPlus size={12} />, removed: <LuMinus size={12} />, modified: <LuPencil size={12} />, unchanged: null };
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-dialogo)',
-
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', width: '650px', maxHeight: '550px',
-                borderRadius: '12px', border: '1px solid var(--border-default)',
-                display: 'flex', flexDirection: 'column', overflow: 'hidden',
-                boxShadow: 'var(--shadow-lg)'
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="650px" altoMaximo="550px">
 
                 {/* Header */}
                 <div className="amox-modal-header">
@@ -118,8 +109,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
                         <option value="">Select right table…</option>
                         {tables.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}
                     </select>
-                    <button onClick={handleCompare} disabled={!leftTable || !rightTable}
-                        style={{ padding: '6px 16px', fontSize: '12px', fontWeight: 600, backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', borderRadius: '4px', cursor: 'pointer', opacity: (!leftTable || !rightTable) ? 0.5 : 1 }}>
+                    <button onClick={handleCompare} disabled={!leftTable || !rightTable} className="btn-primario">
                         Compare
                     </button>
                 </div>
@@ -178,8 +168,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
                         </div>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

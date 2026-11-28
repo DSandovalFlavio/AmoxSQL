@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useEscape } from '../hooks/useEscape';
 
 import { Fallo } from './base/Estados';
+import Dialogo from './base/Dialogo';
 const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = false }) => {
     useEscape(onClose, isOpen);
     const [tableName, setTableName] = useState('');
@@ -69,16 +70,7 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
     };
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 'var(--z-dialogo)',
-
-        }}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', padding: '24px', borderRadius: '12px', width: '400px',
-                border: '1px solid var(--border-default)', boxShadow: 'var(--shadow-lg)',
-                color: 'var(--text-secondary)', fontFamily: 'inherit'
-            }}>
+        <Dialogo ancho="400px">
                 <h3 style={{ marginTop: 0, color: 'var(--text-active)', fontSize: '14px' }}>
                     {successSummary ? 'Import Completed' : (isFolder ? 'Import folder to database' : 'Import file to database')}
                 </h3>
@@ -91,7 +83,7 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                             {successSummary}
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                            <button onClick={handleClose} style={{ backgroundColor: 'var(--accent-color-user)', padding: '8px 16px', borderRadius: '4px', border: 'none', color: 'var(--button-text-color)', fontWeight: 'bold', cursor: 'pointer' }}>
+                            <button className="btn-primario" onClick={handleClose}>
                                 Close
                             </button>
                         </div>
@@ -191,14 +183,13 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
 
                                 <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '8px' }}>
                                     <button type="button" onClick={handleClose} style={{ backgroundColor: 'var(--surface-overlay)', padding: '6px 12px', borderRadius: '4px', border: '1px solid var(--border-color)', color: 'var(--text-color)', cursor: 'pointer' }}>Cancel</button>
-                                    <button type="submit" style={{ backgroundColor: 'var(--accent-color-user)', padding: '6px 12px', borderRadius: '4px', border: 'none', color: 'var(--button-text-color)', fontWeight: 'bold', cursor: 'pointer' }}>Import</button>
+                                    <button className="btn-primario" type="submit">Import</button>
                                 </div>
                             </form>
                         )}
                     </>
                 )}
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

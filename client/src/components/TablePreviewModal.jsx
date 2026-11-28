@@ -5,6 +5,7 @@ import { LuSearch, LuX } from "react-icons/lu";
 import { Cargando } from './base/Estados';
 import { Celda, claseDeCelda } from './base/Celda';
 import { esNumerica, tiposDeColumnas } from '../utils/celda';
+import Dialogo from './base/Dialogo';
 const TablePreviewModal = ({ tableName, schema, onClose }) => {
     const [data, setData] = useState([]);
     const [columns, setColumns] = useState([]);
@@ -61,30 +62,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
     // Sistema de diseño S4: la vista previa no trae el tipo; se deduce de los valores.
     const tipos = tiposDeColumnas(data, columns);
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'var(--overlay-bg)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            zIndex: 'var(--z-dialogo)',
-
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)',
-                color: 'var(--text-secondary)',
-                width: '90%',
-                height: '80%',
-                borderRadius: '12px',
-                display: 'flex',
-                flexDirection: 'column',
-                boxShadow: 'var(--shadow-lg)',
-                border: '1px solid var(--border-default)'
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="90%" alto="80%">
 
                 {/* Header */}
                 <div style={{
@@ -182,8 +160,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                         </table>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

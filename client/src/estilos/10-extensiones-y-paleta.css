@@ -521,13 +521,7 @@
   }
 }
 
-.modal-overlay {
-  animation: modal-overlay-in 0.18s ease-out;
-}
 
-.modal-panel {
-  animation: modal-panel-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
 
 
 /* ── 6.0.1: extensiones propias (sin firma, desde archivo), al pie del panel ── */

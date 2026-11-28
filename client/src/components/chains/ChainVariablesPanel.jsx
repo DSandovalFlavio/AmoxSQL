@@ -13,6 +13,7 @@ import { createPortal } from 'react-dom';
 import { LuX, LuPlus, LuMinus, LuVariable } from 'react-icons/lu';
 import { useEscape } from '../../hooks/useEscape';
 
+import Dialogo from '../base/Dialogo';
 const TIPOS = [
     { value: '', label: 'As written' },
     { value: 'texto', label: 'Text' },
@@ -92,8 +93,7 @@ const ChainVariablesPanel = ({ variables = {}, parametros = [], onChange, onClos
     const nombreMalo = (k) => k.trim() && !/^[A-Za-z_]\w*$/.test(k.trim());
 
     const modal = (
-        <div className="modal-overlay cvp-fondo" onClick={onClose}>
-            <div className="modal-panel cvp-panel" role="dialog" aria-labelledby="cvp-titulo" onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera claseVelo="cvp-fondo" encima relleno={false} etiquetadoPor="cvp-titulo" className="cvp-panel">
                 <div className="cvp-cabecera">
                     <div className="cvp-titulo">
                         <LuVariable size={16} />
@@ -154,8 +154,7 @@ const ChainVariablesPanel = ({ variables = {}, parametros = [], onChange, onClos
                         or a single word where it goes into the SQL as code.
                     </p>
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 
     return createPortal(modal, document.body);

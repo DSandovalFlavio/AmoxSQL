@@ -27,6 +27,7 @@ import { TIPOS_DE_FILTRO, buscarEnProyecto, carpetasConCambios } from '../utils/
 import { EditoresAbiertos, Favoritos } from './explorador/SeccionesExplorador';
 
 import { Cargando, Fallo, Vacio } from './base/Estados';
+import Menu from './base/Menu';
 /**
  * A partir de aquí se pregunta antes de abrir en el editor.
  *
@@ -1402,19 +1403,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
 
             {/* Context Menu Overlay */}
             {contextMenu && (
-                <div ref={contextMenuRef} style={{
-                    position: 'fixed',
-                    top: contextMenu.y,
-                    left: contextMenu.x,
-                    backgroundColor: 'var(--surface-overlay)',
-                    border: '1px solid var(--border-default)',
-                    borderRadius: '8px',
-                    boxShadow: 'var(--shadow-md)',
-                    zIndex: 'var(--z-menu)',
-                    minWidth: '180px',
-                    padding: '4px',
-
-                }}>
+                <Menu x={contextMenu.x} y={contextMenu.y} onCerrar={() => setContextMenu(null)} ref={contextMenuRef}>
                     {/* ── Multi-selection: consolidate into a notebook (Fase 4) ── */}
                     {selectedFiles.size > 1 && selectedFiles.has(contextMenu.file.path) && onCreateNotebookFromFiles && (
                         <>
@@ -1661,22 +1650,15 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     <div onClick={() => { navigator.clipboard.writeText(contextMenu.file.name); setContextMenu(null); }} className="context-menu-item">
                         <LuType size={14} /> Copy name
                     </div>
-                </div>
+                </Menu>
             )}
 
             {/* Fase 3 — procedencia, reverse lookup popover: which charts are
                 linked to the .sql file just right-clicked. Only shown when
                 there's more than one match (a single match opens directly). */}
             {linkedChartsMenu && (
-                <div style={{
-                    position: 'fixed', top: linkedChartsMenu.y, left: linkedChartsMenu.x, zIndex: 'var(--z-menu)',
-                    minWidth: '220px', maxWidth: '320px',
-                    backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                    borderRadius: '6px', boxShadow: 'var(--shadow-md)', padding: '4px', fontSize: '13px',
-                }} onClick={(e) => e.stopPropagation()}>
-                    <div style={{ padding: '4px 8px', color: 'var(--text-tertiary)', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase' }}>
-                        {linkedChartsMenu.charts.length} charts use this query
-                    </div>
+                <Menu x={linkedChartsMenu.x} y={linkedChartsMenu.y} onCerrar={() => setLinkedChartsMenu(null)} etiqueta="Charts that use this query">
+                    <div className="etiqueta-seccion">{linkedChartsMenu.charts.length} charts use this query</div>
                     {linkedChartsMenu.charts.map((c) => (
                         <div
                             key={c.path}
@@ -1686,14 +1668,14 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             <LuChartBar size={14} /> {c.name}
                         </div>
                     ))}
-                </div>
+                </Menu>
             )}
 
             <DeleteConfirmModal
                 isOpen={deleteModalOpen}
                 onClose={() => setDeleteModalOpen(false)}
                 onConfirm={confirmDelete}
-                itemName={deleteTargets.length > 1 ? `${deleteTargets.length} elementos` : fileToDelete?.name}
+                itemName={deleteTargets.length > 1 ? `${deleteTargets.length} items` : fileToDelete?.name}
                 itemType={deleteTargets.length > 1 ? 'Items' : (fileToDelete?.isDirectory ? 'Folder' : 'File')}
             />
 

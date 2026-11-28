@@ -4,6 +4,7 @@ import { LuTable, LuX } from "react-icons/lu";
 import { useEscape } from '../hooks/useEscape';
 
 import { Cargando } from './base/Estados';
+import Dialogo from './base/Dialogo';
 const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
     useEscape(onClose, isOpen);
     const [activeTab, setActiveTab] = useState('schema'); // schema, details, preview, ddl
@@ -237,20 +238,7 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
 
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', zIndex: 'var(--z-dialogo)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}>
-            <div className="modal-panel" style={{
-                width: '90%', height: '90%',
-                backgroundColor: 'var(--surface-overlay)',
-                borderRadius: '12px',
-                display: 'flex', flexDirection: 'column',
-                overflow: 'hidden',
-                boxShadow: 'var(--shadow-lg)',
-                border: '1px solid var(--border-default)'
-            }}>
+        <Dialogo relleno={false} ancho="90%" alto="90%">
                 {/* Header */}
                 <div className="amox-modal-header">
                     <h2 className="amox-modal-title">
@@ -301,8 +289,7 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                         </>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

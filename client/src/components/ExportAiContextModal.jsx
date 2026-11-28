@@ -4,6 +4,7 @@ import { LuX, LuCopy, LuDownload, LuCheck, LuTriangleAlert, LuSparkles } from 'r
 import { useToast } from './ToastProvider';
 import { useEscape } from '../hooks/useEscape';
 
+import Dialogo from './base/Dialogo';
 const SIZE_WARN_BYTES = 12 * 1024; // 12 KB — typical limit for external AI chats
 
 const normalizePath = (p) => (p || '').replace(/\\/g, '/');
@@ -142,24 +143,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
     const sizeWarn = result && result.estimatedBytes > SIZE_WARN_BYTES;
 
     return (
-        <div
-            className="modal-overlay"
-            style={{
-                position: 'fixed', inset: 0, zIndex: 'var(--z-dialogo)',
-                backgroundColor: 'var(--overlay-bg)',
-                display: 'flex', justifyContent: 'center', alignItems: 'center',
-            }}
-            onClick={onClose}
-        >
-            <div
-                className="modal-panel"
-                style={{
-                    backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                    borderRadius: '12px', padding: '24px', width: '480px',
-                    boxShadow: 'var(--shadow-lg)', maxHeight: '85vh', overflowY: 'auto',
-                }}
-                onClick={(e) => e.stopPropagation()}
-            >
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera ancho="480px" altoMaximo="85vh">
                 {/* Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                     <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -236,12 +220,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
                 <button
                     onClick={handleGenerate}
                     disabled={loading || !effectiveQuery || (excelMode && loadingSheets)}
-                    style={{
-                        width: '100%', padding: '12px', borderRadius: 6, cursor: loading ? 'wait' : 'pointer',
-                        backgroundColor: 'var(--accent-primary)', color: 'var(--button-text-color)',
-                        border: '1px solid var(--accent-primary)', fontSize: 13, fontWeight: 600,
-                        opacity: (loading || !effectiveQuery) ? 0.6 : 1,
-                    }}
+                    className="btn-primario" style={{ width: '100%' }}
                 >
                     {loading ? 'Generando…' : result ? 'Regenerar contexto' : 'Generar contexto'}
                 </button>
@@ -305,8 +284,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
                         </div>
                     </div>
                 )}
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

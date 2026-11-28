@@ -10,6 +10,7 @@ import multiSourceMerge from './templates/multi-source-merge.json';
 import dataQualityCheck from './templates/data-quality-check.json';
 import { useEscape } from '../../hooks/useEscape';
 
+import Dialogo from '../base/Dialogo';
 const TEMPLATES = [
     {
         id: 'excel-to-parquet',
@@ -56,32 +57,7 @@ const TEMPLATES = [
 const ChainTemplateGallery = ({ onSelect, onClose }) => {
     useEscape(onClose);
     const modal = (
-        <div
-            className="modal-overlay"
-            style={{
-                position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                backgroundColor: 'var(--overlay-bg)',
-                zIndex: 'var(--z-dialogo)',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-
-            }}
-            onClick={onClose}
-        >
-            <div
-                className="modal-panel"
-                style={{
-                    width: 'min(92vw, 640px)',
-                    maxHeight: '80vh',
-                    backgroundColor: 'var(--surface-overlay)',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    overflow: 'hidden',
-                    boxShadow: 'var(--shadow-lg)',
-                    border: '1px solid var(--border-default)',
-                }}
-                onClick={e => e.stopPropagation()}
-            >
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="min(92vw, 640px)" altoMaximo="80vh">
                 {/* Header */}
                 <div style={{
                     padding: '16px 20px',
@@ -188,8 +164,7 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                         Start with blank chain
                     </button>
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 
     return createPortal(modal, document.body);

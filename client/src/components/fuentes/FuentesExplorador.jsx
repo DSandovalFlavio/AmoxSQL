@@ -21,6 +21,7 @@ import {
     listarFuentes, columnasDeFuentes, borrarFuente, ubicarFuente, elegirArchivo, avisarCambio, TEXTO_ESTADO,
 } from './api';
 
+import Menu from '../base/Menu';
 const ref = (nombre) => `fuentes."${nombre}"`;
 
 export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = '', getTypeMeta }) {
@@ -162,7 +163,7 @@ export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = 
             )}
 
             {menu && (
-                <div className="ctx-menu" style={{ top: menu.y, left: menu.x }}>
+                <Menu x={menu.x} y={menu.y} onCerrar={() => setMenu(null)} className="ctx-menu">
                     <div className="ctx-menu-item" onClick={() => { onSelectQuery?.(`SELECT * FROM ${ref(menu.fuente.nombre)} LIMIT 100; `); setMenu(null); }}>
                         <LuCode size={14} /> Select top 100
                     </div>
@@ -182,7 +183,7 @@ export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = 
                     <div className="ctx-menu-item danger" onClick={() => { setABorrar(menu.fuente); setMenu(null); }}>
                         <LuTrash2 size={14} /> Remove source…
                     </div>
-                </div>
+                </Menu>
             )}
 
             {editor && (
