@@ -57,7 +57,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                             </span>
                         )}
                     </div>
-                    <button
+                    <button aria-label="Close"
                         onClick={onClose}
                         style={{
                             background: 'none', border: 'none', cursor: 'pointer',

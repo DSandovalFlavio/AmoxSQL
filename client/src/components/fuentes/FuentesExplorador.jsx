@@ -79,7 +79,7 @@ export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = 
 
     return (
         <div className="db-schema-group fnt-grupo">
-            <div className="db-schema-row" onClick={() => setAbierta(a => !a)}>
+            <div className="db-schema-row" aria-expanded={!!(abierta || q)} onClick={() => setAbierta(a => !a)}>
                 <div className="db-chevron">{abierta || q ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}</div>
                 <LuInbox size={14} className="db-schema-icon fnt-icono" />
                 <span className="db-schema-name">Sources</span>

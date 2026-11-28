@@ -92,7 +92,7 @@ const ChainHistoryPanel = ({ chainFile, isOpen, onClose, onResumeRun }) => {
         <div className="chain-history-panel">
             <div className="chain-history-header">
                 <span>Execution history</span>
-                <button className="chain-config-close" onClick={onClose}>
+                <button aria-label="Close" className="chain-config-close" onClick={onClose}>
                     <LuX size={14} />
                 </button>
             </div>

@@ -970,7 +970,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                                 style={{ flex: 1 }}
                                             />
                                             {sourceTables.length > 1 && (
-                                                <button
+                                                <button aria-label="Remove"
                                                     className="dbt-icon-btn dbt-icon-btn--danger"
                                                     onClick={() => setSourceTables(sourceTables.filter((_, i) => i !== idx))}
                                                 >
@@ -1000,7 +1000,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                     <div className="dbt-preview">
                                         <div className="dbt-preview-header">
                                             <span>Generated YAML</span>
-                                            <button className="dbt-icon-btn" onClick={() => navigator.clipboard.writeText(sourcePreview)}>
+                                            <button aria-label="Copy" className="dbt-icon-btn" onClick={() => navigator.clipboard.writeText(sourcePreview)}>
                                                 <LuCopy size={12} />
                                             </button>
                                         </div>
@@ -1142,7 +1142,7 @@ const DbtPanel = ({ projectPath, onFileOpen, onOpenDbtLineage }) => {
                                             <LuX size={12} /> Stop
                                         </button>
                                     ) : (
-                                        <button className="dbt-icon-btn" onClick={() => { setExecOutput([]); setExecExitCode(null); setExecResumen(null); }}>
+                                        <button aria-label="Clear the output" className="dbt-icon-btn" onClick={() => { setExecOutput([]); setExecExitCode(null); setExecResumen(null); }}>
                                             <LuX size={14} />
                                         </button>
                                     )}

@@ -26,8 +26,10 @@
 
 **Orden que recomiendo:** 1 → 4 → 3 → 7 → 5 → 2 → 6. Lo explico al final.
 
-**Estado:** el autor eligió este orden. La 1 (capas) está hecha — ver
-`guia_sistema_de_diseno.md` §1 y `plan_sistema_de_diseno.md`.
+**Estado:** el autor eligió este orden y las siete están hechas (2026-11-26/27) — ver
+`guia_sistema_de_diseno.md` y `plan_sistema_de_diseno.md`. Dos correcciones al aplicarlas:
+la tabla de resultados no alineaba los números a la derecha (§7) y los botones de icono
+sin nombre eran 47, no 11 (§6).
 
 ---
 

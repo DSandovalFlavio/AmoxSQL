@@ -76,7 +76,7 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                             Choose a starter workflow or start blank
                         </div>
                     </div>
-                    <button
+                    <button aria-label="Close"
                         onClick={onClose}
                         style={{
                             background: 'none', border: 'none', cursor: 'pointer',

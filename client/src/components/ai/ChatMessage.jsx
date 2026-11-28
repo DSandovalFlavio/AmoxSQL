@@ -149,7 +149,7 @@ export function QueryAuditModal({ queryId, onClose }) {
                         <LuSearch size={14} />
                         Source query
                     </span>
-                    <button className="query-audit-close" onClick={onClose}><LuX size={14} /></button>
+                    <button aria-label="Close" className="query-audit-close" onClick={onClose}><LuX size={14} /></button>
                 </div>
 
                 {loading && <Cargando />}

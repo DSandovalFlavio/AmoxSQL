@@ -92,7 +92,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                         <LuDownload size={16} style={{ marginRight: '8px', verticalAlign: 'middle' }} />
                         Export data
                     </h3>
-                    <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
+                    <button aria-label="Close" onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
                         <LuX size={16} />
                     </button>
                 </div>

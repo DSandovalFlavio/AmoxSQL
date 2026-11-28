@@ -182,7 +182,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                         onChange={e => setSearchText(e.target.value)}
                     />
                     {searchText && (
-                        <button className="vault-search-clear" onClick={() => setSearchText('')}>
+                        <button aria-label="Clear" className="vault-search-clear" onClick={() => setSearchText('')}>
                             <LuX size={12} />
                         </button>
                     )}
@@ -197,7 +197,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                         onChange={e => setTagFilter(e.target.value)}
                     />
                     {tagFilter && (
-                        <button className="vault-search-clear" onClick={() => setTagFilter('')}>
+                        <button aria-label="Clear" className="vault-search-clear" onClick={() => setTagFilter('')}>
                             <LuX size={12} />
                         </button>
                     )}
@@ -209,7 +209,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                 <div className="vault-error">
                     <LuTriangleAlert size={14} />
                     <span>{error}</span>
-                    <button className="vault-error-dismiss" onClick={() => setError(null)}>
+                    <button aria-label="Dismiss" className="vault-error-dismiss" onClick={() => setError(null)}>
                         <LuX size={12} />
                     </button>
                 </div>

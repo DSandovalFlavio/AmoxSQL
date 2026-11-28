@@ -28,6 +28,7 @@ import { EditoresAbiertos, Favoritos } from './explorador/SeccionesExplorador';
 
 import { Cargando, Fallo, Vacio } from './base/Estados';
 import Menu from './base/Menu';
+import { useListaConTeclado } from '../hooks/useListaConTeclado';
 /**
  * A partir de aquí se pregunta antes de abrir en el editor.
  *
@@ -1020,6 +1021,21 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
         setMultiSelectMode(false);
     }, [currentPath]);
 
+    // Sistema de diseño S7: la lista se recorre con el teclado.
+    const archivoDe = (el) => files.find((x) => x.path.replace(/\\/g, '/') === el?.dataset?.ruta) || null;
+    useListaConTeclado(listaRef, {
+        items: '.file-item',
+        etiqueta: 'Files',
+        // → en una carpeta (vista de carpetas) entra; en un .sql con gráficos, los despliega.
+        onDerecha: (el) => {
+            if (el.dataset.carpeta !== undefined) { el.click(); return; }
+            el.querySelector('.fe-flecha:not(.fe-flecha--abierta):not(.fe-flecha--hueco)')?.click();
+        },
+        onIzquierda: () => { if (!vistaArbol && currentPath) handleUp(); },
+        onRenombrar: (el) => { const a = archivoDe(el); if (a) startRename(a); },
+        onBorrar: (el) => { const a = archivoDe(el); if (a) handleDeleteClick(a); },
+    });
+
     return (
         <div ref={wrapperRef} className="fe-raiz" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             {/* Header */}
@@ -1218,6 +1234,9 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         <li
                             key={file.path}
                             data-ruta={file.path.replace(/\\/g, '/')}
+                            data-carpeta={file.isDirectory ? '' : undefined}
+                            aria-expanded={vistaArbol && file.isDirectory ? estaAbierta(file) : undefined}
+                            aria-selected={selectedFiles.has(file.path) || undefined}
                             style={vistaArbol || nivel > 0 ? { paddingLeft: 8 + nivel * 16 } : undefined}
                             className={`file-item${activoNorm && file.path.replace(/\\/g, '/') === activoNorm ? ' file-item--activo' : ''}${selectedFiles.has(file.path) ? ' file-item--selected' : ''}${clipboardMode === 'cut' && clipboardFiles.some(c => c.path === file.path) ? ' file-item--cut' : ''}${dragOverFolder === file.path ? ' file-item--drop-target' : ''}`}
                             draggable

@@ -259,4 +259,52 @@ control); `color-scheme` por modo; ningún botón primario pintado a mano.
 
 ## 7. Accesibilidad y teclado
 
-*Pendiente.*
+Todo lo que se hace con el ratón se puede hacer con el teclado, y un lector de
+pantalla sabe qué es cada cosa. Para quien trabaja con datos todo el día, el teclado
+es lo que más pesa.
+
+### Listas y árboles — `hooks/useListaConTeclado.js`
+
+`useListaConTeclado(ref, { items, rol, rolContenedor, etiqueta, horizontal, onIzquierda, onDerecha, onRenombrar, onBorrar, clave })`
+sobre el contenedor de la lista:
+
+| Tecla | Hace |
+|---|---|
+| Tab | Entra en la lista (una sola parada) y sale de ella |
+| ↑ ↓ · Inicio Fin | Se mueve (← → con `horizontal`, en las pestañas) |
+| una letra | Salta a la siguiente fila que empieza así |
+| Enter · Espacio | Abre (el clic de la fila) |
+| → | Abre lo cerrado (`aria-expanded="false"`) o baja a su primer hijo; si no, `onDerecha` |
+| ← | Cierra lo abierto; si no, `onIzquierda` (subir de carpeta) |
+| Shift+F10 · Menú | Su menú contextual |
+| F2 · Supr | `onRenombrar` · `onBorrar` |
+
+Si la lista se pinta de nuevo (abrir una carpeta), el foco no se pierde. La usan el
+explorador de archivos, Open Editors y Favorites, el árbol de Data (con las
+fuentes), Source Control, las conversaciones y las pestañas del editor. Lo que se
+abre y se cierra lleva **`aria-expanded`** (un booleano: `!!valor`).
+
+### Botones
+
+Un elemento que se pulsa es un `<button>`. Un botón de sólo icono lleva nombre:
+`aria-label` (o `title`, que el tooltip de la app enseña). Nunca un `<div onClick>`
+nuevo fuera de una lista con `useListaConTeclado`.
+
+### El anillo de foco
+
+Sólo con el teclado (`:focus-visible`), al final de la cascada (`26-utilidades.css`)
+y con `!important`, porque había 57 `outline: none` sin otro anillo: por fuera en
+botones y enlaces, por dentro en las filas (`treeitem`, `option`, `tab`). Un
+elemento de menú se ilumina en vez de llevar anillo.
+
+### Ya estaba
+
+Respetar «reducir animaciones» (`01-base.css`), el contraste de cada tema
+(`checkThemeContrast`) y Escape en los diálogos (`useEscape`, `Dialogo`).
+
+### Cómo se comprueba
+
+`scripts/probarTeclado.mjs` (rápida): el hook hace lo suyo; las seis listas lo usan;
+`aria-expanded` donde algo se abre; ningún botón de icono sin nombre; el anillo de
+foco al final; y un techo (99) para los elementos que aún sólo se pulsan con el
+ratón fuera de esas listas y de los menús.

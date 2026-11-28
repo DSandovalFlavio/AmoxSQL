@@ -6,6 +6,7 @@ import { useDialog } from '../dialogs/DialogProvider';
 import { emitir } from '../../eventos.js';
 import { Cargando, Vacio } from '../base/Estados';
 import Menu from '../base/Menu';
+import { useListaConTeclado } from '../../hooks/useListaConTeclado';
 const PAGE_SIZE = 20;
 
 /**
@@ -21,6 +22,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
     const [renameValue, setRenameValue] = useState('');
     const [menu, setMenu] = useState(null); // { x, y, conv } — row options (kebab)
     const listRef = useRef(null);
+    useListaConTeclado(listRef, { items: '.ai-conv-item', rol: 'option', rolContenedor: 'listbox', etiqueta: 'Conversations' });
     const dialog = useDialog();
 
     // Sesiones de Deep Dive que esperan tu respuesta (una pregunta del analista, o

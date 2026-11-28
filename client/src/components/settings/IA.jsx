@@ -605,7 +605,7 @@ export default function IA({
                                             <option value="pro">Pro (High)</option>
                                         </select>
                                     </div>
-                                    <button onClick={() => {
+                                    <button aria-label="Remove" onClick={() => {
                                         const newModels = [...geminiModels];
                                         newModels.splice(idx, 1);
                                         setGeminiModels(newModels);

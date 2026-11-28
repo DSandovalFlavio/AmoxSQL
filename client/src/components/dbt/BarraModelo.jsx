@@ -157,13 +157,13 @@ const BarraModelo = ({ archivo, onRunSql, version = 0, contenido = '', onOpenFil
                     <button type="button" className="dbt-modelo-btn" onClick={() => setConfirmar(null)}>Cancel</button>
                 </div>
             )}
-            {error && <div className="dbt-modelo-aviso dbt-modelo-aviso--error"><LuCircleAlert size={14} /><pre>{error}</pre><button type="button" className="dbt-modelo-btn" onClick={() => setError(null)}><LuX size={12} /></button></div>}
+            {error && <div className="dbt-modelo-aviso dbt-modelo-aviso--error"><LuCircleAlert size={14} /><pre>{error}</pre><button aria-label="Dismiss" type="button" className="dbt-modelo-btn" onClick={() => setError(null)}><LuX size={12} /></button></div>}
             {resumen && (
                 <div className={`dbt-modelo-aviso dbt-modelo-aviso--${resumen.estado}`}>
                     {resumen.estado === 'ok' ? <LuCheck size={14} /> : <LuCircleAlert size={14} />}
                     <span>{resumen.linea}{resumen.fallidos?.length ? ` — ${resumen.fallidos.slice(0, 3).map(f => f.nombre).join(', ')}` : ''}</span>
                     {resumen.runId && <button type="button" className="dbt-modelo-btn" onClick={() => emitir('amox_abrir_ejecucion', { runId: resumen.runId })}>Details</button>}
-                    <button type="button" className="dbt-modelo-btn" onClick={() => setResumen(null)}><LuX size={12} /></button>
+                    <button aria-label="Dismiss" type="button" className="dbt-modelo-btn" onClick={() => setResumen(null)}><LuX size={12} /></button>
                 </div>
             )}
             {verCompilado && info.compilado && (

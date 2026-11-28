@@ -3,6 +3,7 @@ import { LuLoader, LuHourglass, LuPin, LuX, LuPlus, LuCode, LuFilePlus, LuFileTe
 import { carpetasQueDistinguen } from '../utils/nombresDePestana';
 import { useEscape } from '../hooks/useEscape';
 
+import { useListaConTeclado } from '../hooks/useListaConTeclado';
 const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart, onReorder, onCreateNew, onTabContextMenu, onTabRename }) => {
     const [showNewMenu, setShowNewMenu] = useState(false);
     const menuRef = useRef(null);
@@ -13,6 +14,8 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
     // Las que no caben: la rueda desplaza la barra, la activa siempre se ve, y
     // un botón dice cuántas quedan fuera y las lista todas.
     const tiraRef = useRef(null);
+    // Sistema de diseño S7: las pestañas se recorren con ← → y Supr cierra la de encima.
+    useListaConTeclado(tiraRef, { items: '.tab-item', rol: 'tab', rolContenedor: 'tablist', etiqueta: 'Open files', horizontal: true, onBorrar: (el) => el.querySelector('.tab-close')?.click() });
     const [fuera, setFuera] = useState(0);
     const medirFuera = useCallback(() => {
         const tira = tiraRef.current;
@@ -164,6 +167,7 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                                 e.stopPropagation();
                                 onTabContextMenu && onTabContextMenu(e, tab.id, paneId);
                             }}
+                            aria-selected={isActive}
                             className={`tab-item${isActive ? ' active' : ''}${tab.fijada ? ' tab-item--fijada' : ''}`}
                         >
                             {/* La chincheta va DELANTE del nombre: es lo que hace

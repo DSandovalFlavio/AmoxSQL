@@ -47,7 +47,7 @@ const AiContextPanel = ({
                                         : <LuFile size={12} className="ai-ctx-chip-icon ai-ctx-chip-icon--file" />
                                     }
                                     <span className="ai-ctx-chip-name">{obj.name}</span>
-                                    <button
+                                    <button aria-label="Remove"
                                         className="ai-ctx-chip-remove"
                                         onClick={() => onRemoveContext(i)}
                                     >

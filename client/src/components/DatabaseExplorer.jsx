@@ -1,5 +1,5 @@
 import { API_BASE } from '../api.js';
-import { useState, useEffect, memo, useDeferredValue } from 'react';
+import { useState, useEffect, useRef, memo, useDeferredValue } from 'react';
 import { getCached, setCached } from '../state/sidebarCache';
 import TablePreviewModal from './TablePreviewModal';
 import TableDetailsModal from './TableDetailsModal';
@@ -23,6 +23,7 @@ import { LuWaves, LuPuzzle, LuHistory as LuVersiones } from 'react-icons/lu';
 
 import { Cargando, Vacio } from './base/Estados';
 import Menu from './base/Menu';
+import { useListaConTeclado } from '../hooks/useListaConTeclado';
 /**
  * Builds a schema-qualified name: "schema"."table" for non-main schemas, just "table" for main.
  */
@@ -56,6 +57,9 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
     const deferredSearchQuery = useDeferredValue(searchQuery);
     const [expandedTables, setExpandedTables] = useState({}); // { "schema.tableName": true/false }
     const [expandedSchemas, setExpandedSchemas] = useState({}); // { "schemaName": true/false }
+    // Sistema de diseño S7: el árbol se recorre con el teclado.
+    const arbolRef = useRef(null);
+    useListaConTeclado(arbolRef, { items: '.db-schema-row, .db-table-row, .db-column-row', etiqueta: 'Data' });
 
     // History Modal State
     const [showHistory, setShowHistory] = useState(false);
@@ -332,6 +336,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                         e.dataTransfer.setData('application/json', JSON.stringify({ type: 'table', name: table.name, schema }));
                     }}
                     onClick={() => toggleExpand(schema, table.name)}
+                    aria-expanded={!!isExpanded}
                     className="db-table-row"
                     title={`${dName}${table.descripcion ? `\n${table.descripcion}` : ''}${table.procedencia ? `\nLoaded ${table.procedencia.resumen}` : ''}${table.procedencia?.cambiados?.length ? `\n${table.procedencia.cambiados.join(', ')} changed after it was loaded` : ''}\nDrag to editor or right click for operations`}
                     onContextMenu={(e) => {
@@ -473,7 +478,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                     </div>
                 </div>
 
-                <div className="db-tree">
+                <div className="db-tree" ref={arbolRef}>
                     {/* Las fuentes con nombre (C1): arriba, porque son la entrada. */}
                     <FuentesExplorador
                         onSelectQuery={onSelectQuery}
@@ -504,6 +509,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                                 <div key={schemaGroup.schema} className="db-schema-group">
                                     <div
                                         className="db-schema-row"
+                                        aria-expanded={!!isSchemaExpanded}
                                         onClick={() => toggleSchema(schemaGroup.schema)}
                                         onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); setContextMenu(null); setMenuNuevo(null); setMenuEsquema({ x: e.clientX, y: e.clientY, schema: schemaGroup.schema, tablas: schemaGroup.tables.length }); }}
                                     >

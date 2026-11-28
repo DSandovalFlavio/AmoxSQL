@@ -15,6 +15,7 @@ import { API_BASE as API } from '../api.js';
 import { CambiosDeProceso } from './CambiosDeProceso';
 
 import Menu from './base/Menu';
+import { useListaConTeclado } from '../hooks/useListaConTeclado';
 /* ── Status badge helpers ─────────────────────────────────────── */
 const STATUS_META = {
     M: { label: 'M', title: 'Modified',  color: 'var(--color-warning)',  Icon: LuFilePen  },
@@ -65,7 +66,7 @@ function FileRow({ file, onStage, onUnstage, onDiscard, onViewDiff, onContextMen
 /* ── Section header ───────────────────────────────────────────── */
 function SectionHeader({ label, count, expanded, onToggle, action }) {
     return (
-        <div className="git-section-header" onClick={onToggle}>
+        <div className="git-section-header" aria-expanded={!!expanded} onClick={onToggle}>
             <span className="git-section-chevron">
                 {expanded ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}
             </span>
@@ -78,6 +79,9 @@ function SectionHeader({ label, count, expanded, onToggle, action }) {
 
 /* ── Main component ───────────────────────────────────────────── */
 function GitPanel({ projectPath, onFileClick }) {
+    // Sistema de diseño S7: los archivos y las secciones se recorren con el teclado.
+    const panelRef = useRef(null);
+    useListaConTeclado(panelRef, { items: '.git-section-header, .git-file-row', etiqueta: 'Source control' });
     const [gitAvailable, setGitAvailable]   = useState(null);
     const [isRepo,       setIsRepo]         = useState(false);
     const [status,       setStatus]         = useState(null);
@@ -307,7 +311,7 @@ function GitPanel({ projectPath, onFileClick }) {
 
     /* ── render: repo ──────────────────────────────────────────── */
     return (
-        <div className="git-panel">
+        <div className="git-panel" ref={panelRef}>
             {/* Header */}
             <div className="git-panel-header">
                 <div className="git-panel-title">
@@ -361,7 +365,7 @@ function GitPanel({ projectPath, onFileClick }) {
             {error && (
                 <div className="git-error-bar">
                     <LuCircleAlert size={12} /> {error}
-                    <button onClick={() => setError(null)} className="git-icon-btn git-error-close"><LuX size={12} /></button>
+                    <button aria-label="Dismiss" onClick={() => setError(null)} className="git-icon-btn git-error-close"><LuX size={12} /></button>
                 </div>
             )}
 
@@ -546,7 +550,7 @@ function GitPanel({ projectPath, onFileClick }) {
                                     <button className={`cpe-pestana${!diffModal.pasos ? ' cpe-pestana--on' : ''}`} onClick={() => setDiffModal(m => ({ ...m, pasos: false }))}>Text</button>
                                 </span>
                             )}
-                            <button className="git-icon-btn" onClick={() => setDiffModal(null)}><LuX size={14} /></button>
+                            <button aria-label="Close" className="git-icon-btn" onClick={() => setDiffModal(null)}><LuX size={14} /></button>
                         </div>
                         {diffModal.pasos ? (
                             <CambiosDeProceso ruta={diffModal.file.path} antes={diffModal.staged ? 'HEAD' : 'index'} despues={diffModal.staged ? 'index' : 'disco'} />

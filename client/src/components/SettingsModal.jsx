@@ -600,7 +600,7 @@ const SettingsModal = ({ isOpen, onClose, initialTab, onTabReset }) => {
                 <div className="stg-content">
                     <div className="stg-content-header">
                         <h2 className="stg-content-title">{activeTab === 'workspaces' ? etiqueta.P : TAB_TITLES[activeTab]}</h2>
-                        <button onClick={onClose} className="stg-close-btn"><LuX size={16} /></button>
+                        <button aria-label="Close" onClick={onClose} className="stg-close-btn"><LuX size={16} /></button>
                     </div>
 
                     <div className="stg-content-body" ref={contentRef}>

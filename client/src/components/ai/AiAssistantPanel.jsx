@@ -20,7 +20,8 @@ import { esDeTarjeta } from './archivos/lienzo.js';
 import { esDeDiagrama } from './archivos/diagrama.js';
 import { publicarPropuestas, pedirRevision } from './propuestasEnEditor.js';
 
-import { API_BASE as API } from '../../api.js';
+import { API_BASE as API } from '../../api.js';
+
 import { esSinModelo, BotonAjustesIA } from './SinModelo.jsx';
 
 /**
@@ -455,7 +456,7 @@ const AiAssistantPanel = ({
                         <span className="ai-title">AmoxSQL AI</span>
                     </div>
                     <div className="ai-header-right">
-                        <button className="ai-icon-btn" onClick={onClose}>
+                        <button aria-label="Close" className="ai-icon-btn" onClick={onClose}>
                             <LuX size={16} />
                         </button>
                     </div>
@@ -558,7 +559,7 @@ const AiAssistantPanel = ({
                     <button className="ai-icon-btn" onClick={() => setShowModesGuide(true)} title="About the AI modes">
                         <LuCircleHelp size={14} />
                     </button>
-                    <button className="ai-icon-btn" onClick={onClose}>
+                    <button aria-label="Close" className="ai-icon-btn" onClick={onClose}>
                         <LuX size={16} />
                     </button>
                 </div>
@@ -671,7 +672,7 @@ const AiAssistantPanel = ({
                         <div className="ai-error-bar">
                             <span>{errorMsg}</span>
                             {esSinModelo(errorMsg) && <BotonAjustesIA />}
-                            <button onClick={() => setErrorMsg(null)}>
+                            <button aria-label="Dismiss" onClick={() => setErrorMsg(null)}>
                                 <LuX size={12} />
                             </button>
                         </div>
@@ -725,7 +726,7 @@ const AiAssistantPanel = ({
                                             : ref.type === 'table' ? <LuTable size={12} />
                                             : <LuAtSign size={12} />}
                                         <span>{ref.label}</span>
-                                        <button onClick={() => removeReference(i)} className="ai-composer-chip-x">
+                                        <button aria-label="Remove" onClick={() => removeReference(i)} className="ai-composer-chip-x">
                                             <LuX size={12} />
                                         </button>
                                     </div>
@@ -753,7 +754,7 @@ const AiAssistantPanel = ({
                                             : <LuFile size={12} />
                                         }
                                         <span>{obj.name}</span>
-                                        <button onClick={() => removeContextObj(i)} className="ai-composer-chip-x">
+                                        <button aria-label="Remove" onClick={() => removeContextObj(i)} className="ai-composer-chip-x">
                                             <LuX size={12} />
                                         </button>
                                     </div>

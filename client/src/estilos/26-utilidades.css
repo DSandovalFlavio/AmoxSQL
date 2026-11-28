@@ -57,3 +57,19 @@ button.etiqueta-seccion:hover { color: var(--text-secondary); }
 .etiqueta-seccion-titulo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .etiqueta-seccion-n { margin-left: auto; font-weight: var(--weight-medium); letter-spacing: 0; }
 .etiqueta-seccion > .fe-flecha:first-child { margin-left: -12px; margin-right: -6px; }
+
+/* ── El anillo de foco (sistema de diseño S7) ──
+   Sólo con el teclado (:focus-visible). Va al final de la cascada y con
+   !important porque 57 reglas ponían `outline: none` sin dejar otro.
+   Botones y enlaces: por fuera. Filas de una lista, un árbol o pestañas: por
+   dentro, para no salirse de la fila redondeada. Un elemento de menú ya se
+   ilumina al enfocarlo: sin anillo. Un campo de texto tiene su borde. */
+:is(button, a[href], [role="button"], summary):focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: 2px !important;
+}
+:is([role="treeitem"], [role="option"], [role="tab"], [role="row"]):focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: -2px !important;
+}
+[role="menuitem"]:focus-visible { outline: none !important; }

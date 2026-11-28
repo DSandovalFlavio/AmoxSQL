@@ -12,7 +12,7 @@
 | S4 | Cómo se ven los datos | **Hecha** (2026-11-27) |
 | S5 | Iconos | **Hecha** (2026-11-27) |
 | S6 | Componentes base | **Hecha** (2026-11-27) |
-| S7 | Accesibilidad y teclado | Pendiente |
+| S7 | Accesibilidad y teclado | **Hecha** (2026-11-27) |
 
 Cómo se trabaja cada una (como la arquitectura visual): la regla y su prueba primero;
 luego aplicar, con un convertidor cuando se pueda y a mano cuando no; mirarlo en la app
@@ -131,6 +131,31 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
   elemento; ↓ y Enter abren la vista previa; el diálogo tiene el foco dentro, Tab no
   sale, Escape lo cierra; un tooltip sale en la capa 1300 y su `title` vuelve al irse.
 
+## S7 · Accesibilidad y teclado — hecha
+
+- `hooks/useListaConTeclado.js` en seis listas: explorador de archivos, Open Editors /
+  Favorites, árbol de Data (con las fuentes), Source Control, conversaciones y
+  pestañas del editor. `aria-expanded` en carpetas (vista de árbol), esquemas,
+  tablas, fuentes y secciones de Git; `aria-selected` en pestañas y archivos.
+- 46 botones de sólo icono sin nombre lo tienen ahora (la auditoría decía 11: contaba
+  sólo los de una línea). Casi todos: «Close», «Remove», «Dismiss», «Clear».
+- El anillo de foco vuelve aunque una regla ponga `outline: none`.
+- Comprobado en la app: el explorador es un árbol con una parada de Tab; ↓, una letra
+  («q» → queries), Enter entra en la carpeta con el foco en su primer archivo, ← sube
+  sin perderlo. En Data, → abre una tabla y baja a su primera columna, ← la cierra.
+  En las pestañas, ← → se mueven.
+- Queda: 99 elementos que sólo se pulsan con el ratón fuera de esas listas (techo).
+
+## El cierre
+
+Las siete reglas están hechas. Cada una tiene su capítulo en
+`guia_sistema_de_diseno.md` y una prueba rápida que no deja volver atrás:
+`probarCapas`, `probarTextos` (+ `probarTextosEnIngles`), `probarEstados`,
+`probarDatos`, `probarIconos`, `probarComponentes`, `probarTeclado`. Lo que queda con
+techo (y baja al tocar cada componente): 64 clases propias de estado vacío, 4
+desplegables con su capa en línea, 99 elementos que sólo se pulsan con el ratón y los
+`style={{…}}` del JSX (`probarEstilosEnLinea`).
+
 ## Bitácora
 
 - 2026-11-26 — Auditoría de las siete; el autor elige el orden recomendado.
@@ -140,3 +165,4 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
 - 2026-11-27 — S4 hecha.
 - 2026-11-27 — S5 hecha.
 - 2026-11-27 — S6 hecha.
+- 2026-11-27 — S7 hecha: el sistema de diseño completo.

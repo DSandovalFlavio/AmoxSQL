@@ -53,7 +53,8 @@ import { useToast } from '../ToastProvider';
 import { slideTitle } from '../../utils/deckTemplates';
 import '../MarkdownEditor.css';
 import './deck.css';
-import { emitir } from '../../eventos.js';
+import { emitir } from '../../eventos.js';
+
 
 // Por debajo de este ancho del editor, el esquema de láminas empieza plegado.
 const ANCHO_HOLGADO = 1100;
@@ -590,7 +591,7 @@ const DeckEditor = ({
                                 >
                                     <LuPlay size={14} /> Present
                                 </button>
-                                <button className="ep-action-chevron" onClick={() => setShowPresentMenu((v) => !v)}>
+                                <button aria-label="Presentation options" className="ep-action-chevron" onClick={() => setShowPresentMenu((v) => !v)}>
                                     <LuChevronDown size={12} />
                                 </button>
                                 {showPresentMenu && (
@@ -619,7 +620,7 @@ const DeckEditor = ({
                                         {isExportingPptx ? <LuLoaderCircle size={14} className="girando" /> : <LuMonitorPlay size={14} />}
                                         {isExportingPptx ? 'Exporting…' : 'Export PowerPoint'}
                                     </button>
-                                    <button className="ep-action-chevron" onClick={() => setShowPptxMenu((v) => !v)}>
+                                    <button aria-label="Export options" className="ep-action-chevron" onClick={() => setShowPptxMenu((v) => !v)}>
                                         <LuChevronDown size={12} />
                                     </button>
                                     {showPptxMenu && (
@@ -674,7 +675,7 @@ const DeckEditor = ({
                             <button className="ep-action-btn" onClick={onSave} title="Save (Ctrl+S)">
                                 <LuSave size={14} /> Save
                             </button>
-                            <button className="ep-action-chevron" onClick={() => setShowSaveMenu((v) => !v)}>
+                            <button aria-label="Save options" className="ep-action-chevron" onClick={() => setShowSaveMenu((v) => !v)}>
                                 <LuChevronDown size={12} />
                             </button>
                             {showSaveMenu && (

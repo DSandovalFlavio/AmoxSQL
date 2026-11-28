@@ -84,7 +84,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                             (First 50 rows)
                         </span>
                     </div>
-                    <button
+                    <button aria-label="Close"
                         onClick={onClose}
                         style={{
                             background: 'transparent',

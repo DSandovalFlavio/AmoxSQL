@@ -3,9 +3,10 @@
  * los favoritos. Cada sección se pliega y recuerda si estaba plegada; los
  * favoritos sólo aparecen cuando hay alguno.
  */
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { LuChevronRight, LuX, LuStar } from 'react-icons/lu';
 
+import { useListaConTeclado } from '../../hooks/useListaConTeclado';
 const CLAVE_PLEGADAS = 'amoxsql-fe-secciones';
 const leerPlegadas = () => {
     try { return JSON.parse(localStorage.getItem(CLAVE_PLEGADAS) || 'null') || { abiertos: true, favoritos: false }; }
@@ -41,6 +42,8 @@ const carpetaDe = (ruta) => {
 /** Las pestañas abiertas, en los dos paneles si está partido. */
 export function EditoresAbiertos({ pestanas, icono, onActivar, onCerrar }) {
     const [plegada, alternar] = useSeccion('abiertos');
+    const listaRef = useRef(null);
+    useListaConTeclado(listaRef, { items: '.fe-seccion-fila', rol: 'option', rolContenedor: 'listbox', etiqueta: 'Open editors', clave: plegada, onBorrar: (el) => el.querySelector('.fe-seccion-quitar')?.click() });
     if (!pestanas) return null;
     const grupos = pestanas.splitEnabled
         ? [['left', 'Left', pestanas.left], ['right', 'Right', pestanas.right]]
@@ -51,7 +54,7 @@ export function EditoresAbiertos({ pestanas, icono, onActivar, onCerrar }) {
         <div className="fe-seccion">
             <Cabecera titulo="Open Editors" cuantos={total} plegada={plegada} onAlternar={alternar} />
             {!plegada && (
-                <ul className="fe-seccion-lista">
+                <ul className="fe-seccion-lista" ref={listaRef}>
                     {grupos.map(([pane, etiqueta, g]) => (g?.tabs?.length ? [
                         etiqueta && <li key={`g-${pane}`} className="fe-seccion-grupo">{etiqueta}</li>,
                         ...g.tabs.map(t => (
@@ -86,12 +89,14 @@ export function EditoresAbiertos({ pestanas, icono, onActivar, onCerrar }) {
 /** Los archivos y carpetas que el usuario marcó para tener a mano. */
 export function Favoritos({ favoritos, icono, archivoActivo, onAbrir, onQuitar }) {
     const [plegada, alternar] = useSeccion('favoritos');
+    const listaRef = useRef(null);
+    useListaConTeclado(listaRef, { items: '.fe-seccion-fila', rol: 'option', rolContenedor: 'listbox', etiqueta: 'Favorites', clave: plegada, onBorrar: (el) => el.querySelector('.fe-seccion-quitar')?.click() });
     if (!favoritos?.length) return null;
     return (
         <div className="fe-seccion">
             <Cabecera titulo="Favorites" cuantos={favoritos.length} plegada={plegada} onAlternar={alternar} />
             {!plegada && (
-                <ul className="fe-seccion-lista">
+                <ul className="fe-seccion-lista" ref={listaRef}>
                     {favoritos.map(f => (
                         <li
                             key={f.path}

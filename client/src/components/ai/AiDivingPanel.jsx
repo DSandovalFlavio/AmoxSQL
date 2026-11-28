@@ -889,7 +889,7 @@ const AiDivingPanel = ({
                             <div className="ai-error-bar">
                                 <span>{errorMsg}</span>
                                 {esSinModelo(errorMsg) && <BotonAjustesIA />}
-                                <button onClick={() => setErrorMsg(null)}>
+                                <button aria-label="Dismiss" onClick={() => setErrorMsg(null)}>
                                     <LuX size={12} />
                                 </button>
                             </div>

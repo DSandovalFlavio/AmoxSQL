@@ -740,7 +740,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                                     {textoMostrado.split('\n').length} líneas
                                     {g?.conservado.length > 0 && ` · ${g.conservado.length} conservadas`}
                                 </span>
-                                <button type="button" className="dgm-btn dgm-btn--icono" onClick={() => setVerTexto(false)}>
+                                <button aria-label="Hide the text" type="button" className="dgm-btn dgm-btn--icono" onClick={() => setVerTexto(false)}>
                                     <LuChevronDown size={12} />
                                 </button>
                             </div>

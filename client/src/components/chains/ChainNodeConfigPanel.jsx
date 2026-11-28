@@ -1059,7 +1059,7 @@ const JoinTablesConfig = ({ config, onChange, columnOptions = [] }) => {
                     <Combobox value={k.left || ''} onChange={(v) => update(i, { left: v })} options={columnOptions} placeholder="left column" className="chain-config-input chain-config-input-sm" />
                     <span style={{ color: 'var(--text-muted)', fontSize: 13 }}>=</span>
                     <Combobox value={k.right || ''} onChange={(v) => update(i, { right: v })} options={[]} placeholder="right column" className="chain-config-input chain-config-input-sm" />
-                    <button className="chain-config-remove-btn" onClick={() => remove(i)}><LuMinus size={12} /></button>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => remove(i)}><LuMinus size={12} /></button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={add}><LuPlus size={12} /> Add key</button>
@@ -1241,7 +1241,7 @@ const GroupAggregateConfig = ({ config, onChange, columnOptions = [] }) => {
                                 placeholder="column_name"
                                 className="chain-config-input chain-config-input-sm"
                             />
-                            <button className="chain-config-remove-btn" onClick={() => removeGroupColumn(i)}>
+                            <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeGroupColumn(i)}>
                                 <LuMinus size={12} />
                             </button>
                         </div>
@@ -1289,7 +1289,7 @@ const GroupAggregateConfig = ({ config, onChange, columnOptions = [] }) => {
                         placeholder="alias"
                         className="chain-config-input chain-config-input-sm"
                     />
-                    <button className="chain-config-remove-btn" onClick={() => removeAggregation(i)}>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeAggregation(i)}>
                         <LuMinus size={12} />
                     </button>
                     {agg.func === 'PERCENTILE' && (
@@ -1371,7 +1371,7 @@ const SelectColumnsConfig = ({ config, onChange, columnOptions = [] }) => {
                         placeholder="rename as (optional)"
                         className="chain-config-input chain-config-input-sm"
                     />
-                    <button className="chain-config-remove-btn" onClick={() => removeColumn(i)}>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeColumn(i)}>
                         <LuMinus size={12} />
                     </button>
                 </div>
@@ -1430,7 +1430,7 @@ const DeduplicateConfig = ({ config, onChange, columnOptions = [] }) => {
                         placeholder="column_name"
                         className="chain-config-input chain-config-input-sm"
                     />
-                    <button className="chain-config-remove-btn" onClick={() => removeKeyColumn(i)}>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeKeyColumn(i)}>
                         <LuMinus size={12} />
                     </button>
                 </div>
@@ -1509,7 +1509,7 @@ const AddColumnConfig = ({ config, onChange, columnOptions = [] }) => {
                             placeholder='e.g. price * quantity'
                             className="chain-config-input"
                         />
-                        <button className="chain-config-remove-btn" onClick={() => removeNewColumn(i)}>
+                        <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeNewColumn(i)}>
                             <LuMinus size={12} />
                         </button>
                     </div>
@@ -1593,7 +1593,7 @@ const SortConfig = ({ config, onChange, columnOptions = [] }) => {
                         <option value="ASC">A → Z (ascending)</option>
                         <option value="DESC">Z → A (descending)</option>
                     </select>
-                    <button className="chain-config-remove-btn" onClick={() => removeSortColumn(i)}>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeSortColumn(i)}>
                         <LuMinus size={12} />
                     </button>
                 </div>
@@ -1966,7 +1966,7 @@ const TypeCastConfig = ({ config, onChange, columnOptions = [] }) => {
                         {TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
                     <input type="text" value={c.alias || ''} onChange={e => { const u = [...casts]; u[i] = { ...u[i], alias: e.target.value }; onChange('casts', u); }} placeholder="alias (optional)" className="chain-config-input chain-config-input-sm" />
-                    <button className="chain-config-remove-btn" onClick={() => onChange('casts', casts.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('casts', casts.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={() => onChange('casts', [...casts, { column: '', targetType: 'VARCHAR', alias: '' }])}>
@@ -1994,7 +1994,7 @@ const WindowFunctionsConfig = ({ config, onChange, columnOptions = [] }) => {
                         </select>
                         <Combobox value={w.column || ''} onChange={v => { const u = [...windows]; u[i] = { ...u[i], column: v }; onChange('windows', u); }} options={[{ value: '*' }, ...columnOptions]} placeholder="column (or * for COUNT)" className="chain-config-input chain-config-input-sm" />
                         <input type="text" value={w.alias || ''} onChange={e => { const u = [...windows]; u[i] = { ...u[i], alias: e.target.value }; onChange('windows', u); }} placeholder="alias" className="chain-config-input chain-config-input-sm" />
-                        <button className="chain-config-remove-btn" onClick={() => onChange('windows', windows.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                        <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('windows', windows.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                     </div>
                     <input type="text" value={(w.partitionBy || []).join(', ')} onChange={e => { const u = [...windows]; u[i] = { ...u[i], partitionBy: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }; onChange('windows', u); }} placeholder="PARTITION BY: col1, col2" className="chain-config-input" />
                     <input type="text" value={(w.orderBy || []).join(', ')} onChange={e => { const u = [...windows]; u[i] = { ...u[i], orderBy: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }; onChange('windows', u); }} placeholder="ORDER BY: col1, col2" className="chain-config-input" />
@@ -2019,7 +2019,7 @@ const UnpivotConfig = ({ config, onChange, columnOptions = [] }) => {
             {valueColumns.map((col, i) => (
                 <div key={i} className="chain-config-inline-row">
                     <Combobox value={col} onChange={v => { const u = [...valueColumns]; u[i] = v; onChange('valueColumns', u); }} options={columnOptions} placeholder="column_name" className="chain-config-input chain-config-input-sm" />
-                    <button className="chain-config-remove-btn" onClick={() => onChange('valueColumns', valueColumns.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('valueColumns', valueColumns.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={() => onChange('valueColumns', [...valueColumns, ''])}>
@@ -2226,7 +2226,7 @@ const CleanConfig = ({ config, onChange, columnOptions = [] }) => {
                         <select value={op.type || 'trim'} onChange={e => { const u = [...operations]; u[i] = { ...u[i], type: e.target.value }; onChange('operations', u); }} className="chain-config-select chain-config-select-sm">
                             {CLEAN_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
                         </select>
-                        <button className="chain-config-remove-btn" onClick={() => onChange('operations', operations.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                        <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('operations', operations.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                     </div>
                     {op.type === 'replace' && (
                         <div className="chain-config-inline-row">
@@ -2292,7 +2292,7 @@ const DateOpsConfig = ({ config, onChange, columnOptions = [] }) => {
                         <select value={o.op || 'parse'} onChange={e => update(i, { op: e.target.value })} className="chain-config-select chain-config-select-sm">
                             {DATE_OPS.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
                         </select>
-                        <button className="chain-config-remove-btn" onClick={() => remove(i)}><LuMinus size={12} /></button>
+                        <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => remove(i)}><LuMinus size={12} /></button>
                     </div>
 
                     {(o.op === 'parse' || o.op === 'format') && (
@@ -2376,7 +2376,7 @@ const FlattenConfig = ({ config, onChange, columnOptions = [] }) => {
                         <div key={i} className="chain-config-inline-row">
                             <input type="text" value={p.path || ''} onChange={e => updatePath(i, { path: e.target.value })} placeholder="$.user.id" className="chain-config-input chain-config-input-sm" />
                             <input type="text" value={p.alias || ''} onChange={e => updatePath(i, { alias: e.target.value })} placeholder="alias" className="chain-config-input chain-config-input-sm" />
-                            <button className="chain-config-remove-btn" onClick={() => onChange('paths', paths.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                            <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('paths', paths.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                         </div>
                     ))}
                     <button className="chain-config-add-btn" onClick={() => onChange('paths', [...paths, { path: '', alias: '' }])}><LuPlus size={12} /> Add field</button>
@@ -2402,7 +2402,7 @@ const SchemaValidationConfig = ({ config, onChange, columnOptions = [] }) => {
                     <select value={col.type || 'ANY'} onChange={e => { const u = [...expectedColumns]; u[i] = { ...u[i], type: e.target.value }; onChange('expectedColumns', u); }} className="chain-config-select chain-config-select-sm">
                         {TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
-                    <button className="chain-config-remove-btn" onClick={() => onChange('expectedColumns', expectedColumns.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('expectedColumns', expectedColumns.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={() => onChange('expectedColumns', [...expectedColumns, { name: '', type: 'ANY' }])}>
