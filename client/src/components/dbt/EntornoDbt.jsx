@@ -128,20 +128,20 @@ const EntornoDbt = ({ condaEnvs = [], condaPath = null, valor, onCambio, compact
             )}
             {!compacto && valor !== 'amoxsql' && comprobado && (
                 comprobado === 'mirando'
-                    ? <span className="dbt-subtle-text"><LuLoader size={11} className="girando" /> Looking for dbt…</span>
+                    ? <span className="dbt-subtle-text"><LuLoader size={12} className="girando" /> Looking for dbt…</span>
                     : comprobado.encontrado
-                        ? <span className="dbt-subtle-text"><LuCheck size={11} /> {`dbt ${comprobado.version} found`}</span>
-                        : <span className="dbt-subtle-text dbt-entorno-falta"><LuCircleAlert size={11} /> {comprobado.error || 'dbt was not found in this environment.'}</span>
+                        ? <span className="dbt-subtle-text"><LuCheck size={12} /> {`dbt ${comprobado.version} found`}</span>
+                        : <span className="dbt-subtle-text dbt-entorno-falta"><LuCircleAlert size={12} /> {comprobado.error || 'dbt was not found in this environment.'}</span>
             )}
             {!compacto && valor === 'amoxsql' && propio?.existe && (
-                <span className="dbt-subtle-text"><LuCheck size={11} /> {`dbt ${propio.versiones?.['dbt-core'] || ''} with DuckDB ${motor || ''}, ready`}</span>
+                <span className="dbt-subtle-text"><LuCheck size={12} /> {`dbt ${propio.versiones?.['dbt-core'] || ''} with DuckDB ${motor || ''}, ready`}</span>
             )}
 
             {montando && (
                 <div className="dbt-card" style={{ marginTop: 6 }}>
                     <div className="dbt-card-header">
                         <span>Set up dbt</span>
-                        {!creando && <button className="dbt-icon-btn" onClick={() => setMontando(false)} title="Close"><LuX size={13} /></button>}
+                        {!creando && <button className="dbt-icon-btn" onClick={() => setMontando(false)} title="Close"><LuX size={14} /></button>}
                     </div>
                     <span className="dbt-subtle-text">
                         {`AmoxSQL downloads dbt ${propio?.versiones?.['dbt-core'] || ''}, its DuckDB adapter and DuckDB ${motor || ''} once, from the internet, into its own folder. Your other Python environments are not touched.`}

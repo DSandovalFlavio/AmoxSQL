@@ -1036,10 +1036,10 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         aria-haspopup="menu"
                         aria-expanded={menuCabecera === 'nuevo'}
                     >
-                        <LuPlus size={13} /> New
+                        <LuPlus size={14} /> New
                     </button>
                     <button onClick={() => fetchFiles(currentPath)} title="Refresh" className="fe-header-btn">
-                        <LuRefreshCw size={13} />
+                        <LuRefreshCw size={14} />
                     </button>
                     <button
                         onClick={() => setMenuCabecera(m => (m === 'mas' ? null : 'mas'))}
@@ -1064,13 +1064,13 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             ].map(([tipo, Icono, nombre]) => (
                                 <button key={tipo} role="menuitem" className="fe-header-menu-item"
                                     onClick={() => { setMenuCabecera(null); onNewFile(currentPath, tipo); }}>
-                                    <Icono size={13} /> {nombre}
+                                    <Icono size={14} /> {nombre}
                                 </button>
                             ))}
                             <div className="fe-header-menu-sep" />
                             <button role="menuitem" className="fe-header-menu-item"
                                 onClick={() => { setMenuCabecera(null); onNewFolder(currentPath); }}>
-                                <LuFolderPlus size={13} /> Folder
+                                <LuFolderPlus size={14} /> Folder
                             </button>
                         </div>
                     )}
@@ -1080,24 +1080,24 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             {SORT_MODES.map(modo => (
                                 <button key={modo} role="menuitemradio" aria-checked={sortMode === modo} className="fe-header-menu-item"
                                     onClick={() => { setMenuCabecera(null); elegirOrden(modo); }}>
-                                    {sortMode === modo ? <LuCheck size={13} /> : <span style={{ width: 13 }} />} {SORT_LABELS[modo]}
+                                    {sortMode === modo ? <LuCheck size={14} /> : <span style={{ width: 13 }} />} {SORT_LABELS[modo]}
                                 </button>
                             ))}
                             <div className="fe-header-menu-sep" />
                             <button role="menuitemcheckbox" aria-checked={mostrarOcultos} className="fe-header-menu-item"
                                 onClick={() => { setMenuCabecera(null); alternarOcultos(); }}>
-                                {mostrarOcultos ? <LuCheck size={13} /> : <span className="fe-hueco-icono" />} Show hidden files
+                                {mostrarOcultos ? <LuCheck size={14} /> : <span className="fe-hueco-icono" />} Show hidden files
                             </button>
                             {vistaArbol && (
                                 <button role="menuitem" className="fe-header-menu-item" onClick={() => { setMenuCabecera(null); plegarTodo(); }}>
-                                    <LuChevronsDownUp size={13} /> Collapse all
+                                    <LuChevronsDownUp size={14} /> Collapse all
                                 </button>
                             )}
                             {currentPath && !vistaArbol && (
                                 <>
                                     <div className="fe-header-menu-sep" />
                                     <button role="menuitem" className="fe-header-menu-item" onClick={() => { setMenuCabecera(null); handleUp(); }}>
-                                        <LuArrowUp size={13} /> Go up
+                                        <LuArrowUp size={14} /> Go up
                                     </button>
                                 </>
                             )}
@@ -1134,7 +1134,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                                 <div className="fe-filtro-titulo">Show only</div>
                                 {TIPOS_DE_FILTRO.map(t => (
                                     <button key={t.id} type="button" role="menuitemcheckbox" aria-checked={tiposFiltro.has(t.id)} className="fe-filtro-opcion" onClick={() => alternarTipo(t.id)}>
-                                        {tiposFiltro.has(t.id) ? <LuCheck size={13} /> : <span className="fe-hueco-icono" />} {t.etiqueta}
+                                        {tiposFiltro.has(t.id) ? <LuCheck size={14} /> : <span className="fe-hueco-icono" />} {t.etiqueta}
                                     </button>
                                 ))}
                                 {tiposFiltro.size > 0 && (

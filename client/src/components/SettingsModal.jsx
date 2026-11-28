@@ -91,10 +91,10 @@ function WorkspaceSettingsPanel() {
                         </div>
                         {f.exists
                             ? <span style={{ color: 'var(--feedback-success, #4caf50)', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
-                                <LuCircleCheck size={13} /> Present
+                                <LuCircleCheck size={14} /> Present
                               </span>
                             : <span style={{ color: 'var(--text-muted)', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
-                                <LuCircle size={13} /> Not created
+                                <LuCircle size={14} /> Not created
                               </span>
                         }
                     </div>
@@ -600,7 +600,7 @@ const SettingsModal = ({ isOpen, onClose, initialTab, onTabReset }) => {
                 <div className="stg-content">
                     <div className="stg-content-header">
                         <h2 className="stg-content-title">{activeTab === 'workspaces' ? etiqueta.P : TAB_TITLES[activeTab]}</h2>
-                        <button onClick={onClose} className="stg-close-btn"><LuX size={18} /></button>
+                        <button onClick={onClose} className="stg-close-btn"><LuX size={16} /></button>
                     </div>
 
                     <div className="stg-content-body" ref={contentRef}>

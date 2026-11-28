@@ -262,7 +262,7 @@ const ChatResultsBlock = ({ chartConfig, allMessages, isDiving, onExportNotebook
                     onClick={handleToggleFullscreen}
                     title="Toggle fullscreen"
                 >
-                    <LuMaximize2 size={13} />
+                    <LuMaximize2 size={14} />
                 </button>
             </div>
 
@@ -315,7 +315,7 @@ const ChatResultsBlock = ({ chartConfig, allMessages, isDiving, onExportNotebook
                     )}
                     <div className="ai-chart-menu" ref={menuRef}>
                         <button className="ai-chart-btn" onClick={() => setMenu(v => !v)} title="More actions" aria-haspopup="menu" aria-expanded={menu}>
-                            <LuEllipsis size={13} />
+                            <LuEllipsis size={14} />
                         </button>
                         {menu && (
                             <div className="ai-chart-menu-lista" role="menu">

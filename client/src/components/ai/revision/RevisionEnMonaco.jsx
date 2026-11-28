@@ -39,7 +39,7 @@ function BarraDePropuesta({ tc, donde, indice, total, bloqueada, onAceptar, onRe
                     {indice + 1} of {total} <LuChevronDown size={12} />
                 </button>
             )}
-            {bloqueada && <span className="amx-rev-barra-nota"><LuLock size={11} /> locked while pending</span>}
+            {bloqueada && <span className="amx-rev-barra-nota"><LuLock size={12} /> locked while pending</span>}
         </div>
     );
 }

@@ -70,8 +70,8 @@ export default function ExportarProyecto({ plantilla = false, proyecto = 'projec
                     {!c && !error && <p className="fnt-nota">Looking at the project…</p>}
                     {c && !hecho && (
                         <>
-                            <p className="pqt-siempre"><LuCheck size={13} /><span><strong>{c.proyecto.length} files of the project</strong> always go: processes, queries, notebooks, charts, decks, the assistant's context, sources and destinations.</span></p>
-                            <p className="pqt-siempre"><LuShieldCheck size={13} /><span>Credentials never go, only their names. Nor <code>.git</code>, <code>.env</code> or the work folder.</span></p>
+                            <p className="pqt-siempre"><LuCheck size={14} /><span><strong>{c.proyecto.length} files of the project</strong> always go: processes, queries, notebooks, charts, decks, the assistant's context, sources and destinations.</span></p>
+                            <p className="pqt-siempre"><LuShieldCheck size={14} /><span>Credentials never go, only their names. Nor <code>.git</code>, <code>.env</code> or the work folder.</span></p>
                             {c.datos.length > 0 && (
                                 <div className="fnt-campo">
                                     <span className="fnt-etiqueta">Data {plantilla ? <small>(a template carries only what its processes need)</small> : <small>(choose what goes)</small>}</span>
@@ -80,7 +80,7 @@ export default function ExportarProyecto({ plantilla = false, proyecto = 'projec
                                             <li key={d.rel}>
                                                 <label className={`wsx-check${d.demasiado ? ' pqt-no' : ''}`} title={d.demasiado ? 'Larger than 1 GB: a package is not a backup' : ''}>
                                                     <input type="checkbox" checked={elegidos.has(d.rel)} disabled={d.demasiado} onChange={() => cambiar(d.rel)} />
-                                                    {d.tipo === 'base' ? <LuDatabase size={13} /> : <LuFileSpreadsheet size={13} />}
+                                                    {d.tipo === 'base' ? <LuDatabase size={14} /> : <LuFileSpreadsheet size={14} />}
                                                     <span className="pqt-ruta">{d.rel}</span>
                                                     <span className="pqt-meta">{tamano(d.tamano)}{d.motivo ? ` · ${d.motivo}` : ''}</span>
                                                 </label>
@@ -94,20 +94,20 @@ export default function ExportarProyecto({ plantilla = false, proyecto = 'projec
                     )}
                     {hecho && (
                         <div className="pqt-hecho">
-                            <LuCheck size={15} />
+                            <LuCheck size={16} />
                             <div>
                                 <strong>Exported</strong>: {hecho.archivos} files{hecho.datos.length ? ` and ${hecho.datos.length} data file${hecho.datos.length === 1 ? '' : 's'}` : ''}, {tamano(hecho.bytes)}.
                                 <div className="pqt-ruta">{hecho.ruta}</div>
                             </div>
                         </div>
                     )}
-                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
                 </div>
 
                 <div className="ww-actions wsx-actions">
                     {hecho ? (
                         <>
-                            <button className="ww-btn-skip" type="button" onClick={() => window.electronAPI?.showItemInFolder?.(hecho.ruta)}><LuFolderOpen size={13} /> Show in folder</button>
+                            <button className="ww-btn-skip" type="button" onClick={() => window.electronAPI?.showItemInFolder?.(hecho.ruta)}><LuFolderOpen size={14} /> Show in folder</button>
                             <span style={{ marginLeft: 'auto' }} />
                             <button className="ww-btn-create" type="button" onClick={onClose}>Done</button>
                         </>

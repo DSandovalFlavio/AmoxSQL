@@ -98,7 +98,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                     borderTopRightRadius: '12px'
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <LuSearch size={18} />
+                        <LuSearch size={16} />
                         <h2 style={{ margin: 0, fontSize: '14px', fontWeight: '500' }}>
                             Preview: <span style={{ color: 'var(--accent-color-user)', fontFamily: 'monospace' }}>{tableName}</span>
                         </h2>

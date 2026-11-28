@@ -96,7 +96,7 @@ export default function SearchPanel({ onOpenFile, projectPath }) {
     return (
         <div className="sp-panel">
             <div className="sp-head">
-                <LuSearch size={13} />
+                <LuSearch size={14} />
                 <span>Search in project</span>
             </div>
 
@@ -127,7 +127,7 @@ export default function SearchPanel({ onOpenFile, projectPath }) {
                         ? `Includes ${datos.n} data files (${(datos.bytes / MB).toFixed(0)} MB). It will be noticeably slower.`
                         : 'Also includes the plain-text data files'}
                 >
-                    <LuDatabase size={11} /> + data
+                    <LuDatabase size={12} /> + data
                 </button>
             </div>
 
@@ -177,8 +177,8 @@ export default function SearchPanel({ onOpenFile, projectPath }) {
                                 })}
                                 title={ruta}
                             >
-                                {plegado ? <LuChevronRight size={11} /> : <LuChevronDown size={11} />}
-                                <LuFileText size={11} />
+                                {plegado ? <LuChevronRight size={12} /> : <LuChevronDown size={12} />}
+                                <LuFileText size={12} />
                                 <span className="sp-archivo-nombre">{ruta.split('/').pop()}</span>
                                 <span className="sp-archivo-ruta">{ruta.split('/').slice(0, -1).join('/')}</span>
                                 <span className="sp-archivo-n">

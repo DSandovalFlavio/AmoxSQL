@@ -63,7 +63,7 @@ const ScriptRunSummary = ({ scriptRun, compact = false }) => {
                     cursor: 'pointer', color: 'var(--text-primary, #bdbdc4)', textAlign: 'left',
                 }}
             >
-                {collapsed ? <LuChevronRight size={13} /> : <LuChevronDown size={13} />}
+                {collapsed ? <LuChevronRight size={14} /> : <LuChevronDown size={14} />}
                 <LuListChecks size={14} style={{ color: 'var(--accent-primary, #22d3ee)' }} />
                 <span style={{ fontWeight: 600, color: 'var(--text-active, #e5e5e5)' }}>Script</span>
                 <span style={{ color: headerColor, fontWeight: 500 }}>{headerState}</span>

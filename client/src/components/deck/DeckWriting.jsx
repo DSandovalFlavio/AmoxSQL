@@ -36,7 +36,7 @@ export function BarraFormato({ areaRef, onCambio, onAbrirMenu }) {
                     // llega a salir.
                     onMouseDown={(e) => { e.preventDefault(); ejecutarAccion(areaRef.current, a, onCambio); }}
                 >
-                    <a.Icono size={13} />
+                    <a.Icono size={14} />
                 </button>
             ))}
             <span className="deck-barra-sep" />
@@ -46,7 +46,7 @@ export function BarraFormato({ areaRef, onCambio, onAbrirMenu }) {
                 title="Insert a block, a figure or an image ( / )"
                 onMouseDown={(e) => { e.preventDefault(); onAbrirMenu(); }}
             >
-                <LuPlus size={13} /> Insertar
+                <LuPlus size={14} /> Insertar
                 <kbd>/</kbd>
             </button>
         </div>

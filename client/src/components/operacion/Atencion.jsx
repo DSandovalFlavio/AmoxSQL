@@ -106,7 +106,7 @@ export default function Atencion({ workspaceId = null, mostrarGrupo = true, clas
                                 <LuRotateCcw size={12} /> {repitiendo === x.id ? 'Running…' : 'Run again'}
                             </button>
                             <button type="button" className="atn-quitar" onClick={() => marcarVistas([x.id]).then(cargar)} title="Dismiss: I have seen it">
-                                <LuX size={13} />
+                                <LuX size={14} />
                             </button>
                         </div>
                     </li>

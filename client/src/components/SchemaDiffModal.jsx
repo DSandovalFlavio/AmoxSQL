@@ -101,7 +101,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
                         Schema diff
                     </h2>
                     <button className="amox-modal-close" onClick={onClose} title="Close">
-                        <LuX size={18} />
+                        <LuX size={16} />
                     </button>
                 </div>
 

@@ -81,7 +81,7 @@ export const StoryFlowGuide = memo(() => (
             return (
                 <div key={s.key} style={{ display: 'flex', gap: '12px', padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
                     <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '8px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
-                        <Icon size={15} />
+                        <Icon size={16} />
                     </div>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
@@ -118,7 +118,7 @@ export const StoryFlowGuide = memo(() => (
                 onClick={openSterling}
                 style={{ color: 'var(--accent-color-user)', textDecoration: 'none', fontWeight: 600, whiteSpace: 'nowrap' }}
             >
-                Sterling by La Matemaga <LuExternalLink size={11} style={{ verticalAlign: '-1px' }} />
+                Sterling by La Matemaga <LuExternalLink size={12} style={{ verticalAlign: '-1px' }} />
             </a>
             {' '}— an open-source (MIT) editorial figure system. Thank you. ✦
         </div>

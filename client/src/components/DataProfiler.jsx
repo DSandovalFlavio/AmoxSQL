@@ -259,7 +259,7 @@ const ColumnDetail = ({ col, onPlot }) => {
                             title="Open this result in the chart builder"
                             style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', background: 'transparent', border: '1px solid var(--border-default)', color: 'var(--text-secondary)', borderRadius: 'var(--radius-md, 6px)', padding: '4px 8px', fontSize: '11px', cursor: 'pointer' }}
                         >
-                            <LuChartColumnBig size={13} /> Plot
+                            <LuChartColumnBig size={14} /> Plot
                         </button>
                     )}
                 </div>
@@ -429,7 +429,7 @@ const DataProfiler = ({ data, isActive, query }) => {
     if (isCalculating || processedQueryRef !== query) {
         return (
             <div className="dp-espera">
-                <LuLoader size={22} className="girando" style={{ color: 'var(--accent-primary)' }} />
+                <LuLoader size={20} className="girando" style={{ color: 'var(--accent-primary)' }} />
                 <span>Profiling the result…</span>
                 <small>It reads the whole query, which can take a while with large files.</small>
                 <button type="button" onClick={() => { setDetenido(query); peticionRef.current?.abort(); }}>Cancel</button>
@@ -599,8 +599,8 @@ const DataProfiler = ({ data, isActive, query }) => {
                             return (
                                 <div key={i} style={{ ...card, padding: '12px 12px', display: 'flex', gap: '8px', alignItems: 'flex-start', height: '100%' }}>
                                     {f.severity === 'info'
-                                        ? <LuInfo size={15} style={{ color: c, flexShrink: 0, marginTop: '1px' }} />
-                                        : <LuTriangleAlert size={15} style={{ color: c, flexShrink: 0, marginTop: '1px' }} />}
+                                        ? <LuInfo size={16} style={{ color: c, flexShrink: 0, marginTop: '1px' }} />
+                                        : <LuTriangleAlert size={16} style={{ color: c, flexShrink: 0, marginTop: '1px' }} />}
                                     <div style={{ minWidth: 0 }}>
                                         <div style={{ fontSize: '13px', color: 'var(--text-primary)', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                                             <span style={{ fontSize: '11px', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em', color: c }}>{SEV[f.severity].label}</span>

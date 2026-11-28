@@ -144,7 +144,7 @@ const SqlSourcePicker = ({ onPick, onClose }) => {
 
                 {!paso2 && !sinArchivos && (
                     <div className="ssp-search">
-                        <LuSearch size={13} />
+                        <LuSearch size={14} />
                         <input
                             ref={inputRef}
                             type="text"

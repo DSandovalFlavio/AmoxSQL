@@ -76,7 +76,7 @@ export const DataFlowGuide = memo(() => (
             return (
                 <div key={s.key} style={{ display: 'flex', gap: '12px', padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
                     <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '8px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
-                        <Icon size={15} />
+                        <Icon size={16} />
                     </div>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>

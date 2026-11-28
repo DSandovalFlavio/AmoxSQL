@@ -563,7 +563,7 @@ const DeckEditor = ({
                 <div className="ep-action-bar deck-toolbar">
                     <div className="ep-action-left">
                         <span className="deck-title-badge" title="Deck title (from front matter)">
-                            <LuPresentation size={13} />
+                            <LuPresentation size={14} />
                             {deck.frontMatter?.title || 'Untitled Deck'}
                         </span>
                         <span className="deck-slide-count">{deck.slides.length} slide{deck.slides.length === 1 ? '' : 's'}</span>
@@ -577,7 +577,7 @@ const DeckEditor = ({
                                 onClick={handleRefreshAll}
                                 disabled={isRefreshing}
                             >
-                                <LuRefreshCw size={13} className={isRefreshing ? 'girando' : ''} /> Refresh all
+                                <LuRefreshCw size={14} className={isRefreshing ? 'girando' : ''} /> Refresh all
                             </button>
                         </div>
 
@@ -588,10 +588,10 @@ const DeckEditor = ({
                                     title="Present — full screen, one slide at a time"
                                     onClick={() => { setShowPresentMenu(false); setPresentandoDesde(0); }}
                                 >
-                                    <LuPlay size={13} /> Present
+                                    <LuPlay size={14} /> Present
                                 </button>
                                 <button className="ep-action-chevron" onClick={() => setShowPresentMenu((v) => !v)}>
-                                    <LuChevronDown size={10} />
+                                    <LuChevronDown size={12} />
                                 </button>
                                 {showPresentMenu && (
                                     <div className="ep-action-dropdown" style={{ right: 0, left: 'auto' }}>
@@ -616,11 +616,11 @@ const DeckEditor = ({
                                         onClick={() => handleExportPptx('native')}
                                         disabled={isExportingPptx}
                                     >
-                                        {isExportingPptx ? <LuLoaderCircle size={13} className="girando" /> : <LuMonitorPlay size={13} />}
+                                        {isExportingPptx ? <LuLoaderCircle size={14} className="girando" /> : <LuMonitorPlay size={14} />}
                                         {isExportingPptx ? 'Exporting…' : 'Export PowerPoint'}
                                     </button>
                                     <button className="ep-action-chevron" onClick={() => setShowPptxMenu((v) => !v)}>
-                                        <LuChevronDown size={10} />
+                                        <LuChevronDown size={12} />
                                     </button>
                                     {showPptxMenu && (
                                         <div className="ep-action-dropdown" style={{ right: 0, left: 'auto' }}>
@@ -652,30 +652,30 @@ const DeckEditor = ({
                                 title="Design — edit slide by slide"
                                 onClick={() => switchView('design')}
                             >
-                                <LuLayoutTemplate size={13} /> Design
+                                <LuLayoutTemplate size={14} /> Design
                             </button>
                             <button
                                 className={`seg-item${viewMode === 'present' ? ' seg-item--active' : ''}`}
                                 title="Review — every slide at once"
                                 onClick={() => switchView('present')}
                             >
-                                <LuPresentation size={13} /> Review
+                                <LuPresentation size={14} /> Review
                             </button>
                             <button
                                 className={`seg-item${viewMode === 'source' ? ' seg-item--active' : ''}`}
                                 title="Source — raw markdown"
                                 onClick={() => switchView('source')}
                             >
-                                <LuCode size={13} /> Source
+                                <LuCode size={14} /> Source
                             </button>
                         </div>
 
                         <div className="ep-action-group" ref={saveMenuRef}>
                             <button className="ep-action-btn" onClick={onSave} title="Save (Ctrl+S)">
-                                <LuSave size={13} /> Save
+                                <LuSave size={14} /> Save
                             </button>
                             <button className="ep-action-chevron" onClick={() => setShowSaveMenu((v) => !v)}>
-                                <LuChevronDown size={10} />
+                                <LuChevronDown size={12} />
                             </button>
                             {showSaveMenu && (
                                 <div className="ep-action-dropdown" style={{ right: 0, left: 'auto' }}>
@@ -692,7 +692,7 @@ const DeckEditor = ({
                                 title="Assist (Ctrl+L)"
                                 aria-pressed={!!showAiSidebar}
                             >
-                                <LuSparkles size={13} />
+                                <LuSparkles size={14} />
                                 <span>Assist</span>
                             </button>
                         )}
@@ -882,7 +882,7 @@ function MandoAsistir({ opciones, onElegir }) {
                 <div className="deck-asistir-menu" role="menu">
                     {opciones.map(([accion, Icono, etiqueta]) => (
                         <button key={accion} type="button" role="menuitem" onClick={() => { setAbierto(false); onElegir(accion); }}>
-                            <Icono size={13} /> {etiqueta}
+                            <Icono size={14} /> {etiqueta}
                         </button>
                     ))}
                 </div>

@@ -55,8 +55,8 @@ export default function EditorDeDestino({ destino = null, workspaceId = null, wo
         <div className="modal-overlay cvp-fondo" onClick={onClose}>
             <form className="modal-panel cvp-panel edd-panel" role="dialog" aria-labelledby="edd-titulo" onClick={e => e.stopPropagation()} onSubmit={guardar}>
                 <div className="cvp-cabecera">
-                    <div className="cvp-titulo"><LuSend size={15} /><span id="edd-titulo">{destino ? `Destination ${destino.nombre}` : 'New destination'}</span></div>
-                    <button type="button" className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={15} /></button>
+                    <div className="cvp-titulo"><LuSend size={16} /><span id="edd-titulo">{destino ? `Destination ${destino.nombre}` : 'New destination'}</span></div>
+                    <button type="button" className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
                 </div>
                 <div className="cvp-cuerpo">
                     <p className="cvp-intro">
@@ -77,7 +77,7 @@ export default function EditorDeDestino({ destino = null, workspaceId = null, wo
                         <span>Folder on this machine</span>
                         <div className="edd-fila">
                             <input className="cvp-input cvp-mono" value={carpeta} onChange={e => setCarpeta(e.target.value)} placeholder="G:\Clients\North\Reports" spellCheck={false} />
-                            {window.electronAPI?.selectFolder && <button type="button" className="cvp-anadir" onClick={elegir}><LuFolderOpen size={13} /> Choose</button>}
+                            {window.electronAPI?.selectFolder && <button type="button" className="cvp-anadir" onClick={elegir}><LuFolderOpen size={14} /> Choose</button>}
                         </div>
                         <small className="cvp-nota">Only this machine knows it. On another one, the destination asks for its folder the first time.</small>
                     </label>

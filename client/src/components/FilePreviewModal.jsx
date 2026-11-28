@@ -94,7 +94,7 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                     flexShrink: 0,
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <LuFileSpreadsheet size={18} color="var(--accent-primary, #00DDDD)" />
+                        <LuFileSpreadsheet size={16} color="var(--accent-primary, #00DDDD)" />
                         <span style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)' }}>
                             Preview:{' '}
                             <span style={{ color: 'var(--accent-primary, #00DDDD)', fontFamily: 'monospace' }}>

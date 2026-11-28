@@ -491,7 +491,7 @@ const EditorPane = ({
         <>
             {ejecucion?.estado === 'en_espera' && (
                 <div className="ep-espera" role="status">
-                    <LuHourglass size={13} />
+                    <LuHourglass size={14} />
                     <span>Waiting for <strong>{ejecucion.tras}</strong> to finish. Queries run one at a time.</span>
                     <button type="button" onClick={() => onCancelQuery(activeTab.id)}>Cancel</button>
                 </div>
@@ -556,7 +556,7 @@ const EditorPane = ({
 
                     {enEmergente && (
                         <div className="ep-emergente" role="status">
-                            <LuExternalLink size={13} />
+                            <LuExternalLink size={14} />
                             <span>Results are in a separate window.</span>
                             <button type="button" onClick={() => window.electronAPI?.focusPopout?.(activeTab.id)}>Show</button>
                             <button type="button" onClick={() => window.electronAPI?.closePopout?.(activeTab.id)}>Bring back</button>
@@ -816,7 +816,7 @@ const EditorPane = ({
                                                 title="Cancel (Esc)"
                                                 aria-label="Cancel running query"
                                             >
-                                                <LuSquare size={13} fill="currentColor" /> Stop
+                                                <LuSquare size={14} fill="currentColor" /> Stop
                                             </button>
                                         ) : (
                                             <button
@@ -825,7 +825,7 @@ const EditorPane = ({
                                                 title="Run (Ctrl+Enter)"
                                                 aria-label="Run query"
                                             >
-                                                <LuPlay size={13} fill="currentColor" /> Run
+                                                <LuPlay size={14} fill="currentColor" /> Run
                                             </button>
                                         )}
                                         <button
@@ -834,7 +834,7 @@ const EditorPane = ({
                                             title="Analyze query plan (Ctrl+Shift+A)"
                                             aria-label="Analyze query plan"
                                         >
-                                            <LuActivity size={13} />
+                                            <LuActivity size={14} />
                                         </button>
                                     </div>
 
@@ -846,7 +846,7 @@ const EditorPane = ({
                                             title="Save (Ctrl+S)"
                                             aria-label="Save file"
                                         >
-                                            <LuSave size={13} /> Save
+                                            <LuSave size={14} /> Save
                                         </button>
                                         <button
                                             className="ep-action-chevron"
@@ -854,7 +854,7 @@ const EditorPane = ({
                                             title="Save options"
                                             aria-label="Save options"
                                         >
-                                            <LuChevronDown size={10} />
+                                            <LuChevronDown size={12} />
                                         </button>
                                         {showSaveMenu && (
                                             <div className="ep-action-dropdown">
@@ -878,7 +878,7 @@ const EditorPane = ({
                                             title="Export query data to a file"
                                             aria-label="Export query data"
                                         >
-                                            <LuFileDown size={13} /> Export
+                                            <LuFileDown size={14} /> Export
                                         </button>
                                         <button
                                             className="ep-action-chevron"
@@ -886,7 +886,7 @@ const EditorPane = ({
                                             title="Export options"
                                             aria-label="Export options"
                                         >
-                                            <LuChevronDown size={10} />
+                                            <LuChevronDown size={12} />
                                         </button>
                                         {showExportMenu && (
                                             <div className="ep-action-dropdown">
@@ -908,7 +908,7 @@ const EditorPane = ({
                                             title="Query history (Ctrl+Shift+H)"
                                             aria-label="Query history"
                                         >
-                                            <LuHistory size={13} />
+                                            <LuHistory size={14} />
                                         </button>
                                     </div>
 
@@ -937,7 +937,7 @@ const EditorPane = ({
                                             title="Assist (Ctrl+L)"
                                             aria-pressed={!!showAiSidebar}
                                         >
-                                            <LuSparkles size={13} />
+                                            <LuSparkles size={14} />
                                             <span>Assist</span>
                                         </button>
                                     )}

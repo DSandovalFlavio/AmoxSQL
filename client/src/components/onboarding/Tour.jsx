@@ -64,7 +64,7 @@ export const Tour = memo(({
             <div className="ob-panel" ref={panelRef} tabIndex={-1} onClick={(e) => e.stopPropagation()}>
                 <div className="ob-head">
                     <span className="ob-brand">
-                        {BrandIcon && <BrandIcon size={13} />} {brandLabel}
+                        {BrandIcon && <BrandIcon size={14} />} {brandLabel}
                         {badge && <span className="ob-badge">{badge}</span>}
                     </span>
                     <span className="ob-counter">{step + 1} / {total}</span>
@@ -113,7 +113,7 @@ export const Tour = memo(({
                             <button className="ob-btn ob-btn--secondary" onClick={() => go(step - 1)}>Back</button>
                         )}
                         <button className="ob-btn ob-btn--primary" onClick={() => (last ? onClose() : go(step + 1))}>
-                            {last ? doneLabel : 'Next'} {!last && <LuArrowRight size={13} />}
+                            {last ? doneLabel : 'Next'} {!last && <LuArrowRight size={14} />}
                         </button>
                     </div>
                 </div>
@@ -140,7 +140,7 @@ export const GuideModal = memo(({ isOpen, onClose, title, icon: Icon, children }
         <div className="ob-overlay" onClick={onClose} role="dialog" aria-modal="true" aria-label={title}>
             <div className="ob-panel ob-panel--guide" onClick={(e) => e.stopPropagation()}>
                 <div className="ob-head">
-                    <span className="ob-guide-title">{Icon && <Icon size={15} />} {title}</span>
+                    <span className="ob-guide-title">{Icon && <Icon size={16} />} {title}</span>
                     <button className="ob-close" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
                 </div>
                 <div className="ob-guide-body">{children}</div>

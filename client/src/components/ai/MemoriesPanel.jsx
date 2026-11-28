@@ -91,7 +91,7 @@ const MemoriesPanel = () => {
                     onClick={loadMemories}
                     title="Refresh memories"
                 >
-                    <LuRefreshCw size={13} />
+                    <LuRefreshCw size={14} />
                 </button>
             </div>
 
@@ -120,10 +120,10 @@ const MemoriesPanel = () => {
                                     />
                                     <div className="mem-item__edit-actions">
                                         <button className="mem-item__action-btn mem-item__action-btn--save" onClick={handleSaveEdit} title="Save">
-                                            <LuCheck size={13} /> Save
+                                            <LuCheck size={14} /> Save
                                         </button>
                                         <button className="mem-item__action-btn mem-item__action-btn--cancel" onClick={handleCancelEdit} title="Cancel">
-                                            <LuX size={13} /> Cancel
+                                            <LuX size={14} /> Cancel
                                         </button>
                                     </div>
                                 </div>

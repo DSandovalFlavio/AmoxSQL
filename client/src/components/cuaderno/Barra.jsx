@@ -85,7 +85,7 @@ const Barra = ({
                     className="cdn-mini"
                     onClick={onRefrescar}
                     title="Ask the engine again"
-                ><LuRotateCw size={11} /></button>
+                ><LuRotateCw size={12} /></button>
             </div>
 
             {/* Dos avisos, y son cosas distintas. Arriba: lo que está puesto
@@ -128,10 +128,10 @@ const Barra = ({
                                     ? `${v.descripcion || 'No description'}\nIn place, but with a definition older than the last edit`
                                     : `${v.descripcion || 'No description'}\nLive and up to date — go to its cell`}
                         >
-                            {v.tipo === 'tabla' ? <LuDatabase size={11} /> : <LuLayers size={11} />}
+                            {v.tipo === 'tabla' ? <LuDatabase size={12} /> : <LuLayers size={12} />}
                             <span className="cdn-vista-n">{v.nombre}</span>
                             {v.viva && ['cambiada', 'arriba'].includes(frescuras?.get(v.celda))
-                                && <LuHistory size={10} className="cdn-vista-vieja" />}
+                                && <LuHistory size={12} className="cdn-vista-vieja" />}
                             {v.descripcion && <span className="cdn-vista-d">{v.descripcion.split('\n')[0]}</span>}
                         </button>
                     ))}
@@ -154,7 +154,7 @@ const Barra = ({
                         aria-expanded={ajenasAbiertas}
                         title="Views and tables created outside this notebook (a .sql file, another notebook)"
                     >
-                        <LuChevronRight size={11} className="cdn-seccion-flecha" />
+                        <LuChevronRight size={12} className="cdn-seccion-flecha" />
                         Also in the session <span className="cdn-sp" />
                         <span className="cdn-n">{vistas.ajenas.length}</span>
                     </button>
@@ -165,7 +165,7 @@ const Barra = ({
                                 className="cdn-vista cdn-vista--viva cdn-vista--ajena"
                                 title={`${v.descripcion || 'No description'}\nCreated outside this notebook`}
                             >
-                                {v.tipo === 'tabla' ? <LuDatabase size={11} /> : <LuLayers size={11} />}
+                                {v.tipo === 'tabla' ? <LuDatabase size={12} /> : <LuLayers size={12} />}
                                 <span className="cdn-vista-n">{v.nombre}</span>
                             </span>
                         ))}
@@ -212,7 +212,7 @@ const Barra = ({
                                     className="cdn-mini"
                                     onClick={() => onParametro(n, null)}
                                     title="Remove this parameter"
-                                ><LuTrash2 size={11} /></button>
+                                ><LuTrash2 size={12} /></button>
                             </div>
                         </div>
                     ))}
@@ -235,7 +235,7 @@ const Barra = ({
                             onClick={() => onParametro(n, '')}
                             title="A cell uses it but it has no value. Declare it here."
                         >
-                            <LuPlus size={11} />
+                            <LuPlus size={12} />
                             Declare <code>{n}</code>
                         </button>
                     ))}

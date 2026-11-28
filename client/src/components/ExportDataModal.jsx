@@ -102,7 +102,7 @@ const ExportDataModal = ({ isOpen, onClose, query, currentDb }) => {
                         Export data
                     </h3>
                     <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
-                        <LuX size={18} />
+                        <LuX size={16} />
                     </button>
                 </div>
 

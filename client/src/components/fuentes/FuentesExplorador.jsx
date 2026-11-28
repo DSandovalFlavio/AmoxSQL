@@ -80,12 +80,12 @@ export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = 
         <div className="db-schema-group fnt-grupo">
             <div className="db-schema-row" onClick={() => setAbierta(a => !a)}>
                 <div className="db-chevron">{abierta || q ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}</div>
-                <LuInbox size={13} className="db-schema-icon fnt-icono" />
+                <LuInbox size={14} className="db-schema-icon fnt-icono" />
                 <span className="db-schema-name">Sources</span>
                 <span className="db-schema-count">{datos.fuentes.length}</span>
                 <button className="db-schema-er-btn fnt-nueva" title="New source"
                     onClick={(e) => { e.stopPropagation(); setEditor({ nueva: true }); }}>
-                    <LuPlus size={13} />
+                    <LuPlus size={14} />
                 </button>
             </div>
 

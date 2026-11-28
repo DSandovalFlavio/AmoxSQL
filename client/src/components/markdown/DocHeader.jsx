@@ -93,7 +93,7 @@ export default function DocHeader({ meta, umbralMeses = 6, onCambiar }) {
                 <span className="mde-dh-k">Status</span>
                 <div className="mde-dh-anchor" ref={menuRef}>
                     <button className={`mde-dh-estado ${meta.estado || 'borrador'}`} onClick={() => setMenuEstado(v => !v)}>
-                        {ETIQUETA_ESTADO[meta.estado] || ETIQUETA_ESTADO.borrador} <LuChevronDown size={9} />
+                        {ETIQUETA_ESTADO[meta.estado] || ETIQUETA_ESTADO.borrador} <LuChevronDown size={12} />
                     </button>
                     {menuEstado && (
                         <div className="mde-dh-menu">
@@ -111,10 +111,10 @@ export default function DocHeader({ meta, umbralMeses = 6, onCambiar }) {
                 <span className="mde-dh-k">Reviewed</span>
                 {meta.revisado ? (
                     <span className={`mde-dh-fecha${caducado ? ' caducado' : ''}`} title={meta.revisado}>
-                        <LuClock size={10} /> {antiguedad(meta.revisado)}
+                        <LuClock size={12} /> {antiguedad(meta.revisado)}
                     </span>
                 ) : (
-                    <span className="mde-dh-fecha caducado"><LuClock size={10} /> never</span>
+                    <span className="mde-dh-fecha caducado"><LuClock size={12} /> never</span>
                 )}
             </div>
 
@@ -129,13 +129,13 @@ export default function DocHeader({ meta, umbralMeses = 6, onCambiar }) {
                                 title={`Remove "${t}"`}
                                 onClick={() => onCambiar?.({ tags: etiquetas.filter(x => x !== t) })}
                             >
-                                <LuX size={8} />
+                                <LuX size={12} />
                             </button>
                         </span>
                     ))}
                     {nuevaEtiqueta === null ? (
                         <button className="mde-dh-tag-add" title="Add a tag" onClick={() => setNuevaEtiqueta('')}>
-                            <LuPlus size={9} />
+                            <LuPlus size={12} />
                         </button>
                     ) : (
                         <input
@@ -159,7 +159,7 @@ export default function DocHeader({ meta, umbralMeses = 6, onCambiar }) {
                 nadie mira; este aparece justo el día que el documento caduca. */}
             {(caducado || !meta.revisado) && (
                 <button className="mde-dh-revisar" onClick={() => onCambiar?.({ revisado: hoyIso() })}>
-                    <LuCheck size={11} /> Mark reviewed today
+                    <LuCheck size={12} /> Mark reviewed today
                 </button>
             )}
         </div>

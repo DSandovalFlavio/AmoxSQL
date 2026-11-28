@@ -165,7 +165,7 @@ export default function Apariencia({
                         >
                             {currentAccent === s.id
                                 ? <span className="stg-swatch-check" style={{ color: '#000' }}><LuCheck size={12} /></span>
-                                : s.tema && <LuPalette size={13} className="stg-swatch-tema-icono" />}
+                                : s.tema && <LuPalette size={14} className="stg-swatch-tema-icono" />}
                         </div>
                     ))}
                 </div>

@@ -267,7 +267,7 @@ const ExtensionExplorer = () => {
                         onClick={fetchExtensions}
                         title="Refresh extensions"
                     >
-                        <LuRefreshCw size={13} className={loading ? 'girando' : ''} />
+                        <LuRefreshCw size={14} className={loading ? 'girando' : ''} />
                     </button>
                 </div>
             </div>
@@ -363,8 +363,8 @@ const ExtensionExplorer = () => {
                                         color: 'var(--text-disabled)',
                                     }}
                                 >
-                                    {featuredOpen ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />}
-                                    <LuStar size={9} style={{ color: 'var(--color-warning)' }} />
+                                    {featuredOpen ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
+                                    <LuStar size={12} style={{ color: 'var(--color-warning)' }} />
                                     Featured
                                     <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-subtle)' }} />
                                     <span style={{ fontSize: '11px' }}>{featuredItems.length}</span>
@@ -488,7 +488,7 @@ const FeaturedCard = ({ feat, busy, onInstall, onLoad, onContextMenu }) => {
                     </span>
                 </div>
                 <span className={feat.fromCommunity ? 'ext-badge-community' : 'ext-badge-core'}>
-                    {feat.fromCommunity ? <><LuUsers size={9} /> community</> : <><LuShieldCheck size={9} /> core</>}
+                    {feat.fromCommunity ? <><LuUsers size={12} /> community</> : <><LuShieldCheck size={12} /> core</>}
                 </span>
             </div>
 
@@ -503,10 +503,10 @@ const FeaturedCard = ({ feat, busy, onInstall, onLoad, onContextMenu }) => {
                         className="btn-secundario btn--peq"
                     >
                         {busy
-                            ? <LuLoader size={10} className="girando" />
+                            ? <LuLoader size={12} className="girando" />
                             : feat.postInstall
-                                ? <LuZap size={10} />
-                                : <LuDownload size={10} />}
+                                ? <LuZap size={12} />
+                                : <LuDownload size={12} />}
                         {feat.postInstall ? 'Install + Setup' : 'Install'}
                     </button>
                 )}
@@ -516,11 +516,11 @@ const FeaturedCard = ({ feat, busy, onInstall, onLoad, onContextMenu }) => {
                         disabled={busy}
                         className="btn-secundario btn--peq"
                     >
-                        {busy ? <LuLoader size={10} className="girando" /> : <LuPlay size={10} />}
+                        {busy ? <LuLoader size={12} className="girando" /> : <LuPlay size={12} />}
                         Load
                     </button>
                 )}
-                {feat.installed && <span className="ext-status-installed"><LuCheck size={10} /> Installed</span>}
+                {feat.installed && <span className="ext-status-installed"><LuCheck size={12} /> Installed</span>}
                 {feat.loaded && <span className="ext-status-loaded"><LuCircle size={8} fill="currentColor" /> Loaded</span>}
 
                 <a
@@ -534,7 +534,7 @@ const FeaturedCard = ({ feat, busy, onInstall, onLoad, onContextMenu }) => {
                     title="Open documentation"
                     onClick={(e) => e.stopPropagation()}
                 >
-                    <LuExternalLink size={10} /> Docs
+                    <LuExternalLink size={12} /> Docs
                 </a>
             </div>
         </div>
@@ -563,7 +563,7 @@ const ExtCard = ({ ext, core, busy, onInstall, onLoad, onContextMenu }) => {
                     )}
                 </div>
                 <span className={core ? 'ext-badge-core' : 'ext-badge-community'}>
-                    {core ? <><LuShieldCheck size={9} /> core</> : <><LuUsers size={9} /> community</>}
+                    {core ? <><LuShieldCheck size={12} /> core</> : <><LuUsers size={12} /> community</>}
                 </span>
             </div>
 
@@ -577,7 +577,7 @@ const ExtCard = ({ ext, core, busy, onInstall, onLoad, onContextMenu }) => {
                         disabled={busy}
                         className="btn-secundario btn--peq"
                     >
-                        {busy ? <LuLoader size={10} className="girando" /> : <LuDownload size={10} />}
+                        {busy ? <LuLoader size={12} className="girando" /> : <LuDownload size={12} />}
                         Install
                     </button>
                 )}
@@ -587,12 +587,12 @@ const ExtCard = ({ ext, core, busy, onInstall, onLoad, onContextMenu }) => {
                         disabled={busy}
                         className="btn-secundario btn--peq"
                     >
-                        {busy ? <LuLoader size={10} className="girando" /> : <LuPlay size={10} />}
+                        {busy ? <LuLoader size={12} className="girando" /> : <LuPlay size={12} />}
                         Load
                     </button>
                 )}
 
-                {installed && <span className="ext-status-installed"><LuCheck size={10} /> Installed</span>}
+                {installed && <span className="ext-status-installed"><LuCheck size={12} /> Installed</span>}
                 {loaded && <span className="ext-status-loaded"><LuCircle size={8} fill="currentColor" /> Loaded</span>}
                 {!installed && !loaded && <span style={{ fontSize: '11px', color: 'var(--text-disabled)' }}>Not installed</span>}
 
@@ -612,7 +612,7 @@ const ExtCard = ({ ext, core, busy, onInstall, onLoad, onContextMenu }) => {
                         }}
                         onClick={(e) => e.stopPropagation()}
                     >
-                        <LuExternalLink size={10} /> Docs
+                        <LuExternalLink size={12} /> Docs
                     </a>
                 )}
             </div>
@@ -699,7 +699,7 @@ const ContextMenu = forwardRef(({ x, y, ext, isAutoload, onLoad, onForget, onCop
                 }}
                 onMouseEnter={e => e.currentTarget.style.background = 'var(--hover-bg)'}
                 onMouseLeave={e => e.currentTarget.style.background = 'transparent'}>
-                <LuCopy size={11} /> Copy SQL commands
+                <LuCopy size={12} /> Copy SQL commands
             </button>
         </div>
     );

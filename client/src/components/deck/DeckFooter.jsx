@@ -98,7 +98,7 @@ const DeckFooter = ({ fields = [], figure = null, variables = {}, slideNumber, r
                 )}
                 {quiere('refreshed') && sello && (
                     <span className={`deck-foot-sello${rancio ? ' deck-foot-sello--rancio' : ''}`}>
-                        {rancio && <LuTriangleAlert size={11} />}
+                        {rancio && <LuTriangleAlert size={12} />}
                         Updated {formatearFecha(sello)}
                     </span>
                 )}

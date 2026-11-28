@@ -312,7 +312,7 @@ export default function FunctionReference() {
             <div className="fnref-header">
                 <div className="fnref-title"><LuSquareFunction size={14} /> Functions</div>
                 <div className="fnref-search">
-                    <LuSearch size={13} />
+                    <LuSearch size={14} />
                     <input
                         ref={searchRef}
                         value={q}
@@ -340,7 +340,7 @@ export default function FunctionReference() {
                         onClick={() => setShowTypes(v => !v)}
                         title="What each type means"
                     >
-                        <LuInfo size={13} />
+                        <LuInfo size={14} />
                     </button>
                 </div>
             </div>
@@ -361,7 +361,7 @@ export default function FunctionReference() {
             {loading ? (
                 <Cargando texto="Loading DuckDB functions…" />
             ) : error ? (
-                <div className="fnref-empty fnref-error"><LuTriangleAlert size={15} /> {error}</div>
+                <div className="fnref-empty fnref-error"><LuTriangleAlert size={16} /> {error}</div>
             ) : (
                 <div className="fnref-body">
                     <div className="fnref-list">

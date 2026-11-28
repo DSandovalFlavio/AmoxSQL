@@ -32,7 +32,7 @@ const ESTADOS = { ok: 'On target', risk: 'At risk', bad: 'Off track' };
 function ErrorDeBloque({ lang, mensaje }) {
     return (
         <div className="deck-bloque-error">
-            <LuTriangleAlert size={13} />
+            <LuTriangleAlert size={14} />
             <span><code>{lang}</code> — {mensaje}</span>
         </div>
     );
@@ -45,7 +45,7 @@ function ErrorDeBloque({ lang, mensaje }) {
 function AvisoDeDiseno({ children }) {
     return (
         <span className="deck-aviso">
-            <LuTriangleAlert size={11} />
+            <LuTriangleAlert size={12} />
             {children}
         </span>
     );
@@ -59,7 +59,7 @@ function AvisoDeDiseno({ children }) {
 function AvisoDeDatos({ children }) {
     return (
         <span className="deck-aviso deck-aviso--datos">
-            <LuTriangleAlert size={11} />
+            <LuTriangleAlert size={12} />
             {children}
         </span>
     );

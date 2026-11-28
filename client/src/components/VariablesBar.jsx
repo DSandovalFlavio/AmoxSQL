@@ -14,12 +14,12 @@ export const VariablesToggle = ({ count, isExpanded, onToggle, onAdd }) => {
                 title="Toggle variables"
                 style={{ gap: '4px' }}
             >
-                <LuVariable size={13} />
+                <LuVariable size={14} />
                 <span>Variables</span>
                 {count > 0 && (
                     <span className="ep-var-badge">{count}</span>
                 )}
-                {isExpanded ? <LuChevronDown size={10} /> : <LuChevronRight size={10} />}
+                {isExpanded ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
             </button>
             <button
                 className="ep-action-btn"
@@ -98,7 +98,7 @@ export const VariablesPanel = ({ variables, onChange }) => {
                         className="ep-var-remove"
                         title="Remove"
                     >
-                        <LuTrash2 size={11} />
+                        <LuTrash2 size={12} />
                     </button>
                 </div>
             ))}

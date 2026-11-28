@@ -69,7 +69,7 @@ const SkillsPanel = () => {
                     onClick={loadSkills}
                     title="Refresh skills"
                 >
-                    <LuRefreshCw size={13} />
+                    <LuRefreshCw size={14} />
                 </button>
             </div>
 
@@ -88,8 +88,8 @@ const SkillsPanel = () => {
                                 >
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                                         {isExpanded
-                                            ? <LuChevronDown size={13} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
-                                            : <LuChevronRight size={13} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+                                            ? <LuChevronDown size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+                                            : <LuChevronRight size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
                                         }
                                         <span style={{ fontWeight: 600, fontSize: 12, color: 'var(--text-primary)' }}>
                                             {skill.name}
@@ -103,7 +103,7 @@ const SkillsPanel = () => {
                                     </p>
                                     {skill.keywords?.length > 0 && (
                                         <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', marginLeft: 20 }}>
-                                            <LuTag size={10} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
+                                            <LuTag size={12} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
                                             {skill.keywords.slice(0, 8).map(kw => (
                                                 <span
                                                     key={kw}

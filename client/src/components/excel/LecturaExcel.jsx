@@ -68,7 +68,7 @@ export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones
 
             {resultado && resultado.columnas.length > 0 && (
                 <div className="xle-relleno">
-                    <span className="fnt-etiqueta"><LuArrowDownToLine size={11} /> Fill down</span>
+                    <span className="fnt-etiqueta"><LuArrowDownToLine size={12} /> Fill down</span>
                     <span className="fnt-nota">Merged cells arrive filled only in their first row. Pick the columns whose empty cells take the value above.</span>
                     <div className="xle-chips">
                         {resultado.columnas.filter(c => c.nombre !== '_hoja').map(c => (
@@ -81,11 +81,11 @@ export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones
                 </div>
             )}
 
-            {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+            {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
             {resultado && (
                 <div className="fnt-vista">
                     <div className="fnt-vista-titulo">
-                        {leyendo ? <LuLoader size={13} className="girando" /> : <LuCheck size={13} />}
+                        {leyendo ? <LuLoader size={14} className="girando" /> : <LuCheck size={14} />}
                         {resultado.columnas.length} columns · first {resultado.filas.length} rows, as they will be read
                     </div>
                     <div className="fnt-vista-tabla">

@@ -589,17 +589,17 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                             {/* View Switcher */}
                             <div className="rt-view-switcher">
                                 <button className={`rt-view-btn${viewMode === 'table' ? ' active' : ''}`} onClick={() => handleViewModeChange('table')} aria-label="Table view">
-                                    <LuTable size={13} /> Table
+                                    <LuTable size={14} /> Table
                                 </button>
                                 <button className={`rt-view-btn${viewMode === 'chart' ? ' active' : ''}`} onClick={() => handleViewModeChange('chart')} aria-label="Chart view">
-                                    <LuChartBar size={13} /> Chart
+                                    <LuChartBar size={14} /> Chart
                                 </button>
                                 <button className={`rt-view-btn${viewMode === 'profile' ? ' active' : ''}`} onClick={() => handleViewModeChange('profile')} aria-label="Profile view">
-                                    <LuGauge size={13} /> Profile
+                                    <LuGauge size={14} /> Profile
                                 </button>
                                 {viewMode === 'table' && (
                                     <button className={`rt-view-btn rt-filter-btn${showFilters ? ' active' : ''}`} onClick={() => setShowFilters(f => !f)} aria-label="Toggle column filters">
-                                        <LuFilter size={13} /> Filters
+                                        <LuFilter size={14} /> Filters
                                     </button>
                                 )}
                                 {viewMode === 'table' && columns.length > 20 && (
@@ -610,7 +610,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                             aria-label="Choose visible columns"
                                             title="Pick which columns to show"
                                         >
-                                            <LuColumns3 size={13} />
+                                            <LuColumns3 size={14} />
                                             {selectedColumns && selectedColumns.size > 0
                                                 ? `${visibleColumns.length}/${columns.length}`
                                                 : isWide ? `${visibleColumns.length}/${columns.length}` : 'Columns'}
@@ -657,7 +657,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                 {truncated && (
                                     <span style={{ marginLeft: 8, color: 'var(--feedback-warning)', fontWeight: 500 }}
                                           title={`Result capped at ${rowLimit?.toLocaleString()} rows, so the window stays responsive. Adjust "Default results limit" in Settings → Editor (there is a safety limit of 1,000,000 rows or 256 MB), use LIMIT or an aggregate in your query, or Export for the full data.`}>
-                                        <LuTriangleAlert size={11} style={{ verticalAlign: '-1px' }} /> first {rowLimit?.toLocaleString()} rows shown
+                                        <LuTriangleAlert size={12} style={{ verticalAlign: '-1px' }} /> first {rowLimit?.toLocaleString()} rows shown
                                     </span>
                                 )}
                             </span>
@@ -721,22 +721,22 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                     aria-expanded={menuGuardar}
                                     title="Save, compare, pop out or download this result"
                                 >
-                                    <LuSave size={12} /> Save / Share <LuChevDown size={11} />
+                                    <LuSave size={12} /> Save / Share <LuChevDown size={12} />
                                 </button>
                                 {menuGuardar && (
                                     <div className="toolbar-dropdown-menu rt-menu-guardar" role="menu" style={posMenu || { right: 0, left: 'auto' }}>
                                         <div role="menuitem" className="toolbar-dropdown-item" title="Save the whole query as a table or view (not only the rows shown)"
                                             onClick={() => { setMenuGuardar(false); setIsSaveDbModalOpen(true); }}>
-                                            <LuDatabase size={13} /> Save as table or view…
+                                            <LuDatabase size={14} /> Save as table or view…
                                         </div>
                                         <div role="menuitem" className="toolbar-dropdown-item" title="Keep this analysis even if its file goes away"
                                             onClick={() => { setMenuGuardar(false); setVaultTitle(''); setVaultTags(''); setShowVaultPrompt(true); }}>
-                                            <LuPackage size={13} /> Save to Analysis Vault…
+                                            <LuPackage size={14} /> Save to Analysis Vault…
                                         </div>
                                         {!storedForCompare && (
                                             <div role="menuitem" className="toolbar-dropdown-item" title="Keep these rows, run another query, then Compare"
                                                 onClick={() => { setMenuGuardar(false); setStoredForCompare({ data: sortedData, label: `Result A (${sortedData.length} rows)` }); toast.info('Stored. Run another query, then click Compare.'); }}>
-                                                <LuGitCompare size={13} /> Store for comparison
+                                                <LuGitCompare size={14} /> Store for comparison
                                             </div>
                                         )}
                                         {/* Compare with the other split pane in one click: reads that pane's current results. */}
@@ -749,21 +749,21 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                                     setStoredForCompare(other);
                                                     setCompareOpen(true);
                                                 }}>
-                                                <LuGitCompare size={13} /> Compare with the other pane
+                                                <LuGitCompare size={14} /> Compare with the other pane
                                             </div>
                                         )}
                                         {onPopout && (
                                             <div role="menuitem" className="toolbar-dropdown-item" title="Open these results in their own window"
                                                 onClick={() => { setMenuGuardar(false); onPopout(); }}>
-                                                <LuExternalLink size={13} /> Pop out
+                                                <LuExternalLink size={14} /> Pop out
                                             </div>
                                         )}
                                         {/* Download: the rows shown in THIS table (in-memory, instant). Full export of
                                             the whole query lives in the editor toolbar ("Export"): it re-runs the query. */}
                                         <div className="rt-dropdown-subtext">Download the rows loaded here</div>
-                                        {[{ label: 'CSV', icon: <LuFileSpreadsheet size={13} />, fn: handleExportCsv, action: 'exportCSV' },
-                                        { label: 'JSON', icon: <LuFileJson size={13} />, fn: handleExportJson, action: 'exportJSON' },
-                                        { label: 'Copy to clipboard', icon: <LuClipboardCopy size={13} />, fn: handleCopyClipboard, action: 'copy' },
+                                        {[{ label: 'CSV', icon: <LuFileSpreadsheet size={14} />, fn: handleExportCsv, action: 'exportCSV' },
+                                        { label: 'JSON', icon: <LuFileJson size={14} />, fn: handleExportJson, action: 'exportJSON' },
+                                        { label: 'Copy to clipboard', icon: <LuClipboardCopy size={14} />, fn: handleCopyClipboard, action: 'copy' },
                                         ].map(item => {
                                             const isBusy = exportingAction === item.action;
                                             return (
@@ -774,7 +774,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                                     onClick={() => { if (!exportingAction) item.fn(); }}
                                                     aria-disabled={isBusy}
                                                 >
-                                                    {isBusy ? <LuLoader size={13} className="girando" /> : item.icon} {isBusy ? 'Exporting…' : item.label}
+                                                    {isBusy ? <LuLoader size={14} className="girando" /> : item.icon} {isBusy ? 'Exporting…' : item.label}
                                                 </div>
                                             );
                                         })}
@@ -819,7 +819,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                         straight to the picker instead of leaving the user to guess. */}
                     {viewMode === 'table' && isWide && (
                         <div className="rt-wide-banner">
-                            <LuTriangleAlert size={13} />
+                            <LuTriangleAlert size={14} />
                             <span>
                                 Very wide result: {columns.length.toLocaleString()} columns.
                                 {selectedColumns && selectedColumns.size > 0
@@ -837,7 +837,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                         disabled={safeColumnPage === 0}
                                         aria-label="Previous columns"
                                     >
-                                        <LuChevronLeft size={13} />
+                                        <LuChevronLeft size={14} />
                                     </button>
                                     <span>{safeColumnPage + 1} / {totalColumnPages}</span>
                                     <button
@@ -846,7 +846,7 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                         disabled={safeColumnPage >= totalColumnPages - 1}
                                         aria-label="Next columns"
                                     >
-                                        <LuChevronRight size={13} />
+                                        <LuChevronRight size={14} />
                                     </button>
                                 </div>
                             )}
@@ -899,10 +899,10 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                                                     aria-label={isPinned ? `Unpin column ${col}` : `Pin column ${col}`}
                                                     aria-pressed={isPinned}
                                                 >
-                                                    {isPinned ? <LuPinOff size={11} /> : <LuPin size={11} />}
+                                                    {isPinned ? <LuPinOff size={12} /> : <LuPin size={12} />}
                                                 </button>
                                                 <span className="rt-th-sort">
-                                                    {isSorted && (sortConfig.direction === 'asc' ? <LuChevronUp size={10} /> : <LuChevronDown size={10} />)}
+                                                    {isSorted && (sortConfig.direction === 'asc' ? <LuChevronUp size={12} /> : <LuChevronDown size={12} />)}
                                                 </span>
                                             </div>
                                             <div
@@ -1044,23 +1044,23 @@ const ResultsTable = ({ data, types, executionTime, query, sourcePath = null, cu
                     onClick={(e) => e.stopPropagation()}
                 >
                     <div className="column-context-menu-item" onClick={() => { navigator.clipboard.writeText(contextMenu.column); setContextMenu(null); }}>
-                        <LuClipboardCopy size={13} /> Copy column name
+                        <LuClipboardCopy size={14} /> Copy column name
                     </div>
                     <div className="column-context-menu-item" onClick={() => { navigator.clipboard.writeText(columns.join(', ')); setContextMenu(null); }}>
-                        <LuClipboardCopy size={13} /> Copy all column names
+                        <LuClipboardCopy size={14} /> Copy all column names
                     </div>
                     <div className="column-context-menu-separator" />
                     <div className="column-context-menu-item" onClick={() => { togglePin(contextMenu.column); setContextMenu(null); }}>
                         {pinnedColumns.includes(contextMenu.column)
-                            ? <><LuPinOff size={13} /> Unpin column</>
-                            : <><LuPin size={13} /> Pin column</>}
+                            ? <><LuPinOff size={14} /> Unpin column</>
+                            : <><LuPin size={14} /> Pin column</>}
                     </div>
                     <div className="column-context-menu-separator" />
                     <div className="column-context-menu-item" onClick={() => { setSortConfig({ key: contextMenu.column, direction: 'asc' }); setContextMenu(null); }}>
-                        <LuChevronUp size={13} /> Sort ascending
+                        <LuChevronUp size={14} /> Sort ascending
                     </div>
                     <div className="column-context-menu-item" onClick={() => { setSortConfig({ key: contextMenu.column, direction: 'desc' }); setContextMenu(null); }}>
-                        <LuChevronDown size={13} /> Sort descending
+                        <LuChevronDown size={14} /> Sort descending
                     </div>
                 </div>
             )}

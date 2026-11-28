@@ -132,7 +132,7 @@ const ChainHistoryPanel = ({ chainFile, isOpen, onClose, onResumeRun }) => {
                                     onClick={(e) => { e.stopPropagation(); deleteRun(run.id); }}
                                     title="Delete run"
                                 >
-                                    <LuTrash2 size={11} />
+                                    <LuTrash2 size={12} />
                                 </button>
                             )}
                         </div>

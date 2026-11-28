@@ -78,7 +78,7 @@ export default function DesdePaquete({ onAbrir, onClose }) {
                         <>
                             <div className="fnt-campo">
                                 <span className="fnt-etiqueta">Package</span>
-                                <button type="button" className="ww-btn-skip pqt-elegir" onClick={elegirPaquete}><LuFolderOpen size={13} /> {paquete ? paquete.ruta : 'Choose a .amoxproject…'}</button>
+                                <button type="button" className="ww-btn-skip pqt-elegir" onClick={elegirPaquete}><LuFolderOpen size={14} /> {paquete ? paquete.ruta : 'Choose a .amoxproject…'}</button>
                             </div>
                             {m && (
                                 <div className="pqt-resumen">
@@ -92,7 +92,7 @@ export default function DesdePaquete({ onAbrir, onClose }) {
                                 <div className="fnt-fila">
                                     <label className="fnt-campo fnt-crece">
                                         <span className="fnt-etiqueta">Inside</span>
-                                        <button type="button" className="ww-btn-skip pqt-elegir" onClick={elegirCarpeta}><LuFolderOpen size={13} /> {carpeta || 'Choose a folder…'}</button>
+                                        <button type="button" className="ww-btn-skip pqt-elegir" onClick={elegirCarpeta}><LuFolderOpen size={14} /> {carpeta || 'Choose a folder…'}</button>
                                     </label>
                                     <label className="fnt-campo">
                                         <span className="fnt-etiqueta">Project name</span>
@@ -105,7 +105,7 @@ export default function DesdePaquete({ onAbrir, onClose }) {
                     )}
                     {creado && (
                         <>
-                            <div className="pqt-hecho"><LuCheck size={15} /><div><strong>Created</strong>: {creado.archivos} files in <span className="pqt-ruta">{creado.raiz}</span></div></div>
+                            <div className="pqt-hecho"><LuCheck size={16} /><div><strong>Created</strong>: {creado.archivos} files in <span className="pqt-ruta">{creado.raiz}</span></div></div>
                             {faltaAlgo ? (
                                 <div className="pqt-faltan">
                                     <strong>On this computer it still needs</strong>
@@ -118,7 +118,7 @@ export default function DesdePaquete({ onAbrir, onClose }) {
                             ) : <p className="fnt-nota">It has everything it needs on this computer.</p>}
                         </>
                     )}
-                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
                 </div>
 
                 <div className="ww-actions wsx-actions">

@@ -191,7 +191,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                         onDoubleClick={(e) => startRename(e, conv)}
                         className={`ai-conv-item${conv.id === activeId ? ' ai-conv-item--active' : ''}`}
                     >
-                        <LuMessageSquare size={13} className="ai-conv-item-icon" />
+                        <LuMessageSquare size={14} className="ai-conv-item-icon" />
                         {renamingId === conv.id ? (
                             <input
                                 type="text"
@@ -226,7 +226,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                             ) : (
                                 <>
                                     {conv.is_starred && (
-                                        <LuStar size={11} className="ai-conv-star-indicator" fill="currentColor" />
+                                        <LuStar size={12} className="ai-conv-star-indicator" fill="currentColor" />
                                     )}
                                     <button
                                         onClick={(e) => { e.stopPropagation(); setMenu({ x: Math.min(e.clientX, window.innerWidth - 190), y: e.clientY, conv }); }}
@@ -253,7 +253,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                 </span>
                 <div className="fe-header-actions">
                     <button onClick={onNew} title="New conversation" className="fe-header-btn">
-                        <LuPlus size={13} />
+                        <LuPlus size={14} />
                     </button>
                 </div>
             </div>

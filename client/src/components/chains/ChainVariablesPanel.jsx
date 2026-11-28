@@ -96,10 +96,10 @@ const ChainVariablesPanel = ({ variables = {}, parametros = [], onChange, onClos
             <div className="modal-panel cvp-panel" role="dialog" aria-labelledby="cvp-titulo" onClick={e => e.stopPropagation()}>
                 <div className="cvp-cabecera">
                     <div className="cvp-titulo">
-                        <LuVariable size={15} />
+                        <LuVariable size={16} />
                         <span id="cvp-titulo">Parameters</span>
                     </div>
-                    <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={15} /></button>
+                    <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
                 </div>
 
                 <div className="cvp-cuerpo">
@@ -132,7 +132,7 @@ const ChainVariablesPanel = ({ variables = {}, parametros = [], onChange, onClos
                                         <Valor fila={r} onChange={(v) => updateRow(i, { value: v })} />
                                         <input className="cvp-input" placeholder={r.key || 'label'} value={r.etiqueta} disabled={!r.tipo}
                                             aria-label={`Label of ${r.key || 'the parameter'}`} onChange={e => updateRow(i, { etiqueta: e.target.value })} />
-                                        <button className="cvp-quitar" onClick={() => removeRow(i)} title="Remove" aria-label={`Remove ${r.key || 'the parameter'}`}><LuMinus size={13} /></button>
+                                        <button className="cvp-quitar" onClick={() => removeRow(i)} title="Remove" aria-label={`Remove ${r.key || 'the parameter'}`}><LuMinus size={14} /></button>
                                     </div>
                                     {r.tipo === 'lista' && (
                                         <div className="cvp-opciones">
@@ -148,7 +148,7 @@ const ChainVariablesPanel = ({ variables = {}, parametros = [], onChange, onClos
                         </div>
                     )}
 
-                    <button className="cvp-anadir" onClick={addRow}><LuPlus size={13} /> Add parameter</button>
+                    <button className="cvp-anadir" onClick={addRow}><LuPlus size={14} /> Add parameter</button>
                     <p className="cvp-nota">
                         Without a type ("As written") the value is pasted as text, as before. From the command line, such a value can only be a number
                         or a single word where it goes into the SQL as code.

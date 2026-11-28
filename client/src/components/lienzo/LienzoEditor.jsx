@@ -781,7 +781,7 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
     if (error) {
         return (
             <div className="lz-raiz lz-roto">
-                <LuTriangleAlert size={22} />
+                <LuTriangleAlert size={20} />
                 <p>{error}</p>
                 <p className="lz-roto-nota">The file was left as it is. Open it as text to fix it, or restore it from git.</p>
             </div>
@@ -809,40 +809,40 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
                     {tabId && (
                         <div className="lz-mas">
                             <button type="button" className="lz-btn lz-btn--asistir" onClick={() => setMenuAsistir(m => !m)} title="Ask Assist about this canvas">
-                                <LuSparkles size={13} /> Assist
+                                <LuSparkles size={14} /> Assist
                             </button>
                             {menuAsistir && (
                                 <div className="lz-menu lz-menu--derecha">
                                     {seleccion && (
-                                        <button type="button" onClick={() => asistir('tarjeta_preguntar')}><LuMessageSquare size={13} /> Ask about this card <small>{seleccion}</small></button>
+                                        <button type="button" onClick={() => asistir('tarjeta_preguntar')}><LuMessageSquare size={14} /> Ask about this card <small>{seleccion}</small></button>
                                     )}
                                     {seleccion && tarjetas.find(t => t.id === seleccion)?.tipo === 'number' && (
-                                        <button type="button" onClick={() => asistir('tarjeta_cifra')}><LuHash size={13} /> Explain this number</button>
+                                        <button type="button" onClick={() => asistir('tarjeta_cifra')}><LuHash size={14} /> Explain this number</button>
                                     )}
-                                    <button type="button" onClick={() => asistir('tarjetas')}><LuSparkles size={13} /> Ask a question → cards…</button>
+                                    <button type="button" onClick={() => asistir('tarjetas')}><LuSparkles size={14} /> Ask a question → cards…</button>
                                 </div>
                             )}
                         </div>
                     )}
                     <button type="button" className="lz-btn" onClick={() => setBuscando(b => !b)} title="Find a card (Ctrl+F)"><LuSearch size={14} /></button>
                     <button type="button" className="lz-btn lz-btn--prim" disabled={!!corriendo || viejas === 0} onClick={() => refrescar(null)} title="Run what is not up to date, in dependency order">
-                        <LuRefreshCw size={13} /> Refresh all
+                        <LuRefreshCw size={14} /> Refresh all
                     </button>
                     <button type="button" className="lz-btn" onClick={presentar} title="Present: each frame is one slide (arrows to move, Esc to leave)">
-                        <LuPresentation size={13} /> Present
+                        <LuPresentation size={14} /> Present
                     </button>
                     <div className="lz-mas">
                         <button type="button" className="lz-btn" onClick={() => setMenuExportar(m => !m)} title="Take it out of the canvas">Export</button>
                         {menuExportar && (
                             <div className="lz-menu lz-menu--derecha">
-                                <button type="button" onClick={aReportFlow}><LuPresentation size={13} /> To Report Flow <small>frames → slides</small></button>
-                                <button type="button" onClick={aUnCuaderno}><LuBookOpen size={13} /> To a notebook</button>
+                                <button type="button" onClick={aReportFlow}><LuPresentation size={14} /> To Report Flow <small>frames → slides</small></button>
+                                <button type="button" onClick={aUnCuaderno}><LuBookOpen size={14} /> To a notebook</button>
                                 <hr />
                                 <button type="button" disabled={!seleccionDeDatos} onClick={aUnProceso} title={seleccionDeDatos ? '' : 'Select a Source or a Query first'}>
-                                    <LuGitBranch size={13} /> Branch to Data Flow {seleccionDeDatos && <small>{seleccionDeDatos}</small>}
+                                    <LuGitBranch size={14} /> Branch to Data Flow {seleccionDeDatos && <small>{seleccionDeDatos}</small>}
                                 </button>
                                 <button type="button" disabled={!seleccion} onClick={aUnSql} title={seleccion ? '' : 'Select a card first'}>
-                                    <LuFileCode size={13} /> Card as SQL {seleccion && <small>{seleccion}</small>}
+                                    <LuFileCode size={14} /> Card as SQL {seleccion && <small>{seleccion}</small>}
                                 </button>
                             </div>
                         )}
@@ -852,13 +852,13 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
                         {menuMas && (
                             <div className="lz-menu lz-menu--derecha">
                                 {seleccion && DEJAN_VISTA.has(tarjetas.find(t => t.id === seleccion)?.tipo) && (
-                                    <button type="button" onClick={() => { setMenuMas(false); refrescar(seleccion); }}><LuRefreshCw size={13} /> Refresh from “{seleccion}”</button>
+                                    <button type="button" onClick={() => { setMenuMas(false); refrescar(seleccion); }}><LuRefreshCw size={14} /> Refresh from “{seleccion}”</button>
                                 )}
                                 {filePath && (
-                                    <button type="button" onClick={() => { setMenuMas(false); setVerCambios(true); }}><LuGitCompareArrows size={13} /> What changed</button>
+                                    <button type="button" onClick={() => { setMenuMas(false); setVerCambios(true); }}><LuGitCompareArrows size={14} /> What changed</button>
                                 )}
                                 <button type="button" onClick={() => { setMenuMas(false); actualizar(l => sinFotos(l)); toast.success('Snapshots cleared: the canvas file has no data in it now'); }}>
-                                    <LuEraser size={13} /> Clear snapshots
+                                    <LuEraser size={14} /> Clear snapshots
                                 </button>
                             </div>
                         )}
@@ -867,9 +867,9 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
 
                 {buscando && (
                     <div className="lz-buscar">
-                        <LuSearch size={13} />
+                        <LuSearch size={14} />
                         <input autoFocus value={busqueda} placeholder="Find a card by name, SQL or text" onChange={e => setBusqueda(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') irA(busqueda); if (e.key === 'Escape') setBuscando(false); }} />
-                        <button type="button" onClick={() => setBuscando(false)} title="Close"><LuX size={13} /></button>
+                        <button type="button" onClick={() => setBuscando(false)} title="Close"><LuX size={14} /></button>
                     </div>
                 )}
 
@@ -888,11 +888,11 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
                             {menuFuentes.fuentes.length === 0 && <p className="lz-menu-nada">This project has no named sources.</p>}
                             {menuFuentes.fuentes.map(f => (
                                 <button type="button" key={f.nombre} onClick={() => { setMenuFuentes(null); nuevaFuente({ tipo: 'fuente', nombre: f.nombre }); }}>
-                                    <LuInbox size={13} /> {f.nombre}
+                                    <LuInbox size={14} /> {f.nombre}
                                 </button>
                             ))}
                             <hr />
-                            <button type="button" onClick={fuenteATexto}><LuDatabase size={13} /> A table or a file…</button>
+                            <button type="button" onClick={fuenteATexto}><LuDatabase size={14} /> A table or a file…</button>
                         </div>
                     )}
                 </div>
@@ -939,13 +939,13 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
                 {menuConexion && (
                     <div className="lz-menu lz-menu--conexion" style={{ left: menuConexion.x, top: menuConexion.y }}>
                         <h4>New card reading {menuConexion.padre}</h4>
-                        <button type="button" onClick={() => crearDesde('filtrar')}><LuFilter size={13} /> Filter… <small>WHERE</small></button>
-                        <button type="button" onClick={() => crearDesde('agrupar')}><LuGroup size={13} /> Group by… <small>GROUP BY</small></button>
-                        <button type="button" onClick={() => crearDesde('unir')}><LuMerge size={13} /> Join with… <small>JOIN</small></button>
-                        <button type="button" onClick={() => crearDesde('vacia')}><LuDatabase size={13} /> Empty query <small>SELECT *</small></button>
+                        <button type="button" onClick={() => crearDesde('filtrar')}><LuFilter size={14} /> Filter… <small>WHERE</small></button>
+                        <button type="button" onClick={() => crearDesde('agrupar')}><LuGroup size={14} /> Group by… <small>GROUP BY</small></button>
+                        <button type="button" onClick={() => crearDesde('unir')}><LuMerge size={14} /> Join with… <small>JOIN</small></button>
+                        <button type="button" onClick={() => crearDesde('vacia')}><LuDatabase size={14} /> Empty query <small>SELECT *</small></button>
                         <hr />
-                        <button type="button" onClick={() => { const { padre, en } = menuConexion; setMenuConexion(null); nuevaVisual('chart', padre, { x: en.x, y: en.y - 40 }); }}><LuChartBar size={13} /> Chart</button>
-                        <button type="button" onClick={() => { const { padre, en } = menuConexion; setMenuConexion(null); nuevaVisual('number', padre, { x: en.x, y: en.y - 40 }); }}><LuHash size={13} /> Number</button>
+                        <button type="button" onClick={() => { const { padre, en } = menuConexion; setMenuConexion(null); nuevaVisual('chart', padre, { x: en.x, y: en.y - 40 }); }}><LuChartBar size={14} /> Chart</button>
+                        <button type="button" onClick={() => { const { padre, en } = menuConexion; setMenuConexion(null); nuevaVisual('number', padre, { x: en.x, y: en.y - 40 }); }}><LuHash size={14} /> Number</button>
                     </div>
                 )}
 
@@ -955,7 +955,7 @@ function Interior({ content, onChange, theme, editorSettings, isActive, filePath
                         <span className="lz-presentar-titulo">{marcos[presentando]?.titulo || marcos[presentando]?.id}</span>
                         <span className="lz-presentar-n">{presentando + 1} / {marcos.length}</span>
                         <button type="button" onClick={() => setPresentando(i => Math.min(marcos.length - 1, i + 1))} disabled={presentando === marcos.length - 1} title="Next (→)"><LuChevronRight size={16} /></button>
-                        <button type="button" className="lz-presentar-salir" onClick={salirDePresentar} title="Leave (Esc)"><LuX size={15} /></button>
+                        <button type="button" className="lz-presentar-salir" onClick={salirDePresentar} title="Leave (Esc)"><LuX size={16} /></button>
                     </div>
                 )}
 

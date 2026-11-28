@@ -66,7 +66,7 @@ const SlidesPanel = ({ slides, activeSlideIndex, onNavigate, onMove, onDelete, o
                                     onClick={() => onMove(index, -1)}
                                     title="Move up"
                                 >
-                                    <LuChevronUp size={15} strokeWidth={2.4} />
+                                    <LuChevronUp size={16} />
                                 </button>
                                 <button
                                     type="button"
@@ -74,14 +74,14 @@ const SlidesPanel = ({ slides, activeSlideIndex, onNavigate, onMove, onDelete, o
                                     onClick={() => onMove(index, 1)}
                                     title="Move down"
                                 >
-                                    <LuChevronDown size={15} strokeWidth={2.4} />
+                                    <LuChevronDown size={16} />
                                 </button>
                                 <button
                                     type="button"
                                     onClick={() => onDuplicate?.(index)}
                                     title="Duplicate the slide (Ctrl+D)"
                                 >
-                                    <LuCopy size={14} strokeWidth={2.2} />
+                                    <LuCopy size={14} />
                                 </button>
                                 <button
                                     type="button"
@@ -89,7 +89,7 @@ const SlidesPanel = ({ slides, activeSlideIndex, onNavigate, onMove, onDelete, o
                                     title="Delete the slide"
                                     className="deck-outline-item-delete"
                                 >
-                                    <LuTrash2 size={15} strokeWidth={2.4} />
+                                    <LuTrash2 size={16} />
                                 </button>
                             </div>
                         </div>
@@ -100,7 +100,7 @@ const SlidesPanel = ({ slides, activeSlideIndex, onNavigate, onMove, onDelete, o
             </div>
 
             <button type="button" className="deck-outline-add" onClick={onAddSlide}>
-                <LuPlus size={13} /> Add slide
+                <LuPlus size={14} /> Add slide
             </button>
         </div>
     );

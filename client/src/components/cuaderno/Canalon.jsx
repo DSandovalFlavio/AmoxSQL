@@ -82,7 +82,7 @@ const Canalon = ({
             className={`cdn-mando${extra}`}
             onClick={alPulsar}
             title={ayudaBoton}
-        ><Icono size={13} /></button>
+        ><Icono size={14} /></button>
     );
 
     return (
@@ -105,7 +105,7 @@ const Canalon = ({
                             disabled={corriendo || analisis?.vacia}
                             title="Run (Ctrl+Enter)"
                         >
-                            {corriendo ? <LuLoaderCircle size={13} className="girando" /> : <LuPlay size={12} />}
+                            {corriendo ? <LuLoaderCircle size={14} className="girando" /> : <LuPlay size={12} />}
                         </button>
                     </div>
                 </div>
@@ -143,53 +143,53 @@ const Canalon = ({
                             {/* E3: preguntar al Assistant por ESTA celda (N2). */}
                             {onAsistir && (esSql ? (
                                 <>
-                                    {resultado?.error && <button type="button" onClick={() => pedir('arreglar_celda')}><LuWrench size={13} /> Fix the error</button>}
-                                    <button type="button" onClick={() => pedir('explicar_celda')}><LuMessageCircleQuestion size={13} /> Explain this cell</button>
-                                    {resultado?.data?.length > 0 && <button type="button" onClick={() => pedir('graficar_celda')}><LuChartColumn size={13} /> Chart the result</button>}
+                                    {resultado?.error && <button type="button" onClick={() => pedir('arreglar_celda')}><LuWrench size={14} /> Fix the error</button>}
+                                    <button type="button" onClick={() => pedir('explicar_celda')}><LuMessageCircleQuestion size={14} /> Explain this cell</button>
+                                    {resultado?.data?.length > 0 && <button type="button" onClick={() => pedir('graficar_celda')}><LuChartColumn size={14} /> Chart the result</button>}
                                 </>
                             ) : (
                                 <>
-                                    {resultadoArriba && <button type="button" onClick={() => pedir('escribir_texto')}><LuPenLine size={13} /> Write from the result above</button>}
-                                    <button type="button" onClick={() => pedir('mejorar_celda')}><LuWandSparkles size={13} /> Improve this text</button>
+                                    {resultadoArriba && <button type="button" onClick={() => pedir('escribir_texto')}><LuPenLine size={14} /> Write from the result above</button>}
+                                    <button type="button" onClick={() => pedir('mejorar_celda')}><LuWandSparkles size={14} /> Improve this text</button>
                                 </>
                             ))}
                             {onAsistir && <div className="cdn-menu-sep" />}
-                            <button type="button" onClick={() => hacer(() => onAmpliar?.(celda.id))}><LuMaximize2 size={13} /> Take the whole tab</button>
+                            <button type="button" onClick={() => hacer(() => onAmpliar?.(celda.id))}><LuMaximize2 size={14} /> Take the whole tab</button>
                             {esSql && puedeDejarVista && (
                                 <button type="button" aria-pressed={!!celda.materializada}
                                     title={celda.materializada ? 'The result is stored. Run it again if the source data changes' : 'Store the result instead of recomputing it on every read'}
                                     onClick={() => hacer(() => onCambiar(celda.id, { materializada: !celda.materializada }))}>
-                                    <LuDatabase size={13} /> {celda.materializada ? 'Materialized (click to undo)' : 'Materialize'}
+                                    <LuDatabase size={14} /> {celda.materializada ? 'Materialized (click to undo)' : 'Materialize'}
                                 </button>
                             )}
                             {/* 5.14 (J6): un borrador sigue corriendo, pero no se exporta. */}
                             <button type="button" aria-pressed={!!celda.borrador}
                                 title={celda.borrador ? 'It runs, but stays out of Word and the deck' : 'It keeps running, but stays out of what you export'}
                                 onClick={() => hacer(() => onCambiar(celda.id, { borrador: !celda.borrador }))}>
-                                <LuPencilLine size={13} /> {celda.borrador ? 'Draft (click to include it again)' : 'Mark as draft'}
+                                <LuPencilLine size={14} /> {celda.borrador ? 'Draft (click to include it again)' : 'Mark as draft'}
                             </button>
                             {/* 6.0.1 (U5): apilada es lo normal; lado a lado, a mano y por celda. */}
                             {esSql && (
                                 <button type="button" aria-pressed={!!estado.lado}
                                     title={estado.lado ? 'Put the result below the code' : 'Put the result next to the code'}
                                     onClick={() => hacer(() => onEstado(celda.id, { lado: !estado.lado, modo: MODOS.AMBOS }))}>
-                                    {estado.lado ? <LuRows2 size={13} /> : <LuColumns2 size={13} />} {estado.lado ? 'Result below the code' : 'Result next to the code'}
+                                    {estado.lado ? <LuRows2 size={14} /> : <LuColumns2 size={14} />} {estado.lado ? 'Result below the code' : 'Result next to the code'}
                                 </button>
                             )}
                             <div className="cdn-menu-sep" />
-                            {onDuplicar && <button type="button" onClick={() => hacer(() => onDuplicar(celda.id))}><LuCopy size={13} /> Duplicate</button>}
+                            {onDuplicar && <button type="button" onClick={() => hacer(() => onDuplicar(celda.id))}><LuCopy size={14} /> Duplicate</button>}
                             {onConvertir && (
                                 <button type="button" onClick={() => hacer(() => onConvertir(celda.id))}>
-                                    {esSql ? <LuFileText size={13} /> : <LuCode size={13} />} {esSql ? 'Turn into text' : 'Turn into SQL'}
+                                    {esSql ? <LuFileText size={14} /> : <LuCode size={14} />} {esSql ? 'Turn into text' : 'Turn into SQL'}
                                 </button>
                             )}
                             {esSql && onLimpiar && resultado && (
-                                <button type="button" onClick={() => hacer(() => onLimpiar(celda.id))}><LuEraser size={13} /> Clear the result</button>
+                                <button type="button" onClick={() => hacer(() => onLimpiar(celda.id))}><LuEraser size={14} /> Clear the result</button>
                             )}
                             <div className="cdn-menu-sep" />
-                            <button type="button" onClick={() => hacer(() => onSubir(celda.id))}><LuChevronUp size={13} /> Move up</button>
-                            <button type="button" onClick={() => hacer(() => onBajar(celda.id))}><LuChevronDown size={13} /> Move down</button>
-                            <button type="button" className="cdn-menu-peligro" onClick={() => hacer(() => onBorrar(celda.id))}><LuTrash2 size={13} /> Delete</button>
+                            <button type="button" onClick={() => hacer(() => onSubir(celda.id))}><LuChevronUp size={14} /> Move up</button>
+                            <button type="button" onClick={() => hacer(() => onBajar(celda.id))}><LuChevronDown size={14} /> Move down</button>
+                            <button type="button" className="cdn-menu-peligro" onClick={() => hacer(() => onBorrar(celda.id))}><LuTrash2 size={14} /> Delete</button>
                         </div>
                     )}
                 </div>

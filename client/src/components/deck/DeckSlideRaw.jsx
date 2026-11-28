@@ -78,7 +78,7 @@ const DeckSlideRaw = ({ raw, numero, onEditar, onCerrar }) => {
     return (
         <div className="deck-crudo">
             <div className="deck-crudo-cab">
-                <LuCode size={13} />
+                <LuCode size={14} />
                 <span>Slide {numero} · raw</span>
                 <kbd>Ctrl</kbd><kbd>⇧</kbd><kbd>E</kbd>
                 <button type="button" onClick={onCerrar} title="Close the raw view"><LuX size={14} /></button>
@@ -101,7 +101,7 @@ const DeckSlideRaw = ({ raw, numero, onEditar, onCerrar }) => {
             <div className="deck-crudo-pie">
                 {errores.map((err) => (
                     <p key={`${err.lang}-${err.linea}`} className="deck-crudo-error">
-                        <LuTriangleAlert size={11} />
+                        <LuTriangleAlert size={12} />
                         Línea {err.linea}, bloque <code>{err.lang}</code>: {err.mensaje}
                     </p>
                 ))}

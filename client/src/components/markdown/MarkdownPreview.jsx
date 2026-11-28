@@ -89,7 +89,7 @@ function FullscreenViewer({ onClose, children }) {
             <div className="mde-fs-toolbar">
                 <button onClick={() => setScale((s) => clamp(s * 1.2))} title="Zoom in"><LuZoomIn size={16} /></button>
                 <button onClick={() => setScale((s) => clamp(s * 0.83))} title="Zoom out"><LuZoomOut size={16} /></button>
-                <button onClick={reset} title="Reset"><LuRotateCcw size={15} /></button>
+                <button onClick={reset} title="Reset"><LuRotateCcw size={16} /></button>
                 <button onClick={onClose} title="Close (Esc)"><LuX size={16} /></button>
             </div>
             <div
@@ -145,7 +145,7 @@ function MermaidDiagram({ code, theme, onEditar }) {
                     </button>
                 )}
                 <button className="mde-mermaid-expand" title="Expand diagram" onClick={() => setFs(true)}>
-                    <LuMaximize2 size={13} />
+                    <LuMaximize2 size={14} />
                 </button>
                 <div className="mermaid-diagram" dangerouslySetInnerHTML={{ __html: svg }} />
             </div>
@@ -487,7 +487,7 @@ const MarkdownPreview = ({ content, theme, onOpenFile, widthMode = 'compact', bo
                 const { Icon, label } = ALERT_META[type];
                 return (
                     <blockquote className={className} {...props}>
-                        <div className="mde-alert-head"><Icon size={15} /> {label}</div>
+                        <div className="mde-alert-head"><Icon size={16} /> {label}</div>
                         {children}
                     </blockquote>
                 );

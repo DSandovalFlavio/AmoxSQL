@@ -50,7 +50,7 @@ export default function FuentesDelWorkspace({ workspace, avisar }) {
             <div className="wsv-etq fnt-etq">
                 <LuInbox size={12} />Sources
                 <button className="wsv-btn wsv-btn--fant fnt-etq-btn" type="button" onClick={() => setEditor({ nueva: true })}>
-                    <LuPlus size={13} />New source
+                    <LuPlus size={14} />New source
                 </button>
             </div>
             <div className="wsv-caja">
@@ -84,9 +84,9 @@ export default function FuentesDelWorkspace({ workspace, avisar }) {
                                                 : <span className="wsv-chip">{f.publicada ? 'published' : f.estado === 'remota' ? 'remote' : 'found'}</span>}
                                     </td>
                                     <td className="wsv-td-acciones">
-                                        <button className="wsv-btn" type="button" onClick={() => ubicar(f)} title="Set where the file is on this machine"><LuFolderOpen size={13} />Locate</button>
-                                        <button className="wsv-btn" type="button" onClick={() => setEditor({ fuente: f })} aria-label={`Edit ${f.nombre}`}><LuPencil size={13} /></button>
-                                        <button className="wsv-btn wsv-btn--fant" type="button" onClick={() => setABorrar(f)} aria-label={`Remove ${f.nombre}`}><LuTrash2 size={13} /></button>
+                                        <button className="wsv-btn" type="button" onClick={() => ubicar(f)} title="Set where the file is on this machine"><LuFolderOpen size={14} />Locate</button>
+                                        <button className="wsv-btn" type="button" onClick={() => setEditor({ fuente: f })} aria-label={`Edit ${f.nombre}`}><LuPencil size={14} /></button>
+                                        <button className="wsv-btn wsv-btn--fant" type="button" onClick={() => setABorrar(f)} aria-label={`Remove ${f.nombre}`}><LuTrash2 size={14} /></button>
                                     </td>
                                 </tr>
                             );

@@ -89,7 +89,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                                     style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--accent-color-user)', letterSpacing: '0.3px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
                                 >
                                     {group.label}
-                                    <LuExternalLink size={9} />
+                                    <LuExternalLink size={12} />
                                 </a>
                             ) : (
                                 <span

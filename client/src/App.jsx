@@ -71,7 +71,7 @@ import { Cargando } from './components/base/Estados';
 function EntradaMenuPestana({ icono: Icono, texto, atajo, onClick }) {
   return (
     <div className="column-context-menu-item" role="menuitem" onClick={onClick}>
-      <Icono size={13} /> <span className="menu-pestana-texto">{texto}</span>
+      <Icono size={14} /> <span className="menu-pestana-texto">{texto}</span>
       {atajo && <kbd className="menu-pestana-atajo">{atajo}</kbd>}
     </div>
   );
@@ -1392,7 +1392,7 @@ function Shell() {
                 className="activity-bar-collapse-btn"
                 title={sidebarCollapsed ? 'Show Sidebar (Ctrl+B)' : 'Hide Sidebar (Ctrl+B)'}
               >
-                {sidebarCollapsed ? <LuPanelLeftOpen size={18} /> : <LuPanelLeftClose size={18} />}
+                {sidebarCollapsed ? <LuPanelLeftOpen size={16} /> : <LuPanelLeftClose size={16} />}
               </button>
               <button
                 onClick={() => setIsSettingsOpen(true)}
@@ -1480,8 +1480,8 @@ function Shell() {
                     title={extensionesAbiertas ? 'Back to the tables' : 'DuckDB extensions: install and load'}
                   >
                     {extensionesAbiertas
-                      ? <><LuArrowLeft size={13} /> Data</>
-                      : <><LuChevronRight size={12} className="sidebar-seccion-plegable__flecha" /><LuPuzzle size={13} /> Extensions</>}
+                      ? <><LuArrowLeft size={14} /> Data</>
+                      : <><LuChevronRight size={12} className="sidebar-seccion-plegable__flecha" /><LuPuzzle size={14} /> Extensions</>}
                   </button>
                   {extensionesAbiertas && (
                     <div className="sidebar-seccion-plegable__cuerpo">
@@ -1614,7 +1614,7 @@ function Shell() {
                       aria-label={titleBarTabs.resultsLinked ? 'Unlink results panel heights' : 'Link results panel heights'}
                       aria-pressed={!!titleBarTabs.resultsLinked}
                     >
-                      {titleBarTabs.resultsLinked ? <LuLink size={11} /> : <LuUnlink size={11} />}
+                      {titleBarTabs.resultsLinked ? <LuLink size={12} /> : <LuUnlink size={12} />}
                     </button>
                     <div
                       className="tab-bar-card"

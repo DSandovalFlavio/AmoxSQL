@@ -232,7 +232,7 @@ const QueryPlanNode = ({ node, depth = 0, isLast = true, total = 0, slowest = nu
 
                 {badEstimate && (
                     <div style={{ marginTop: '4px', fontSize: '11px', color: 'var(--color-warning)', display: 'flex', alignItems: 'center', gap: '4px' }}>
-                        <LuTriangleAlert size={11} />
+                        <LuTriangleAlert size={12} />
                         Off estimate: the optimizer expected ~{fmtRows(estRows)} rows, got {fmtRows(realRows)}.
                     </div>
                 )}
@@ -313,13 +313,13 @@ const QueryPlanViewer = ({ plan, mode = 'analyze', metrics = null }) => {
                 <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>Query execution plan</h3>
                 <div className="seg">
                     <button onClick={() => setViewMode('tree')} className={`seg-item${viewMode === 'tree' ? ' seg-item--active' : ''}`}>
-                        <LuTreePine size={13} /> Tree
+                        <LuTreePine size={14} /> Tree
                     </button>
                     <button onClick={() => setViewMode('cost')} className={`seg-item${viewMode === 'cost' ? ' seg-item--active' : ''}`}>
-                        <LuGauge size={13} /> Cost
+                        <LuGauge size={14} /> Cost
                     </button>
                     <button onClick={() => setViewMode('graph')} className={`seg-item${viewMode === 'graph' ? ' seg-item--active' : ''}`}>
-                        <LuWorkflow size={13} /> Graph
+                        <LuWorkflow size={14} /> Graph
                     </button>
                 </div>
             </div>

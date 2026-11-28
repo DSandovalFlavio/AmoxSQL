@@ -84,7 +84,7 @@ export default function TasksPanel({ onOpenFile, currentPath, reloadToken = 0, e
         <div className={`mde-tasks${embebido ? ' mde-tasks--embebido' : ''}`}>
             {!embebido && (
                 <div className="mde-tasks-head">
-                    <LuInbox size={13} />
+                    <LuInbox size={14} />
                     <span>Project tasks</span>
                     <span className="mde-tasks-count">{loading ? '…' : cuenta}</span>
                     <button className="mde-tasks-reload" title="Volver a escanear" onClick={load} disabled={loading}>
@@ -107,7 +107,7 @@ export default function TasksPanel({ onOpenFile, currentPath, reloadToken = 0, e
 
             {error && (
                 <div className="mde-tasks-empty">
-                    <LuTriangleAlert size={13} /> No se pudo leer el proyecto: {error}
+                    <LuTriangleAlert size={14} /> No se pudo leer el proyecto: {error}
                 </div>
             )}
 
@@ -124,7 +124,7 @@ export default function TasksPanel({ onOpenFile, currentPath, reloadToken = 0, e
                         onClick={() => onOpenFile?.(doc.path)}
                         title={doc.path}
                     >
-                        <LuFileText size={11} />
+                        <LuFileText size={12} />
                         <span className="mde-tasks-doc-name">{doc.path.split('/').pop()}</span>
                         <span className="mde-tasks-doc-count">{doc.done}/{doc.total}</span>
                     </div>
@@ -140,7 +140,7 @@ export default function TasksPanel({ onOpenFile, currentPath, reloadToken = 0, e
                                 <span className={`mde-tasks-box${task.done ? ' on' : ''}`} />
                                 <span className="mde-tasks-text">{task.text}</span>
                                 {task.owner && (
-                                    <span className="mde-tasks-owner"><LuUser size={9} />{task.owner}</span>
+                                    <span className="mde-tasks-owner"><LuUser size={12} />{task.owner}</span>
                                 )}
                                 {task.due && (
                                     <span className={`mde-tasks-due${vencida ? ' late' : ''}`}>{task.due.slice(5)}</span>

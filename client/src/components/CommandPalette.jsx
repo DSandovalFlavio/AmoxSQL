@@ -250,7 +250,7 @@ const CommandPalette = ({
                                         onMouseEnter={() => setSelectedIndex(idx)}
                                     >
                                         <div className="cmd-icon">
-                                            {Icon && <Icon size={15} />}
+                                            {Icon && <Icon size={16} />}
                                         </div>
                                         <span className="cmd-label">{item.label}</span>
                                         {item.detail && (

@@ -434,7 +434,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
     return (
         <div className="dgm-editor">
             <div className="dgm-bar">
-                <div className="dgm-title"><LuShare2 size={14} strokeWidth={2.2} /> {nombre}</div>
+                <div className="dgm-title"><LuShare2 size={14} /> {nombre}</div>
 
                 {/* La pastilla de procedencia es lo único que contesta «¿de quién
                     es este diagrama?». Un `.amoxdiagram` no la lleva: no tiene
@@ -442,33 +442,33 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                 {procedencia ? (
                     <button type="button" className="dgm-origin" onClick={() => onOpenFile?.(archivoOrigen)}
                         title="Open the document it comes from">
-                        <LuLink size={11} strokeWidth={2.4} /> vive en
+                        <LuLink size={12} /> vive en
                         <span className="dgm-origin-file">{nombreOrigen}</span>
                     </button>
                 ) : (
                     <span className="dgm-origin dgm-origin--propio">
-                        <LuFile size={11} strokeWidth={2.4} /> own file
+                        <LuFile size={12} /> own file
                     </span>
                 )}
 
                 <div className="dgm-sep" />
                 <button type="button" className="dgm-btn dgm-btn--icono" onClick={historial.deshacer}
                     disabled={!historial.puedeDeshacer} title="Undo (Ctrl+Z)">
-                    <LuUndo2 size={12} strokeWidth={2.3} />
+                    <LuUndo2 size={12} />
                 </button>
                 <button type="button" className="dgm-btn dgm-btn--icono" onClick={historial.rehacer}
                     disabled={!historial.puedeRehacer} title="Redo (Ctrl+Shift+Z)">
-                    <LuRedo2 size={12} strokeWidth={2.3} />
+                    <LuRedo2 size={12} />
                 </button>
 
                 <div className="dgm-sep" />
                 <button type="button" className={`dgm-btn${verTexto ? ' dgm-btn--on' : ''}`}
                     onClick={() => setVerTexto((v) => !v)} title="See the mermaid (Ctrl+Shift+E)">
-                    <LuCode size={12} strokeWidth={2.3} /> Text
+                    <LuCode size={12} /> Text
                 </button>
                 <button type="button" className={`dgm-btn${verRepaso ? ' dgm-btn--on' : ''}`}
                     onClick={() => setVerRepaso((v) => !v)} title="Loose ends">
-                    <LuShieldCheck size={12} strokeWidth={2.3} /> Review
+                    <LuShieldCheck size={12} /> Review
                     {avisos.length > 0 && <span className="dgm-btn-n">{avisos.length}</span>}
                 </button>
 
@@ -480,7 +480,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                 <div className="dgm-menu">
                     <button type="button" className={`dgm-btn${menuExportar ? ' dgm-btn--on' : ''}`}
                         onClick={() => setMenuExportar((v) => !v)} disabled={!g}>
-                        <LuImage size={12} strokeWidth={2.3} /> Export
+                        <LuImage size={12} /> Export
                     </button>
                     {menuExportar && (
                         <div className="dgm-menu-lista">
@@ -499,7 +499,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                     <div className="dgm-menu dgm-asistir">
                         <button type="button" className={`dgm-btn${menuAsistir ? ' dgm-btn--on' : ''}`} onClick={() => setMenuAsistir((v) => !v)}
                             title="Ask Assist about this diagram">
-                            <LuSparkles size={12} strokeWidth={2.3} /> Assist
+                            <LuSparkles size={12} /> Assist
                         </button>
                         {menuAsistir && (
                             <div className="dgm-menu-lista">
@@ -522,18 +522,18 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                 <div className="dgm-spacer" />
                 <button type="button" className={`dgm-btn dgm-btn--icono${verIzq ? '' : ' dgm-btn--apagado'}`}
                     onClick={() => setVerIzq((v) => !v)} title="Collapse the left column">
-                    <LuPanelLeft size={12} strokeWidth={2.3} />
+                    <LuPanelLeft size={12} />
                 </button>
                 <button type="button" className={`dgm-btn dgm-btn--icono${verDer ? '' : ' dgm-btn--apagado'}`}
                     onClick={() => setVerDer((v) => !v)} title="Collapse the inspector">
-                    <LuPanelRight size={12} strokeWidth={2.3} />
+                    <LuPanelRight size={12} />
                 </button>
                 <div className="dgm-sep" />
                 <button type="button" className="dgm-btn" onClick={() => onRequestSaveAs?.(content)}>
                     Save as…
                 </button>
                 <button type="button" className="dgm-btn dgm-btn--primary" onClick={() => guardar()} disabled={!isDirty}>
-                    <LuSave size={12} strokeWidth={2.3} /> {destino}
+                    <LuSave size={12} /> {destino}
                 </button>
             </div>
 
@@ -593,7 +593,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                             )
                         ) : !g ? (
                             <div className="dgm-vacio">
-                                <LuTriangleAlert size={22} strokeWidth={1.9} />
+                                <LuTriangleAlert size={20} strokeWidth={1.5} />
                                 <p><b>This diagram cannot be edited visually.</b></p>
                                 {/* Se dice **qué línea** y **por qué**. Un
                                     «no se puede» a secas deja al usuario mirando
@@ -607,7 +607,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                                 </p>
                                 {doc.mermaid && (
                                     <button type="button" className="dgm-btn" onClick={() => setVerTexto(true)}>
-                                        <LuCode size={12} strokeWidth={2.3} /> See the text
+                                        <LuCode size={12} /> See the text
                                     </button>
                                 )}
                             </div>
@@ -665,10 +665,10 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                                 <span className="dgm-tira-n">{seleccion.ids.length} cajas</span>
                                 <button type="button" className="dgm-btn dgm-btn--primary"
                                     onClick={() => agruparSeleccion(seleccion.ids)}>
-                                    <LuLayers size={12} strokeWidth={2.3} /> Agrupar
+                                    <LuLayers size={12} /> Agrupar
                                 </button>
                                 <button type="button" className="dgm-btn" onClick={borrarSeleccion} title="Delete the boxes">
-                                    <LuTrash2 size={12} strokeWidth={2.3} />
+                                    <LuTrash2 size={12} />
                                 </button>
                             </div>
                         )}
@@ -676,7 +676,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                         {conflicto && (
                             <div className="dgm-velo">
                                 <div className="dgm-dialogo">
-                                    <h5><LuTriangleAlert size={15} strokeWidth={2.1} /> The document changed while you were editing</h5>
+                                    <h5><LuTriangleAlert size={16} /> The document changed while you were editing</h5>
                                     <p>{conflicto.mensaje}</p>
                                     {/* Tres salidas, no dos. La de en medio —guardar aparte—
                                         es la que evita tener que elegir entre perder lo tuyo
@@ -717,13 +717,13 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
 
                         {verRepaso && g && (
                             <div className="dgm-repaso">
-                                <div className="dgm-repaso-tit"><LuShieldCheck size={13} strokeWidth={2.2} /> Review</div>
+                                <div className="dgm-repaso-tit"><LuShieldCheck size={14} /> Review</div>
                                 {avisos.length === 0
                                     ? <div className="dgm-repaso-fila dgm-repaso-fila--ok">No loose ends.</div>
                                     : avisos.map((a) => (
                                         <button key={`${a.tipo}:${a.id}`} type="button" className="dgm-repaso-fila"
                                             onClick={() => a.tipo !== 'grupo-vacio' && setSeleccion({ tipo: 'nodo', id: a.id })}>
-                                            <LuTriangleAlert size={12} strokeWidth={2.2} /> {a.texto}
+                                            <LuTriangleAlert size={12} /> {a.texto}
                                         </button>
                                     ))}
                                 <p className="dgm-repaso-pie">Nothing is blocked: a half-finished diagram is a legitimate state.</p>
@@ -734,14 +734,14 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                     {verTexto ? (
                         <div className="dgm-texto">
                             <div className="dgm-texto-cab">
-                                <LuCode size={12} strokeWidth={2.3} /> Mermaid
+                                <LuCode size={12} /> Mermaid
                                 <span className="dgm-spacer" />
                                 <span className="dgm-texto-n">
                                     {textoMostrado.split('\n').length} líneas
                                     {g?.conservado.length > 0 && ` · ${g.conservado.length} conservadas`}
                                 </span>
                                 <button type="button" className="dgm-btn dgm-btn--icono" onClick={() => setVerTexto(false)}>
-                                    <LuChevronDown size={12} strokeWidth={2.3} />
+                                    <LuChevronDown size={12} />
                                 </button>
                             </div>
                             <textarea
@@ -752,7 +752,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                             />
                             {errorTexto ? (
                                 <div className="dgm-texto-leyenda dgm-texto-leyenda--mal">
-                                    <LuTriangleAlert size={12} strokeWidth={2.2} /> {errorTexto}
+                                    <LuTriangleAlert size={12} /> {errorTexto}
                                 </div>
                             ) : g?.conservado.length > 0 && (
                                 <div className="dgm-texto-leyenda">
@@ -762,7 +762,7 @@ const DiagramEditor = ({ content, onChange, onSave, onRequestSaveAs, theme, file
                         </div>
                     ) : (
                         <button type="button" className="dgm-texto-plegado" onClick={() => setVerTexto(true)}>
-                            <LuChevronUp size={12} strokeWidth={2.3} /> Mermaid
+                            <LuChevronUp size={12} /> Mermaid
                         </button>
                     )}
                 </div>

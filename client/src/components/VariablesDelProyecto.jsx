@@ -80,7 +80,7 @@ export default function VariablesDelProyecto({ busqueda = '', onInsert }) {
     return (
         <div className="vp">
             <div className="vp-cabecera" onClick={() => setAbierta(a => !a)}>
-                {abierta ? <LuChevronDown size={10} /> : <LuChevronRight size={10} />}
+                {abierta ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                 Variables
                 <div className="vp-linea" />
                 <span className="vp-cuenta">{variables.length}</span>
@@ -111,8 +111,8 @@ export default function VariablesDelProyecto({ busqueda = '', onInsert }) {
                                 <span className="vp-item-tipo">{etiquetaDeTipo(v.tipo)}</span>
                                 <span className="vp-item-valor">{valorEnTexto(v)}</span>
                                 <span className="vp-item-btns">
-                                    <button type="button" title="Edit" onClick={e => { e.stopPropagation(); setError(null); setEditando(i); }}><LuPencil size={11} /></button>
-                                    <button type="button" title="Delete" className="vp-borrar" onClick={e => { e.stopPropagation(); borrar(i); }}><LuTrash2 size={11} /></button>
+                                    <button type="button" title="Edit" onClick={e => { e.stopPropagation(); setError(null); setEditando(i); }}><LuPencil size={12} /></button>
+                                    <button type="button" title="Delete" className="vp-borrar" onClick={e => { e.stopPropagation(); borrar(i); }}><LuTrash2 size={12} /></button>
                                 </span>
                             </div>
                             {v.descripcion && <span className="vp-item-desc">{v.descripcion}</span>}

@@ -160,20 +160,20 @@ export const TarjetaDatos = memo(({ id, data, selected }) => {
             <Handle type="target" position={Position.Left} className="lz-asa lz-asa-in" isConnectable={false} />
             <div className="lz-cab">
                 <span className={`lz-est lz-est--${clase}`} title={ayuda} />
-                <Icono size={13} className="lz-cab-icono" />
+                <Icono size={14} className="lz-cab-icono" />
                 <Nombre tarjeta={t} />
                 <span className="lz-sp" />
-                {estado === 'cambiada' || estado === 'arriba' ? <span className="lz-chip lz-chip--vieja" title={ayuda}><LuHistory size={10} />{estado === 'cambiada' ? 'edited' : 'stale'}</span> : null}
-                {t.materializada && <span className="lz-chip" title="Materialized: stored as a temporary table"><LuLayers size={10} />table</span>}
+                {estado === 'cambiada' || estado === 'arriba' ? <span className="lz-chip lz-chip--vieja" title={ayuda}><LuHistory size={12} />{estado === 'cambiada' ? 'edited' : 'stale'}</span> : null}
+                {t.materializada && <span className="lz-chip" title="Materialized: stored as a temporary table"><LuLayers size={12} />table</span>}
                 {!esSource && (
                     <span className="lz-modos nodrag">
-                        <button type="button" className={modo === 'ambos' ? 'on' : ''} title="Code and result" onClick={() => ctx.cambiar(id, { modo: 'ambos' })}><LuColumns2 size={11} /></button>
-                        <button type="button" className={modo === 'codigo' ? 'on' : ''} title="Code only" onClick={() => ctx.cambiar(id, { modo: 'codigo' })}><LuCode size={11} /></button>
-                        <button type="button" className={modo === 'resultado' ? 'on' : ''} title="Result only" onClick={() => ctx.cambiar(id, { modo: 'resultado' })}><LuTable size={11} /></button>
+                        <button type="button" className={modo === 'ambos' ? 'on' : ''} title="Code and result" onClick={() => ctx.cambiar(id, { modo: 'ambos' })}><LuColumns2 size={12} /></button>
+                        <button type="button" className={modo === 'codigo' ? 'on' : ''} title="Code only" onClick={() => ctx.cambiar(id, { modo: 'codigo' })}><LuCode size={12} /></button>
+                        <button type="button" className={modo === 'resultado' ? 'on' : ''} title="Result only" onClick={() => ctx.cambiar(id, { modo: 'resultado' })}><LuTable size={12} /></button>
                     </span>
                 )}
                 <button type="button" className="lz-correr nodrag" disabled={corriendo || !!problema} onClick={() => ctx.correr(id)} title={problema || 'Run (Ctrl+Enter)'}>
-                    {corriendo ? <LuLoaderCircle size={12} className="girando" /> : <LuPlay size={11} />}
+                    {corriendo ? <LuLoaderCircle size={12} className="girando" /> : <LuPlay size={12} />}
                 </button>
             </div>
             {esSource && (
@@ -228,7 +228,7 @@ export const TarjetaNota = memo(({ id, data, selected }) => {
     return (
         <div className={`lz-nota${selected ? ' lz-sel' : ''}`} style={t.color ? { '--lz-nota': t.color } : undefined} onDoubleClick={() => ctx.setEditando(id)}>
             <NodeResizer isVisible={selected} minWidth={120} minHeight={70} lineClassName="lz-resizer" handleClassName="lz-resizer-asa" onResizeEnd={(_, p) => ctx.redimensionar(id, p)} />
-            <span className="lz-nota-tipo"><LuStickyNote size={11} />note</span>
+            <span className="lz-nota-tipo"><LuStickyNote size={12} />note</span>
             {editando ? (
                 <textarea autoFocus className="lz-nota-edit nodrag nowheel" value={t.texto || ''} onChange={e => ctx.cambiar(id, { texto: e.target.value })} onBlur={() => ctx.setEditando(null)} />
             ) : <p>{t.texto || 'Double-click to write'}</p>}
@@ -294,13 +294,13 @@ function CabeceraVisual({ id, t, Icono, estado, ctx, onEditar, corriendo }) {
     return (
         <div className="lz-cab">
             <span className={`lz-est lz-est--${clase}`} title={ayuda} />
-            <Icono size={13} className="lz-cab-icono" />
+            <Icono size={14} className="lz-cab-icono" />
             <Nombre tarjeta={t} />
             <span className="lz-sp" />
             {t.desde && <span className="lz-chip" title={`It shows "${t.desde}"`}>{t.desde}</span>}
-            <button type="button" className="lz-modos-uno nodrag" onClick={onEditar} title="Configure"><LuPencil size={11} /></button>
+            <button type="button" className="lz-modos-uno nodrag" onClick={onEditar} title="Configure"><LuPencil size={12} /></button>
             <button type="button" className="lz-correr nodrag" disabled={corriendo || !t.desde} onClick={() => ctx.correr(id)} title={t.desde ? 'Run' : 'Connect a card to it first'}>
-                {corriendo ? <LuLoaderCircle size={12} className="girando" /> : <LuPlay size={11} />}
+                {corriendo ? <LuLoaderCircle size={12} className="girando" /> : <LuPlay size={12} />}
             </button>
         </div>
     );
@@ -384,7 +384,7 @@ export const TarjetaCifra = memo(({ id, data, selected }) => {
                     <div className="lz-cifra-etq">{c.etiqueta || etiquetaPorOmision}</div>
                     {variacion !== null && (
                         <div className={`lz-cifra-var ${variacion >= 0 ? 'sube' : 'baja'}`}>
-                            {variacion >= 0 ? <LuTrendingUp size={13} /> : <LuTrendingDown size={13} />}
+                            {variacion >= 0 ? <LuTrendingUp size={14} /> : <LuTrendingDown size={14} />}
                             {variacion >= 0 ? '+' : ''}{(variacion * 100).toLocaleString(undefined, { maximumFractionDigits: 1 })}% vs {c.comparar}
                         </div>
                     )}

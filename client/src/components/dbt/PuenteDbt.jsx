@@ -63,7 +63,7 @@ export function FuentesEnDbt({ showToast = () => {} }) {
                         ))}
                     </ul>
                     <button className="dbt-btn dbt-btn--primary" disabled={!cambiado || guardando} onClick={guardar}>
-                        {guardando ? <LuLoader size={13} className="girando" /> : <LuCheck size={13} />} Save to {e.archivo}
+                        {guardando ? <LuLoader size={14} className="girando" /> : <LuCheck size={14} />} Save to {e.archivo}
                     </button>
                 </>
             )}
@@ -95,7 +95,7 @@ export function PromoverAModelo({ sql, origen, onOpenFile, onCerrar }) {
     };
     return (
         <div className="dbt-modelo-aviso dbt-promover">
-            <LuArrowUpFromLine size={13} />
+            <LuArrowUpFromLine size={14} />
             {!r ? (
                 <>
                     <span>Promote to a dbt model:</span>

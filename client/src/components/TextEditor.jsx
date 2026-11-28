@@ -87,7 +87,7 @@ const TextEditor = ({ tab, onChange, editorSettings = {} }) => {
         return (
             <div className="txe">
                 <div className="txe-vacio">
-                    <LuFileLock2 size={26} strokeWidth={1.6} />
+                    <LuFileLock2 size={24} strokeWidth={1.5} />
                     <p className="txe-vacio-t">This is not text</p>
                     <p className="txe-vacio-d">
                         {tab.name} es un archivo binario. Abrirlo aquí sólo enseñaría ruido.
@@ -100,7 +100,7 @@ const TextEditor = ({ tab, onChange, editorSettings = {} }) => {
     return (
         <div className="txe">
             <div className="txe-franja">
-                <LuFileText size={12} strokeWidth={2.2} />
+                <LuFileText size={12} />
                 <span className="txe-idioma">{ROTULO[info.idioma] || info.idioma}</span>
                 <span className="txe-sep" />
                 <span className="txe-nota">This file does not run</span>

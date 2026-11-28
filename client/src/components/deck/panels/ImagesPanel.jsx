@@ -47,7 +47,7 @@ const ImagesPanel = ({ onInsertImage }) => {
             <div className="deck-panel-row">
                 <p className="deck-panel-hint">Click an image to add it to the current slide's text.</p>
                 <button type="button" className="deck-panel-refresh" onClick={load} title="Refresh list">
-                    <LuRefreshCw size={13} className={state.status === 'loading' ? 'girando' : ''} />
+                    <LuRefreshCw size={14} className={state.status === 'loading' ? 'girando' : ''} />
                 </button>
             </div>
 
@@ -83,7 +83,7 @@ const ImagesPanel = ({ onInsertImage }) => {
                                     <span className="deck-chart-item-name">{name}</span>
                                     {dir && (
                                         <span className="deck-chart-item-dir">
-                                            <LuFolder size={10} /> {dir}
+                                            <LuFolder size={12} /> {dir}
                                         </span>
                                     )}
                                 </div>

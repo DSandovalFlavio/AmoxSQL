@@ -38,7 +38,7 @@ export default function Editor({
                     >
                         <div className="stg-layout-label">
                             <div className="stg-radio">{currentLayout !== 'vertical' && <div className="stg-radio-dot" />}</div>
-                            <LuRows3 size={18} /> Horizontal
+                            <LuRows3 size={16} /> Horizontal
                         </div>
                         <div className="stg-layout-preview stg-layout-preview--h">
                             <div className="stg-layout-preview-pane stg-layout-preview-pane--editor">EDITOR</div>
@@ -51,7 +51,7 @@ export default function Editor({
                     >
                         <div className="stg-layout-label">
                             <div className="stg-radio">{currentLayout === 'vertical' && <div className="stg-radio-dot" />}</div>
-                            <LuColumns3 size={18} /> Vertical
+                            <LuColumns3 size={16} /> Vertical
                         </div>
                         <div className="stg-layout-preview stg-layout-preview--v">
                             <div className="stg-layout-preview-pane stg-layout-preview-pane--editor">EDITOR</div>

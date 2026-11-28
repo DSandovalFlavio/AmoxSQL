@@ -408,13 +408,13 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
                             <>
                                 <button className="axp-miga-sql" onClick={handleAbrirSql}
                                     title={`Edit the query in ${nombreDe(sourceLink)}. The chart follows it when you save that file.`}>
-                                    <LuFileCode size={13} /> {nombreDe(sourceLink)}
+                                    <LuFileCode size={14} /> {nombreDe(sourceLink)}
                                 </button>
                                 <LuChevronRight size={12} className="axp-miga-sep" aria-hidden />
                             </>
                         ) : null}
                         <span className="axp-miga-doc" title={tab.path}>
-                            <LuChartColumn size={13} /> {nombreDe(tab.path) || tab.name}
+                            <LuChartColumn size={14} /> {nombreDe(tab.path) || tab.name}
                             {tab.dirty && <span className="axp-punto" title="Unsaved changes (Ctrl+S)" />}
                         </span>
                         {!sourceLink && <span className="axp-miga-nota">Own query</span>}
@@ -438,7 +438,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
             {/* El .sql cambió y tiene varias consultas: cuál sigue este gráfico. */}
             {sourceDrift && (
                 <div className="axp-deriva" role="status">
-                    <LuGitBranch size={13} />
+                    <LuGitBranch size={14} />
                     <span className="axp-deriva-texto">
                         <strong>{nombreDe(sourceLink)}</strong> changed and its query for this chart isn't there any more. Which one should it follow?
                     </span>
@@ -451,7 +451,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
                         </>
                     )}
                     <button className="axp-btn" onClick={handleUnlinkSource} title="Keep this chart's query as it is and stop following the file">
-                        <LuUnlink size={11} /> Unlink
+                        <LuUnlink size={12} /> Unlink
                     </button>
                 </div>
             )}
@@ -464,7 +464,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
                             <>
                                 <span className="axp-consulta-titulo">From <strong>{nombreDe(sourceLink)}</strong> — edit it there; the chart follows when you save it.</span>
                                 <button className="axp-btn" onClick={handleAbrirSql}><LuExternalLink size={12} /> Open {nombreDe(sourceLink)}</button>
-                                {!isReadOnly && <button className="axp-btn" onClick={handleUnlinkSource} title="Make the query part of this chart"><LuUnlink size={11} /> Unlink</button>}
+                                {!isReadOnly && <button className="axp-btn" onClick={handleUnlinkSource} title="Make the query part of this chart"><LuUnlink size={12} /> Unlink</button>}
                             </>
                         ) : (
                             <>
@@ -526,7 +526,7 @@ const AmoxvisPane = ({ tab, onSave, onOpenAsSql, onConfigChange, onCreateNew, on
             {/* ── El gráfico ── */}
             <div className="axp-figura">
                 {isLoading && !data && (
-                    <div className="axp-estado"><LuLoader size={18} className="girando" /> Executing query…</div>
+                    <div className="axp-estado"><LuLoader size={16} className="girando" /> Executing query…</div>
                 )}
 
                 {error && <div className="axp-error">{error}</div>}

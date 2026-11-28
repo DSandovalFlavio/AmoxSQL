@@ -25,7 +25,7 @@ export default function TarjetaFantasma({ data }) {
     return (
         <div id={`amx-prop-${tc.toolCallId}`} className={`lz-fantasma nodrag nowheel${nueva ? '' : ' lz-fantasma--cambio'}`}>
             <Handle type="target" position={Position.Left} className="lz-fantasma-ancla" isConnectable={false} />
-            <div className="lz-fantasma-etq"><LuSparkles size={11} /> Assist proposes</div>
+            <div className="lz-fantasma-etq"><LuSparkles size={12} /> Assist proposes</div>
             <EditProposalBlock
                 titulo={describirTarjeta(r)}
                 currentContent={nueva ? [] : r.original}

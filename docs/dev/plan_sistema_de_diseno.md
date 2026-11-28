@@ -10,7 +10,7 @@
 | S2 | Textos de la interfaz | **Hecha** (2026-11-26) |
 | S3 | Estados: cargando, vacío, error | **Hecha** (2026-11-26) |
 | S4 | Cómo se ven los datos | **Hecha** (2026-11-27) |
-| S5 | Iconos | Pendiente |
+| S5 | Iconos | **Hecha** (2026-11-27) |
 | S6 | Componentes base | Pendiente |
 | S7 | Accesibilidad y teclado | Pendiente |
 
@@ -99,6 +99,18 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
 - `scripts/probarDatos.mjs`: con el código de antes encuentra 11 tablas que pintaban
   su propio NULL o `String(valor)`.
 
+## S5 · Iconos — hecha
+
+- `scripts/lib/iconos.cjs` (detector y corrector) y `scripts/probarIconos.mjs`.
+- 837 tamaños fuera de la escala pasan al paso más cercano: 8–11 → 12, 13 → 14, 15–18
+  → 16, 19–22 → 20, 26–28 → 24, 30–40 → 32. Quedan 12 ×769, 14 ×763, 16 ×156,
+  20 ×30, 24 ×20, 32 ×7, 48 ×1.
+- 49 trazos cambiados (2.2–2.5 en el editor de diagramas y en Report Flow, 1.6, 1.9)
+  vuelven al de serie. Se queda la marca de la casilla del Markdown (3.5).
+- Comprobado en la app: los iconos visibles miden 12, 14, 16, 20 y 24; el de 18 es
+  el logo de la barra de título (no es un icono).
+- Con el código de antes, `probarIconos` encuentra los 837 y los 49.
+
 ## Bitácora
 
 - 2026-11-26 — Auditoría de las siete; el autor elige el orden recomendado.
@@ -106,3 +118,4 @@ real; `pnpm test:rapidas` y `pnpm test:app`.
 - 2026-11-26 — S2 hecha.
 - 2026-11-26 — S3 hecha.
 - 2026-11-27 — S4 hecha.
+- 2026-11-27 — S5 hecha.

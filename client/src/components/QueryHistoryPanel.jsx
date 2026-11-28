@@ -153,7 +153,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
                                 className="qh-action-btn"
                                 style={{ color: starred ? 'var(--feedback-warning)' : undefined }}
                             >
-                                <LuStar size={11} fill={starred ? 'var(--feedback-warning)' : 'none'} />
+                                <LuStar size={12} fill={starred ? 'var(--feedback-warning)' : 'none'} />
                             </span>
                         ) : (
                             <span
@@ -162,7 +162,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
                                 className="qh-action-btn"
                                 style={{ color: 'var(--feedback-warning)' }}
                             >
-                                <LuStar size={11} fill="var(--feedback-warning)" />
+                                <LuStar size={12} fill="var(--feedback-warning)" />
                             </span>
                         )}
                         <span
@@ -170,7 +170,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
                             title="Copy"
                             className="qh-action-btn"
                         >
-                            <LuClipboard size={11} />
+                            <LuClipboard size={12} />
                         </span>
                         {onSaveAsFile && (
                             <span
@@ -178,7 +178,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
                                 title="Save as .sql file"
                                 className="qh-action-btn"
                             >
-                                <LuFilePlus size={11} />
+                                <LuFilePlus size={12} />
                             </span>
                         )}
                     </div>
@@ -202,7 +202,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
                         onClick={() => { fetchHistory(); fetchBookmarks(); }}
                         title="Refresh"
                     >
-                        <LuRefreshCw size={13} />
+                        <LuRefreshCw size={14} />
                     </button>
                     {onClose && (
                         <button
@@ -211,7 +211,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
                             title="Close"
                             aria-label="Close history panel"
                         >
-                            <LuX size={13} />
+                            <LuX size={14} />
                         </button>
                     )}
                 </div>
@@ -257,7 +257,7 @@ const QueryHistoryPanel = ({ onSelect, onInsertQuery, onSaveAsFile, onClose }) =
 
                 {!loading && activeList.length === 0 && (
                     <div style={{ padding: '32px 20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
-                        <LuSearch size={28} color="var(--text-muted)" style={{ opacity: 0.35 }} />
+                        <LuSearch size={24} color="var(--text-muted)" style={{ opacity: 0.35 }} />
                         <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
                             {viewTab === 'history' ? 'No query history yet' : 'No saved queries'}
                         </span>

@@ -63,7 +63,7 @@ const ExcelConfig = ({ node, config, onChange, onChangeMulti, chainDefinition })
                 <input type="text" className="chain-config-input" value={config.outputPath || ''} spellCheck={false}
                     onChange={(e) => onChange('outputPath', e.target.value)} placeholder={config.destino ? 'monthly_close_{fecha:AAAA-MM}.xlsx' : 'outputs/monthly_close_${mes}.xlsx'} />
                 {!config.destino && window.electronAPI?.saveFileDialog && (
-                    <button className="chain-config-browse-btn" onClick={guardarComo} title="Choose where to save"><LuFolderOpen size={13} /></button>
+                    <button className="chain-config-browse-btn" onClick={guardarComo} title="Choose where to save"><LuFolderOpen size={14} /></button>
                 )}
             </div>
             <p className="chain-config-hint">
@@ -211,7 +211,7 @@ function Plantilla({ config, onChangeMulti, entradas }) {
                 <input type="text" className="chain-config-input" value={ruta} spellCheck={false}
                     onChange={(e) => onChangeMulti({ plantilla: e.target.value })} placeholder="templates/client_report.xlsx" />
                 {window.electronAPI?.openFileDialog && (
-                    <button className="chain-config-browse-btn" onClick={elegir} title="Choose the template"><LuFolderOpen size={13} /></button>
+                    <button className="chain-config-browse-btn" onClick={elegir} title="Choose the template"><LuFolderOpen size={14} /></button>
                 )}
             </div>
             {error && <p className="chain-config-hint chain-config-hint-error">{error}</p>}

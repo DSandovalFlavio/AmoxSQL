@@ -1091,10 +1091,10 @@ const CuadernoEditor = ({
         <div className={`cdn-hueco${fin ? ' cdn-hueco--fin' : ''}`} key={`h${indice}`}>
             <div className="cdn-hueco-btns">
                 <button type="button" className="cdn-btn" onClick={() => anadir('sql', indice)}>
-                    <LuPlus size={11} /> SQL
+                    <LuPlus size={12} /> SQL
                 </button>
                 <button type="button" className="cdn-btn" onClick={() => anadir('texto', indice)}>
-                    <LuFileText size={11} /> Text
+                    <LuFileText size={12} /> Text
                 </button>
             </div>
         </div>
@@ -1211,7 +1211,7 @@ const CuadernoEditor = ({
                         )}
                         {/* 6.0 (M4): the notebook tour is offered once; here it is always at hand. */}
                         <button type="button" className="cdn-btn cdn-btn--icono" onClick={() => openTour('notebooks')} title="How notebooks work (tour)" aria-label="How notebooks work">
-                            <LuCircleHelp size={13} />
+                            <LuCircleHelp size={14} />
                         </button>
                     </div>
                 </div>

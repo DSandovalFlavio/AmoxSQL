@@ -27,7 +27,7 @@ function Detalles({ texto }) {
     return (
         <div className="dda-detalles">
             <button className="dda-detalles-cab" onClick={() => setAbierto(a => !a)} aria-expanded={abierto}>
-                {abierto ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />} Details
+                {abierto ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />} Details
             </button>
             {abierto && <pre className="dda-detalles-txt">{texto}</pre>}
         </div>
@@ -98,7 +98,7 @@ export default function DecisionDelAnalista({
     if (pregunta) {
         return (
             <div className="dda" role="region" aria-label="The analyst needs your answer">
-                <span className="dda-et"><LuHand size={13} /> The analyst needs your answer</span>
+                <span className="dda-et"><LuHand size={14} /> The analyst needs your answer</span>
                 <p className="dda-pregunta">{pregunta.question}</p>
                 {pregunta.context && <p className="dda-porque">{pregunta.context}</p>}
                 {pregunta.options?.length > 0 && (
@@ -130,7 +130,7 @@ export default function DecisionDelAnalista({
             : 'Continue';
         return (
             <div className="dda dda--corte" role="region" aria-label="The analysis stopped">
-                <span className="dda-et">{interrupcion.motivo === 'detenido' ? <LuCirclePause size={13} /> : <LuCloudOff size={13} />} The analysis stopped</span>
+                <span className="dda-et">{interrupcion.motivo === 'detenido' ? <LuCirclePause size={14} /> : <LuCloudOff size={14} />} The analysis stopped</span>
                 <p className="dda-pregunta">{t.titulo} <span className="dda-porque">{guardado}</span></p>
                 {t.ayuda && <p className="dda-porque">{t.ayuda}</p>}
                 <Opciones
@@ -150,7 +150,7 @@ export default function DecisionDelAnalista({
     const pendientes = continuar.pendingSteps || 0;
     return (
         <div className="dda" role="region" aria-label="The analysis is paused">
-            <span className="dda-et"><LuCirclePause size={13} /> {continuar.pausado ? 'You paused the analysis' : continuar.resumed ? 'This analysis was left unfinished' : 'The analyst ran out of iterations'}</span>
+            <span className="dda-et"><LuCirclePause size={14} /> {continuar.pausado ? 'You paused the analysis' : continuar.resumed ? 'This analysis was left unfinished' : 'The analyst ran out of iterations'}</span>
             <p className="dda-pregunta">
                 {pendientes > 0
                     ? `${pendientes} ${pendientes === 1 ? 'step is' : 'steps are'} still pending. How do you want to go on?`

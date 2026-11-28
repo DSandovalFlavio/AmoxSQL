@@ -55,7 +55,7 @@ export default function EnlazarProyecto({ enlace, onClose }) {
                         <button className="ww-close-btn" type="button" onClick={() => cerrar(null)} title="Close"><LuX size={16} /></button>
                     </div>
                     <div className="wsx-cuerpo">
-                        <div className="wsx-ruta"><LuFolder size={13} />{ruta}</div>
+                        <div className="wsx-ruta"><LuFolder size={14} />{ruta}</div>
                         {error && <p className="wsx-error">{error}</p>}
                     </div>
                     <div className="ww-actions wsx-actions">
@@ -67,7 +67,7 @@ export default function EnlazarProyecto({ enlace, onClose }) {
                                 await crearWorkspace({ id: w.id, nombre: w.nombre });
                                 return enlazarProyecto(w.id);
                             })}>
-                            Create “{w.nombre}” <LuArrowRight size={15} />
+                            Create “{w.nombre}” <LuArrowRight size={16} />
                         </button>
                     </div>
                 </div>
@@ -106,7 +106,7 @@ export default function EnlazarProyecto({ enlace, onClose }) {
                 </div>
 
                 <div className="wsx-cuerpo">
-                    <div className="wsx-ruta"><LuFolder size={13} />{ruta}</div>
+                    <div className="wsx-ruta"><LuFolder size={14} />{ruta}</div>
 
                     {lista.length > 0 && (
                         <div className="wsx-elige" role="radiogroup" aria-label={e.P}>
@@ -120,7 +120,7 @@ export default function EnlazarProyecto({ enlace, onClose }) {
                                             <b>{w.nombre}</b>
                                             <small>{[w.etiqueta, `${w.proyectos} project${w.proyectos === 1 ? '' : 's'}`].filter(Boolean).join(' · ')}</small>
                                         </span>
-                                        <span className="wsx-radio">{on && <LuCheck size={11} />}</span>
+                                        <span className="wsx-radio">{on && <LuCheck size={12} />}</span>
                                     </button>
                                 );
                             })}
@@ -145,7 +145,7 @@ export default function EnlazarProyecto({ enlace, onClose }) {
                         </div>
                     ) : (
                         <button className="ww-btn-skip wsx-nuevo-btn" type="button" onClick={() => setCreando(true)}>
-                            <LuPlus size={13} /> New {e.s}…
+                            <LuPlus size={14} /> New {e.s}…
                         </button>
                     )}
 
@@ -160,7 +160,7 @@ export default function EnlazarProyecto({ enlace, onClose }) {
                     {enlazadoYa ? (
                         <button className="ww-btn-skip" type="button" style={{ marginRight: 'auto' }} disabled={ocupado}
                             onClick={() => hacer(() => enlazarProyecto(null))}>
-                            <LuLink2Off size={13} /> Unlink
+                            <LuLink2Off size={14} /> Unlink
                         </button>
                     ) : (
                         <span className="wsx-dejar">
@@ -174,7 +174,7 @@ export default function EnlazarProyecto({ enlace, onClose }) {
                     )}
                     <button className="ww-btn-create" type="button" disabled={!elegido || ocupado || (enlazadoYa && elegido === enlace.workspace.id)}
                         onClick={() => hacer(() => enlazarProyecto(elegido))}>
-                        Link <LuArrowRight size={15} />
+                        Link <LuArrowRight size={16} />
                     </button>
                 </div>
             </div>

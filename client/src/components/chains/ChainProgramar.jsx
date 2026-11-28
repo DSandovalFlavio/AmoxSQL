@@ -87,8 +87,8 @@ export default function ChainProgramar({ chainDefinition, filePath, onClose }) {
         <div className="modal-overlay cvp-fondo" onClick={onClose}>
             <div className="modal-panel cvp-panel cpg-panel" role="dialog" aria-labelledby="cpg-titulo" onClick={e => e.stopPropagation()}>
                 <div className="cvp-cabecera">
-                    <div className="cvp-titulo"><LuCalendarClock size={15} /><span id="cpg-titulo">Schedule {chainDefinition.name || 'this process'}</span></div>
-                    <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={15} /></button>
+                    <div className="cvp-titulo"><LuCalendarClock size={16} /><span id="cpg-titulo">Schedule {chainDefinition.name || 'this process'}</span></div>
+                    <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
                 </div>
                 <div className="cvp-cuerpo">
                     {datos?.programaciones?.length > 0 && (
@@ -105,11 +105,11 @@ export default function ChainProgramar({ chainDefinition, filePath, onClose }) {
                                                 {Object.keys(p.parametros || {}).length > 0 && <> · {Object.entries(p.parametros).map(([k, v]) => `${k}=${v}`).join(', ')}</>}
                                             </small>
                                         </div>
-                                        <button type="button" className="edd-boton" title="Run now" aria-label="Run now" onClick={() => accion(() => pedir('POST', `/api/programaciones/${p.id}/correr`))}><LuPlay size={13} /></button>
+                                        <button type="button" className="edd-boton" title="Run now" aria-label="Run now" onClick={() => accion(() => pedir('POST', `/api/programaciones/${p.id}/correr`))}><LuPlay size={14} /></button>
                                         {pausada
-                                            ? <button type="button" className="edd-boton" title="Resume" aria-label="Resume" onClick={() => accion(() => pedir('POST', `/api/programaciones/${p.id}/pausar`, { reanudar: true }))}><LuCirclePlay size={13} /></button>
-                                            : <button type="button" className="edd-boton" title="Pause" aria-label="Pause" onClick={() => accion(() => pedir('POST', `/api/programaciones/${p.id}/pausar`, {}))}><LuCirclePause size={13} /></button>}
-                                        <button type="button" className="edd-boton" title="Remove" aria-label="Remove" onClick={() => accion(() => pedir('DELETE', `/api/programaciones/${p.id}`))}><LuTrash2 size={13} /></button>
+                                            ? <button type="button" className="edd-boton" title="Resume" aria-label="Resume" onClick={() => accion(() => pedir('POST', `/api/programaciones/${p.id}/pausar`, { reanudar: true }))}><LuCirclePlay size={14} /></button>
+                                            : <button type="button" className="edd-boton" title="Pause" aria-label="Pause" onClick={() => accion(() => pedir('POST', `/api/programaciones/${p.id}/pausar`, {}))}><LuCirclePause size={14} /></button>}
+                                        <button type="button" className="edd-boton" title="Remove" aria-label="Remove" onClick={() => accion(() => pedir('DELETE', `/api/programaciones/${p.id}`))}><LuTrash2 size={14} /></button>
                                     </div>
                                 );
                             })}
@@ -238,7 +238,7 @@ export default function ChainProgramar({ chainDefinition, filePath, onClose }) {
                         {error && <p className="chain-config-hint-error">{error}</p>}
                         <div className="lote-pie">
                             <span />
-                            <button type="button" className="lote-correr" disabled={guardando || !!vista?.error} onClick={crear}><LuCalendarClock size={13} /> Schedule</button>
+                            <button type="button" className="lote-correr" disabled={guardando || !!vista?.error} onClick={crear}><LuCalendarClock size={14} /> Schedule</button>
                         </div>
                     </section>
 

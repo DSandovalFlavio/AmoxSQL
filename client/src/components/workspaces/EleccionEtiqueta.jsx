@@ -56,12 +56,12 @@ export default function EleccionEtiqueta({ onDone }) {
                             <button key={o.clave} type="button" role="radio" aria-checked={on}
                                 className={`wsx-opcion ${on ? 'wsx-opcion--on' : ''}`}
                                 onClick={() => setClave(o.clave)}>
-                                <Icono size={17} className="wsx-opcion-icono" />
+                                <Icono size={16} className="wsx-opcion-icono" />
                                 <span className="wsx-opcion-texto">
                                     <b>{f.P}</b>
                                     <small>{o.nota}</small>
                                 </span>
-                                <span className="wsx-radio">{on && <LuCheck size={11} />}</span>
+                                <span className="wsx-radio">{on && <LuCheck size={12} />}</span>
                             </button>
                         );
                     })}
@@ -69,7 +69,7 @@ export default function EleccionEtiqueta({ onDone }) {
 
                 {e.actualizacion && (
                     <div className="wsx-aviso">
-                        <LuInfo size={15} />
+                        <LuInfo size={16} />
                         <p>
                             <b>Upgrading from 5.8?</b> Your workspaces are now called <b>projects</b>. {elegida.P} group them.
                             <small>Nothing moved on disk: every folder you had is still here, as a project.</small>
@@ -80,7 +80,7 @@ export default function EleccionEtiqueta({ onDone }) {
                 <div className="ww-actions wsx-actions">
                     <small className="wsx-nota">{error || 'You can change this later in Settings.'}</small>
                     <button className="ww-btn-create" type="button" onClick={seguir} disabled={guardando}>
-                        Continue <LuArrowRight size={15} />
+                        Continue <LuArrowRight size={16} />
                     </button>
                 </div>
             </div>

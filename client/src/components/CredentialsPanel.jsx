@@ -137,7 +137,7 @@ export default function CredentialsPanel() {
             {estado.modo === 'llavero' && <NuevaCredencialNube onCreada={() => cargar()} />}
 
             <p className="stg-row-desc" style={{ marginTop: 16, display: 'flex', gap: 6, alignItems: 'center' }}>
-                <LuKeyRound size={13} style={{ flex: 'none' }} />
+                <LuKeyRound size={14} style={{ flex: 'none' }} />
                 <span>Projects only record credential <em>names</em>, so a shared project never carries a key.</span>
             </p>
         </div>

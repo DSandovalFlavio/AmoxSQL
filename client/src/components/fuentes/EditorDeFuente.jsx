@@ -461,7 +461,7 @@ export default function EditorDeFuente({ fuente = null, workspaceId = null, work
                     {vista && (
                         <div className="fnt-vista">
                             <div className="fnt-vista-titulo">
-                                <LuCheck size={13} /> {vista.columnas.length} columns · first {vista.filas.length} rows
+                                <LuCheck size={14} /> {vista.columnas.length} columns · first {vista.filas.length} rows
                             </div>
                             <div className="fnt-vista-tabla">
                                 <table>
@@ -476,14 +476,14 @@ export default function EditorDeFuente({ fuente = null, workspaceId = null, work
                         </div>
                     )}
 
-                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
                 </div>
 
                 <div className="ww-actions wsx-actions">
                     {formato === 'xlsx' ? <span style={{ marginRight: 'auto' }} /> : (
                         <button className="ww-btn-skip fnt-btn" type="button" style={{ marginRight: 'auto' }}
                             onClick={previsualizar} disabled={!ruta.trim() || ocupado}>
-                            <LuPlay size={13} /> {esNube ? 'Test connection' : 'Preview'}
+                            <LuPlay size={14} /> {esNube ? 'Test connection' : 'Preview'}
                         </button>
                     )}
                     <button className="ww-btn-skip" type="button" onClick={() => onClose?.(null)}>Cancel</button>

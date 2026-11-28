@@ -96,12 +96,12 @@ export default function ExtensionesPropias({ onCambio }) {
                     onChange={(e) => (e.target.checked ? setConfirmando(true) : cambiar(false))}
                 />
                 <span>Allow unsigned extensions</span>
-                {ocupado === 'ajuste' && <LuLoader size={11} className="girando" />}
+                {ocupado === 'ajuste' && <LuLoader size={12} className="girando" />}
             </label>
 
             {confirmando && (
                 <div className="ext-propias-aviso" role="alert">
-                    <LuShieldAlert size={13} />
+                    <LuShieldAlert size={14} />
                     <div className="columna hueco-2">
                         <span>
                             An unsigned extension runs code that nobody has verified, with your permissions.

@@ -146,8 +146,8 @@ const EditorCodigo = ({ spec, onAplicar, estado, extras }) => {
                         {posibles.map(c => <option key={c.id} value={c.id}>{c.etiqueta}</option>)}
                     </select>
                 )}
-                <button type="button" className="sf-codigo-btn" onClick={ordenar} title="Format the JSON"><LuWandSparkles size={13} /></button>
-                <button type="button" className="sf-codigo-btn" onClick={copiar} title="Copy the spec">{copiado ? <LuCheck size={13} /> : <LuCopy size={13} />}</button>
+                <button type="button" className="sf-codigo-btn" onClick={ordenar} title="Format the JSON"><LuWandSparkles size={14} /></button>
+                <button type="button" className="sf-codigo-btn" onClick={copiar} title="Copy the spec">{copiado ? <LuCheck size={14} /> : <LuCopy size={14} />}</button>
             </div>
             <div className="sf-codigo-editor">
                 <Editor
@@ -166,8 +166,8 @@ const EditorCodigo = ({ spec, onAplicar, estado, extras }) => {
                 />
             </div>
             <div className={`sf-codigo-pie${problema ? ' sf-codigo-pie--error' : ''}`}>
-                {problema ? (<><LuTriangleAlert size={13} /> <span>{problema}</span></>)
-                    : avisos.length ? (<><LuTriangleAlert size={13} /> <span>{avisos[0]}</span></>)
+                {problema ? (<><LuTriangleAlert size={14} /> <span>{problema}</span></>)
+                    : avisos.length ? (<><LuTriangleAlert size={14} /> <span>{avisos[0]}</span></>)
                         : <span>Panels and code edit the same chart: what the panels can show goes back to them. The data arrives as <code>{'{"name": "dataset"}'}</code>; title and takeaway live in Story.</span>}
             </div>
         </div>

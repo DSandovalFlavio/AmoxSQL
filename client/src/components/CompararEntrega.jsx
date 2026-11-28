@@ -117,7 +117,7 @@ export default function CompararEntrega({ copia, onClose }) {
                         </div>
                     )}
 
-                    {ocupado && !r && <p className="fnt-nota"><LuLoader size={13} className="girando" /> Comparing…</p>}
+                    {ocupado && !r && <p className="fnt-nota"><LuLoader size={14} className="girando" /> Comparing…</p>}
                     {r && (
                         <>
                             <p className="cpe-resumen">
@@ -126,7 +126,7 @@ export default function CompararEntrega({ copia, onClose }) {
                             </p>
                             {(r.columnas.anadidas.length > 0 || r.columnas.quitadas.length > 0) && (
                                 <p className="cpe-columnas">
-                                    <LuTriangleAlert size={13} />
+                                    <LuTriangleAlert size={14} />
                                     <span>
                                         {r.columnas.anadidas.length > 0 && <>New columns: <code>{r.columnas.anadidas.join(', ')}</code>. </>}
                                         {r.columnas.quitadas.length > 0 && <>Gone: <code>{r.columnas.quitadas.join(', ')}</code>. </>}
@@ -134,7 +134,7 @@ export default function CompararEntrega({ copia, onClose }) {
                                     </span>
                                 </p>
                             )}
-                            {r.repetidas > 0 && <p className="cpe-columnas"><LuTriangleAlert size={13} /><span>{num(r.repetidas)} values of <code>{r.clave.join(', ')}</code> repeat: it does not identify one row. Choose another column, or compare whole rows.</span></p>}
+                            {r.repetidas > 0 && <p className="cpe-columnas"><LuTriangleAlert size={14} /><span>{num(r.repetidas)} values of <code>{r.clave.join(', ')}</code> repeat: it does not identify one row. Choose another column, or compare whole rows.</span></p>}
                             {!igual && (
                                 <>
                                     <div className="cpe-pestanas" role="tablist">
@@ -150,7 +150,7 @@ export default function CompararEntrega({ copia, onClose }) {
                             )}
                         </>
                     )}
-                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
                 </div>
 
                 <div className="ww-actions wsx-actions">

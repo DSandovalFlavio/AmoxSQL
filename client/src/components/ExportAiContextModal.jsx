@@ -166,7 +166,7 @@ const ExportAiContextModal = ({ isOpen, onClose, query: queryProp, fileRef = nul
                         <LuSparkles size={16} /> Metadata for AI
                     </h3>
                     <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
-                        <LuX size={18} />
+                        <LuX size={16} />
                     </button>
                 </div>
 

@@ -154,7 +154,7 @@ export function DialogProvider({ children }) {
                     >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                             {dialog.destructive && (
-                                <LuTriangleAlert size={18} color="var(--color-error, #f87171)" />
+                                <LuTriangleAlert size={16} color="var(--color-error, #f87171)" />
                             )}
                             <h3
                                 id="amox-dialog-title"

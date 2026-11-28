@@ -28,8 +28,8 @@ function Modal({ titulo, onClose, children }) {
         <div className="modal-overlay cvp-fondo" onClick={onClose}>
             <div className="modal-panel cvp-panel lago-modal" role="dialog" onClick={e => e.stopPropagation()}>
                 <div className="cvp-cabecera">
-                    <div className="cvp-titulo"><LuWaves size={15} /><span>{titulo}</span></div>
-                    <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={15} /></button>
+                    <div className="cvp-titulo"><LuWaves size={16} /><span>{titulo}</span></div>
+                    <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
                 </div>
                 <div className="cvp-cuerpo">{children}</div>
             </div>
@@ -65,7 +65,7 @@ export function NuevoLago({ onClose }) {
             </div>
             {error && <p className="lago-error">{error}</p>}
             <div className="lago-pie">
-                <button className="lote-correr" disabled={ocupado || !nombre.trim()} onClick={crear}>{ocupado ? <LuLoader size={13} className="girando" /> : null} Create lake</button>
+                <button className="lote-correr" disabled={ocupado || !nombre.trim()} onClick={crear}>{ocupado ? <LuLoader size={14} className="girando" /> : null} Create lake</button>
             </div>
         </Modal>
     );
@@ -103,7 +103,7 @@ function Mantenimiento({ onClose, onHecho }) {
             <label className="lago-check"><input type="checkbox" checked={limpiar} onChange={e => setLimpiar(e.target.checked)} /> Remove data files no version uses any more</label>
             {vista && (
                 <div className={`lago-vista${borra ? ' lago-vista--borra' : ''}`}>
-                    {borra && <LuTriangleAlert size={13} />}
+                    {borra && <LuTriangleAlert size={14} />}
                     <span>
                         {expirar ? `${vista.versiones.expiran} of ${vista.versiones.total} versions expire` : 'No version expires'}
                         {limpiar ? ` · ${vista.archivos.cuantos} files (${mb(vista.archivos.bytes || 0)}) are removed now` : ''}
@@ -115,7 +115,7 @@ function Mantenimiento({ onClose, onHecho }) {
             {error && <p className="lago-error">{error}</p>}
             <div className="lago-pie">
                 <button className={`lote-correr${borra ? ' lago-peligro' : ''}`} disabled={ocupado || !vista} onClick={hacer}>
-                    {ocupado ? <LuLoader size={13} className="girando" /> : null}{borra ? 'Compact and remove' : 'Compact'}
+                    {ocupado ? <LuLoader size={14} className="girando" /> : null}{borra ? 'Compact and remove' : 'Compact'}
                 </button>
             </div>
         </Modal>
@@ -142,10 +142,10 @@ export function VersionesDelLago({ refresco, onSelectQuery }) {
         <div className="lago-versiones">
             <div className="db-schema-row" onClick={() => setAbierto(a => !a)}>
                 <div className="db-chevron">{abierto ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}</div>
-                <LuHistory size={13} className="db-schema-icon" />
+                <LuHistory size={14} className="db-schema-icon" />
                 <span className="db-schema-name">Lake versions</span>
                 <span className="db-schema-count">{lista.length}</span>
-                <button className="db-schema-er-btn" title="Maintain the lake: compact files, expire old versions" onClick={(e) => { e.stopPropagation(); setManteniendo(true); }}><LuWrench size={13} /></button>
+                <button className="db-schema-er-btn" title="Maintain the lake: compact files, expire old versions" onClick={(e) => { e.stopPropagation(); setManteniendo(true); }}><LuWrench size={14} /></button>
             </div>
             {abierto && (
                 <div className="db-schema-children tree-reveal">

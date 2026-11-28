@@ -138,7 +138,7 @@ const ChainInspector = ({
                         aria-label={source.text}
                     />
                 )}
-                <Icon size={13} style={{ color: nodeType.color.accent }} />
+                <Icon size={14} style={{ color: nodeType.color.accent }} />
                 <span className="chain-inspector-title">{node.data.label || nodeType.label}</span>
 
                 <div className="chain-inspector-tabs">
@@ -178,7 +178,7 @@ const ChainInspector = ({
                     onClick={onTogglePin}
                     title={pinned ? 'Unpin — follow selection again' : 'Pin — keep showing this node while you select others'}
                 >
-                    {pinned ? <LuPinOff size={13} /> : <LuPin size={13} />}
+                    {pinned ? <LuPinOff size={14} /> : <LuPin size={14} />}
                 </button>
             </div>
 

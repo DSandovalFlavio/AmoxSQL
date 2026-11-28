@@ -181,7 +181,7 @@ const SnippetsPanel = ({ onInsert }) => {
             {/* Search */}
             <div className="fe-nav-section">
                 <div className="fe-search">
-                    <LuSearch size={13} className="fe-search-icon" />
+                    <LuSearch size={14} className="fe-search-icon" />
                     <input
                         type="text"
                         className="fe-search-input"
@@ -244,7 +244,7 @@ const SnippetsPanel = ({ onInsert }) => {
                                     color: 'var(--text-disabled)', textTransform: 'uppercase', letterSpacing: '0.5px',
                                 }}
                             >
-                                {isExpanded ? <LuChevronDown size={10} /> : <LuChevronRight size={10} />}
+                                {isExpanded ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                                 {cat.category}
                                 <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-subtle)' }} />
                                 <span style={{ fontSize: '11px', color: 'var(--text-disabled)' }}>{cat.snippets.length}</span>

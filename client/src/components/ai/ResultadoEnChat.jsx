@@ -54,11 +54,11 @@ export function ResultadoEnChat({ estado, onCerrar, onAbrirEnEditor }) {
         <span className="ai-chat-resultado-acciones">
             {onAbrirEnEditor && (
                 <button type="button" className="ai-code-action-btn" onClick={onAbrirEnEditor} title="Open the query in a new editor tab">
-                    <LuExternalLink size={11} /> Open in editor
+                    <LuExternalLink size={12} /> Open in editor
                 </button>
             )}
             <button type="button" className="ai-code-action-btn" onClick={onCerrar} title="Hide the result">
-                <LuX size={11} />
+                <LuX size={12} />
             </button>
         </span>
     );

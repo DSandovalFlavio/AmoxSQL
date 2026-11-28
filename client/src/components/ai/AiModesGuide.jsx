@@ -51,7 +51,7 @@ export const AiModesGuide = memo(() => (
             return (
                 <div key={m.key} style={{ display: 'flex', gap: '12px', padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
                     <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '8px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
-                        <Icon size={15} />
+                        <Icon size={16} />
                     </div>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
@@ -76,7 +76,7 @@ export const AiModesGuide = memo(() => (
         })}
 
         <div style={{ display: 'flex', gap: '8px', marginTop: '16px', padding: '12px', background: 'var(--panel-section-bg, var(--hover-bg))', borderRadius: '8px' }}>
-            <LuLightbulb size={15} style={{ flexShrink: 0, color: 'var(--text-active)', marginTop: '1px' }} />
+            <LuLightbulb size={16} style={{ flexShrink: 0, color: 'var(--text-active)', marginTop: '1px' }} />
             <div style={{ fontSize: '12px' }}>
                 <strong style={{ color: 'var(--text-active)' }}>Rule of thumb:</strong> Assist while you work; Deep Dive when you want work done.
                 You can promote an Assist chat to Deep Dive anytime with the ↗ button.

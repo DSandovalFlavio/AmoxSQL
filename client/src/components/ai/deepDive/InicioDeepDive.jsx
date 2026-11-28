@@ -28,7 +28,7 @@ export default function InicioDeepDive({ onPreguntar, sinModelo = false }) {
     return (
         <div className="ddi0">
             <div className="ddi0-cab">
-                <LuSparkles size={22} className="ddi0-icono" />
+                <LuSparkles size={20} className="ddi0-icono" />
                 <h2>What do you want to understand from your data?</h2>
                 <p>Ask a business question. The analyst makes a plan, queries your tables on this computer and tells you what it finds, with the charts and the query behind every number.</p>
             </div>
@@ -50,7 +50,7 @@ export default function InicioDeepDive({ onPreguntar, sinModelo = false }) {
             {tablas.length > 0 && (
                 <div className="ddi0-alcance">
                     <span>It can look at</span>
-                    {tablas.slice(0, 8).map(t => <span key={t} className="ddi0-tabla"><LuTable size={11} /> {t}</span>)}
+                    {tablas.slice(0, 8).map(t => <span key={t} className="ddi0-tabla"><LuTable size={12} /> {t}</span>)}
                     {tablas.length > 8 && <span>and {tablas.length - 8} more</span>}
                     <span className="ddi0-sep">·</span>
                     <button className="ddi0-enlace" onClick={() => onPreguntar('Show me all tables')}>See the tables</button>

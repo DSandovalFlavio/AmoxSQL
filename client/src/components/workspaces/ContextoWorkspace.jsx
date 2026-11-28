@@ -147,7 +147,7 @@ export default function ContextoWorkspace({ workspace, onClose }) {
                         <div className="wsx-contexto-barra">
                             <code>{ruta}</code>
                             <button className="stg-btn stg-btn--primary" type="button" disabled={!sucio && enLista} onClick={guardar}>
-                                <LuSave size={13} /> Save
+                                <LuSave size={14} /> Save
                             </button>
                         </div>
                         <textarea className="wsx-contexto-texto" spellCheck={false} value={texto}
@@ -160,7 +160,7 @@ export default function ContextoWorkspace({ workspace, onClose }) {
 
                 {metricas.length > 0 && (
                     <div className="wsx-compartir">
-                        <span className="wsx-bloque-titulo"><LuShare2 size={13} /> Share a metric from the open project</span>
+                        <span className="wsx-bloque-titulo"><LuShare2 size={14} /> Share a metric from the open project</span>
                         <div className="wsx-compartir-lista">
                             {metricas.map(m => (
                                 <button key={m.name} type="button" className="stg-btn" title={m.description || m.name} onClick={() => compartir(m.name)}>

@@ -59,12 +59,12 @@ export default function CalendarioDelWorkspace({ workspace, avisar }) {
                         {proximos.map(f => (
                             <span key={f} className="cdw-festivo">
                                 {new Date(`${f}T12:00`).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}
-                                <button type="button" aria-label={`Remove ${f}`} onClick={() => guardar({ ...cal, festivos: cal.festivos.filter(x => x !== f) })}><LuX size={11} /></button>
+                                <button type="button" aria-label={`Remove ${f}`} onClick={() => guardar({ ...cal, festivos: cal.festivos.filter(x => x !== f) })}><LuX size={12} /></button>
                             </span>
                         ))}
                         <span className="cdw-anadir">
                             <input type="date" className="cvp-input" value={nuevo} onChange={e => setNuevo(e.target.value)} aria-label="New holiday" />
-                            <button type="button" className="wsv-btn" disabled={!nuevo} onClick={anadir}><LuPlus size={13} />Add</button>
+                            <button type="button" className="wsv-btn" disabled={!nuevo} onClick={anadir}><LuPlus size={14} />Add</button>
                         </span>
                         {pasados > 0 && <small className="cdw-vacio">{pasados} past holiday{pasados === 1 ? '' : 's'} kept.</small>}
                     </div>

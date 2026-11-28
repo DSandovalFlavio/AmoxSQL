@@ -52,9 +52,9 @@ function DeepDiveModelHint({ provider, model }) {
             title="Deep Dive runs multi-step analyses that reward a stronger model. This one will work, but a local model ≥25B (e.g. qwen3.5:27b, gemma4:26b) or a cloud model gives noticeably deeper analysis. Smaller models shine in the editor Assistant."
             style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: '11px', color: 'var(--text-tertiary)', cursor: 'default' }}
         >
-            <LuLightbulb size={11} style={{ color: 'var(--warning, #e0a030)' }} />
+            <LuLightbulb size={12} style={{ color: 'var(--warning, #e0a030)' }} />
             <span>small model for Deep Dive</span>
-            <LuX size={10} style={{ cursor: 'pointer', opacity: 0.6 }} onClick={(e) => { e.stopPropagation(); setDismissed(true); }} />
+            <LuX size={12} style={{ cursor: 'pointer', opacity: 0.6 }} onClick={(e) => { e.stopPropagation(); setDismissed(true); }} />
         </span>
     );
 }
@@ -537,13 +537,13 @@ const AiDivingPanel = ({
     // Icon for an artifact reference chip, by type
     const refIcon = (type) => {
         switch (type) {
-            case 'chart': return <LuChartColumn size={11} />;
-            case 'query': return <LuDatabase size={11} />;
-            case 'step': return <LuListChecks size={11} />;
-            case 'finding': return <LuLightbulb size={11} />;
-            case 'table': return <LuTable size={11} />;
-            case 'file': return <LuFile size={11} />;
-            default: return <LuAtSign size={11} />;
+            case 'chart': return <LuChartColumn size={12} />;
+            case 'query': return <LuDatabase size={12} />;
+            case 'step': return <LuListChecks size={12} />;
+            case 'finding': return <LuLightbulb size={12} />;
+            case 'table': return <LuTable size={12} />;
+            case 'file': return <LuFile size={12} />;
+            default: return <LuAtSign size={12} />;
         }
     };
 
@@ -563,7 +563,7 @@ const AiDivingPanel = ({
                                 {refIcon(ref.type)}
                                 <span className="ai-composer-chip-name">{ref.label}</span>
                                 <button className="ai-composer-chip-x" onClick={() => removeReference(i)} title="Remove reference">
-                                    <LuX size={10} />
+                                    <LuX size={12} />
                                 </button>
                             </span>
                         ))}
@@ -647,7 +647,7 @@ const AiDivingPanel = ({
                         disabled={!isGenerating && !inputText.trim()}
                         title={isGenerating ? (inputText.trim() ? 'Send this instruction to the analyst' : 'Stop the analysis') : 'Send'}
                     >
-                        {isGenerating && !inputText.trim() ? <LuX size={16} strokeWidth={2.5} /> : <LuArrowUp size={18} strokeWidth={2.5} />}
+                        {isGenerating && !inputText.trim() ? <LuX size={16} /> : <LuArrowUp size={16} />}
                     </button>
                 </div>
             </div>
@@ -793,7 +793,7 @@ const AiDivingPanel = ({
                     ? <EsperaDeCuota hasta={esperaCuota.hasta} />
                     : (
                         <span className="ddr-chip ddr-chip--vivo">
-                            <LuLoader size={11} className="ddr-gira" />
+                            <LuLoader size={12} className="ddr-gira" />
                             {pasoVivo && ultimoEpisodio?.indice?.length
                                 ? `Analyzing · step ${pasoVivo.numero} of ${ultimoEpisodio.indice.length}`
                                 : 'Analyzing'}
@@ -813,11 +813,11 @@ const AiDivingPanel = ({
                             {ultimoEpisodio?.indice?.length > 0 && (
                                 <button className="ddr-btn" onClick={pausarEnVuelo} disabled={pausando}
                                     title="Pause after the step it's on. Continue resumes the plan.">
-                                    <LuPause size={11} /> {pausando ? 'Pausing after this step…' : 'Pause'}
+                                    <LuPause size={12} /> {pausando ? 'Pausing after this step…' : 'Pause'}
                                 </button>
                             )}
                             <button className="ddr-btn ddr-btn--peligro" onClick={handleCancel} title="Stop the analysis now. What it did is kept.">
-                                <LuSquare size={11} /> Stop
+                                <LuSquare size={12} /> Stop
                             </button>
                         </>
                     )}
@@ -844,7 +844,7 @@ const AiDivingPanel = ({
 
             {status === 'LOADING' && (
                 <div className="ai-loading">
-                    <LuLoader size={30} style={{ marginBottom: '16px', animation: 'spin 2s linear infinite', color: 'var(--accent-primary)' }} />
+                    <LuLoader size={32} style={{ marginBottom: '16px', animation: 'spin 2s linear infinite', color: 'var(--accent-primary)' }} />
                     <h3>Loading AI engine…</h3>
                 </div>
             )}
@@ -929,10 +929,10 @@ const AiDivingPanel = ({
                                         <div className="ai-context-bar-chips">
                                             {contextObjects.map((obj, i) => (
                                                 <span key={i} className="ai-composer-chip ai-context-chip">
-                                                    {obj.type === 'table' ? <LuTable size={11} /> : <LuFile size={11} />}
+                                                    {obj.type === 'table' ? <LuTable size={12} /> : <LuFile size={12} />}
                                                     <span className="ai-composer-chip-name">{obj.name}</span>
                                                     <button className="ai-composer-chip-x" onClick={() => removeContextObj(i)} title="Remove from context">
-                                                        <LuX size={10} />
+                                                        <LuX size={12} />
                                                     </button>
                                                 </span>
                                             ))}
@@ -994,7 +994,7 @@ function EsperaDeCuota({ hasta }) {
     const faltan = Math.max(0, Math.ceil((hasta - ahora) / 1000));
     return (
         <span className="ddr-chip ddr-chip--aviso" title="The model's provider allows only so many requests a minute. Your progress is safe; the analysis resumes on its own.">
-            <LuHourglass size={11} />
+            <LuHourglass size={12} />
             {faltan > 0 ? `Waiting for the quota · resumes in ${faltan} s` : 'Resuming…'}
         </span>
     );
@@ -1033,7 +1033,7 @@ function NombreDeSesion({ nombre, editable, onCambiar }) {
     return (
         <button className="ddr-nombre" disabled={!editable} onClick={() => setEditando(true)} title={editable ? 'Rename this session' : undefined}>
             <span>{nombre || 'Deep Dive'}</span>
-            {editable && <LuPencil size={11} className="ddr-nombre-lapiz" />}
+            {editable && <LuPencil size={12} className="ddr-nombre-lapiz" />}
         </button>
     );
 }

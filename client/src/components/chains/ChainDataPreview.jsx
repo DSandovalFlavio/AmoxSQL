@@ -73,7 +73,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                     flexShrink: 0,
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <LuTable2 size={15} style={{ color: 'var(--accent-color-user)' }} />
+                        <LuTable2 size={16} style={{ color: 'var(--accent-color-user)' }} />
                         <span style={{ fontSize: 14, fontWeight: 600, color: 'var(--text-active)' }}>{tableName}</span>
                         {data && (
                             <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>
@@ -89,7 +89,7 @@ const ChainDataPreview = ({ tableName, chainFile = '', base = null, onClose }) =
                             display: 'flex', alignItems: 'center',
                         }}
                     >
-                        <LuX size={15} />
+                        <LuX size={16} />
                     </button>
                 </div>
 

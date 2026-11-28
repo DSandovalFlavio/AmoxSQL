@@ -27,7 +27,7 @@ export default function AntesYPropuesta({
     return (
         <div className="amx-ayp" role="group" aria-label="Assist proposal" id={tc ? `amx-prop-${tc.toolCallId}` : undefined}>
             <div className="amx-ayp-fila">
-                <LuSparkles size={13} className="amx-ayp-icono" />
+                <LuSparkles size={14} className="amx-ayp-icono" />
                 <span className="amx-ayp-titulo">{titulo}</span>
                 {resumen && <span className="amx-ayp-resumen" title={resumen}>{resumen}</span>}
                 <span className="amx-ayp-hueco" />

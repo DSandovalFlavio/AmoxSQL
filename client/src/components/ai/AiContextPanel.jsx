@@ -51,7 +51,7 @@ const AiContextPanel = ({
                                         className="ai-ctx-chip-remove"
                                         onClick={() => onRemoveContext(i)}
                                     >
-                                        <LuX size={10} />
+                                        <LuX size={12} />
                                     </button>
                                 </div>
                             ))}

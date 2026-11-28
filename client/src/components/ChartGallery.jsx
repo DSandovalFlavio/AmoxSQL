@@ -198,7 +198,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
             {/* Generate Prompt */}
             {!loading && !allHaveThumbnails && !generating && (
                 <div className="chart-gallery-generate-prompt">
-                    <LuImage size={40} style={{ opacity: 0.5 }} />
+                    <LuImage size={32} style={{ opacity: 0.5 }} />
                     <h4>{missingCount === charts.length
                         ? 'Generate Chart Gallery'
                         : `${missingCount} thumbnails missing`

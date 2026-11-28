@@ -141,7 +141,7 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                     <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-active)' }}>Paste a chart</h3>
                     <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
-                        <LuX size={18} />
+                        <LuX size={16} />
                     </button>
                 </div>
 
@@ -184,7 +184,7 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                     {warnings.length > 0 && (
                         <div style={{ padding: '8px 12px', background: 'var(--color-warning-bg)', border: '1px solid color-mix(in srgb, var(--color-warning) 30%, transparent)', borderRadius: 6, fontSize: 12, color: 'var(--color-warning)', lineHeight: 1.5 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4, fontWeight: 600 }}>
-                                <LuTriangleAlert size={13} /> Check before applying
+                                <LuTriangleAlert size={14} /> Check before applying
                             </div>
                             {warnings.map((w, i) => <div key={i}>· {w}</div>)}
                             <div style={{ marginTop: 6, opacity: 0.8 }}>

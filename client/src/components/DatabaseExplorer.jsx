@@ -366,7 +366,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                             setContextMenu({ ...p, tableName: table.name, schema, esVista: table.type?.toLowerCase().includes('view') });
                         }}
                     >
-                        <LuEllipsisVertical size={13} />
+                        <LuEllipsisVertical size={14} />
                     </button>
                 </div>
 
@@ -509,7 +509,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                                         <div className="db-chevron">
                                             {isSchemaExpanded ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}
                                         </div>
-                                        <LuDatabase size={13} className="db-schema-icon" />
+                                        <LuDatabase size={14} className="db-schema-icon" />
                                         <span className="db-schema-name">{schemaGroup.schema}</span>
                                         <span className="db-schema-count">{schemaGroup.tables.length}</span>
                                         <button
@@ -517,14 +517,14 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                                             title={`ER diagram (${schemaGroup.schema})`}
                                             onClick={(e) => { e.stopPropagation(); if (onOpenErDiagram) onOpenErDiagram(schemaGroup.schema); }}
                                         >
-                                            <LuWorkflow size={13} />
+                                            <LuWorkflow size={14} />
                                         </button>
                                         <button
                                             className="db-schema-er-btn"
                                             title={`More (${schemaGroup.schema}): new table, drop…`}
                                             onClick={(e) => { e.stopPropagation(); const p = bajo(e); setContextMenu(null); setMenuNuevo(null); setMenuEsquema({ ...p, schema: schemaGroup.schema, tablas: schemaGroup.tables.length }); }}
                                         >
-                                            <LuEllipsisVertical size={13} />
+                                            <LuEllipsisVertical size={14} />
                                         </button>
                                     </div>
                                     {isSchemaExpanded && (

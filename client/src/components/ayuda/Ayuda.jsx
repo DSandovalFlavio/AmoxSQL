@@ -53,7 +53,7 @@ export default function Ayuda({ seccion = 'shortcuts', onClose }) {
                 <div className="stg-content">
                     <div className="stg-content-header">
                         <h2 className="stg-content-title">{actual.etiqueta}</h2>
-                        <button onClick={onClose} className="stg-close-btn" aria-label="Close"><LuX size={18} /></button>
+                        <button onClick={onClose} className="stg-close-btn" aria-label="Close"><LuX size={16} /></button>
                     </div>
                     <div className="stg-content-body" ref={cuerpo}>
                         <Suspense fallback={null}><Contenido /></Suspense>

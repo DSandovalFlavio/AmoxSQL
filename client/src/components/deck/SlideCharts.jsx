@@ -88,7 +88,7 @@ function Figura({ chart, variables, refreshToken, yDomain, palette, onMedida, on
         <div className={`deck-figura${conTarjeta ? ' deck-figura--tarjeta' : ''}`}>
             {onQuitar && (
                 <button type="button" className="deck-chart-remove" title="Remove chart" onClick={onQuitar}>
-                    <LuX size={13} />
+                    <LuX size={14} />
                 </button>
             )}
             {piezas?.title && <div className="deck-figura-titulo">{piezas.title}</div>}
@@ -135,7 +135,7 @@ const SlideCharts = ({ charts = [], variables, refreshToken, onProcedencia, modo
         <>
         {motivo && (
             <span className="deck-aviso">
-                <LuTriangleAlert size={11} />
+                <LuTriangleAlert size={12} />
                 Escala sin igualar: {motivo}.
             </span>
         )}

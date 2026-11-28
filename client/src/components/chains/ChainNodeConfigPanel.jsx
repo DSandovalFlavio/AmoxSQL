@@ -419,7 +419,7 @@ const ImportFileConfig = ({ config, onChange, onChangeMulti, fileOptions = [] })
                     onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }}
                 />
                 <button className="chain-config-browse-btn" onClick={handleBrowse} title="Browse files">
-                    <LuFolderOpen size={13} />
+                    <LuFolderOpen size={14} />
                 </button>
             </div>
             <label>Target table name</label>
@@ -635,7 +635,7 @@ const ExportFileConfig = ({ config, onChange }) => {
                 />
                 {!config.destino && (
                     <button className="chain-config-browse-btn" onClick={handleBrowse} title="Choose output location">
-                        <LuFolderOpen size={13} />
+                        <LuFolderOpen size={14} />
                     </button>
                 )}
             </div>
@@ -884,7 +884,7 @@ const PublicarConfig = ({ config, onChange }) => {
                         <input type="text" className="chain-config-input" value={config.carpeta || ''} spellCheck={false}
                             onChange={(e) => onChange('carpeta', e.target.value)} placeholder="C:\\Shared\\published or s3://bucket/published" />
                         {window.electronAPI?.selectFolder && (
-                            <button className="chain-config-browse-btn" onClick={elegirCarpeta} title="Choose a folder"><LuFolderOpen size={13} /></button>
+                            <button className="chain-config-browse-btn" onClick={elegirCarpeta} title="Choose a folder"><LuFolderOpen size={14} /></button>
                         )}
                     </div>
                 </>
@@ -1936,7 +1936,7 @@ const SqlPreview = ({ nodeType, config }) => {
                 <span>SQL preview</span>
                 {expanded && (
                     <button className="chain-config-sql-copy" onClick={handleCopy} title="Copy SQL">
-                        <LuCopy size={11} />
+                        <LuCopy size={12} />
                         <span>{copied ? 'Copied!' : 'Copy'}</span>
                     </button>
                 )}

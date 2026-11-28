@@ -121,7 +121,7 @@ function AiContextTab() {
         <div className="stg-section">
             {/* Hero */}
             <div className="stg-ctx-hero">
-                <LuBrain size={28} className="stg-ctx-hero-icon" />
+                <LuBrain size={24} className="stg-ctx-hero-icon" />
                 <div>
                     <h3 className="stg-ctx-hero-title">AI context folder</h3>
                     <p className="stg-ctx-hero-desc">
@@ -142,7 +142,7 @@ function AiContextTab() {
                 ) : status?.exists ? (
                     <>
                         <div className="stg-ctx-status-header">
-                            <LuCheck size={15} className="stg-ctx-status-ok" />
+                            <LuCheck size={16} className="stg-ctx-status-ok" />
                             <span className="stg-ctx-status-label">Context folder active</span>
                             <code className="stg-ctx-path">{status.path}</code>
                         </div>
@@ -197,7 +197,7 @@ function AiContextTab() {
                                 onClick={() => toggleFile(f.key)}
                             >
                                 <div className="stg-ctx-check-box">
-                                    {selectedFiles.includes(f.key) && <LuCheck size={10} />}
+                                    {selectedFiles.includes(f.key) && <LuCheck size={12} />}
                                 </div>
                                 <div className="stg-ctx-check-body">
                                     <span className="stg-ctx-check-label" style={{ color: f.color }}>{f.label}</span>
@@ -297,7 +297,7 @@ function ExternalSkillsSection() {
             <div className="stg-cloud-grid" style={{ gridTemplateColumns: 'repeat(2, 1fr)', gap: 12, marginTop: 8 }}>
                 <div className="stg-card">
                     <div className="stg-card-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <LuBrain size={13} /> AmoxSQL Data Skill
+                        <LuBrain size={14} /> AmoxSQL Data Skill
                     </div>
                     <p className="stg-card-desc" style={{ marginTop: 4 }}>
                         DuckDB SQL expert. Responds with executable queries and insight summaries.
@@ -314,7 +314,7 @@ function ExternalSkillsSection() {
                 </div>
                 <div className="stg-card">
                     <div className="stg-card-title" style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                        <LuSparkles size={13} /> AmoxSQL Data &amp; Viz Skill
+                        <LuSparkles size={14} /> AmoxSQL Data &amp; Viz Skill
                     </div>
                     <p className="stg-card-desc" style={{ marginTop: 4 }}>
                         SQL expert + chart designer. Responds with SQL <em>and</em> a Vega-Lite chart you paste into Story Flow (Paste JSON) — the panels pick up what they understand.
@@ -766,9 +766,9 @@ export default function IA({
                                                             </div>
                                                         </div>
                                                         <div className="stg-model-caps">
-                                                            {m.capabilities?.includes('tools') && <div className="stg-cap-badge" title="Tool calling"><LuWrench size={10} /></div>}
-                                                            {m.capabilities?.includes('vision') && <div className="stg-cap-badge" title="Vision"><LuEye size={10} /></div>}
-                                                            {m.capabilities?.includes('thinking') && <div className="stg-cap-badge" title="Thinking"><LuBrain size={10} /></div>}
+                                                            {m.capabilities?.includes('tools') && <div className="stg-cap-badge" title="Tool calling"><LuWrench size={12} /></div>}
+                                                            {m.capabilities?.includes('vision') && <div className="stg-cap-badge" title="Vision"><LuEye size={12} /></div>}
+                                                            {m.capabilities?.includes('thinking') && <div className="stg-cap-badge" title="Thinking"><LuBrain size={12} /></div>}
                                                         </div>
                                                     </div>
                                                 ))
@@ -911,8 +911,8 @@ export default function IA({
                                 title={duckdbDocsUpdate === 'off' ? 'Switch it to Manual or Automatic to update' : 'Download the latest documentation'}
                             >
                                 {docsRefreshing
-                                    ? <><LuLoader size={13} style={{ animation: 'spin 1s linear infinite', marginRight: 4, verticalAlign: '-2px' }} />Updating…</>
-                                    : <><LuDownload size={13} style={{ marginRight: 4, verticalAlign: '-2px' }} />Update now</>}
+                                    ? <><LuLoader size={14} style={{ animation: 'spin 1s linear infinite', marginRight: 4, verticalAlign: '-2px' }} />Updating…</>
+                                    : <><LuDownload size={14} style={{ marginRight: 4, verticalAlign: '-2px' }} />Update now</>}
                             </button>
                         </div>
 
@@ -975,7 +975,7 @@ export default function IA({
                                     <div key={m.id} className="stg-model-card">
                                         <div className="stg-model-card-header">
                                             <div className="stg-model-card-name">{m.label}</div>
-                                            {m.isNew && <div className="stg-badge stg-badge--new" style={{display: 'flex', alignItems: 'center', gap: '4px'}}><LuSparkles size={10} /> New</div>}
+                                            {m.isNew && <div className="stg-badge stg-badge--new" style={{display: 'flex', alignItems: 'center', gap: '4px'}}><LuSparkles size={12} /> New</div>}
                                             {!m.isNew && m.tier && <div className={`stg-badge stg-badge--${m.tier}`}>{m.tier.toUpperCase()}</div>}
                                         </div>
                                         <div className="stg-model-card-desc">{m.desc} ({m.size})</div>

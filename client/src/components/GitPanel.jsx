@@ -41,7 +41,7 @@ function FileRow({ file, onStage, onUnstage, onDiscard, onViewDiff, onContextMen
             style={{ cursor: 'pointer' }}
         >
             <span className="git-file-icon">
-                <IconComp size={13} color={meta.color} />
+                <IconComp size={14} color={meta.color} />
             </span>
             <span className="git-file-name">{name}</span>
             {dir && <span className="git-file-dir">{dir}</span>}
@@ -66,7 +66,7 @@ function SectionHeader({ label, count, expanded, onToggle, action }) {
     return (
         <div className="git-section-header" onClick={onToggle}>
             <span className="git-section-chevron">
-                {expanded ? <LuChevronDown size={13} /> : <LuChevronRight size={13} />}
+                {expanded ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}
             </span>
             <span className="git-section-label">{label}</span>
             {count != null && <span className="git-section-count">{count}</span>}
@@ -269,7 +269,7 @@ function GitPanel({ projectPath, onFileClick }) {
     if (gitAvailable === null) {
         return (
             <div className="git-panel git-panel--center">
-                <LuLoader size={18} className="girando" />
+                <LuLoader size={16} className="girando" />
             </div>
         );
     }
@@ -320,7 +320,7 @@ function GitPanel({ projectPath, onFileClick }) {
                     {/* Quick Ignore popover trigger */}
                     <div style={{ position: 'relative' }}>
                         <button className="git-icon-btn" title="Quick ignore data files" onClick={() => setIgnorePopover(p => !p)}>
-                            <LuShield size={13} />
+                            <LuShield size={14} />
                         </button>
                         {ignorePopover && (
                             <div className="git-ignore-popover">
@@ -334,8 +334,8 @@ function GitPanel({ projectPath, onFileClick }) {
                                             disabled={active}
                                             title={active ? `${dp.pattern} already in .gitignore` : `Add ${dp.pattern} to .gitignore`}
                                         >
-                                            <LuEyeOff size={10} /> {dp.label}
-                                            {active && <LuCheck size={10} />}
+                                            <LuEyeOff size={12} /> {dp.label}
+                                            {active && <LuCheck size={12} />}
                                         </button>
                                     );
                                 })}
@@ -344,15 +344,15 @@ function GitPanel({ projectPath, onFileClick }) {
                     </div>
                     {/* Stash */}
                     {(unstaged.length > 0 || staged.length > 0) && (
-                        <button className="git-icon-btn" title="Stash changes" onClick={handleStash}><LuArchive size={13} /></button>
+                        <button className="git-icon-btn" title="Stash changes" onClick={handleStash}><LuArchive size={14} /></button>
                     )}
                     {stashCount > 0 && (
                         <button className="git-icon-btn" title={`Pop stash (${stashCount})`} onClick={handleStashPop}>
-                            <LuArchiveRestore size={13} />
+                            <LuArchiveRestore size={14} />
                         </button>
                     )}
                     <button className="git-icon-btn" onClick={refresh} title="Refresh" disabled={loading}>
-                        <LuRefreshCw size={13} className={loading ? 'girando' : ''} />
+                        <LuRefreshCw size={14} className={loading ? 'girando' : ''} />
                     </button>
                 </div>
             </div>
@@ -360,7 +360,7 @@ function GitPanel({ projectPath, onFileClick }) {
             {error && (
                 <div className="git-error-bar">
                     <LuCircleAlert size={12} /> {error}
-                    <button onClick={() => setError(null)} className="git-icon-btn git-error-close"><LuX size={10} /></button>
+                    <button onClick={() => setError(null)} className="git-icon-btn git-error-close"><LuX size={12} /></button>
                 </div>
             )}
 
@@ -386,7 +386,7 @@ function GitPanel({ projectPath, onFileClick }) {
                         <button className="git-commit-btn" onClick={handleCommit} disabled={!canCommit}
                             title={amendMode ? 'Amend last commit (Ctrl+Enter)' : 'Commit staged changes (Ctrl+Enter)'}
                         >
-                            {committing ? <LuLoader size={13} className="girando" /> : <LuCheck size={13} />}
+                            {committing ? <LuLoader size={14} className="girando" /> : <LuCheck size={14} />}
                             {committing ? 'Committing…' : `Commit${staged.length ? ` (${staged.length})` : ''}`}
                         </button>
                         <button
@@ -467,13 +467,13 @@ function GitPanel({ projectPath, onFileClick }) {
                                 onClick={() => !b.current && handleCheckout(b.name)}
                                 title={b.current ? 'Current branch' : `Checkout ${b.name}`}
                             >
-                                <LuGitBranch size={13} style={{ flexShrink: 0 }} />
+                                <LuGitBranch size={14} style={{ flexShrink: 0 }} />
                                 <span className="git-branch-row-name">{b.name}</span>
                                 {b.current && <span className="git-branch-current-badge">current</span>}
                                 {!b.current && (
                                     <button className="git-icon-btn git-branch-delete" title="Delete branch"
                                         onClick={e => { e.stopPropagation(); handleDeleteBranch(b.name); }}>
-                                        <LuTrash2 size={11} />
+                                        <LuTrash2 size={12} />
                                     </button>
                                 )}
                             </div>
@@ -489,7 +489,7 @@ function GitPanel({ projectPath, onFileClick }) {
                             ? <p className="git-empty-hint">No commits yet</p>
                             : log.map(c => (
                                 <div key={c.hash} className="git-log-row" title={`${c.hash}\n${c.author}\n${c.date}`}>
-                                    <LuGitMerge size={13} style={{ flexShrink: 0, opacity: 0.5 }} />
+                                    <LuGitMerge size={14} style={{ flexShrink: 0, opacity: 0.5 }} />
                                     <div className="git-log-info">
                                         <span className="git-log-msg">{c.message}</span>
                                         <span className="git-log-meta">{c.author} · {new Date(c.date).toLocaleDateString()}</span>

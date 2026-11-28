@@ -135,7 +135,7 @@ const PantallaCompleta = ({
             className={`cdn-btn cdn-btn--icono${modo === valor ? ' cdn-btn--on' : ''}`}
             onClick={() => onEstado(celda.id, { modo: valor })}
             title={ayuda}
-        ><Icono size={13} /></button>
+        ><Icono size={14} /></button>
     );
 
     return (
@@ -146,7 +146,7 @@ const PantallaCompleta = ({
                     className="cdn-btn cdn-btn--icono"
                     onClick={onCerrar}
                     title="Back to the notebook (Esc)"
-                ><LuMinimize2 size={13} /></button>
+                ><LuMinimize2 size={14} /></button>
 
                 <span className={esTexto ? 'cdn-desc' : 'cdn-pc-nombre'}>{titulo}</span>
                 {!esTexto && analisis?.comentario && (
@@ -171,7 +171,7 @@ const PantallaCompleta = ({
                         title={abajo
                             ? `${esTexto ? 'Text' : 'Result'} below the ${esTexto ? 'source' : 'code'}: put it beside`
                             : `${esTexto ? 'Text' : 'Result'} beside the ${esTexto ? 'source' : 'code'}: put it below`}
-                    >{abajo ? <LuPanelRight size={13} /> : <LuPanelBottom size={13} />}</button>
+                    >{abajo ? <LuPanelRight size={14} /> : <LuPanelBottom size={14} />}</button>
                 </div>
 
                 {!esTexto && (

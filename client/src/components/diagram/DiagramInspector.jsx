@@ -50,7 +50,7 @@ const DiagramInspector = ({
         return (
             <div className="dgm-insp">
                 <div className="dgm-insp-cab">
-                    <LuBoxes size={13} strokeWidth={2.3} />
+                    <LuBoxes size={14} />
                     <div>
                         <div className="dgm-insp-tipo">Selection</div>
                         <div className="dgm-insp-que">{seleccion.ids.length} boxes</div>
@@ -76,10 +76,10 @@ const DiagramInspector = ({
                 </div>
                 <div className="dgm-campo dgm-campo--acciones">
                     <button type="button" className="dgm-btn dgm-btn--primary" onClick={() => onAgrupar(seleccion.ids)}>
-                        <LuLayers size={12} strokeWidth={2.3} /> Group
+                        <LuLayers size={12} /> Group
                     </button>
                     <button type="button" className="dgm-btn" onClick={() => onBorrar()}>
-                        <LuTrash2 size={12} strokeWidth={2.3} /> Borrar
+                        <LuTrash2 size={12} /> Borrar
                     </button>
                 </div>
             </div>
@@ -91,7 +91,7 @@ const DiagramInspector = ({
         return (
             <div className="dgm-insp">
                 <div className="dgm-insp-cab">
-                    <LuLayers size={13} strokeWidth={2.3} />
+                    <LuLayers size={14} />
                     <div>
                         <div className="dgm-insp-tipo">Group</div>
                         <div className="dgm-insp-que" title={grupoSel.titulo}>{grupoSel.titulo}</div>
@@ -116,7 +116,7 @@ const DiagramInspector = ({
                     {/* Deshacer el grupo NO borra sus cajas, y el botón lo dice:
                         «Borrar» aquí sería ambiguo de la peor manera. */}
                     <button type="button" className="dgm-btn" onClick={() => onDesagrupar(grupoSel.id)}>
-                        <LuTrash2 size={12} strokeWidth={2.3} /> Ungroup
+                        <LuTrash2 size={12} /> Ungroup
                     </button>
                 </div>
                 <p className="dgm-nota">The boxes stay; what goes is the frame around them.</p>
@@ -131,7 +131,7 @@ const DiagramInspector = ({
         return (
             <div className="dgm-insp">
                 <div className="dgm-insp-cab">
-                    <LuMoveRight size={13} strokeWidth={2.3} />
+                    <LuMoveRight size={14} />
                     <div>
                         <div className="dgm-insp-tipo">Arrow</div>
                         <div className="dgm-insp-que" title={`${de} → ${a}`}>{de} → {a}</div>
@@ -168,7 +168,7 @@ const DiagramInspector = ({
                 </div>
                 <div className="dgm-campo dgm-campo--acciones">
                     <button type="button" className="dgm-btn" onClick={() => onBorrar()}>
-                        <LuTrash2 size={12} strokeWidth={2.3} /> Remove the arrow
+                        <LuTrash2 size={12} /> Remove the arrow
                     </button>
                 </div>
             </div>
@@ -183,7 +183,7 @@ const DiagramInspector = ({
         return (
             <div className="dgm-insp">
                 <div className="dgm-insp-cab">
-                    <LuBox size={13} strokeWidth={2.3} />
+                    <LuBox size={14} />
                     <div>
                         <div className="dgm-insp-tipo">Box</div>
                         <div className="dgm-insp-que" title={nodo.texto}>{nodo.texto}</div>
@@ -230,7 +230,7 @@ const DiagramInspector = ({
                             </button>
                         ))}
                         <button type="button" className="dgm-capa dgm-capa--nueva" onClick={() => onCrearCapa(nodo.id)}>
-                            <LuPlus size={11} strokeWidth={2.4} /> nueva
+                            <LuPlus size={12} /> nueva
                         </button>
                     </div>
                 </div>
@@ -266,10 +266,10 @@ const DiagramInspector = ({
                 </div>
                 <div className="dgm-campo dgm-campo--acciones">
                     <button type="button" className="dgm-btn" onClick={() => onDuplicar(nodo.id)}>
-                        <LuCopy size={12} strokeWidth={2.3} /> Duplicar
+                        <LuCopy size={12} /> Duplicar
                     </button>
                     <button type="button" className="dgm-btn" onClick={() => onBorrar()}>
-                        <LuTrash2 size={12} strokeWidth={2.3} /> Borrar
+                        <LuTrash2 size={12} /> Borrar
                     </button>
                 </div>
             </div>
@@ -280,7 +280,7 @@ const DiagramInspector = ({
     return (
         <div className="dgm-insp">
             <div className="dgm-insp-cab">
-                <LuShare2 size={13} strokeWidth={2.3} />
+                <LuShare2 size={14} />
                 <div>
                     <div className="dgm-insp-tipo">Diagram</div>
                     <div className="dgm-insp-que">nothing selected</div>
@@ -320,7 +320,7 @@ const DiagramInspector = ({
             )}
             <div className="dgm-campo dgm-campo--acciones">
                 <button type="button" className="dgm-btn" onClick={() => onAnadir()}>
-                    <LuPlus size={12} strokeWidth={2.3} /> Add a box
+                    <LuPlus size={12} /> Add a box
                 </button>
             </div>
         </div>

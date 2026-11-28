@@ -86,12 +86,12 @@ export default function OtrosProyectos({ onSelectQuery, refresco, busqueda = '',
         <div className="db-schema-group otp-grupo">
             <div className="db-schema-row" onClick={() => setAbierta(a => !a)}>
                 <div className="db-chevron">{abierta || q ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}</div>
-                <LuFolderTree size={13} className="db-schema-icon otp-icono" />
+                <LuFolderTree size={14} className="db-schema-icon otp-icono" />
                 <span className="db-schema-name">Other projects</span>
                 {adjuntos.length > 0 && <span className="db-schema-count">{adjuntos.length}</span>}
                 <button className="db-schema-er-btn" title={`Look at another project of ${lista.workspace.nombre || `this ${e.s}`}… (read-only)`}
                     onClick={(ev) => { ev.stopPropagation(); const b = ev.currentTarget.getBoundingClientRect(); setEligiendo({ x: b.left, y: b.bottom + 4 }); }}>
-                    <LuPlus size={13} />
+                    <LuPlus size={14} />
                 </button>
             </div>
 

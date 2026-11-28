@@ -182,7 +182,7 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
 
                 {sugerencia && (
                     <div className="sf-sugerencia" role="group" aria-label="Auto Story proposal">
-                        <div className="sf-sugerencia-cab"><LuSparkles size={11} /> Auto Story proposes</div>
+                        <div className="sf-sugerencia-cab"><LuSparkles size={12} /> Auto Story proposes</div>
                         {Object.entries(sugerencia).map(([k, v]) => (
                             <div key={k} className="sf-sugerencia-fila">
                                 <span className="sf-sugerencia-clave">{{ chartTitle: 'Title', chartSubtitle: 'Subtitle', chartFootnote: 'Footnote', takeaway: 'Takeaway' }[k]}</span>
@@ -190,8 +190,8 @@ const StoryPanel = memo(({ state, setField, onGenerateStory, xValues = [] }) => 
                             </div>
                         ))}
                         <div className="sf-sugerencia-acciones">
-                            <button type="button" className="amx-rev-btn" onClick={() => setSugerencia(null)}><LuX size={11} /> Reject</button>
-                            <button type="button" className="amx-rev-btn amx-rev-btn--ok" onClick={aceptarSugerencia}><LuCheck size={11} /> Accept</button>
+                            <button type="button" className="amx-rev-btn" onClick={() => setSugerencia(null)}><LuX size={12} /> Reject</button>
+                            <button type="button" className="amx-rev-btn amx-rev-btn--ok" onClick={aceptarSugerencia}><LuCheck size={12} /> Accept</button>
                         </div>
                     </div>
                 )}

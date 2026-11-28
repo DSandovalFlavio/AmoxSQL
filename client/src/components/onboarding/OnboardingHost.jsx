@@ -100,7 +100,7 @@ export default function OnboardingHost() {
                 </button>
                 <button type="button" className="onb-pista__cerrar" title="Not now (it stays in Ctrl+K › Tour)"
                     onClick={() => { markTourSeen(pista.id); setOfrecido(null); }}>
-                    <LuX size={13} />
+                    <LuX size={14} />
                 </button>
             </div>
         );

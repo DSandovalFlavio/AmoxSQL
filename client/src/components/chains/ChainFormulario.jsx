@@ -127,7 +127,7 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
                     ))}
                     <div className="cf-acciones">
                         <button type="submit" className="cf-correr" disabled={estado === 'corre'}>
-                            {estado === 'corre' ? <><LuLoader size={15} className="girando" /> Running… {duracion(ahora - desde)}</> : <><LuPlay size={15} /> Run</>}
+                            {estado === 'corre' ? <><LuLoader size={16} className="girando" /> Running… {duracion(ahora - desde)}</> : <><LuPlay size={16} /> Run</>}
                         </button>
                     </div>
                     {error && <p className="cf-error-general" role="alert">{error}</p>}
@@ -136,7 +136,7 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
                 {resumen && (
                     <section className={`cf-resultado ${ok ? 'cf-resultado--ok' : 'cf-resultado--fallo'}`} aria-labelledby="cf-res">
                         <h2 id="cf-res" ref={titulo} tabIndex={-1}>
-                            {ok ? <LuCircleCheck size={17} /> : <LuCircleAlert size={17} />}
+                            {ok ? <LuCircleCheck size={16} /> : <LuCircleAlert size={16} />}
                             {ok ? `Finished${resumen.duracionMs != null ? ` in ${duracion(resumen.duracionMs)}` : ''}` : 'It did not finish'}
                         </h2>
                         {!ok && resumen.fallo && (
@@ -152,16 +152,16 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
                                     const Icono = /\.xls[xm]$/i.test(nombreArchivo) ? LuFileSpreadsheet : LuFile;
                                     return (
                                         <li key={g.ruta} className="cf-archivo">
-                                            <Icono size={18} aria-hidden="true" />
+                                            <Icono size={16} aria-hidden="true" />
                                             <div className="cf-archivo-texto">
                                                 <strong title={g.ruta}>{nombreArchivo}</strong>
                                                 <small>{[g.filas != null ? `${Number(g.filas).toLocaleString()} rows` : null, tamano(g.bytes), g.existe === false ? 'no longer there' : null].filter(Boolean).join(' · ')}</small>
                                             </div>
                                             {g.existe && !g.remoto && window.electronAPI?.openPath && (
-                                                <button type="button" className="cf-boton" onClick={() => abrir(g.ruta)}><LuExternalLink size={13} /> Open</button>
+                                                <button type="button" className="cf-boton" onClick={() => abrir(g.ruta)}><LuExternalLink size={14} /> Open</button>
                                             )}
                                             {g.existe && !g.remoto && window.electronAPI?.showItemInFolder && (
-                                                <button type="button" className="cf-boton" onClick={() => mostrar(g.ruta)}><LuFolderOpen size={13} /> Show in folder</button>
+                                                <button type="button" className="cf-boton" onClick={() => mostrar(g.ruta)}><LuFolderOpen size={14} /> Show in folder</button>
                                             )}
                                         </li>
                                     );
@@ -186,8 +186,8 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
                         Always open this process as a form
                     </label>
                     <span className="cf-pie-acciones">
-                        {onProgramar && <button type="button" className="cf-editar" onClick={onProgramar}><LuCalendarClock size={13} /> Schedule…</button>}
-                        <button type="button" className="cf-editar" onClick={onEditar}><LuPencil size={13} /> Edit the process</button>
+                        {onProgramar && <button type="button" className="cf-editar" onClick={onProgramar}><LuCalendarClock size={14} /> Schedule…</button>}
+                        <button type="button" className="cf-editar" onClick={onEditar}><LuPencil size={14} /> Edit the process</button>
                     </span>
                 </footer>
             </div>

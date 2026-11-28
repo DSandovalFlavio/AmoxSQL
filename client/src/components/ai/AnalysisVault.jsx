@@ -331,7 +331,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                 disabled={!entry.sql_content}
                                 title="Open SQL in editor"
                             >
-                                <LuFileCode size={13} />
+                                <LuFileCode size={14} />
                                 Open in editor
                             </button>
 
@@ -341,7 +341,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                     onClick={() => startEditing(entry)}
                                     title="Edit title & tags"
                                 >
-                                    <LuPencil size={13} />
+                                    <LuPencil size={14} />
                                 </button>
                             )}
 
@@ -353,14 +353,14 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                         onClick={() => handleDelete(entry.id)}
                                         title="Confirm delete"
                                     >
-                                        <LuCheck size={13} />
+                                        <LuCheck size={14} />
                                     </button>
                                     <button
                                         className="vault-icon-btn"
                                         onClick={() => setDeletingId(null)}
                                         title="Cancel"
                                     >
-                                        <LuX size={13} />
+                                        <LuX size={14} />
                                     </button>
                                 </div>
                             ) : (
@@ -369,7 +369,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                     onClick={() => setDeletingId(entry.id)}
                                     title="Delete entry"
                                 >
-                                    <LuTrash2 size={13} />
+                                    <LuTrash2 size={14} />
                                 </button>
                             )}
                         </div>

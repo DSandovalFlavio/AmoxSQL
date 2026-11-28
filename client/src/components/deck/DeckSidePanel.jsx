@@ -70,7 +70,7 @@ const DeckSidePanel = ({
                     })}
                 </div>
                 <button className="deck-side-panel-collapse" onClick={onToggleCollapsed} title="Hide panel">
-                    <LuPanelLeftClose size={16} strokeWidth={2.2} />
+                    <LuPanelLeftClose size={16} />
                 </button>
             </div>
 

@@ -38,7 +38,7 @@ export default class FalloDeInterfaz extends Component {
         if (compacto) {
             return (
                 <div className="fallo-interfaz fallo-interfaz--compacto" role="alert">
-                    <LuTriangleAlert size={15} />
+                    <LuTriangleAlert size={16} />
                     <span>This panel could not be drawn. The rest of the app keeps working. <code>{detalle}</code></span>
                     <button type="button" onClick={() => this.setState({ error: null })}>Try again</button>
                 </div>
@@ -46,7 +46,7 @@ export default class FalloDeInterfaz extends Component {
         }
         return (
             <div className="fallo-interfaz" role="alert">
-                <LuTriangleAlert size={28} />
+                <LuTriangleAlert size={24} />
                 <h1>The window ran into a problem</h1>
                 <p>Your project and database are fine. Reload to go back to your tabs; files you saved stay as they are, and unsaved edits are offered back when you reopen them.</p>
                 <button type="button" onClick={recargarSesion}><LuRefreshCw size={14} /> Reload</button>

@@ -44,16 +44,16 @@ function SqlActivityBlock({ tc, onRunSql, onAskAbout, abierto = false }) {
 
             {result && !result.error && result.rowCount !== undefined && (
                 <div className="ai-msg-sql-result ai-msg-sql-result--success">
-                    <LuCheck size={11} className="ai-msg-sql-result__icon" />
+                    <LuCheck size={12} className="ai-msg-sql-result__icon" />
                     {result.rowCount} rows ({result.executionTime}ms)
                     {hasRows && (
                         <>
                             <button className="ai-msg-table-toggle" onClick={() => setShowTable(s => !s)}>
-                                {showTable ? <LuChevronDown size={10} /> : <LuChevronRight size={10} />}
+                                {showTable ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                                 {showTable ? 'Hide table' : 'View data'}
                             </button>
                             <button className="ai-msg-table-toggle" onClick={() => exportCsv(cols, result.data)} title="Download all rows as CSV">
-                                <LuDownload size={10} /> CSV
+                                <LuDownload size={12} /> CSV
                             </button>
                         </>
                     )}
@@ -69,7 +69,7 @@ function SqlActivityBlock({ tc, onRunSql, onAskAbout, abierto = false }) {
                             })}
                             title="Ask the agent about this query"
                         >
-                            <LuMessageSquareQuote size={10} /> Ask about this
+                            <LuMessageSquareQuote size={12} /> Ask about this
                         </button>
                     )}
                 </div>

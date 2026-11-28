@@ -120,7 +120,7 @@ function FormRank({ modelo, onModelo }) {
                         <div className="dkb-fila-cab">
                             <span>{String(f + 1).padStart(2, '0')}</span>
                             <button type="button" title="Remove the row" onClick={() => onModelo({ ...modelo, rows: rows.filter((_, i) => i !== f) })}>
-                                <LuTrash2 size={11} />
+                                <LuTrash2 size={12} />
                             </button>
                         </div>
                         {columns.map((c, j) => (
@@ -171,9 +171,9 @@ function FormLista({ lang, modelo, onModelo }) {
                 <div key={i} className="dki-grupo dkb-registro">
                     <div className="dkb-fila-cab">
                         <span>{String(i + 1).padStart(2, '0')}</span>
-                        <button type="button" title="Move up" disabled={i === 0} onClick={() => mover(i, -1)}><LuChevronUp size={11} /></button>
-                        <button type="button" title="Move down" disabled={i === items.length - 1} onClick={() => mover(i, 1)}><LuChevronDown size={11} /></button>
-                        <button type="button" title="Remove" onClick={() => onModelo({ ...modelo, items: items.filter((_, k) => k !== i) })}><LuTrash2 size={11} /></button>
+                        <button type="button" title="Move up" disabled={i === 0} onClick={() => mover(i, -1)}><LuChevronUp size={12} /></button>
+                        <button type="button" title="Move down" disabled={i === items.length - 1} onClick={() => mover(i, 1)}><LuChevronDown size={12} /></button>
+                        <button type="button" title="Remove" onClick={() => onModelo({ ...modelo, items: items.filter((_, k) => k !== i) })}><LuTrash2 size={12} /></button>
                     </div>
                     {def.campos.map((campo) => (
                         <Campo
@@ -227,7 +227,7 @@ export default function DeckBlockForm({ prosa, bloque, onEscribir }) {
             <div className="dki-grupo">
                 <div className="dki-grupo-titulo">{def.label}</div>
                 <p className="dki-nota dki-nota--aviso">
-                    <LuTriangleAlert size={10} /> {modelo.error}. Arréglalo en el texto y el
+                    <LuTriangleAlert size={12} /> {modelo.error}. Arréglalo en el texto y el
                     formulario vuelve.
                 </p>
             </div>
@@ -243,7 +243,7 @@ export default function DeckBlockForm({ prosa, bloque, onEscribir }) {
                 <div className="dki-grupo-titulo">{def.label}</div>
                 {avisos.map((a) => (
                     <p key={a} className="dki-nota dki-nota--aviso">
-                        <LuTriangleAlert size={10} /> {a}
+                        <LuTriangleAlert size={12} /> {a}
                     </p>
                 ))}
             </div>

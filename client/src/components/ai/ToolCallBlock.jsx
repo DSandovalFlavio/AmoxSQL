@@ -67,15 +67,15 @@ const ToolCallBlock = ({ toolName, args, result, isLoading = false }) => {
             >
                 <span className="ai-tool-icon">
                     {isLoading ? (
-                        <LuLoader size={13} className="girando" />
+                        <LuLoader size={14} className="girando" />
                     ) : hasError ? (
-                        <LuX size={13} />
+                        <LuX size={14} />
                     ) : (
-                        <LuCheck size={13} />
+                        <LuCheck size={14} />
                     )}
                 </span>
 
-                <Icon size={13} className="ai-tool-type-icon" />
+                <Icon size={14} className="ai-tool-type-icon" />
 
                 <span className="ai-tool-label">
                     {isLoading ? `${label}…` : label}
@@ -95,7 +95,7 @@ const ToolCallBlock = ({ toolName, args, result, isLoading = false }) => {
 
                 {!isLoading && (
                     <span className="ai-tool-chevron">
-                        {isExpanded ? <LuChevronDown size={13} /> : <LuChevronRight size={13} />}
+                        {isExpanded ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}
                     </span>
                 )}
             </div>

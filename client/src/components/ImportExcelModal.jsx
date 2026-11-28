@@ -123,7 +123,7 @@ const ImportExcelModal = ({ isOpen, onClose, onImport, initialFile = '' }) => {
                         {cargando && <div className="xsr-estado"><LuLoader size={14} className="girando" /> Opening the workbook…</div>}
                         {error && (
                             <div className="xim-error">
-                                <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>
+                                <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>
                                 {codigo === 'csv_disfrazado' && (
                                     <div className="xim-csv">
                                         <input className="wsx-input fnt-mono" value={tabla} onChange={e => setTabla(e.target.value)} aria-label="Table name" />

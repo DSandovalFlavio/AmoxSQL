@@ -30,7 +30,7 @@ export default function IndiceDeepDive({ episodios, isGenerating, onIr, onSaltar
                             </button>
                             {e.respuesta && (
                                 <button className="ddr-ind-item ddr-ind-item--resp" onClick={() => onIr(`${e.id}-respuesta`)}>
-                                    <LuSparkles size={13} /> <span>Answer</span>
+                                    <LuSparkles size={14} /> <span>Answer</span>
                                 </button>
                             )}
                             {e.indice?.length > 0 && (
@@ -43,13 +43,13 @@ export default function IndiceDeepDive({ episodios, isGenerating, onIr, onSaltar
                                             <li key={p.id} className={`ddr-ind-paso ddr-ind-paso--${cls}`}>
                                                 <button className="ddr-ind-item" disabled={!destino} onClick={() => destino && onIr(destino)}
                                                     title={p.nota ? `${texto}: ${p.nota}` : texto}>
-                                                    <Icono size={13} className={vivo ? 'ddr-gira' : undefined} aria-label={texto} />
+                                                    <Icono size={14} className={vivo ? 'ddr-gira' : undefined} aria-label={texto} />
                                                     <span className="ddr-ind-num">{p.numero}</span>
                                                     <span className="ddr-ind-txt">{p.descripcion || `Step ${p.numero}`}</span>
                                                 </button>
                                                 {sePuedeSaltar && p.estado === 'pending' && onSaltar && (
                                                     <button className="ddr-ind-saltar" onClick={() => onSaltar(p.id)} title="Skip this step when the analysis continues">
-                                                        <LuSkipForward size={11} /> Skip
+                                                        <LuSkipForward size={12} /> Skip
                                                     </button>
                                                 )}
                                             </li>
@@ -66,25 +66,25 @@ export default function IndiceDeepDive({ episodios, isGenerating, onIr, onSaltar
                 <div className="ddr-ind-t">Deliverables</div>
                 {entregables.graficos.map(g => (
                     <button key={g.id} className="ddr-ind-item" onClick={() => onIr(g.id)} title={g.titulo}>
-                        <LuChartColumn size={13} /> <span className="ddr-ind-txt">{g.titulo}</span>
+                        <LuChartColumn size={14} /> <span className="ddr-ind-txt">{g.titulo}</span>
                     </button>
                 ))}
                 {entregables.notebooks.map(n => (
                     <button key={n.ruta} className="ddr-ind-item" onClick={() => onAbrirArchivo?.(n.ruta)} title={n.ruta}>
-                        <LuBookOpen size={13} /> <span className="ddr-ind-txt">{n.nombre}</span>
+                        <LuBookOpen size={14} /> <span className="ddr-ind-txt">{n.nombre}</span>
                     </button>
                 ))}
                 {onReportFlow && (
                     <button className="ddr-ind-item ddr-ind-item--accion" onClick={onReportFlow} disabled={isGenerating || enviandoDeck}
                         title="A deck with the answer, one slide per chart, next steps and caveats. Export it to PowerPoint or Word from Report Flow.">
-                        <LuPresentation size={13} /> <span>{enviandoDeck ? 'Creating the deck…' : 'Send to Report Flow'}</span>
+                        <LuPresentation size={14} /> <span>{enviandoDeck ? 'Creating the deck…' : 'Send to Report Flow'}</span>
                     </button>
                 )}
                 <button className="ddr-ind-item ddr-ind-item--accion" onClick={onGuardarNotebook} disabled={isGenerating}>
-                    <LuNotebookPen size={13} /> <span>Save as notebook</span>
+                    <LuNotebookPen size={14} /> <span>Save as notebook</span>
                 </button>
                 <button className="ddr-ind-item ddr-ind-item--accion" onClick={onExportar}>
-                    <LuDownload size={13} /> <span>Export as Markdown</span>
+                    <LuDownload size={14} /> <span>Export as Markdown</span>
                 </button>
             </div>
         </nav>

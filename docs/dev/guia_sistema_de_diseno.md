@@ -182,7 +182,31 @@ en una celda.
 
 ## 5. Iconos
 
-*Pendiente.*
+Todos de la misma familia (Lucide, `react-icons/lu`; nunca emojis), con un tamaño de la
+escala y el trazo de serie.
+
+### La regla
+
+| Tamaño | Para qué | Junto a |
+|---|---|---|
+| 12 | Meta, un aviso pequeño, una etiqueta | texto de 11 |
+| 14 | Filas de lista, botones, barras | texto de 13 |
+| 16 | Título de una vista o de un diálogo, la X de un diálogo | texto de 14 |
+| 20 | Avisos, el icono de un estado vacío | — |
+| 24 · 32 · 48 | Sólo lo grande de una página: un vacío de página entera, soltar un archivo | — |
+
+**Trazo**: el de serie (2). En los de 20 o más, `strokeWidth={1.5}` si hace falta que
+no pesen. La única excepción es la marca de una casilla (`LuCheck` con trazo de 3 o
+más), que tiene que leerse dentro de una caja pequeña.
+
+No son iconos, y quedan fuera: los puntos de estado (un `LuCircle` relleno), el logo
+de AmoxSQL y la pantalla de bienvenida.
+
+### Cómo se comprueba
+
+`scripts/probarIconos.mjs` (rápida) con `scripts/lib/iconos.cjs`: ningún icono de
+Lucide —ni los que llegan como variable, `<Icon>`, `<Icono>`, `<x.icon>`— con un
+tamaño fuera de la escala ni un trazo cambiado. Con `--aplicar` corrige solo.
 
 ## 6. Componentes base
 

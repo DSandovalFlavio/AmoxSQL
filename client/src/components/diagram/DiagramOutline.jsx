@@ -80,7 +80,7 @@ const DiagramOutline = ({ grafo, seleccion, consulta, onConsulta, onElegir, onAn
             </div>
 
             <div className="dgm-buscador">
-                <LuSearch size={12} strokeWidth={2.3} />
+                <LuSearch size={12} />
                 <input
                     className="dgm-buscador-inp"
                     value={consulta}
@@ -89,7 +89,7 @@ const DiagramOutline = ({ grafo, seleccion, consulta, onConsulta, onElegir, onAn
                 />
                 {consulta && (
                     <button type="button" className="dgm-buscador-x" onClick={() => onConsulta('')} title="Limpiar">
-                        <LuX size={11} strokeWidth={2.4} />
+                        <LuX size={12} />
                     </button>
                 )}
             </div>

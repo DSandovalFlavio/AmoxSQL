@@ -196,7 +196,7 @@ const QueryPlanModal = ({ isOpen, onClose, plan, query, mode = 'analyze', metric
                                 fontSize: '12px', cursor: 'pointer', padding: '4px 8px', borderRadius: 'var(--radius-md, 6px)'
                             }}
                         >
-                            <LuSparkles size={13} /> Optimize with AI
+                            <LuSparkles size={14} /> Optimize with AI
                         </button>
                         <button
                             onClick={onClose}

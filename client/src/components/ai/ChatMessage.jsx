@@ -146,7 +146,7 @@ export function QueryAuditModal({ queryId, onClose }) {
             <div className="query-audit-modal" onClick={e => e.stopPropagation()}>
                 <div className="query-audit-header">
                     <span className="query-audit-title">
-                        <LuSearch size={13} />
+                        <LuSearch size={14} />
                         Source query
                     </span>
                     <button className="query-audit-close" onClick={onClose}><LuX size={14} /></button>
@@ -235,7 +235,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                         color: 'var(--text-muted)', fontSize: '11px', padding: '2px 0', marginTop: '2px',
                     }}
                 >
-                    {detailsOpen ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />}
+                    {detailsOpen ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                     {detailsOpen ? 'Hide summary' : 'Show summary'}
                 </button>
             )}
@@ -245,7 +245,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
             {findings?.length > 0 && (
                 <div className="ai-narrative-section">
                     <div className="ai-narrative-section-label">
-                        <LuTrendingUp size={11} />
+                        <LuTrendingUp size={12} />
                         Findings
                     </div>
                     <ul className="ai-narrative-findings">
@@ -261,7 +261,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                                                 title="See the query behind this number"
                                                 onClick={() => openAudit(f.source_query_id)}
                                             >
-                                                <LuSearch size={10} />
+                                                <LuSearch size={12} />
                                             </button>
                                         )}
                                         {onAskAbout && (
@@ -276,7 +276,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                                                     key: `finding:${i}:${f.source_query_id || decodeSafely(f.point).slice(0, 20)}`,
                                                 })}
                                             >
-                                                <LuMessageSquareQuote size={10} />
+                                                <LuMessageSquareQuote size={12} />
                                             </button>
                                         )}
                                     </span>
@@ -293,9 +293,9 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
             {likely_cause && (
                 <div className="ai-narrative-section">
                     <button className="ai-narrative-cause-toggle" onClick={() => setCauseOpen(o => !o)}>
-                        <LuCircleHelp size={11} />
+                        <LuCircleHelp size={12} />
                         <span>Why?</span>
-                        {causeOpen ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />}
+                        {causeOpen ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                     </button>
                     {causeOpen && <p className="ai-narrative-cause">{decodeSafely(likely_cause)}</p>}
                 </div>
@@ -304,7 +304,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
             {suggested_actions?.length > 0 && (
                 <div className="ai-narrative-section">
                     <div className="ai-narrative-section-label">
-                        <LuArrowRight size={11} />
+                        <LuArrowRight size={12} />
                         Next steps
                     </div>
                     <ol className="ai-narrative-actions">
@@ -321,7 +321,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                 are trust-critical and must be visible even when the summary is hidden. */}
             {caveats?.length > 0 && (
                 <div className="ai-narrative-caveats">
-                    <LuTriangleAlert size={10} className="ai-narrative-caveats-icon" />
+                    <LuTriangleAlert size={12} className="ai-narrative-caveats-icon" />
                     <span>{decodeSafely(caveats.join(' '))}</span>
                 </div>
             )}
@@ -353,7 +353,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                             fontWeight: 600,
                         }}
                     >
-                        <LuNotebookPen size={13} /> Save as notebook
+                        <LuNotebookPen size={14} /> Save as notebook
                     </button>
                 </div>
             )}
@@ -667,8 +667,8 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                                                 onClick={() => toggleTable(i)}
                                             >
                                                 {expandedTables.has(i)
-                                                    ? <LuChevronDown size={10} />
-                                                    : <LuChevronRight size={10} />}
+                                                    ? <LuChevronDown size={12} />
+                                                    : <LuChevronRight size={12} />}
                                                 {expandedTables.has(i) ? 'Hide table' : 'View data'}
                                             </button>
                                         )}
@@ -773,7 +773,7 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                 {!isDiving && (otherCalls.length > 0 || sqlCalls.length > 0) && (
                     <div className="ai-msg-trabajo">
                         <button type="button" className="ai-msg-trabajo-linea" onClick={() => setVerTrabajo(v => !v)} aria-expanded={verTrabajo}>
-                            {verTrabajo ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />}
+                            {verTrabajo ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                             <span>{resumenDelTrabajo(toolCalls) || 'Work'}</span>
                         </button>
                         {verTrabajo && <>{bloqueOtros}{bloqueSql}</>}
@@ -786,7 +786,7 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                         marginTop: '6px', marginBottom: '6px',
                         display: 'flex', flexWrap: 'wrap', gap: '4px', alignItems: 'center',
                     }}>
-                        <LuDatabase size={10} style={{ color: 'var(--text-muted)', marginRight: '2px' }} />
+                        <LuDatabase size={12} style={{ color: 'var(--text-muted)', marginRight: '2px' }} />
                         {citations.map((table, i) => (
                             <span key={i} style={{
                                 fontSize: '11px', padding: '1px 6px',

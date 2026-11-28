@@ -115,7 +115,7 @@ export default function ContratoDeFuente({ fuente, workspaceId, onClose }) {
                                             Required
                                         </label>
                                         <button type="button" className="ctr-quitar" title="Remove this column from the contract"
-                                            onClick={() => setColumnas(cs => cs.filter((_, k) => k !== i))}><LuTrash2 size={13} /></button>
+                                            onClick={() => setColumnas(cs => cs.filter((_, k) => k !== i))}><LuTrash2 size={14} /></button>
                                     </div>
                                 ))}
                             </div>
@@ -157,7 +157,7 @@ export default function ContratoDeFuente({ fuente, workspaceId, onClose }) {
                                         onChange={e => cambiarRegla(i, { filas: e.target.value })} />
                                 )}
                                 <button type="button" className="ctr-quitar" title="Remove this rule"
-                                    onClick={() => setReglas(rs => rs.filter((_, k) => k !== i))}><LuTrash2 size={13} /></button>
+                                    onClick={() => setReglas(rs => rs.filter((_, k) => k !== i))}><LuTrash2 size={14} /></button>
                             </div>
                         ))}
                         <button type="button" className="fnt-enlace ctr-anadir"
@@ -199,12 +199,12 @@ export default function ContratoDeFuente({ fuente, workspaceId, onClose }) {
                                 )}
                         </div>
                     )}
-                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
                 </div>
 
                 <div className="ww-actions wsx-actions">
                     <button className="ww-btn-skip fnt-btn" type="button" onClick={comprobar} disabled={ocupado || vacio}>
-                        <LuPlay size={13} /> Check now
+                        <LuPlay size={14} /> Check now
                     </button>
                     {inicial && (
                         <button className="ww-btn-skip" type="button" onClick={() => guardar(true)} disabled={ocupado}>Remove contract</button>

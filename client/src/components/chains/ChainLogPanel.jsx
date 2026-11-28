@@ -96,7 +96,7 @@ const ChainLogPanel = ({ logs = [], isRunning, onClear, collapsed, onToggleColla
                         title="Filter by type"
                         style={{ color: filterType !== 'all' ? 'var(--color-info)' : undefined }}
                     >
-                        <LuFilter size={13} />
+                        <LuFilter size={14} />
                     </button>
                     {showFilter && (
                         <div className="chain-log-filter-popup">
@@ -112,13 +112,13 @@ const ChainLogPanel = ({ logs = [], isRunning, onClear, collapsed, onToggleColla
                         </div>
                     )}
                     <button className="chain-log-btn" onClick={handleCopy} title="Copy logs to clipboard">
-                        <LuCopy size={13} />
+                        <LuCopy size={14} />
                     </button>
                     <button className="chain-log-btn" onClick={onClear} title="Clear logs">
-                        <LuTrash2 size={13} />
+                        <LuTrash2 size={14} />
                     </button>
                     <button className="chain-log-btn" onClick={onToggleCollapse} title="Collapse log panel">
-                        <LuChevronDown size={13} />
+                        <LuChevronDown size={14} />
                     </button>
                 </div>
             </div>
