@@ -1,9 +1,9 @@
 import { API_BASE } from '../api.js';
 import { useState, useEffect, useMemo, useRef } from 'react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import { LuSearch, LuCopy, LuCheck, LuX, LuBookOpen, LuTriangleAlert, LuSquareFunction, LuChevronDown, LuChevronRight, LuInfo, LuStar, LuTrendingUp, LuClock, LuCompass } from "react-icons/lu";
+import { LuSearch, LuX, LuTriangleAlert, LuSquareFunction, LuChevronDown, LuChevronRight, LuInfo, LuStar, LuTrendingUp, LuClock, LuCompass } from "react-icons/lu";
 import { TYPES, STAGES, stageFor, isHidden, STARTERS, discoveryPicks } from './functionTaxonomy';
+import { Cargando, Vacio } from './base/Estados';
+import DetalleDeFuncion from './funciones/DetalleDeFuncion';
 import './FunctionReference.css';
 
 /**
@@ -30,78 +30,20 @@ import './FunctionReference.css';
  * La taxonomía vive en functionTaxonomy.js.
  */
 
-// Strip Monaco snippet placeholders (${1:foo} / $1) down to their label.
-function cleanSnippet(s) {
-    return s.replace(/\$\{\d+:([^}]*)\}/g, '$1').replace(/\$\{?\d+\}?/g, '');
-}
-
-// Structured parameter list: [{ name, type }]. Table functions like read_csv
-// carry ~40 of these, so they get their own readable list instead of being
-// crammed into one unreadable signature line.
-function buildParams(fn) {
-    const names = Array.isArray(fn.parameters) ? fn.parameters : [];
-    const types = Array.isArray(fn.parameter_types) ? fn.parameter_types : [];
-    const n = Math.max(names.length, types.length);
-    const out = [];
-    for (let i = 0; i < n; i++) {
-        const name = names[i] || '';
-        const type = types[i] || '';
-        if (!name && !type) continue;
-        out.push({ name: name || `arg${i + 1}`, type });
-    }
-    return out;
-}
-
-// Compact, always-readable call form. With many parameters we elide them —
-// the full set is listed below in its own section.
-const INLINE_PARAM_LIMIT = 4;
-function buildSignature(fn, params) {
-    if (params.length) {
-        if (params.length <= INLINE_PARAM_LIMIT) {
-            return `${fn.function_name}(${params.map(p => p.name).join(', ')})`;
-        }
-        const head = params.slice(0, INLINE_PARAM_LIMIT).map(p => p.name).join(', ');
-        return `${fn.function_name}(${head}, … +${params.length - INLINE_PARAM_LIMIT})`;
-    }
-    if (fn.snippet && /\(/.test(fn.snippet)) return cleanSnippet(fn.snippet);
-    return `${fn.function_name}()`;
-}
-
-// A short call template to copy/paste. With a long parameter list we copy just
-// the bare call — pasting 40 placeholder names would be noise, not help.
-function callTemplate(fn, params) {
-    if (fn.snippet && /\(/.test(fn.snippet)) return cleanSnippet(fn.snippet);
-    if (params.length && params.length <= INLINE_PARAM_LIMIT) {
-        return `${fn.function_name}(${params.map(p => p.name).join(', ')})`;
-    }
-    return `${fn.function_name}()`;
-}
-
-// The curated `doc` field is markdown: a description followed by ```sql fenced
-// examples. Split it so we can show prose as text and code as example blocks.
-function parseDoc(doc) {
-    if (!doc) return { text: '', blocks: [] };
-    const blocks = [];
-    const text = doc.replace(/```[a-z]*\n?([\s\S]*?)```/gi, (_, code) => {
-        blocks.push(code.trim());
-        return '';
-    }).trim();
-    return { text, blocks };
-}
-
 const TYPE_LABEL = {
     scalar: 'Scalar', aggregate: 'Aggregate', table: 'Table',
     pragma: 'Pragma', macro: 'Macro',
 };
 
-export default function FunctionReference() {
+export default function FunctionReference({ onInsert } = {}) {
     const [all, setAll] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [q, setQ] = useState('');
     const [category, setCategory] = useState('all');
     const [selected, setSelected] = useState(null);
-    const [copied, setCopied] = useState('');
+    const [maximizado, setMaximizado] = useState(false);
+    useEffect(() => { if (!selected) setMaximizado(false); }, [selected]);
     const searchRef = useRef(null);
 
     useEffect(() => {
@@ -279,39 +221,12 @@ export default function FunctionReference() {
         return next;
     });
 
-    // Description + examples for the selected function. Curated entries carry a
-    // markdown `doc` with fenced SQL examples inside; engine-only entries just
-    // have a plain `description`. Both paths converge here.
-    const detail = useMemo(() => {
-        if (!selected) return { text: '', examples: [], params: [], signature: '', call: '' };
-        const { text, blocks } = parseDoc(selected.doc);
-        const extra = (Array.isArray(selected.examples) ? selected.examples : [])
-            .map(ex => (typeof ex === 'string' ? ex : (ex.query || ex.sql || ex.code || '')))
-            .filter(Boolean);
-        const params = buildParams(selected);
-        return {
-            text: text || selected.description || '',
-            examples: [...blocks, ...extra],
-            params,
-            signature: buildSignature(selected, params),
-            call: callTemplate(selected, params),
-        };
-    }, [selected]);
-
-    const copy = async (text, key) => {
-        try {
-            await navigator.clipboard.writeText(text);
-            setCopied(key);
-            setTimeout(() => setCopied(c => (c === key ? '' : c)), 1500);
-        } catch { /* noop */ }
-    };
-
     return (
         <div className="fnref">
             <div className="fnref-header">
                 <div className="fnref-title"><LuSquareFunction size={14} /> Functions</div>
                 <div className="fnref-search">
-                    <LuSearch size={13} />
+                    <LuSearch size={14} />
                     <input
                         ref={searchRef}
                         value={q}
@@ -339,7 +254,7 @@ export default function FunctionReference() {
                         onClick={() => setShowTypes(v => !v)}
                         title="What each type means"
                     >
-                        <LuInfo size={13} />
+                        <LuInfo size={14} />
                     </button>
                 </div>
             </div>
@@ -348,21 +263,25 @@ export default function FunctionReference() {
                 queria decir SCALAR, MACRO o PRAGMA. */}
             {showTypes && (
                 <div className="fnref-types">
-                    {Object.entries(TYPES).map(([id, t]) => (
-                        <div key={id} className="fnref-type-row">
-                            <span className="fnref-badge">{t.label}</span>
-                            <span className="fnref-type-txt"><b>{t.short}</b> {t.long}</span>
-                        </div>
-                    ))}
+                    <table className="fnref-types-tabla">
+                        <tbody>
+                            {Object.entries(TYPES).map(([id, t]) => (
+                                <tr key={id}>
+                                    <th scope="row"><span className="fnref-badge">{t.label}</span></th>
+                                    <td className="fnref-type-txt"><b>{t.short}</b> {t.long}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             )}
 
             {loading ? (
-                <div className="fnref-empty">Loading DuckDB functions…</div>
+                <Cargando texto="Loading DuckDB functions…" />
             ) : error ? (
-                <div className="fnref-empty fnref-error"><LuTriangleAlert size={15} /> {error}</div>
+                <div className="fnref-empty fnref-error"><LuTriangleAlert size={16} /> {error}</div>
             ) : (
-                <div className="fnref-body">
+                <div className={`fnref-body${maximizado ? ' fnref-body--max' : ''}`}>
                     <div className="fnref-list">
                         {/* Lo tuyo, arriba. Buscando estorba: si escribes un
                             nombre lo que quieres es el resultado, no atajos. */}
@@ -437,66 +356,19 @@ export default function FunctionReference() {
                                 {fn.function_type && <span className="fnref-item-type">{TYPE_LABEL[fn.function_type] || fn.function_type}</span>}
                             </button>
                         ))}
-                        {filtered.length === 0 && <div className="fnref-empty">No matches for “{q}”.</div>}
+                        {filtered.length === 0 && <Vacio compacto titulo={<>No functions match “{q}”</>} />}
                     </div>
 
                     {selected && (
-                        <div className="fnref-detail">
-                            <div className="fnref-detail-head">
-                                <span className="fnref-detail-name">{selected.function_name}</span>
-                                <div className="fnref-detail-badges">
-                                    {selected.function_type && <span className="fnref-badge">{TYPE_LABEL[selected.function_type] || selected.function_type}</span>}
-                                    {selected.category && <span className="fnref-badge fnref-badge--cat">{selected.category}</span>}
-                                    {selected.documented === false && <span className="fnref-badge fnref-badge--undoc" title="Auto-generated from the engine (no curated doc)">auto</span>}
-                                </div>
-                                <button className="fnref-detail-close" onClick={() => setSelected(null)} title="Close"><LuX size={14} /></button>
-                            </div>
-
-                            <div className="fnref-sig-row">
-                                <code className="fnref-sig">{detail.signature}</code>
-                                <button className="fnref-copy" onClick={() => copy(detail.call, 'sig')} title="Copy call">
-                                    {copied === 'sig' ? <LuCheck size={14} /> : <LuCopy size={14} />}
-                                </button>
-                            </div>
-
-                            {selected.return_type && (
-                                <div className="fnref-ret"><span>Returns</span> <code>{selected.return_type}</code></div>
-                            )}
-
-                            {detail.params.length > 0 && (
-                                <div className="fnref-params">
-                                    <div className="fnref-section-title">Parameters ({detail.params.length})</div>
-                                    <div className="fnref-params-list">
-                                        {detail.params.map((p, i) => (
-                                            <div className="fnref-param" key={`${p.name}-${i}`}>
-                                                <code className="fnref-param-name">{p.name}</code>
-                                                {p.type && <span className="fnref-param-type">{p.type}</span>}
-                                            </div>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            {detail.text && (
-                                <div className="fnref-desc">
-                                    <ReactMarkdown remarkPlugins={[remarkGfm]}>{detail.text}</ReactMarkdown>
-                                </div>
-                            )}
-
-                            {detail.examples.length > 0 && (
-                                <div className="fnref-examples">
-                                    <div className="fnref-section-title">Examples</div>
-                                    {detail.examples.map((text, i) => (
-                                        <div className="fnref-example" key={i}>
-                                            <code>{text}</code>
-                                            <button className="fnref-copy" onClick={() => copy(text, `ex${i}`)} title="Copy example">
-                                                {copied === `ex${i}` ? <LuCheck size={14} /> : <LuCopy size={14} />}
-                                            </button>
-                                        </div>
-                                    ))}
-                                </div>
-                            )}
-                        </div>
+                        <DetalleDeFuncion
+                            fn={selected}
+                            todas={all}
+                            onCerrar={() => setSelected(null)}
+                            onElegir={setSelected}
+                            onAbrirConsulta={onInsert}
+                            maximizado={maximizado}
+                            onMaximizar={setMaximizado}
+                        />
                     )}
                 </div>
             )}

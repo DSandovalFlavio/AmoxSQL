@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { LuX, LuShieldCheck, LuCircleAlert, LuCircleCheck, LuLoader } from 'react-icons/lu';
 import { useEscape } from '../hooks/useEscape';
 
+import Dialogo from './base/Dialogo';
 /**
  * DataQualityModal — Runs automated quality checks on a table using DuckDB.
  * Checks: null%, duplicate rows, cardinality, data type consistency, outliers.
@@ -124,34 +125,25 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
     };
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000,
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', width: '700px', maxHeight: '600px',
-                borderRadius: '12px', border: '1px solid var(--border-default)',
-                display: 'flex', flexDirection: 'column', overflow: 'hidden',
-                boxShadow: 'var(--shadow-lg)'
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="700px" altoMaximo="600px">
 
                 {/* Header */}
                 <div className="amox-modal-header">
                     <h2 className="amox-modal-title">
                         <LuShieldCheck size={16} color={scoreColor} />
-                        Quality Check: {tableName}
+                        Quality check: {tableName}
                     </h2>
                     <button className="amox-modal-close" onClick={onClose} title="Close">
-                        <LuX size={18} />
+                        <LuX size={16} />
                     </button>
                 </div>
 
                 {/* Content */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '16px 20px', transform: 'translateZ(0)', contain: 'layout paint' }}>
                     {loading && (
-                        <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-                            <LuLoader size={24} className="spin" />
-                            Running quality checks...
+                        <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-muted)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '8px' }}>
+                            <LuLoader size={24} className="girando" />
+                            Running quality checks…
                         </div>
                     )}
 
@@ -165,10 +157,10 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                             <div style={{
                                 display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '12px', marginBottom: '16px',
                             }}>
-                                <ScoreCard label="Quality Score" value={`${report.score}%`} color={scoreColor} highlight />
-                                <ScoreCard label="Total Rows" value={report.totalRows.toLocaleString()} />
+                                <ScoreCard label="Quality score" value={`${report.score}%`} color={scoreColor} highlight />
+                                <ScoreCard label="Total rows" value={report.totalRows.toLocaleString()} />
                                 <ScoreCard label="Columns" value={String(report.columnCount)} />
-                                <ScoreCard label="Duplicate Rows" value={String(report.dupCount)} color={report.dupCount > 0 ? 'var(--color-warning)' : undefined} />
+                                <ScoreCard label="Duplicate rows" value={String(report.dupCount)} color={report.dupCount > 0 ? 'var(--color-warning)' : undefined} />
                             </div>
 
                             {/* Column Quality Table */}
@@ -196,7 +188,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                                             <td style={tdStyle}>
                                                 <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
                                                     {col.checks.map((ch, i) => (
-                                                        <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '3px' }} title={ch.detail}>
+                                                        <span key={i} style={{ display: 'flex', alignItems: 'center', gap: '4px' }} title={ch.detail}>
                                                             {statusIcon[ch.status]}
                                                             <span style={{ fontSize: '11px', color: 'var(--text-tertiary)' }}>{ch.name}</span>
                                                         </span>
@@ -210,8 +202,7 @@ const DataQualityModal = ({ isOpen, onClose, tableName, schema }) => {
                         </>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

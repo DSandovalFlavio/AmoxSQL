@@ -428,7 +428,7 @@ mal en un tema, el bug está en los tokens de ese tema en `index.css`, no en Mon
 
 Usar estas variables para border-radius. No inventar nuevos valores de radio.
 
-Para espaciado hay una escala `--space-1`…`--space-12` (múltiplos de 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48). Usarla; si no, múltiplos de 4px.
+Para espaciado hay una escala `--space-0_5`…`--space-12` (2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48; 2 y 6 sólo dentro de un control). **Dónde va cada espacio** (la retícula, las dos líneas verticales, las alturas, los niveles de texto) está en `guia_arquitectura_visual.md`, y `scripts/probarArquitecturaVisual.mjs` no deja que crezca lo que queda fuera de la escala.
 
 ---
 
@@ -476,16 +476,17 @@ Snippets, History, Vault, Git, Conversations…) comparten una cabecera estánda
 **No reinventar** tamaños/paddings por panel — reutilizar estas clases:
 
 ```text
-.sidebar-header        cabecera: padding 8px 14px, título uppercase --text-xs,
-                       weight semibold, color --text-tertiary, flex space-between
+.sidebar-header        cabecera: 36 de alto (--alto-cabecera), padding 0 8px 0 16px,
+                       título --text-base semibold primario, flex space-between
 .fe-header-actions     contenedor de acciones (gap 2px) a la derecha
 .fe-header-btn         botón de acción de icono: 24×24, radius --radius-sm,
                        hover bg --hover-bg
-.fe-search             wrapper relativo de búsqueda (dentro de una sección con
-                       padding 8px 14px y border-bottom)
-.fe-search-icon        icono de búsqueda (absolute, left 8px)
-.fe-search-input       input: padding 5px 8px 5px 26px, --text-xs, radius --radius-md,
+.fe-search             wrapper relativo de búsqueda (en .fe-nav-section: padding
+                       12px 8px 0, gap 8: la caja en la línea de 8)
+.fe-search-icon        icono de búsqueda (absolute, left 8px: cae en la línea de 16)
+.fe-search-input       input: 28 de alto (--alto-control), --text-sm, radius --radius-md,
                        border --border-subtle, bg --surface-inset
+.etiqueta-seccion      título de sección (OPEN EDITORS, FOLDERS…): la única receta
 ```
 
 Convenciones:
@@ -493,9 +494,10 @@ Convenciones:
 - Si un panel tiene clases propias por razones históricas (`db-*`, `vault-*`,
   `git-*`, `dbt-*`), sus valores deben **igualar** a los de arriba (ya alineados).
 - Sub-navegación opcional (DBT/History) va en una fila aparte bajo la cabecera.
-- **Contenido scrollable**: el contenedor de lista lleva `padding: 6px 0` para que el
-  primer elemento no quede pegado a la línea del buscador (igual en todos los paneles:
-  `file-list`, `db-tree`, `vault-list`, `ai-conv-list`, History, Snippets).
+- **Contenido scrollable**: el aire sobre el primer elemento es de 12 (lo trae la
+  `.etiqueta-seccion`, o la primera fila si no hay etiqueta). Files ya lo cumple; los
+  demás paneles (`db-tree`, `vault-list`, `ai-conv-list`, History, Snippets) pasan
+  en la fase F2 de `plan_arquitectura_visual.md`.
 
 ### 7.3 Control segmentado (tabs y filtros)
 

@@ -182,7 +182,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
     if (loading) {
         return (
             <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
-                <LuLoader size={20} className="dbt-spin" /> Loading schema...
+                <LuLoader size={20} className="girando" /> Loading schema…
             </div>
         );
     }
@@ -193,7 +193,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
                 <LuCircleAlert size={24} style={{ marginBottom: '8px', color: 'var(--color-warning)' }} />
                 <p style={{ fontSize: '12px', marginBottom: '12px' }}>{error}</p>
                 <button className="dbt-btn dbt-btn--ghost" onClick={fetchSchema}>
-                    <LuRefreshCw size={13} /> Retry
+                    <LuRefreshCw size={14} /> Retry
                 </button>
             </div>
         );
@@ -202,11 +202,11 @@ const ErDiagram = ({ onCreateTab, schema }) => {
     if (tables.length === 0) {
         return (
             <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
-                <LuDatabase size={28} style={{ marginBottom: '8px' }} />
+                <LuDatabase size={24} style={{ marginBottom: '8px' }} />
                 <p style={{ fontSize: '12px' }}>No tables found in the current database.</p>
                 <p style={{ fontSize: '11px', marginTop: '4px' }}>Create some tables first, then refresh.</p>
                 <button className="dbt-btn dbt-btn--ghost" onClick={fetchSchema} style={{ marginTop: '8px' }}>
-                    <LuRefreshCw size={13} /> Refresh
+                    <LuRefreshCw size={14} /> Refresh
                 </button>
             </div>
         );
@@ -216,29 +216,29 @@ const ErDiagram = ({ onCreateTab, schema }) => {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             {/* Toolbar */}
             <div style={{
-                display: 'flex', gap: '6px', padding: '6px 10px',
+                display: 'flex', gap: '6px', padding: '6px 12px',
                 borderBottom: '1px solid var(--border-subtle)', alignItems: 'center',
                 flexShrink: 0,
             }}>
-                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom In"><LuZoomIn size={14} /></button>
-                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.15, z - 0.15))} title="Zoom Out"><LuZoomOut size={14} /></button>
-                <button className="dbt-icon-btn" onClick={resetView} title="Reset View"><LuMaximize2 size={14} /></button>
+                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom in"><LuZoomIn size={14} /></button>
+                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.15, z - 0.15))} title="Zoom out"><LuZoomOut size={14} /></button>
+                <button className="dbt-icon-btn" onClick={resetView} title="Reset view"><LuMaximize2 size={14} /></button>
                 <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginLeft: 'auto' }}>
                     {tables.length} tables · {fkEdges.length} relations · {Math.round(zoom * 100)}%
                 </span>
                 {selectedTable && (
                     <>
                         <button className="dbt-icon-btn" onClick={handleCopyDDL} title="Copy DDL">
-                            {copied ? <LuCheck size={13} style={{ color: 'var(--color-success)' }} /> : <LuCopy size={13} />}
+                            {copied ? <LuCheck size={14} style={{ color: 'var(--color-success)' }} /> : <LuCopy size={14} />}
                         </button>
                         {onCreateTab && (
-                            <button className="dbt-icon-btn" onClick={handleOpenDDL} title="Open DDL in Editor">
-                                <LuDatabase size={13} />
+                            <button className="dbt-icon-btn" onClick={handleOpenDDL} title="Open DDL in editor">
+                                <LuDatabase size={14} />
                             </button>
                         )}
                     </>
                 )}
-                <button className="dbt-icon-btn" onClick={fetchSchema} title="Refresh"><LuRefreshCw size={13} /></button>
+                <button className="dbt-icon-btn" onClick={fetchSchema} title="Refresh"><LuRefreshCw size={14} /></button>
             </div>
 
             {/* Canvas */}
@@ -352,7 +352,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
                                                 {col.isPK && (
                                                     <foreignObject x={8} y={y + 5} width={12} height={12}>
                                                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
-                                                            <LuKey size={10} color="var(--color-warning)" />
+                                                            <LuKey size={12} color="var(--color-warning)" />
                                                         </div>
                                                     </foreignObject>
                                                 )}
@@ -360,7 +360,7 @@ const ErDiagram = ({ onCreateTab, schema }) => {
                                                 {col.fk && !col.isPK && (
                                                     <foreignObject x={8} y={y + 5} width={12} height={12}>
                                                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%', height: '100%' }}>
-                                                            <LuLink size={10} color="var(--accent-primary)" />
+                                                            <LuLink size={12} color="var(--accent-primary)" />
                                                         </div>
                                                     </foreignObject>
                                                 )}
@@ -412,12 +412,12 @@ const ErDiagram = ({ onCreateTab, schema }) => {
                                 {table.columns.some(c => c.fk) && ` · ${table.columns.filter(c => c.fk).length} FK`}
                             </div>
                             <div style={{ display: 'flex', gap: '4px' }}>
-                                <button className="dbt-btn dbt-btn--ghost" onClick={handleCopyDDL} style={{ fontSize: '11px', padding: '3px 8px' }}>
-                                    {copied ? <LuCheck size={10} /> : <LuCopy size={10} />} Copy DDL
+                                <button className="dbt-btn dbt-btn--ghost" onClick={handleCopyDDL} style={{ fontSize: '11px', padding: '4px 8px' }}>
+                                    {copied ? <LuCheck size={12} /> : <LuCopy size={12} />} Copy DDL
                                 </button>
                                 {onCreateTab && (
-                                    <button className="dbt-btn dbt-btn--ghost" onClick={handleOpenDDL} style={{ fontSize: '11px', padding: '3px 8px' }}>
-                                        <LuDatabase size={10} /> Open in Editor
+                                    <button className="dbt-btn dbt-btn--ghost" onClick={handleOpenDDL} style={{ fontSize: '11px', padding: '4px 8px' }}>
+                                        <LuDatabase size={12} /> Open in editor
                                     </button>
                                 )}
                             </div>

@@ -17,6 +17,8 @@ import { LuPin, LuPinOff, LuExternalLink, LuInfo, LuCopy, LuCheck } from 'react-
 import { NODE_TYPES } from './chainNodeTypes';
 import { API_BASE as _API } from '../../api.js';
 
+import { Cargando } from '../base/Estados';
+import { Celda, claseDeCelda } from '../base/Celda';
 const API_BASE = `${_API}/api/chains`;
 const HEADERS = { 'Content-Type': 'application/json' };
 
@@ -25,11 +27,7 @@ const SOURCE_LABEL = {
     materialized: { text: 'From last run', cls: 'chain-inspector-dot-mat' },
 };
 
-const formatCell = (v) => {
-    if (v === null || v === undefined) return <span className="chain-inspector-null">null</span>;
-    if (typeof v === 'object') return JSON.stringify(v);
-    return String(v);
-};
+const formatCell = (v, tipo) => <Celda valor={v} tipo={tipo} />;
 
 const ChainInspector = ({
     node, chainDefinition, chainFile, logs = [],
@@ -140,7 +138,7 @@ const ChainInspector = ({
                         aria-label={source.text}
                     />
                 )}
-                <Icon size={13} style={{ color: nodeType.color.accent }} />
+                <Icon size={14} style={{ color: nodeType.color.accent }} />
                 <span className="chain-inspector-title">{node.data.label || nodeType.label}</span>
 
                 <div className="chain-inspector-tabs">
@@ -159,7 +157,7 @@ const ChainInspector = ({
 
                 {/* Lo que cambia segun la pestana ocupa el hueco de la derecha,
                     en vez de una segunda barra propia debajo. */}
-                {activeTab === 'data' && loading && <span className="chain-inspector-hint">Loading…</span>}
+                {activeTab === 'data' && loading && <Cargando enLinea />}
                 {activeTab === 'data' && !loading && previewData?.available && (
                     <span className="chain-inspector-rows">{Number(previewData.totalRows || 0).toLocaleString()}</span>
                 )}
@@ -180,7 +178,7 @@ const ChainInspector = ({
                     onClick={onTogglePin}
                     title={pinned ? 'Unpin — follow selection again' : 'Pin — keep showing this node while you select others'}
                 >
-                    {pinned ? <LuPinOff size={13} /> : <LuPin size={13} />}
+                    {pinned ? <LuPinOff size={14} /> : <LuPin size={14} />}
                 </button>
             </div>
 
@@ -188,12 +186,12 @@ const ChainInspector = ({
                 {activeTab === 'data' && (
                     <>
                         {!loading && !previewData?.available && (
-                            <p className="chain-inspector-hint" style={{ padding: '10px 12px' }}>
+                            <p className="chain-inspector-hint" style={{ padding: '12px 12px' }}>
                                 {previewData?.reason || previewData?.error || 'No data available yet — connect an upstream source.'}
                             </p>
                         )}
                         {!loading && previewData?.available && (previewData.rows || []).length === 0 && (
-                            <p className="chain-inspector-hint" style={{ padding: '10px 12px' }}>Output is empty (0 rows).</p>
+                            <p className="chain-inspector-hint" style={{ padding: '12px 12px' }}>Output is empty (0 rows).</p>
                         )}
                         {!loading && previewData?.available && (previewData.rows || []).length > 0 && (
                             <div className="chain-inspector-table-wrap">
@@ -206,7 +204,7 @@ const ChainInspector = ({
                                     <tbody>
                                         {previewData.rows.map((row, ri) => (
                                             <tr key={ri}>
-                                                {previewData.columns.map(c => <td key={c.name}>{formatCell(row[c.name])}</td>)}
+                                                {previewData.columns.map(c => <td key={c.name} className={claseDeCelda(c.type)}>{formatCell(row[c.name], c.type)}</td>)}
                                             </tr>
                                         ))}
                                     </tbody>
@@ -244,7 +242,7 @@ const ChainInspector = ({
                 {activeTab === 'sql' && (
                     <>
                         {!sqlInfo?.sql ? (
-                            <p className="chain-inspector-hint" style={{ padding: '10px 12px' }}>{sqlInfo?.reason || 'No SQL available yet.'}</p>
+                            <p className="chain-inspector-hint" style={{ padding: '12px 12px' }}>{sqlInfo?.reason || 'No SQL available yet.'}</p>
                         ) : (
                             <pre className="chain-inspector-sql">{sqlInfo.sql}</pre>
                         )}
@@ -254,7 +252,7 @@ const ChainInspector = ({
                 {activeTab === 'log' && (
                     <div className="chain-inspector-log">
                         {nodeLogs.length === 0 ? (
-                            <p className="chain-inspector-hint" style={{ padding: '10px 12px' }}>No log lines for this node yet — run the chain (or from/to this node).</p>
+                            <p className="chain-inspector-hint" style={{ padding: '12px 12px' }}>No log lines for this node yet — run the chain (or from/to this node).</p>
                         ) : nodeLogs.map((l) => (
                             <div key={l.id} className={`chain-inspector-log-line chain-inspector-log-${l.type}`}>
                                 <span className="chain-inspector-log-time">{l.timestamp ? new Date(l.timestamp).toLocaleTimeString() : ''}</span>

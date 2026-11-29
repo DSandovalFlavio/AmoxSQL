@@ -7,6 +7,9 @@ import { API_BASE } from '../api.js';
 import { useState, useEffect } from 'react';
 import { LuEye, LuX, LuFileSpreadsheet } from 'react-icons/lu';
 
+import { Cargando } from './base/Estados';
+import { Celda, claseDeCelda } from './base/Celda';
+import { esNumerica, tiposDeColumnas } from '../utils/celda';
 const FilePreviewModal = ({ filePath, onClose }) => {
     const [data, setData] = useState([]);
     const [columns, setColumns] = useState([]);
@@ -55,6 +58,8 @@ const FilePreviewModal = ({ filePath, onClose }) => {
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [onClose]);
 
+    // Sistema de diseño S4: la vista previa no trae el tipo; se deduce de los valores.
+    const tipos = tiposDeColumnas(data, columns);
     return (
         <div
             role="dialog" aria-modal="true"
@@ -62,7 +67,7 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                 position: 'fixed', inset: 0,
                 backgroundColor: 'var(--overlay-bg)',
                 display: 'flex', justifyContent: 'center', alignItems: 'center',
-                zIndex: 1100,
+                zIndex: 'var(--z-dialogo-encima)',
             }}
             onClick={onClose}
         >
@@ -88,9 +93,9 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                     borderTopLeftRadius: '12px', borderTopRightRadius: '12px',
                     flexShrink: 0,
                 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <LuFileSpreadsheet size={18} color="var(--accent-primary, #00DDDD)" />
-                        <span style={{ fontSize: '15px', fontWeight: 500, color: 'var(--text-primary)' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <LuFileSpreadsheet size={16} color="var(--accent-primary, #00DDDD)" />
+                        <span style={{ fontSize: '16px', fontWeight: 500, color: 'var(--text-primary)' }}>
                             Preview:{' '}
                             <span style={{ color: 'var(--accent-primary, #00DDDD)', fontFamily: 'monospace' }}>
                                 {fileName}
@@ -114,9 +119,8 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                 {/* Content */}
                 <div style={{ flex: 1, overflow: 'auto', transform: 'translateZ(0)', contain: 'layout paint' }}>
                     {loading && (
-                        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)', gap: '10px' }}>
-                            <LuEye size={20} style={{ opacity: 0.5 }} />
-                            Loading preview…
+                        <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)', gap: '8px' }}>
+                            <Cargando texto="Loading preview…" />
                         </div>
                     )}
                     {error && (
@@ -135,7 +139,7 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                                 <tr>
                                     {columns.map(col => (
                                         <th key={col} style={{
-                                            textAlign: 'left', padding: '8px 12px',
+                                            textAlign: esNumerica(tipos[col]) ? 'right' : 'left', padding: '8px 12px',
                                             borderBottom: '1px solid var(--border-subtle)',
                                             backgroundColor: 'var(--surface-raised)',
                                             color: 'var(--accent-primary, #00DDDD)',
@@ -150,15 +154,12 @@ const FilePreviewModal = ({ filePath, onClose }) => {
                                 {data.map((row, idx) => (
                                     <tr key={idx} style={{ backgroundColor: idx % 2 === 0 ? 'transparent' : 'var(--surface-raised, rgba(255,255,255,0.02))' }}>
                                         {columns.map(col => (
-                                            <td key={`${idx}-${col}`} style={{
+                                            <td key={`${idx}-${col}`} className={claseDeCelda(tipos[col])} style={{
                                                 padding: '6px 12px',
                                                 borderBottom: '1px solid var(--border-subtle)',
                                                 whiteSpace: 'nowrap', maxWidth: '320px',
-                                                overflow: 'hidden', textOverflow: 'ellipsis',
-                                                color: row[col] === null ? 'var(--text-tertiary)' : 'var(--text-primary)',
-                                                fontStyle: row[col] === null ? 'italic' : 'normal',
-                                            }}>
-                                                {row[col] === null ? 'NULL' : String(row[col])}
+                                                overflow: 'hidden', textOverflow: 'ellipsis', color: 'var(--text-primary)' }}>
+                                                <Celda valor={row[col]} tipo={tipos[col]} />
                                             </td>
                                         ))}
                                     </tr>

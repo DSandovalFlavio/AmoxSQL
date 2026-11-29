@@ -45,7 +45,7 @@ const EditProposalBlock = ({ currentContent, proposedContent, description, titul
             <div className="ai-edit-proposal__header">
                 <button type="button" className="ai-propuesta__titulo" onClick={() => setShowDiff(v => !v)}>
                     {showDiff ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
-                    <Icono size={13} />
+                    <Icono size={14} />
                     <span>{titulo}</span>
                 </button>
                 <span className="ai-propuesta__cuenta">

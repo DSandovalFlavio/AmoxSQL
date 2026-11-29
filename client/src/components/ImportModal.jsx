@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { useEscape } from '../hooks/useEscape';
 
+import { Fallo } from './base/Estados';
+import Dialogo from './base/Dialogo';
 const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = false }) => {
     useEscape(onClose, isOpen);
     const [tableName, setTableName] = useState('');
@@ -68,29 +70,20 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
     };
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000,
-
-        }}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', padding: '24px', borderRadius: '12px', width: '400px',
-                border: '1px solid var(--border-default)', boxShadow: 'var(--shadow-lg)',
-                color: 'var(--text-secondary)', fontFamily: 'inherit'
-            }}>
-                <h3 style={{ marginTop: 0, color: 'var(--text-active)', fontSize: '16px' }}>
-                    {successSummary ? 'Import Completed' : (isFolder ? 'Import Folder to Database' : 'Import File to Database')}
+        <Dialogo ancho="400px">
+                <h3 style={{ marginTop: 0, color: 'var(--text-active)', fontSize: '14px' }}>
+                    {successSummary ? 'Import Completed' : (isFolder ? 'Import folder to database' : 'Import file to database')}
                 </h3>
 
                 {successSummary ? (
                     /* Success View */
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                        <div style={{ padding: '15px', backgroundColor: 'var(--feedback-success-bg)', border: '1px solid var(--feedback-success-border)', borderRadius: '4px', color: 'var(--feedback-success-text)', whiteSpace: 'pre-wrap', fontSize: '13px' }}>
-                            <strong>Success!</strong><br /><br />
+                        <div style={{ padding: '16px', backgroundColor: 'var(--feedback-success-bg)', border: '1px solid var(--feedback-success-border)', borderRadius: '4px', color: 'var(--feedback-success-text)', whiteSpace: 'pre-wrap', fontSize: '13px' }}>
+                            <strong>Success</strong><br /><br />
                             {successSummary}
                         </div>
                         <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
-                            <button onClick={handleClose} style={{ backgroundColor: 'var(--accent-color-user)', padding: '8px 16px', borderRadius: '3px', border: 'none', color: 'var(--button-text-color)', fontWeight: 'bold', cursor: 'pointer' }}>
+                            <button className="btn-primario" onClick={handleClose}>
                                 Close
                             </button>
                         </div>
@@ -98,29 +91,29 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                 ) : (
                     /* Import Form */
                     <>
-                        <div style={{ marginBottom: '15px', fontSize: '12px', color: 'var(--text-muted)', wordBreak: 'break-all' }}>
+                        <div style={{ marginBottom: '16px', fontSize: '12px', color: 'var(--text-muted)', wordBreak: 'break-all' }}>
                             {isFolder ? 'Folder:' : 'File:'} {initialFile}
                         </div>
 
-                        {loading && <div style={{ padding: '10px', textAlign: 'center', color: 'var(--accent-color-user)' }}>Importing...</div>}
-                        {error && <div style={{ padding: '10px', backgroundColor: 'var(--feedback-error-bg)', color: 'var(--feedback-error-text)', borderRadius: '4px', marginBottom: '10px', fontSize: '12px', border: '1px solid var(--feedback-error-border)' }}>{error}</div>}
+                        {loading && <div style={{ padding: '12px', textAlign: 'center', color: 'var(--accent-color-user)' }}>Importing…</div>}
+                        {error && <Fallo titulo="The import failed" detalle={error} />}
 
                         {!loading && (
-                            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '15px' }}>
+                            <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '5px', fontSize: '12px' }}>Table Name</label>
+                                    <label style={{ display: 'block', marginBottom: '4px', fontSize: '12px' }}>Table name</label>
                                     <input
                                         type="text"
                                         value={tableName}
                                         onChange={(e) => setTableName(e.target.value)}
-                                        style={{ width: '100%', boxSizing: 'border-box', padding: '8px', backgroundColor: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-active)', borderRadius: '3px' }}
+                                        style={{ width: '100%', boxSizing: 'border-box', padding: '8px', backgroundColor: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-active)', borderRadius: '4px' }}
                                         autoFocus
                                         required
                                     />
                                 </div>
 
                                 <div>
-                                    <label style={{ display: 'block', marginBottom: '5px', fontSize: '12px' }}>
+                                    <label style={{ display: 'block', marginBottom: '4px', fontSize: '12px' }}>
                                         Schema <span style={{ color: 'var(--text-muted)' }}>(optional — created if it doesn't exist)</span>
                                     </label>
                                     <input
@@ -128,15 +121,15 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                                         value={targetSchema}
                                         onChange={(e) => setTargetSchema(e.target.value)}
                                         placeholder="main"
-                                        style={{ width: '100%', boxSizing: 'border-box', padding: '8px', backgroundColor: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-active)', borderRadius: '3px' }}
+                                        style={{ width: '100%', boxSizing: 'border-box', padding: '8px', backgroundColor: 'var(--input-bg)', border: '1px solid var(--border-color)', color: 'var(--text-active)', borderRadius: '4px' }}
                                     />
                                 </div>
 
                                 {isFolder && (
-                                    <div style={{ backgroundColor: 'var(--panel-bg)', padding: '10px', borderRadius: '4px', border: '1px solid var(--border-color)' }}>
-                                        <label style={{ display: 'block', marginBottom: '8px', fontSize: '12px', fontWeight: 'bold' }}>File Type to Import</label>
-                                        <div style={{ display: 'flex', gap: '15px' }}>
-                                            <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', cursor: 'pointer' }}>
+                                    <div style={{ backgroundColor: 'var(--panel-bg)', padding: '12px', borderRadius: '4px', border: '1px solid var(--border-color)' }}>
+                                        <label style={{ display: 'block', marginBottom: '8px', fontSize: '12px', fontWeight: 'bold' }}>File type to import</label>
+                                        <div style={{ display: 'flex', gap: '16px' }}>
+                                            <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', cursor: 'pointer' }}>
                                                 <input
                                                     type="radio"
                                                     name="fileType"
@@ -144,7 +137,7 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                                                     onChange={() => setFileType('csv')}
                                                 /> CSV (*.csv)
                                             </label>
-                                            <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', cursor: 'pointer' }}>
+                                            <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', cursor: 'pointer' }}>
                                                 <input
                                                     type="radio"
                                                     name="fileType"
@@ -152,7 +145,7 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                                                     onChange={() => setFileType('parquet')}
                                                 /> Parquet (*.parquet)
                                             </label>
-                                            <label style={{ display: 'flex', alignItems: 'center', gap: '5px', fontSize: '12px', cursor: 'pointer' }}>
+                                            <label style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: '12px', cursor: 'pointer' }}>
                                                 <input
                                                     type="radio"
                                                     name="fileType"
@@ -188,16 +181,15 @@ const ImportModal = ({ isOpen, onClose, onImport, initialFile = '', isFolder = f
                                     </label>
                                 </div>
 
-                                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px', marginTop: '10px' }}>
-                                    <button type="button" onClick={handleClose} style={{ backgroundColor: 'var(--surface-overlay)', padding: '6px 12px', borderRadius: '3px', border: '1px solid var(--border-color)', color: 'var(--text-color)', cursor: 'pointer' }}>Cancel</button>
-                                    <button type="submit" style={{ backgroundColor: 'var(--accent-color-user)', padding: '6px 12px', borderRadius: '3px', border: 'none', color: 'var(--button-text-color)', fontWeight: 'bold', cursor: 'pointer' }}>Import</button>
+                                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '8px' }}>
+                                    <button type="button" onClick={handleClose} style={{ backgroundColor: 'var(--surface-overlay)', padding: '6px 12px', borderRadius: '4px', border: '1px solid var(--border-color)', color: 'var(--text-color)', cursor: 'pointer' }}>Cancel</button>
+                                    <button className="btn-primario" type="submit">Import</button>
                                 </div>
                             </form>
                         )}
                     </>
                 )}
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

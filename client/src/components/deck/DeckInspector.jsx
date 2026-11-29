@@ -179,7 +179,7 @@ function PanelDeck({ frontMatter, onSetFrontMatter }) {
                     ? `${acento.label} — ${m.razon.toFixed(2)}:1 sobre el lienzo${m.pasa ? '' : `, por debajo del piso de ${PISO_CONTRASTE}:1`}`
                     : acento.label}
             >
-                {m && !m.pasa && <LuTriangleAlert size={9} />}
+                {m && !m.pasa && <LuTriangleAlert size={12} />}
             </button>
         );
     };
@@ -202,7 +202,7 @@ function PanelDeck({ frontMatter, onSetFrontMatter }) {
                 </div>
                 {flojos > 0 && (
                     <p className="dki-nota dki-nota--aviso">
-                        <LuTriangleAlert size={10} /> {flojos} {flojos === 1 ? 'accent does not reach' : 'accents do not reach'}
+                        <LuTriangleAlert size={12} /> {flojos} {flojos === 1 ? 'accent does not reach' : 'accents do not reach'}
                         {' '}{PISO_CONTRASTE}:1 on this canvas. Projected in a room they disappear.
                     </p>
                 )}
@@ -308,7 +308,7 @@ const DeckInspector = ({
             <div className="deck-inspector">
                 <div className="deck-inspector-cabecera">
                     <span>Inspector</span>
-                    <button type="button" onClick={onAlternarColapso} title="Hide the inspector"><LuPanelRightClose size={15} /></button>
+                    <button type="button" onClick={onAlternarColapso} title="Hide the inspector"><LuPanelRightClose size={16} /></button>
                 </div>
                 <div className="deck-inspector-vacio">No slide is active.</div>
             </div>
@@ -332,9 +332,9 @@ const DeckInspector = ({
     return (
         <div className="deck-inspector">
             <div className="deck-inspector-cabecera">
-                {ambito === 'deck' ? <LuPalette size={13} /> : <Icono size={13} />}
+                {ambito === 'deck' ? <LuPalette size={14} /> : <Icono size={14} />}
                 <span>{ambito === 'deck' ? 'El deck' : titulo}</span>
-                <button type="button" onClick={onAlternarColapso} title="Hide the inspector"><LuPanelRightClose size={15} /></button>
+                <button type="button" onClick={onAlternarColapso} title="Hide the inspector"><LuPanelRightClose size={16} /></button>
             </div>
 
             <div className="deck-inspector-ambito">
@@ -439,7 +439,7 @@ const DeckInspector = ({
                                     </span>
                                 </Campo>
                                 <p className="dki-nota dki-nota--tenue">
-                                    <LuRefreshCw size={10} /> "Refresh" re-runs the query behind every figure.
+                                    <LuRefreshCw size={12} /> "Refresh" re-runs the query behind every figure.
                                 </p>
                             </Grupo>
                         )}
@@ -470,7 +470,7 @@ const DeckInspector = ({
                                             <span className="dki-lay-label">{item.label}</span>
                                             {sueltas > 0 && (
                                                 <span className="dki-lay-aviso" title={aviso}>
-                                                    <LuTriangleAlert size={10} />
+                                                    <LuTriangleAlert size={12} />
                                                 </span>
                                             )}
                                         </button>
@@ -512,7 +512,7 @@ const DeckInspector = ({
                                     checked={camposActivos.includes(campo)}
                                     onChange={() => alternarCampo(campo)}
                                 />
-                                <i>{camposActivos.includes(campo) && <LuCheck size={10} />}</i>
+                                <i>{camposActivos.includes(campo) && <LuCheck size={12} />}</i>
                                 {NOMBRE_CAMPO[campo]}
                             </label>
                         ))

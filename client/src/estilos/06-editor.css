@@ -146,12 +146,13 @@
 /* ── Editor Action Bar — inside the card header ── */
 
 .ep-action-bar {
+    box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 12px;
-  height: 40px;
-  min-height: 40px;
+  height: var(--alto-cabecera);
+  min-height: var(--alto-cabecera);
   background-color: transparent;
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
@@ -213,7 +214,7 @@
   background-color: var(--accent-primary);
   color: var(--surface-base);
   border: none;
-  padding: 4px 14px;
+  padding: 4px 16px;
   border-radius: var(--radius-md) 0 0 var(--radius-md);
   font-size: var(--text-sm);
   font-weight: var(--weight-medium);
@@ -235,7 +236,7 @@
   border: 1px solid var(--border-subtle);
   border-left: none;
   color: var(--text-secondary);
-  padding: 4px 10px;
+  padding: 4px 12px;
   font-size: var(--text-sm);
   cursor: pointer;
   height: 24px;
@@ -300,11 +301,11 @@
   box-shadow: var(--shadow-md);
   min-width: 130px;
   padding: 4px 0;
-  z-index: 1000;
+  z-index: var(--z-menu);
 }
 
 .ep-action-dropdown-item {
-  padding: 5px 12px;
+  padding: 6px 12px;
   font-size: var(--text-sm);
   color: var(--text-secondary);
   cursor: pointer;
@@ -339,7 +340,7 @@
   background: transparent;
   border: 1px solid var(--border-subtle);
   color: var(--text-tertiary);
-  padding: 4px 10px;
+  padding: 4px 12px;
   border-radius: var(--radius-md);
   font-size: var(--text-sm);
   cursor: pointer;
@@ -534,7 +535,7 @@
   position: absolute;
   display: none;
   background-color: var(--accent-primary);
-  z-index: 9999;
+  z-index: var(--z-arrastre);
   pointer-events: none;
   opacity: 0.8;
 }
@@ -552,8 +553,8 @@
 .ep-error-texto { flex: 1; min-width: 0; white-space: pre-wrap; word-break: break-word; }
 /* E2: «Fix with Assist» junto al error. */
 .ep-error-asistir {
-  flex: none; display: inline-flex; align-items: center; gap: 5px;
-  padding: 3px 10px; border-radius: 6px; border: 1px solid var(--accent-primary);
+  flex: none; display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 12px; border-radius: 6px; border: 1px solid var(--accent-primary);
   background: transparent; color: var(--accent-primary); font: inherit; font-size: var(--text-xs); font-weight: 600; cursor: pointer;
 }
 .ep-error-asistir:hover { background: var(--hover-bg); }
@@ -614,7 +615,7 @@
 .ep-drop-overlay {
   position: absolute;
   inset: 0;
-  z-index: 9999;
+  z-index: var(--z-arrastre);
   background: var(--overlay-bg);
   display: flex;
   align-items: center;
@@ -662,7 +663,7 @@
   width: 50%;
   height: 100%;
   background: var(--accent-muted);
-  z-index: 9999;
+  z-index: var(--z-arrastre);
   pointer-events: none;
 }
 
@@ -723,7 +724,7 @@
   width: 4px;
   display: none;
   background-color: var(--accent-primary);
-  z-index: 9999;
+  z-index: var(--z-arrastre);
   pointer-events: none;
   opacity: 0.8;
 }
@@ -761,7 +762,7 @@
   background: var(--surface-overlay);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-md);
-  z-index: 9999;
+  z-index: var(--z-menu);
   box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
@@ -771,7 +772,7 @@
 }
 
 .ctx-menu-item {
-  padding: 7px 12px;
+  padding: 8px 12px;
   cursor: pointer;
   font-size: var(--text-sm);
   color: var(--text-secondary);

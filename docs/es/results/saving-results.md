@@ -24,7 +24,7 @@ En la barra de la [tabla de resultados](results-table.md), el final del menú **
 
 - **Export CSV** — CSV con marca BOM y encabezados.
 - **Export JSON** — todas las filas como JSON.
-- **Copy to Clipboard** — copia en formato TSV (pegable en una hoja de cálculo).
+- **Copy to clipboard** — copia en formato TSV (pegable en una hoja de cálculo).
 
 El trabajo se hace en un *Web Worker* para no congelar la interfaz. Es la vía más rápida para llevarte una muestra.
 

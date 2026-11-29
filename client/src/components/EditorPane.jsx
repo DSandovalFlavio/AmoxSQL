@@ -32,6 +32,7 @@ import { reescribirLambdas, esErrorDeFlecha } from '../utils/lambdas';
 import { editorDe } from '../utils/memoriaDePestana';
 import { emitir } from '../eventos.js';
 
+import { Cargando } from './base/Estados';
 // Discreet fallback while a lazy pane chunk loads (matches ChainEditor's style)
 /**
  * Los resultados de UNA pestaña. La configuración del gráfico se toma al
@@ -50,7 +51,7 @@ const ResultadosDePestana = ({ tab, ...resto }) => {
 };
 
 const PaneLoading = ({ label = 'Loading…' }) => (
-    <div style={{ padding: 24, color: 'var(--text-tertiary)' }}>{label}</div>
+    <Cargando texto={label} />
 );
 
 const formatTimeAgo = (date) => {
@@ -366,12 +367,12 @@ const EditorPane = ({
                     <div className="ep-empty-cards">
                         <button className="ep-empty-card" onClick={() => onCreateNew && onCreateNew('sql')}>
                             <LuCode size={24} />
-                            <span className="ep-empty-card-title">SQL Query</span>
+                            <span className="ep-empty-card-title">SQL query</span>
                             <span className="ep-empty-card-desc">Write and execute SQL</span>
                         </button>
                         <button className="ep-empty-card" onClick={() => onCreateNew && onCreateNew('notebook')}>
                             <LuFilePlus size={24} />
-                            <span className="ep-empty-card-title">SQL Notebook</span>
+                            <span className="ep-empty-card-title">SQL notebook</span>
                             <span className="ep-empty-card-desc">Cells with code & markdown</span>
                         </button>
                         {/* Los estudios tenian el mismo hueco que el menu del "+":
@@ -490,7 +491,7 @@ const EditorPane = ({
         <>
             {ejecucion?.estado === 'en_espera' && (
                 <div className="ep-espera" role="status">
-                    <LuHourglass size={13} />
+                    <LuHourglass size={14} />
                     <span>Waiting for <strong>{ejecucion.tras}</strong> to finish. Queries run one at a time.</span>
                     <button type="button" onClick={() => onCancelQuery(activeTab.id)}>Cancel</button>
                 </div>
@@ -555,7 +556,7 @@ const EditorPane = ({
 
                     {enEmergente && (
                         <div className="ep-emergente" role="status">
-                            <LuExternalLink size={13} />
+                            <LuExternalLink size={14} />
                             <span>Results are in a separate window.</span>
                             <button type="button" onClick={() => window.electronAPI?.focusPopout?.(activeTab.id)}>Show</button>
                             <button type="button" onClick={() => window.electronAPI?.closePopout?.(activeTab.id)}>Bring back</button>
@@ -669,7 +670,7 @@ const EditorPane = ({
                     </div>
                 ) : isChain ? (
                     <div className={`ep-notebook-wrapper${isActive ? ' active' : ''}`}>
-                        <Suspense fallback={<div style={{ padding: 24, color: 'var(--text-tertiary)' }}>Loading chain editor...</div>}>
+                        <Suspense fallback={<Cargando texto="Loading Data Flow…" />}>
                             <ChainEditor
                                 key={activeTab.id}
                                 content={activeTab.content}
@@ -815,7 +816,7 @@ const EditorPane = ({
                                                 title="Cancel (Esc)"
                                                 aria-label="Cancel running query"
                                             >
-                                                <LuSquare size={13} fill="currentColor" /> Stop
+                                                <LuSquare size={14} fill="currentColor" /> Stop
                                             </button>
                                         ) : (
                                             <button
@@ -824,16 +825,16 @@ const EditorPane = ({
                                                 title="Run (Ctrl+Enter)"
                                                 aria-label="Run query"
                                             >
-                                                <LuPlay size={13} fill="currentColor" /> Run
+                                                <LuPlay size={14} fill="currentColor" /> Run
                                             </button>
                                         )}
                                         <button
                                             className="ep-action-btn"
                                             onClick={() => onAnalyze && onAnalyze()}
-                                            title="Analyze Query Plan (Ctrl+Shift+A)"
+                                            title="Analyze query plan (Ctrl+Shift+A)"
                                             aria-label="Analyze query plan"
                                         >
-                                            <LuActivity size={13} />
+                                            <LuActivity size={14} />
                                         </button>
                                     </div>
 
@@ -845,15 +846,15 @@ const EditorPane = ({
                                             title="Save (Ctrl+S)"
                                             aria-label="Save file"
                                         >
-                                            <LuSave size={13} /> Save
+                                            <LuSave size={14} /> Save
                                         </button>
                                         <button
                                             className="ep-action-chevron"
                                             onClick={() => setShowSaveMenu(v => !v)}
-                                            title="Save Options"
+                                            title="Save options"
                                             aria-label="Save options"
                                         >
-                                            <LuChevronDown size={10} />
+                                            <LuChevronDown size={12} />
                                         </button>
                                         {showSaveMenu && (
                                             <div className="ep-action-dropdown">
@@ -861,7 +862,7 @@ const EditorPane = ({
                                                     Save
                                                 </div>
                                                 <div className="ep-action-dropdown-item" onClick={() => { onRequestSaveAs && onRequestSaveAs(); setShowSaveMenu(false); }}>
-                                                    Save As…
+                                                    Save as…
                                                 </div>
                                             </div>
                                         )}
@@ -877,7 +878,7 @@ const EditorPane = ({
                                             title="Export query data to a file"
                                             aria-label="Export query data"
                                         >
-                                            <LuFileDown size={13} /> Export
+                                            <LuFileDown size={14} /> Export
                                         </button>
                                         <button
                                             className="ep-action-chevron"
@@ -885,7 +886,7 @@ const EditorPane = ({
                                             title="Export options"
                                             aria-label="Export options"
                                         >
-                                            <LuChevronDown size={10} />
+                                            <LuChevronDown size={12} />
                                         </button>
                                         {showExportMenu && (
                                             <div className="ep-action-dropdown">
@@ -904,10 +905,10 @@ const EditorPane = ({
                                         <button
                                             className="ep-action-btn"
                                             onClick={() => onShowHistory && onShowHistory()}
-                                            title="Query History (Ctrl+Shift+H)"
-                                            aria-label="Query History"
+                                            title="Query history (Ctrl+Shift+H)"
+                                            aria-label="Query history"
                                         >
-                                            <LuHistory size={13} />
+                                            <LuHistory size={14} />
                                         </button>
                                     </div>
 
@@ -936,7 +937,7 @@ const EditorPane = ({
                                             title="Assist (Ctrl+L)"
                                             aria-pressed={!!showAiSidebar}
                                         >
-                                            <LuSparkles size={13} />
+                                            <LuSparkles size={14} />
                                             <span>Assist</span>
                                         </button>
                                     )}

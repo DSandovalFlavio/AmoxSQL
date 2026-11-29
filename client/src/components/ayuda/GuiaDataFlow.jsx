@@ -11,10 +11,10 @@ export default function GuiaDataFlow() {
     return (
         <div className="stg-section">
             <DataFlowGuide />
-            <div style={{ marginTop: '18px' }}>
+            <div style={{ marginTop: '16px' }}>
                 <button
                     onClick={() => { try { localStorage.removeItem('amoxsql-dataflow-tour-seen'); } catch (e) {} emitir('amox_replay_dataflow_tour'); }}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 14px', background: 'var(--accent-color-user, #5E6AD2)', color: 'var(--button-text-color, #fff)', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '13px' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '8px 16px', background: 'var(--accent-color-user, #5E6AD2)', color: 'var(--button-text-color, #fff)', border: 'none', borderRadius: '6px', cursor: 'pointer', fontSize: '13px' }}
                 >
                     <LuGitBranch size={14} /> Replay tour
                 </button>

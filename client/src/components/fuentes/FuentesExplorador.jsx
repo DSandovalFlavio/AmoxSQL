@@ -21,6 +21,7 @@ import {
     listarFuentes, columnasDeFuentes, borrarFuente, ubicarFuente, elegirArchivo, avisarCambio, TEXTO_ESTADO,
 } from './api';
 
+import Menu from '../base/Menu';
 const ref = (nombre) => `fuentes."${nombre}"`;
 
 export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = '', getTypeMeta }) {
@@ -78,14 +79,14 @@ export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = 
 
     return (
         <div className="db-schema-group fnt-grupo">
-            <div className="db-schema-row" onClick={() => setAbierta(a => !a)}>
+            <div className="db-schema-row" aria-expanded={!!(abierta || q)} onClick={() => setAbierta(a => !a)}>
                 <div className="db-chevron">{abierta || q ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}</div>
-                <LuInbox size={13} className="db-schema-icon fnt-icono" />
+                <LuInbox size={14} className="db-schema-icon fnt-icono" />
                 <span className="db-schema-name">Sources</span>
                 <span className="db-schema-count">{datos.fuentes.length}</span>
                 <button className="db-schema-er-btn fnt-nueva" title="New source"
                     onClick={(e) => { e.stopPropagation(); setEditor({ nueva: true }); }}>
-                    <LuPlus size={13} />
+                    <LuPlus size={14} />
                 </button>
             </div>
 
@@ -162,9 +163,9 @@ export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = 
             )}
 
             {menu && (
-                <div className="ctx-menu" style={{ top: menu.y, left: menu.x }}>
+                <Menu x={menu.x} y={menu.y} onCerrar={() => setMenu(null)} className="ctx-menu">
                     <div className="ctx-menu-item" onClick={() => { onSelectQuery?.(`SELECT * FROM ${ref(menu.fuente.nombre)} LIMIT 100; `); setMenu(null); }}>
-                        <LuCode size={14} /> Select Top 100
+                        <LuCode size={14} /> Select top 100
                     </div>
                     <div className="ctx-menu-item" onClick={() => { navigator.clipboard.writeText(ref(menu.fuente.nombre)); setMenu(null); }}>
                         <LuClipboard size={14} /> Copy reference
@@ -182,7 +183,7 @@ export default function FuentesExplorador({ onSelectQuery, refresco, busqueda = 
                     <div className="ctx-menu-item danger" onClick={() => { setABorrar(menu.fuente); setMenu(null); }}>
                         <LuTrash2 size={14} /> Remove source…
                     </div>
-                </div>
+                </Menu>
             )}
 
             {editor && (

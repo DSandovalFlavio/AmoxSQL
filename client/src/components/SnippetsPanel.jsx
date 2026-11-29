@@ -166,12 +166,12 @@ const SnippetsPanel = ({ onInsert }) => {
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%', minHeight: 0, overflow: 'hidden' }}>
             {/* Header */}
             <div className="sidebar-header">
-                <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><LuCode size={14} /> SQL Snippets</span>
+                <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}><LuCode size={14} /> SQL snippets</span>
                 <div className="fe-header-actions">
                     <button
                         className="fe-header-btn"
                         onClick={() => setShowAddForm(!showAddForm)}
-                        title="Add Custom Snippet"
+                        title="Add custom snippet"
                     >
                         <LuPlus size={14} />
                     </button>
@@ -179,13 +179,13 @@ const SnippetsPanel = ({ onInsert }) => {
             </div>
 
             {/* Search */}
-            <div style={{ padding: '14px 14px 8px' }}>
+            <div className="fe-nav-section">
                 <div className="fe-search">
-                    <LuSearch size={13} className="fe-search-icon" />
+                    <LuSearch size={14} className="fe-search-icon" />
                     <input
                         type="text"
                         className="fe-search-input"
-                        placeholder="Search snippets..."
+                        placeholder="Search snippets…"
                         value={search}
                         onChange={e => setSearch(e.target.value)}
                     />
@@ -194,16 +194,16 @@ const SnippetsPanel = ({ onInsert }) => {
 
             {/* Add Custom Form */}
             {showAddForm && (
-                <div style={{ padding: '8px 14px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ padding: '8px 16px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     <input
                         type="text"
-                        placeholder="Snippet name..."
+                        placeholder="Snippet name…"
                         value={newSnippet.name}
                         onChange={e => setNewSnippet(prev => ({ ...prev, name: e.target.value }))}
                         style={{ width: '100%', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)', borderRadius: '4px', padding: '4px 8px', fontSize: '11px' }}
                     />
                     <textarea
-                        placeholder="SQL code..."
+                        placeholder="SQL code…"
                         rows={4}
                         value={newSnippet.sql}
                         onChange={e => setNewSnippet(prev => ({ ...prev, sql: e.target.value }))}
@@ -219,11 +219,11 @@ const SnippetsPanel = ({ onInsert }) => {
                             </select>
                         </label>
                     )}
-                    <button
+                    <button className="btn-primario"
                         onClick={handleAddCustom}
-                        style={{ padding: '4px 10px', fontSize: '11px', fontWeight: '600', backgroundColor: 'var(--accent-color-user)', color: 'var(--button-text-color)', border: 'none', borderRadius: '4px', cursor: 'pointer' }}
+                       
                     >
-                        Save Snippet
+                        Save snippet
                     </button>
                 </div>
             )}
@@ -239,12 +239,12 @@ const SnippetsPanel = ({ onInsert }) => {
                             <div
                                 onClick={() => toggleCategory(cat.category)}
                                 style={{
-                                    padding: '10px 14px 4px', display: 'flex', alignItems: 'center', gap: '6px',
+                                    padding: '12px 16px 4px', display: 'flex', alignItems: 'center', gap: '6px',
                                     cursor: 'pointer', fontSize: '11px', fontWeight: 600,
                                     color: 'var(--text-disabled)', textTransform: 'uppercase', letterSpacing: '0.5px',
                                 }}
                             >
-                                {isExpanded ? <LuChevronDown size={10} /> : <LuChevronRight size={10} />}
+                                {isExpanded ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                                 {cat.category}
                                 <div style={{ flex: 1, height: '1px', backgroundColor: 'var(--border-subtle)' }} />
                                 <span style={{ fontSize: '11px', color: 'var(--text-disabled)' }}>{cat.snippets.length}</span>
@@ -252,30 +252,29 @@ const SnippetsPanel = ({ onInsert }) => {
                             {isExpanded && cat.snippets.map((snip, idx) => (
                                 <div
                                     key={`${cat.category}-${idx}`}
-                                    className="file-item"
-                                    style={{
-                                        padding: '8px 14px 8px 28px', display: 'flex', flexDirection: 'column', gap: '3px',
-                                        cursor: 'pointer', fontSize: '12px',
-                                    }}
+                                    className="snip-fila"
+                                    role="button"
+                                    tabIndex={0}
                                     onClick={() => handleInsert(snip.sql)}
+                                    onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleInsert(snip.sql); } }}
                                     title="Click to insert into editor"
                                 >
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <div className="snip-fila-cabeza">
                                         <LuCode size={12} color="var(--accent-primary)" />
-                                        <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{snip.name}</span>
-                                        <div style={{ marginLeft: 'auto', display: 'flex', gap: '4px' }}>
+                                        <span className="snip-fila-nombre">{snip.name}</span>
+                                        <div className="snip-fila-acciones">
                                             <span
+                                                className="snip-fila-accion"
                                                 onClick={e => { e.stopPropagation(); handleCopy(snip.sql); }}
                                                 title="Copy SQL"
-                                                style={{ opacity: 0.5, display: 'flex', alignItems: 'center', color: 'var(--text-muted)' }}
                                             >
                                                 <LuClipboardCopy size={12} />
                                             </span>
                                             {(cat.nivel === 'proyecto' || cat.nivel === 'workspace') && (
                                                 <span
+                                                    className="snip-fila-accion snip-fila-accion--borrar"
                                                     onClick={e => { e.stopPropagation(); if (cat.nivel === 'workspace') borrarDelWorkspace(idx); else handleDeleteCustom(idx); }}
                                                     title="Delete"
-                                                    style={{ opacity: 0.5, display: 'flex', alignItems: 'center', color: 'var(--color-error)' }}
                                                 >
                                                     <LuTrash2 size={12} />
                                                 </span>
@@ -283,7 +282,7 @@ const SnippetsPanel = ({ onInsert }) => {
                                         </div>
                                     </div>
                                     {snip.description && (
-                                        <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', paddingLeft: '18px' }}>{snip.description}</span>
+                                        <span className="snip-fila-desc">{snip.description}</span>
                                     )}
                                 </div>
                             ))}

@@ -92,27 +92,27 @@ function MandoAsistirGrafico({ etapa, onElegir }) {
         <div className="deck-asistir" ref={ref}>
             <button type="button" className="sf-cabecera-btn sf-asistir" onClick={() => setAbierto(v => !v)}
                 title="Ask Assist about this chart" aria-haspopup="menu" aria-expanded={abierto}>
-                <LuSparkles size={13} /> <span className="sf-asistir-texto">Assist</span>
+                <LuSparkles size={14} /> <span className="sf-asistir-texto">Assist</span>
             </button>
             {abierto && (
                 <div className="deck-asistir-menu" role="menu">
                     {etapa && PREGUNTAS_DE_ETAPA[etapa] && (
                         <button type="button" role="menuitem" onClick={() => elegir(`grafico_${etapa}`)}>
-                            <LuSparkles size={13} /> {PREGUNTAS_DE_ETAPA[etapa]}
+                            <LuSparkles size={14} /> {PREGUNTAS_DE_ETAPA[etapa]}
                         </button>
                     )}
                     {etapa !== 'type' && (
                         <button type="button" role="menuitem" onClick={() => elegir('grafico_type')}>
-                            <LuChartColumn size={13} /> {PREGUNTAS_DE_ETAPA.type}
+                            <LuChartColumn size={14} /> {PREGUNTAS_DE_ETAPA.type}
                         </button>
                     )}
                     {etapa !== 'story' && (
                         <button type="button" role="menuitem" onClick={() => elegir('grafico_story')}>
-                            <LuPenLine size={13} /> {PREGUNTAS_DE_ETAPA.story}
+                            <LuPenLine size={14} /> {PREGUNTAS_DE_ETAPA.story}
                         </button>
                     )}
                     <button type="button" role="menuitem" onClick={() => elegir('grafico_explicar')}>
-                        <LuInfo size={13} /> Explain this chart
+                        <LuInfo size={14} /> Explain this chart
                     </button>
                 </div>
             )}
@@ -1088,7 +1088,7 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                             <button key={tab.key} type="button" role="tab" aria-selected={activo} title={tab.title}
                                 className={`sf-tira-btn${activo ? ' sf-tira-btn--activo' : ''}`}
                                 onClick={() => { if (activo) setEncima(false); else { setActiveTab(tab.key); setEncima(true); } }}>
-                                <IconComp size={15} />
+                                <IconComp size={16} />
                             </button>
                         );
                     })}
@@ -1114,11 +1114,11 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                             <div className="seg sf-interruptor" role="tablist" aria-label="How to edit the chart">
                                 <button type="button" role="tab" aria-selected={lateral === 'paneles'} title="Edit with the panels"
                                     className={`seg-item${lateral === 'paneles' ? ' seg-item--active' : ''}`} onClick={() => setLateral('paneles')}>
-                                    <LuSlidersHorizontal size={13} /> <span>Panels</span>
+                                    <LuSlidersHorizontal size={14} /> <span>Panels</span>
                                 </button>
                                 <button type="button" role="tab" aria-selected={lateral === 'codigo'} title="Edit the Vega-Lite spec"
                                     className={`seg-item${lateral === 'codigo' ? ' seg-item--active' : ''}`} onClick={() => setLateral('codigo')}>
-                                    <LuCode size={13} /> <span>Code</span>
+                                    <LuCode size={14} /> <span>Code</span>
                                 </button>
                             </div>
                             {/* Guardar, siempre a la vista: antes estaba al fondo de Export. */}
@@ -1126,10 +1126,10 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                                 onClick={() => { if (onGuardar) onGuardar(); else { setSaveIntent('save'); setIsSaveModalOpen(true); } }}
                                 title={onGuardar ? 'Save the chart (Ctrl+S)' : 'Save as chart… — an .amoxvis you can put in a deck, a canvas or share'}
                                 className="sf-cabecera-btn">
-                                <LuSave size={13} />
+                                <LuSave size={14} />
                             </button>
                             <button onClick={() => setShowGuide(true)} title="What is Story Flow?" className="sf-cabecera-btn">
-                                <LuInfo size={13} />
+                                <LuInfo size={14} />
                             </button>
                             {/* E4: Assist, with the question of the stage you are in. */}
                             {onAsistir && (
@@ -1150,7 +1150,7 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                                 {vinculados.map(v => (
                                     <button key={v.path} type="button" className="sf-recordado-chip" title={`Open ${v.path}`}
                                         onClick={() => onAbrirArchivo && onAbrirArchivo(v.path)}>
-                                        <LuChartColumn size={11} /> {v.name}
+                                        <LuChartColumn size={12} /> {v.name}
                                     </button>
                                 ))}
                             </>)}
@@ -1345,7 +1345,7 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                 ...(desnuda ? {} : cardCss),
                 ...(isFullscreen ? {
                     position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                    zIndex: 9999, padding: '40px',
+                    zIndex: 'var(--z-dialogo)', padding: '40px',
                 } : {}),
             }}>
                 {!sinMandos && (
@@ -1362,7 +1362,7 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                         display: 'flex', justifyContent: 'flex-end', gap: '8px',
                     }}>
                         {isFullscreen && (
-                            <button onClick={() => handleDownload({ label: 'original', width: chartRef.current?.offsetWidth, height: chartRef.current?.offsetHeight })} title="Download Chart as PNG"
+                            <button onClick={() => handleDownload({ label: 'original', width: chartRef.current?.offsetWidth, height: chartRef.current?.offsetHeight })} title="Download chart as PNG"
                                 style={{
                                     background: 'transparent', border: '1px solid var(--border-color)', color: 'var(--text-muted)',
                                     cursor: 'pointer', padding: '4px 8px', borderRadius: '4px', fontSize: '11px',
@@ -1373,13 +1373,13 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
                         )}
                         <button
                             onClick={() => setIsFullscreen(!isFullscreen)}
-                            title={isFullscreen ? 'Exit Fullscreen' : 'Fullscreen'}
+                            title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
                             style={{
                                 background: 'transparent', border: 'none', color: 'var(--text-muted)',
                                 cursor: 'pointer', padding: '4px', borderRadius: '4px',
                                 display: 'flex', alignItems: 'center',
                             }}>
-                            {isFullscreen ? <LuMinimize size={18} /> : <LuMaximize size={16} />}
+                            {isFullscreen ? <LuMinimize size={16} /> : <LuMaximize size={16} />}
                         </button>
                     </div>
                 )}
@@ -1464,11 +1464,11 @@ const DataVisualizer = memo(({ data, tipos = null, isReportMode = false, lectura
             </div>
 
             {showGuide && (
-                <div onClick={() => setShowGuide(false)} style={{ position: 'fixed', inset: 0, background: 'var(--overlay-bg)', zIndex: 10000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+                <div onClick={() => setShowGuide(false)} style={{ position: 'fixed', inset: 0, background: 'var(--overlay-bg)', zIndex: 'var(--z-dialogo-encima)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
                     <div onClick={e => e.stopPropagation()} style={{ position: 'relative', background: 'var(--panel-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', width: '100%', maxWidth: '560px', maxHeight: '80vh', overflowY: 'auto', padding: '20px 22px' }}>
                         <button onClick={() => setShowGuide(false)} title="Close"
                             style={{ position: 'absolute', top: '12px', right: '12px', background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex' }}>
-                            <LuX size={18} />
+                            <LuX size={16} />
                         </button>
                         <h2 style={{ margin: '0 0 12px', fontSize: '15px', color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: '7px' }}>
                             <LuInfo size={16} /> Story Flow

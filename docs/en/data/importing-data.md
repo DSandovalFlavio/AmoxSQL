@@ -23,7 +23,7 @@ As an alternative, DuckDB can **read files directly** without creating a table: 
 ## How to use it
 
 ### Import a file (CSV / Parquet / JSON)
-1. In the [File explorer](file-explorer.md), right-click the file → **Import to Database…**.
+1. In the [File explorer](file-explorer.md), right-click the file → **Import to database…**.
 2. In the dialog, review the **table name** (suggested from the file).
 3. Optional: set a **target schema** — if it doesn't exist, it's created.
 4. Leave **Clean Column Names** checked to normalize spaces and odd characters to underscores.
@@ -41,13 +41,13 @@ WHERE datos.type = 'purchase';
 In the results table a nested value opens as a tree with one click, and the [data profiler](../results/data-profiler.md) says which keys there are, in how many rows and with which types.
 
 ### Import a folder (by type)
-1. Right-click a folder → **Import Folder to Database…**.
+1. Right-click a folder → **Import folder to database…**.
 2. Choose the **file type** (CSV, Parquet, or JSON): all matching that pattern are imported (e.g. `*.csv`).
 3. The files are combined into a single table.
 
 ### Import Excel (.xlsx)
 A client's Excel rarely starts at A1: it has a title, a "generated on…" line, the headers in row 4 and notes below. The Excel dialog shows the sheet **as it is**, with letters and row numbers:
-1. Right-click the `.xlsx` → **Import to Database…**.
+1. Right-click the `.xlsx` → **Import to database…**.
 2. Check the **sheets** to import; click a sheet's name to see it.
 3. **Click the row number** where the column names are (and, if needed, the **letter** of the last column). `A4:E` reads from row 4 down to the first empty row. Below, you see right away what will be read, with its types.
 4. Optional: **fill down** columns with merged cells, **clean column names**.

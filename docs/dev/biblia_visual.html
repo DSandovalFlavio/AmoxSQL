@@ -1,0 +1,822 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblia visual de AmoxSQL</title>
+<!--
+  LA BIBLIA VISUAL — el sistema de diseño de AmoxSQL, vivo.
+
+  No copia colores ni medidas: carga el CSS REAL de la app (client/src/index.css)
+  y las fuentes del cliente, así que lo que se ve aquí es lo que hay en la app hoy.
+  Cada tabla de tokens se lee del navegador con getComputedStyle; cada componente
+  se pinta con sus clases de verdad. Cambiar un token en client/src/estilos cambia
+  esta página.
+
+  Ábrela con doble clic (file://) desde docs/dev/. Si mueves el archivo, ajusta
+  las rutas de los <link>.
+
+  Antes de añadir o cambiar algo en la interfaz: busca aquí la pieza. Si existe,
+  úsala. Si no existe, constrúyela con estos tokens y añádela a esta página.
+-->
+<link rel="stylesheet" href="../../client/node_modules/@fontsource/manrope/400.css">
+<link rel="stylesheet" href="../../client/node_modules/@fontsource/manrope/500.css">
+<link rel="stylesheet" href="../../client/node_modules/@fontsource/manrope/600.css">
+<link rel="stylesheet" href="../../client/node_modules/@fontsource/manrope/700.css">
+<link rel="stylesheet" href="../../client/node_modules/@fontsource/jetbrains-mono/400.css">
+<link rel="stylesheet" href="../../client/node_modules/@fontsource/jetbrains-mono/700.css">
+<link rel="stylesheet" href="../../client/src/index.css">
+<style>
+/* ── El andamio de la página: SÓLO tokens de la app, ningún color propio ── */
+body.bv {
+  height: auto; width: auto; overflow: auto; min-height: 100vh;
+  background: var(--surface-base); color: var(--text-primary);
+  font-family: var(--font-sans); font-size: var(--text-base); line-height: 1.55;
+}
+.bv *, .bv *::before, .bv *::after { box-sizing: border-box; }
+.bv-top {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, var(--surface-raised) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.bv-marca { font-weight: 700; font-size: var(--text-md); letter-spacing: -0.01em; margin-right: auto; display: flex; align-items: center; gap: 8px; }
+.bv-marca-punto { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--logo-grad-a), var(--logo-grad-b)); }
+.bv-marca small { font-weight: 500; color: var(--text-tertiary); font-size: var(--text-xs); }
+.bv-control { display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); color: var(--text-tertiary); }
+.bv-control select {
+  height: 28px; padding: 0 8px; border-radius: var(--radius-md);
+  background: var(--surface-inset); color: var(--text-primary); border: 1px solid var(--border-default);
+  font: inherit; font-size: var(--text-sm);
+}
+.bv-acentos { display: flex; flex-wrap: wrap; gap: 4px; }
+.bv-acento {
+  width: 20px; height: 20px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid transparent; outline: 1px solid var(--border-default); outline-offset: -1px;
+}
+.bv-acento[aria-pressed="true"] { border-color: var(--text-primary); }
+.bv-acento--tema { background: conic-gradient(from 0deg, var(--surface-raised), var(--accent-primary)); }
+
+.bv-cuerpo { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 32px; max-width: 1240px; margin: 0 auto;
+  padding-block: 24px 96px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bv-indice { position: sticky; top: 72px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; font-size: var(--text-sm); }
+.bv-indice a { display: block; padding: 4px 8px; border-radius: var(--radius-md); color: var(--text-secondary); text-decoration: none; }
+.bv-indice a:hover { background: var(--hover-bg); color: var(--text-primary); }
+.bv-indice a.bv-sub { padding-left: 20px; color: var(--text-tertiary); font-size: var(--text-xs); }
+.bv-indice .etiqueta-seccion { padding-left: 8px; }
+@media (max-width: 860px) {
+  .bv-cuerpo { grid-template-columns: minmax(0, 1fr); }
+  .bv-indice { position: static; max-height: none; display: none; }
+}
+
+.bv main { min-width: 0; }
+.bv section { padding-top: 40px; scroll-margin-top: 64px; }
+.bv h1 { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -0.015em; margin: 0 0 8px; text-wrap: balance; }
+.bv h2 { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.01em; margin: 0 0 4px; text-wrap: balance;
+  padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+.bv h3 { font-size: var(--text-md); font-weight: 600; margin: 28px 0 8px; }
+.bv p, .bv li { color: var(--text-secondary); max-width: 72ch; }
+.bv p { margin: 0 0 12px; }
+.bv strong { color: var(--text-primary); font-weight: 600; }
+.bv ul, .bv ol { padding-left: 20px; margin: 0 0 12px; }
+.bv li { margin-bottom: 4px; }
+.bv code { font-family: var(--font-mono); font-size: 0.92em; color: var(--text-primary); background: var(--surface-inset);
+  padding: 1px 5px; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+.bv pre.bv-codigo { font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; background: var(--surface-inset);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 12px 16px; overflow-x: auto; margin: 0 0 16px; color: var(--text-primary); }
+.bv-lede { font-size: var(--text-md); color: var(--text-secondary); max-width: 68ch; }
+.bv-ruta { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-tertiary); }
+
+/* Tablas de la página: pisan el estilo global de `table` de la app */
+.bv-envoltura { overflow-x: auto; margin: 0 0 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+.bv table.bv-t { width: 100%; border-collapse: collapse; font-size: var(--text-sm); background: none; margin: 0; }
+.bv table.bv-t th, .bv table.bv-t td { text-align: left; vertical-align: top; padding: 8px 12px; border: none;
+  border-bottom: 1px solid var(--border-subtle); background: none; font-family: var(--font-sans); color: var(--text-secondary); }
+.bv table.bv-t th { font-size: var(--text-xs); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-tertiary); }
+.bv table.bv-t tr:last-child td { border-bottom: none; }
+.bv table.bv-t td:first-child { color: var(--text-primary); white-space: nowrap; }
+.bv table.bv-t td.bv-mono { font-family: var(--font-mono); font-size: var(--text-xs); white-space: nowrap; }
+.bv-muestra { display: inline-block; width: 28px; height: 20px; border-radius: var(--radius-sm); border: 1px solid var(--border-default); vertical-align: middle; }
+
+/* Lienzos donde se pintan los ejemplos */
+.bv-lienzo { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--surface-raised); padding: 20px; margin: 0 0 16px; }
+.bv-lienzo--hondo { background: var(--surface-inset); }
+.bv-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.bv-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.bv-pie { font-size: var(--text-xs); color: var(--text-tertiary); margin-top: 8px; }
+
+/* Sí / No */
+.bv-par { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 0 0 16px; }
+.bv-caso { border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); overflow: hidden; background: var(--surface-raised); }
+.bv-caso-cab { display: flex; align-items: center; gap: 6px; padding: 8px 12px; font-size: var(--text-xs); font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid var(--border-subtle); }
+.bv-caso--si .bv-caso-cab { color: var(--color-success-text); background: var(--color-success-bg); }
+.bv-caso--no .bv-caso-cab { color: var(--color-error-text); background: var(--color-error-bg); }
+.bv-caso-cuerpo { padding: 16px; }
+.bv-caso-nota { padding: 0 16px 12px; font-size: var(--text-sm); color: var(--text-tertiary); }
+
+/* Escalas dibujadas */
+.bv-escala { display: grid; grid-template-columns: 120px 48px minmax(0, 1fr); gap: 8px 12px; align-items: center; font-size: var(--text-sm); }
+.bv-escala-barra { height: 12px; background: var(--accent-muted); border: 1px solid color-mix(in oklch, var(--accent-primary) 40%, transparent); border-radius: 2px; }
+.bv-escala .bv-mono { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-tertiary); }
+.bv-tipo { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+.bv-tipo:last-child { border-bottom: none; }
+.bv-tipo-px { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-tertiary); }
+.bv-tipo-uso { font-size: var(--text-xs); color: var(--text-tertiary); text-align: right; }
+.bv-radios { display: flex; flex-wrap: wrap; gap: 16px; }
+.bv-radio { width: 96px; height: 64px; background: var(--surface-overlay); border: 1px solid var(--border-default); display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
+.bv-sombras { display: flex; flex-wrap: wrap; gap: 24px; padding: 12px; }
+.bv-sombra { width: 140px; height: 80px; border-radius: var(--radius-lg); background: var(--surface-overlay); display: grid; place-items: center;
+  font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-secondary); }
+
+/* Un panel lateral a escala real, con las líneas de la retícula */
+.bv-panel { position: relative; width: 300px; max-width: 100%; background: var(--surface-raised); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); overflow: hidden; padding-bottom: 12px; }
+.bv-panel-cab { height: var(--alto-cabecera); display: flex; align-items: center; gap: 6px; padding: 0 8px 0 var(--linea-contenido);
+  border-bottom: 1px solid var(--border-subtle); font-weight: 600; font-size: var(--text-base); color: var(--text-primary); }
+.bv-panel-cab-acc { margin-left: auto; display: flex; gap: 2px; }
+.bv-icobtn { width: 24px; height: 24px; display: grid; place-items: center; border-radius: var(--radius-sm); color: var(--text-tertiary); }
+.bv-icobtn:hover { background: var(--hover-bg); color: var(--text-primary); }
+.bv-panel .fe-barra { margin: 12px var(--linea-control) 0; }
+.bv-linea { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed; pointer-events: none; z-index: 2; }
+.bv-linea span { position: absolute; bottom: 4px; left: 3px; font-family: var(--font-mono); font-size: 11px; white-space: nowrap; }
+.bv-linea--caja span { bottom: 32px; }
+.bv-linea--control span { bottom: 18px; }
+.bv-linea--caja { left: var(--linea-caja); border-color: var(--feedback-warning); color: var(--feedback-warning-text); }
+.bv-linea--control { left: var(--linea-control); border-color: var(--feedback-info); color: var(--feedback-info-text); }
+.bv-linea--contenido { left: var(--linea-contenido); border-color: var(--feedback-success); color: var(--feedback-success-text); }
+.bv-lineas-off .bv-linea { display: none; }
+.bv-ico { display: inline-flex; flex-shrink: 0; }
+.bv-ico svg { display: block; }
+.bv-k { color: var(--syntax-keyword); } .bv-s { color: var(--syntax-string); } .bv-n { color: var(--syntax-number); }
+.bv-f { color: var(--syntax-function); } .bv-c { color: var(--syntax-comment); font-style: italic; } .bv-ty { color: var(--syntax-type); }
+
+/* Los ejemplos «malos» se dibujan aquí, nunca en client/src */
+.bv-malo-c { display: flex; align-items: center; height: 28px; padding: 0 8px; border-radius: 6px; border-left: 3px solid var(--accent-primary);
+  background: var(--hover-bg); color: var(--text-primary); font-size: var(--text-base); }
+.bv-malo-tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border-subtle); }
+.bv-malo-tab { padding: 6px 10px; font-size: var(--text-sm); color: var(--text-tertiary); border-bottom: 2px solid transparent; border-radius: 8px 8px 0 0; margin-bottom: -1px; }
+.bv-malo-tab--on { color: var(--text-primary); border-bottom-color: var(--accent-primary); }
+.bv-malo-titulo { font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.4px; color: var(--accent-primary); padding: 6px 4px; }
+
+/* Specimens: los componentes reales se sacan de su posición fija */
+.bv .menu.bv-estatico { position: static; display: block; width: 220px; }
+.bv .dialogo-panel.bv-estatico { position: static; margin: 0; max-width: 100%; transform: none; animation: none; }
+.bv-tabla-datos { border-collapse: collapse; font-size: var(--text-base); }
+.bv-tabla-datos th, .bv-tabla-datos td { padding: 0 12px; height: 28px; border: none; border-bottom: 1px solid var(--border-subtle); background: none; color: var(--text-primary); }
+.bv-tabla-datos th { font-size: var(--text-xs); font-weight: 600; color: var(--text-tertiary); text-transform: none; letter-spacing: 0; }
+</style>
+</head>
+<body class="bv theme-amoxdark mode-dark">
+
+<header class="bv-top" role="banner">
+  <div class="bv-marca"><span class="bv-marca-punto"></span>AmoxSQL <small>biblia visual · 6.0.2</small></div>
+  <label class="bv-control">Theme
+    <select id="bv-tema" aria-label="Theme"></select>
+  </label>
+  <div class="bv-control"><span>Accent</span><div class="bv-acentos" id="bv-acentos"></div></div>
+  <label class="bv-control"><input type="checkbox" id="bv-lineas" checked> Grid lines</label>
+</header>
+
+<div class="bv-cuerpo">
+<nav class="bv-indice" aria-label="Índice">
+  <div class="etiqueta-seccion">Contenido</div>
+  <a href="#usar">Cómo usar esta biblia</a>
+  <a href="#principios">Principios</a>
+  <a href="#temas">Temas</a>
+  <a class="bv-sub" href="#temas-capas">Las cuatro capas</a>
+  <a class="bv-sub" href="#temas-receta">Diseñar un tema nuevo</a>
+  <a class="bv-sub" href="#temas-acentos">Acentos</a>
+  <a href="#color">Color</a>
+  <a href="#tipografia">Tipografía</a>
+  <a href="#espacio">Espacio y retícula</a>
+  <a class="bv-sub" href="#espacio-lineas">Las tres líneas</a>
+  <a class="bv-sub" href="#espacio-ritmo">Ritmo vertical</a>
+  <a href="#forma">Radios, sombras, capas</a>
+  <a href="#iconos">Iconos</a>
+  <a href="#componentes">Componentes</a>
+  <a class="bv-sub" href="#c-botones">Botones</a>
+  <a class="bv-sub" href="#c-pestanas">Pestañas y filtros</a>
+  <a class="bv-sub" href="#c-buscador">Buscador y barra</a>
+  <a class="bv-sub" href="#c-secciones">Secciones y filas</a>
+  <a class="bv-sub" href="#c-insignias">Insignias y teclas</a>
+  <a class="bv-sub" href="#c-menu">Menú</a>
+  <a class="bv-sub" href="#c-dialogo">Diálogo</a>
+  <a class="bv-sub" href="#c-estados">Cargando, vacío, error</a>
+  <a class="bv-sub" href="#c-datos">Datos</a>
+  <a class="bv-sub" href="#c-codigo">Código</a>
+  <a href="#anatomias">Anatomías</a>
+  <a href="#textos">Textos de la interfaz</a>
+  <a href="#nunca">Lo que nunca</a>
+  <a href="#comprobar">Checklist y pruebas</a>
+</nav>
+
+<main>
+  <h1>La biblia visual de AmoxSQL</h1>
+  <p class="bv-lede">Todo lo que hace que AmoxSQL se vea como una sola aplicación: los temas, el color, la letra, el espacio, cada pieza y cómo se usa. Esta página carga el CSS real de la app, así que lo que ves aquí es lo que hay en la app hoy. Cambia el tema y el acento arriba: todo se repinta.</p>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="usar">
+    <h2>Cómo usar esta biblia</h2>
+    <p>Antes de añadir o cambiar <strong>cualquier cosa</strong> en la interfaz, en este orden:</p>
+    <ol>
+      <li><strong>Busca la pieza aquí.</strong> Botón, pestañas, fila, sección, menú, diálogo, estado vacío… Si existe, se usa tal cual, con su clase o su componente. No se hace «una parecida».</li>
+      <li><strong>Si no existe, se construye con los tokens</strong> de esta página: color de <a href="#color">Color</a>, tamaños de <a href="#tipografia">Tipografía</a>, medidas de <a href="#espacio">Espacio</a>, radios y capas de <a href="#forma">Forma</a>. Ningún valor escrito a mano.</li>
+      <li><strong>Colócala en la retícula</strong>: caja a 8, controles a 12, contenido a 16; alturas de 36 y 28.</li>
+      <li><strong>Mírala en un tema oscuro y uno claro</strong> (Amox Dark y Amox Light como mínimo) y con dos acentos.</li>
+      <li><strong>Corre <code>pnpm test:rapidas</code>.</strong> Las suites de diseño (al final) fallan si algo se sale.</li>
+      <li><strong>Si la pieza es nueva, añádela a esta página</strong> en su sección.</li>
+    </ol>
+    <p>Las guías escritas que esta página resume: <span class="bv-ruta">docs/dev/guia_arquitectura_visual.md</span> (dónde va el espacio), <span class="bv-ruta">guia_sistema_de_diseno.md</span> (capas, textos, estados, datos, iconos, componentes, teclado) y <span class="bv-ruta">guia_estilos.md</span> (temas y clases). Si esta página y una guía no coinciden, gana el CSS y se corrige la otra.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="principios">
+    <h2>Principios</h2>
+    <div class="bv-rejilla" style="margin-top:12px">
+      <div class="bv-lienzo"><strong>Lo seleccionado se marca con fondo.</strong><p class="bv-pie">El fondo del acento al 14–18 %. Nunca una raya del acento a la izquierda ni subrayada.</p></div>
+      <div class="bv-lienzo"><strong>Un solo primario por vista.</strong><p class="bv-pie">El relleno de acento dice «esto es lo que se hace aquí». Dos primarios no dicen nada.</p></div>
+      <div class="bv-lienzo"><strong>Todo cae en una línea.</strong><p class="bv-pie">Caja 8, control 12, contenido 16. Si algo no se alinea con nada, está mal colocado.</p></div>
+      <div class="bv-lienzo"><strong>Siete tamaños de letra.</strong><p class="bv-pie">11 · 12 · 13 · 14 · 16 · 20 · 24 (y 32 para un KPI). Nada debajo de 11, nada de medios píxeles.</p></div>
+      <div class="bv-lienzo"><strong>El color es del tema.</strong><p class="bv-pie">Siempre un token. Un literal funciona en un tema y rompe los otros nueve.</p></div>
+      <div class="bv-lienzo"><strong>Es una app de escritorio.</strong><p class="bv-pie">DuckDB es local: nada de esqueletos ni spinners de web. Se pide y se pinta.</p></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="temas">
+    <h2>Temas</h2>
+    <p>Diez temas: siete oscuros y tres claros. Cada uno trae sus superficies, sus textos, sus bordes, su sintaxis y su acento por defecto. Usa el selector de arriba para recorrerlos.</p>
+    <div class="bv-envoltura"><table class="bv-t" id="bv-tabla-temas"><thead><tr><th>Tema</th><th>Clase en body</th><th>Modo</th><th>Base</th><th>Raised</th><th>Su acento</th><th>Carácter</th></tr></thead><tbody></tbody></table></div>
+
+    <h3 id="temas-capas">Las cuatro capas</h3>
+    <p>Un color de la interfaz se resuelve en cuatro pisos, del más general al más particular. Saberlo evita el bug que más se ha repetido: un token que se queda congelado en el valor del tema oscuro.</p>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Capa</th><th>Dónde</th><th>Qué pone</th></tr></thead><tbody>
+      <tr><td>1 · <code>:root</code></td><td class="bv-mono">01-base.css</td><td>Escalas que no cambian (espacio, radios, letra, capas, movimiento) y los valores <strong>literales</strong> del oscuro por defecto (Obsidian). Nunca un token con <code>var()</code> dentro: resolvería en <code>&lt;html&gt;</code>, que no lleva la clase del tema.</td></tr>
+      <tr><td>2 · <code>.mode-dark</code> / <code>.mode-light</code></td><td class="bv-mono">03-temas.css</td><td>Lo que sólo depende de claro u oscuro: info, nodos, iconos de archivo, lavados del acento, hover, sombras, velo, <code>color-scheme</code>.</td></tr>
+      <tr><td>3 · <code>.theme-x</code></td><td class="bv-mono">03-temas.css</td><td>Lo de cada tema: superficies, bordes, textos, feedback, sintaxis, tipos de dato. Y su acento por defecto en <code>.theme-x:not([class*="accent-"])</code>.</td></tr>
+      <tr><td>4 · <code>body</code> + <code>.accent-x</code></td><td class="bv-mono">01-base.css · 03-temas.css</td><td>Los <strong>derivados</strong>: el acento compuesto de <code>--acc-l/c/h</code>, sus lavados (<code>--accent-muted</code>, <code>--accent-subtle</code>, <code>--focus-ring</code>), los alias <code>--color-*</code> y los alias antiguos (<code>--panel-bg</code>…). Van en <code>body</code> porque es quien lleva las clases.</td></tr>
+    </tbody></table></div>
+    <pre class="bv-codigo">&lt;body class="<span class="bv-s">theme-amoxdark</span> <span class="bv-s">mode-dark</span> <span class="bv-s">accent-violet</span>"&gt;   <span class="bv-c">← theme.js: themeClassFor · modeClassFor · acento (sin clase = el del tema)</span></pre>
+
+    <h3 id="temas-receta">Diseñar un tema nuevo</h3>
+    <ol>
+      <li><strong>Elige el suelo</strong>, no el acento. Cuatro superficies en escalones de luminosidad (OKLCH): <code>--surface-inset</code> (pozos: inputs, código) &lt; <code>--surface-base</code> (el editor) &lt; <code>--surface-raised</code> (paneles) &lt; <code>--surface-overlay</code> (menús, diálogos). Cada escalón, contraste ≥ 1,02 con el siguiente. Un poco de croma (≈ 0,012) para que el neutro se lea elegido, no gris.</li>
+      <li><strong>En oscuro se suma luz; en claro se resta.</strong> En claro no se copia la receta del oscuro bajando el alfa: los bordes, el hover y las sombras necesitan más contraste, porque sobre papel no hay margen.</li>
+      <li><strong>Declara el bloque completo</strong> <code>.theme-x { … }</code> al final de los temas en <span class="bv-ruta">client/src/estilos/03-temas.css</span>:
+        <ul>
+          <li>superficies (4), bordes (<code>subtle</code>, <code>default</code>, <code>strong</code>), textos (<code>primary</code>, <code>secondary</code>, <code>tertiary</code>, <code>disabled</code>);</li>
+          <li><code>--hover-bg</code>, <code>--active-bg</code>, <code>--shadow-sm/md/lg</code> (en claro los pone <code>.mode-light</code>);</li>
+          <li>feedback: los cuatro colores base y sus <code>-text</code> (los <code>-bg</code> y <code>-border</code> se derivan solos);</li>
+          <li>sintaxis (9 tokens) y tipos de dato (6), de la misma familia;</li>
+          <li><code>--button-text-color</code>: el texto sobre el relleno del acento.</li>
+        </ul>
+      </li>
+      <li><strong>Su acento</strong>: <code>.theme-x:not([class*="accent-"]) { --acc-l; --acc-c; --acc-h }</code>. Así la opción «Theme» le da el suyo y cualquier otro acento elegido gana.</li>
+      <li><strong>Si es claro</strong>: añádelo a <code>LIGHT_THEMES</code> en <span class="bv-ruta">client/src/theme.js</span> (le da <code>mode-light</code>) y a <code>LIGHT</code> en <span class="bv-ruta">scripts/lib/themeTokens.cjs</span>.</li>
+      <li><strong>Regístralo</strong> en <code>COLUMNAS_DE_TEMAS</code> (<span class="bv-ruta">components/settings/Apariencia.jsx</span>), en <code>THEME_SELECTORS</code> (<span class="bv-ruta">scripts/lib/themeTokens.cjs</span>) y en el selector de esta página.</li>
+      <li><strong>Mídelo</strong>: <code>node scripts/checkThemeContrast.cjs --all</code>. Pisos de abajo. Y míralo en la app: explorador, editor, resultados, un diálogo, un menú, Story Flow.</li>
+    </ol>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Pareja</th><th>Piso (contraste WCAG)</th></tr></thead><tbody>
+      <tr><td><code>--text-primary</code> sobre cada superficie</td><td>10 : 1</td></tr>
+      <tr><td><code>--text-secondary</code></td><td>5,5 : 1</td></tr>
+      <tr><td><code>--text-tertiary</code></td><td>5,0 : 1 en claro · 3,0 : 1 en oscuro</td></tr>
+      <tr><td><code>--text-disabled</code> (sólo claro)</td><td>3,3 : 1</td></tr>
+      <tr><td>Sintaxis, tipos, feedback, acento como texto</td><td>4,5 : 1 (AA)</td></tr>
+      <tr><td>Bordes <code>subtle · default · strong</code></td><td>1,08–1,30 · 1,20–1,55 · 1,45–2,10</td></tr>
+      <tr><td><code>--hover-bg</code> · <code>--active-bg</code></td><td>1,09–1,22 · 1,18–1,40</td></tr>
+    </tbody></table></div>
+
+    <h3 id="temas-acentos">Acentos</h3>
+    <p>Diez vivos y seis sobrios, sin dos parecidos, más «Theme» (el del tema, sin clase). Cada uno es un trío OKLCH (<code>--acc-l</code>, <code>--acc-c</code>, <code>--acc-h</code>); la luminosidad la puede ajustar el usuario. Todo lo demás se deriva:</p>
+    <div class="bv-lienzo bv-fila" id="bv-derivados-acento"></div>
+    <p>Un acento nuevo: una línea en <span class="bv-ruta">03-temas.css</span> (<code>.accent-x { --acc-l; --acc-c; --acc-h }</code>) que lea ≥ 4,5 : 1 en todos los temas; si en uno no llega, ese tema lo afina (<code>.theme-nord.accent-red</code>). Un id retirado se traduce en <code>migrateAccent</code>.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="color">
+    <h2>Color</h2>
+    <p>Los valores de estas tablas se leen del tema activo. Usa siempre el token, nunca el valor.</p>
+    <h3>Superficies — de lo más hondo a lo más alto</h3>
+    <div class="bv-envoltura"><table class="bv-t" data-tokens="--surface-inset:Pozos: inputs, código, la barra de búsqueda|--surface-base:El editor, el fondo de la app|--surface-raised:Paneles, lateral, cabecera de tabla|--surface-overlay:Menús, diálogos, tooltips"></table></div>
+    <h3>Texto</h3>
+    <div class="bv-envoltura"><table class="bv-t" data-tokens="--text-primary:Títulos, lo activo, los datos|--text-secondary:Cuerpo, filas, descripciones|--text-tertiary:Meta, etiquetas de sección, iconos en reposo|--text-disabled:Desactivado, placeholder"></table></div>
+    <h3>Bordes e interacción</h3>
+    <div class="bv-envoltura"><table class="bv-t" data-tokens="--border-subtle:Separar regiones: la línea bajo una cabecera|--border-default:El borde de un control|--border-strong:Un borde que tiene que verse|--hover-bg:Fondo al pasar el ratón|--active-bg:Fondo al pulsar|--overlay-bg:El velo bajo un diálogo"></table></div>
+    <h3>Acento</h3>
+    <div class="bv-envoltura"><table class="bv-t" data-tokens="--accent-primary:Relleno del primario, texto activo de un control, foco|--accent-muted:Fondo de lo seleccionado (control segmentado, chip)|--accent-subtle:Un lavado apenas visible: hover de un botón de texto|--focus-ring:El anillo de foco de teclado|--button-text-color:Texto sobre el relleno del acento"></table></div>
+    <h3>Feedback</h3>
+    <p>Cuatro colores, cada uno con su fondo, su borde y su texto derivados. Se usan con los alias <code>--color-*</code>.</p>
+    <div class="bv-lienzo bv-fila" id="bv-feedback"></div>
+    <h3>Sintaxis y tipos de dato</h3>
+    <div class="bv-rejilla">
+      <div class="bv-envoltura"><table class="bv-t" data-tokens="--syntax-keyword:SELECT FROM|--syntax-string:'texto'|--syntax-number:42|--syntax-function:sum()|--syntax-type:VARCHAR|--syntax-operator:= + -|--syntax-variable:columna|--syntax-constant:NULL TRUE|--syntax-comment:-- nota"></table></div>
+      <div class="bv-envoltura"><table class="bv-t" data-tokens="--type-integer:BIGINT, INTEGER|--type-float:DOUBLE, DECIMAL|--type-text:VARCHAR|--type-datetime:DATE, TIMESTAMP|--type-boolean:BOOLEAN|--type-default:Lo demás"></table></div>
+    </div>
+    <h3>Iconos de archivo</h3>
+    <div class="bv-envoltura"><table class="bv-t" data-tokens="--icon-folder:Carpeta|--icon-sql:.sql|--icon-notebook:.sqlnb|--icon-csv:.csv|--icon-json:.json|--icon-md:.md|--icon-parquet:.parquet|--icon-excel:.xlsx"></table></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="tipografia">
+    <h2>Tipografía</h2>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Familia</th><th>Token</th><th>Muestra</th></tr></thead><tbody>
+      <tr><td>Manrope</td><td class="bv-mono">--font-sans · --font-display</td><td style="font-family:var(--font-sans);font-size:16px">Monthly revenue by region, 2026</td></tr>
+      <tr><td>JetBrains Mono</td><td class="bv-mono">--font-mono</td><td style="font-family:var(--font-mono);font-size:13px">SELECT region, sum(total) FROM ventas</td></tr>
+    </tbody></table></div>
+    <p>Manrope para todo lo que es interfaz; JetBrains Mono sólo para código, rutas, nombres de columna dentro de SQL y valores técnicos. Los datos de una tabla van en la sans con cifras tabulares, no en mono.</p>
+
+    <h3>La escala — sólo estos tamaños</h3>
+    <div class="bv-lienzo">
+      <div class="bv-tipo"><span class="bv-tipo-px">24</span><span style="font-size:var(--text-2xl);font-weight:700;letter-spacing:-0.015em">Workspace overview</span><span class="bv-tipo-uso">--text-2xl · página</span></div>
+      <div class="bv-tipo"><span class="bv-tipo-px">20</span><span style="font-size:var(--text-xl);font-weight:700">Settings</span><span class="bv-tipo-uso">--text-xl · título de página</span></div>
+      <div class="bv-tipo"><span class="bv-tipo-px">16</span><span style="font-size:var(--text-lg);font-weight:600">Import a file</span><span class="bv-tipo-uso">--text-lg · título de sección grande</span></div>
+      <div class="bv-tipo"><span class="bv-tipo-px">14</span><span style="font-size:var(--text-md);font-weight:600">Export results</span><span class="bv-tipo-uso">--text-md · título de vista / diálogo</span></div>
+      <div class="bv-tipo"><span class="bv-tipo-px">13</span><span style="font-size:var(--text-base)">ventas_mensuales.sql</span><span class="bv-tipo-uso">--text-base · cuerpo, filas</span></div>
+      <div class="bv-tipo"><span class="bv-tipo-px">12</span><span style="font-size:var(--text-sm);color:var(--text-secondary)">Read a CSV file into a table.</span><span class="bv-tipo-uso">--text-sm · secundario</span></div>
+      <div class="bv-tipo"><span class="bv-tipo-px">11</span><span style="font-size:var(--text-xs);color:var(--text-tertiary)">12.4 KB · 3 min ago</span><span class="bv-tipo-uso">--text-xs · meta, el mínimo</span></div>
+      <div class="bv-tipo"><span class="bv-tipo-px">32</span><span style="font-size:var(--text-3xl);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em">1,284,900</span><span class="bv-tipo-uso">--text-3xl · sólo una cifra grande (KPI)</span></div>
+    </div>
+
+    <h3>Los seis papeles</h3>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Papel</th><th>Receta</th><th>Muestra</th></tr></thead><tbody>
+      <tr><td>Título de vista</td><td class="bv-mono">14 · 600 · primary</td><td style="font-size:14px;font-weight:600;color:var(--text-primary)">Export results</td></tr>
+      <tr><td>Título de panel</td><td class="bv-mono">13 · 600 · primary</td><td style="font-size:13px;font-weight:600;color:var(--text-primary)">Files</td></tr>
+      <tr><td>Etiqueta de sección</td><td class="bv-mono">11 · 600 · MAYÚSC · 0.06em · tertiary</td><td><span class="etiqueta-seccion" style="padding:0">Open editors</span></td></tr>
+      <tr><td>Fila / cuerpo</td><td class="bv-mono">13 · 400–500 · secondary → primary</td><td style="font-size:13px;color:var(--text-secondary)">clientes.csv</td></tr>
+      <tr><td>Secundario</td><td class="bv-mono">12 · 400 · secondary</td><td style="font-size:12px;color:var(--text-secondary)">Columns are detected automatically.</td></tr>
+      <tr><td>Meta</td><td class="bv-mono">11 · 400–500 · tertiary</td><td style="font-size:11px;color:var(--text-tertiary)">56 parameters</td></tr>
+    </tbody></table></div>
+    <p>Pesos: 400 · 500 · 600 · 700 (<code>--weight-*</code>). El 700 sólo en títulos de página y KPIs. Los números que se comparan llevan <code>font-variant-numeric: tabular-nums</code>.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="espacio">
+    <h2>Espacio y retícula</h2>
+    <p>Unidad: <strong>4 px</strong>. Todo espacio es un paso de esta escala, escrito con su token. 2 y 6 sólo dentro de un control. Cualquier otro valor (5, 7, 9, 10, 14, 18…) no se escribe.</p>
+    <div class="bv-lienzo bv-escala" id="bv-escala"></div>
+
+    <h3 id="espacio-lineas">Las tres líneas verticales</h3>
+    <p>Todo panel lateral tiene tres líneas desde su borde izquierdo. <strong>Caja (8)</strong>: donde empieza cualquier fondo (la fila seleccionada, una tarjeta). <strong>Control (12)</strong>: buscadores, barra de dirección, filtros y pestañas bajo la cabecera. <strong>Contenido (16)</strong>: el primer icono o la primera letra de todo lo demás. Lo mismo a la derecha.</p>
+    <div class="bv-lienzo bv-lienzo--hondo bv-fila" style="align-items:flex-start;gap:24px">
+      <div class="bv-panel" id="bv-panel-vivo">
+        <span class="bv-linea bv-linea--caja"><span>8</span></span>
+        <span class="bv-linea bv-linea--control"><span>12</span></span>
+        <span class="bv-linea bv-linea--contenido"><span>16</span></span>
+        <div class="bv-panel-cab"><i data-i="folder" data-s="14"></i>Files<span class="bv-panel-cab-acc"><span class="bv-icobtn" title="New file"><i data-i="plus" data-s="14"></i></span><span class="bv-icobtn" title="Search"><i data-i="search" data-s="14"></i></span></span></div>
+        <div class="fe-barra">
+          <span class="fe-barra-ruta" style="font-size:var(--text-sm);color:var(--text-secondary);padding-left:8px">tienda-electronica / consultas</span>
+          <button type="button" class="fe-barra-boton" title="Search"><i data-i="search" data-s="14"></i></button>
+          <button type="button" class="fe-barra-boton" title="Filter"><i data-i="filter" data-s="14"></i></button>
+        </div>
+        <div class="etiqueta-seccion"><span class="etiqueta-seccion-titulo">Open editors</span><span class="etiqueta-seccion-n">2</span></div>
+        <div class="file-item"><i data-i="file" data-s="14" data-c="--icon-sql"></i>ventas_mensuales.sql</div>
+        <div class="file-item file-item--selected"><i data-i="file" data-s="14" data-c="--icon-sql"></i>top_productos.sql</div>
+        <div class="etiqueta-seccion"><span class="etiqueta-seccion-titulo">Folders</span><span class="etiqueta-seccion-n">3</span></div>
+        <div class="file-item"><i data-i="folder" data-s="14" data-c="--icon-folder"></i>data</div>
+        <div class="file-item"><i data-i="folder" data-s="14" data-c="--icon-folder"></i>models</div>
+        <div class="file-item"><i data-i="file" data-s="14" data-c="--icon-csv"></i>clientes.csv</div>
+      </div>
+      <div style="flex:1;min-width:220px">
+        <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Línea</th><th>Token</th><th>Qué empieza ahí</th></tr></thead><tbody>
+          <tr><td>Caja · 8</td><td class="bv-mono">--linea-caja</td><td>Fondos: fila seleccionada, hover, tarjetas, avisos</td></tr>
+          <tr><td>Control · 12</td><td class="bv-mono">--linea-control</td><td>Buscador, barra de dirección, filtros, control segmentado</td></tr>
+          <tr><td>Contenido · 16</td><td class="bv-mono">--linea-contenido</td><td>Título del panel, etiquetas de sección, icono de cada fila</td></tr>
+        </tbody></table></div>
+        <p>El sangrado de un árbol: 16 por nivel. Una sección plegable lleva la flecha en la línea de contenido y el título detrás.</p>
+      </div>
+    </div>
+
+    <h3 id="espacio-ritmo">Alturas y ritmo vertical</h3>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Pieza</th><th>Alto</th><th>Token</th></tr></thead><tbody>
+      <tr><td>Barra de título</td><td>40</td><td class="bv-mono">--titlebar-height</td></tr>
+      <tr><td>Cabecera de panel = fila de pestañas del editor</td><td>36</td><td class="bv-mono">--alto-cabecera</td></tr>
+      <tr><td>Control: buscador, barra, select, botón</td><td>28</td><td class="bv-mono">--alto-control</td></tr>
+      <tr><td>Fila de cualquier lista</td><td>28</td><td class="bv-mono">--alto-fila</td></tr>
+      <tr><td>Botón pequeño (<code>btn--peq</code>) · botón de icono</td><td>24</td><td class="bv-mono">—</td></tr>
+      <tr><td>Etiqueta de sección (12 arriba + 16 + 4 abajo)</td><td>32</td><td class="bv-mono">.etiqueta-seccion</td></tr>
+    </tbody></table></div>
+    <p><strong>12 entre bloques y antes de cada sección, 4 entre la etiqueta y lo suyo, 1 entre filas.</strong> Una barra de herramientas: alto 36, relleno 0 12, grupos separados por 8, botones de un grupo por 4. Un diálogo: relleno 20 (con cabecera) o 24 (compacto), 16 entre campos, 6 entre etiqueta y control, 24 entre grupos. Una tarjeta o aviso: relleno 12, radio 8, hueco 8.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="forma">
+    <h2>Radios, sombras, capas</h2>
+    <h3>Radios</h3>
+    <div class="bv-lienzo bv-radios">
+      <div class="bv-radio" style="border-radius:var(--radius-sm)">sm · 4</div>
+      <div class="bv-radio" style="border-radius:var(--radius-md)">md · 6</div>
+      <div class="bv-radio" style="border-radius:var(--radius-lg)">lg · 8</div>
+      <div class="bv-radio" style="border-radius:var(--radius-xl)">xl · 12</div>
+      <div class="bv-radio" style="border-radius:var(--radius-full);width:120px;height:32px">full</div>
+    </div>
+    <p>4: chips, teclas, botón de icono · 6: filas, controles, botones · 8: tarjetas, avisos, menús, el control segmentado · 12: diálogos y paneles flotantes · full: sólo insignias, contadores, avatares y puntos de estado. <strong>Dentro de algo redondeado, un radio menor</strong> (el de fuera menos el relleno).</p>
+    <h3>Sombras — elevación</h3>
+    <div class="bv-lienzo bv-sombras">
+      <div class="bv-sombra" style="box-shadow:var(--shadow-sm)">--shadow-sm</div>
+      <div class="bv-sombra" style="box-shadow:var(--shadow-md)">--shadow-md</div>
+      <div class="bv-sombra" style="box-shadow:var(--shadow-lg)">--shadow-lg</div>
+    </div>
+    <p>sm: algo apenas despegado · md: menús, desplegables, tooltips · lg: diálogos. Nunca una sombra negra escrita a mano: en un tema claro es una mancha.</p>
+    <h3>Capas — qué va encima de qué</h3>
+    <p>Por debajo de 100, cada componente ordena lo suyo. De 100 para arriba, sólo una capa con nombre, por lo que el elemento <em>hace</em>. En JSX: <code>zIndex: 'var(--z-menu)'</code>.</p>
+    <div class="bv-envoltura"><table class="bv-t" data-capas="--z-flotante:Paneles y avisos flotantes dentro de la app|--z-arrastre:Lo que se ve al arrastrar|--z-dialogo:Diálogos, pantallas completas y su velo|--z-dialogo-encima:Un diálogo sobre otro: confirmar, la paleta|--z-ventana:La barra de título|--z-menu:Menús y desplegables, también dentro de un diálogo|--z-tour:Recorridos guiados|--z-aviso:Avisos (toasts): nunca tapados|--z-tooltip:Tooltips|--z-presentacion:La presentación de Report Flow"></table></div>
+    <h3>Movimiento</h3>
+    <p><code>--duration-instant</code> 80 ms (hover) · <code>--duration-fast</code> 120 ms (casi todo) · <code>--duration-base</code> 200 ms (paneles, desplegables) · <code>--duration-slow</code> 320 ms (cambios de fase). Curvas <code>--ease-out</code>, <code>--ease-in-out</code>, <code>--ease-spring</code>; atajos <code>--transition-fast/base/slow</code>. Todo se apaga con «reducir animaciones». Un solo giro: la clase <code>.girando</code>.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="iconos">
+    <h2>Iconos</h2>
+    <p>Sólo Lucide (<code>react-icons/lu</code>). Nunca emojis. Trazo de serie (2); 1,5 permitido desde 20.</p>
+    <div class="bv-lienzo bv-fila" style="gap:32px;align-items:flex-end">
+      <div style="text-align:center"><i data-i="database" data-s="12"></i><div class="bv-pie">12 · meta, con texto de 11</div></div>
+      <div style="text-align:center"><i data-i="database" data-s="14"></i><div class="bv-pie">14 · filas, botones, barras</div></div>
+      <div style="text-align:center"><i data-i="database" data-s="16"></i><div class="bv-pie">16 · título de vista, la X</div></div>
+      <div style="text-align:center"><i data-i="database" data-s="20" data-w="1.5"></i><div class="bv-pie">20 · avisos, estado vacío</div></div>
+      <div style="text-align:center"><i data-i="database" data-s="32" data-w="1.5"></i><div class="bv-pie">24 · 32 · 48 · sólo vacíos de página</div></div>
+    </div>
+    <p>Un botón de sólo icono lleva <code>title</code> o <code>aria-label</code>. En reposo, <code>--text-tertiary</code>; al pasar, <code>--text-primary</code> sobre <code>--hover-bg</code>.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="componentes">
+    <h2>Componentes</h2>
+    <p>Todos se pintan aquí con sus clases reales. Si lo que necesitas está aquí, no se hace otro.</p>
+
+    <h3 id="c-botones">Botones</h3>
+    <div class="bv-lienzo bv-fila">
+      <button type="button" class="btn-primario"><i data-i="play" data-s="14"></i>Run</button>
+      <button type="button" class="btn-secundario">Cancel</button>
+      <button type="button" class="btn-texto">Show details</button>
+      <button type="button" class="btn-primario btn--peq">Save</button>
+      <button type="button" class="btn-secundario btn--peq">Retry</button>
+      <button type="button" class="btn-primario" disabled>Export</button>
+    </div>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Clase</th><th>Cuándo</th></tr></thead><tbody>
+      <tr><td class="bv-mono">btn-primario</td><td>La acción de la vista. <strong>Uno por vista.</strong></td></tr>
+      <tr><td class="bv-mono">btn-secundario</td><td>Las demás acciones con peso: Cancel, Retry, Browse…</td></tr>
+      <tr><td class="bv-mono">btn-texto</td><td>Acciones menores, dentro de un texto o de una lista.</td></tr>
+      <tr><td class="bv-mono">btn--peq</td><td>Modificador: 24 de alto, texto de 11. Dentro de filas, avisos, estados.</td></tr>
+    </tbody></table></div>
+    <p>El botón dice el verbo («Export», no «OK»). Un <code>&lt;button&gt;</code> sin clase se ve como secundario. Nunca un botón pintado a mano con el acento.</p>
+
+    <h3 id="c-pestanas">Pestañas y filtros</h3>
+    <p><strong>Las pestañas dentro de un panel o de un detalle son siempre el control segmentado</strong> (<code>.seg</code> + <code>.seg-item</code>, la activa con <code>.seg-item--active</code>). Así son Library, History, DBT Studio, Story Flow, el detalle de una función. La única pestaña subrayada es la de un <strong>documento</strong> en el editor (<code>.tab-item</code>).</p>
+    <div class="bv-lienzo">
+      <div class="seg seg--fill" role="tablist" style="max-width:360px">
+        <button type="button" role="tab" class="seg-item seg-item--active">Examples <span style="opacity:.75">3</span></button>
+        <button type="button" role="tab" class="seg-item">Parameters <span style="opacity:.75">56</span></button>
+        <button type="button" role="tab" class="seg-item">Details</button>
+      </div>
+      <div class="bv-pie"><code>.seg.seg--fill</code> reparte el ancho · <code>.seg--envuelve</code> deja pasar a otra fila lo que no cabe · <code>.seg-wrap</code> lo coloca bajo la cabecera de un panel, en la línea de control</div>
+      <div style="height:16px"></div>
+      <div class="seg" role="tablist" style="display:inline-flex">
+        <button type="button" class="seg-item seg-item--active" title="Type"><i data-i="chart" data-s="14"></i></button>
+        <button type="button" class="seg-item" title="Data"><i data-i="database" data-s="14"></i></button>
+        <button type="button" class="seg-item" title="Filter"><i data-i="filter" data-s="14"></i></button>
+      </div>
+      <div class="bv-pie">Sólo iconos (Story Flow): cada uno con <code>title</code></div>
+    </div>
+    <p>Filtros independientes (se encienden varios a la vez): <code>.seg-chips</code> + <code>.seg-chip</code>.</p>
+    <div class="bv-lienzo">
+      <div class="seg-chips" style="padding:0">
+        <button type="button" class="seg-chip seg-chip--active">.sql</button>
+        <button type="button" class="seg-chip seg-chip--active">.csv</button>
+        <button type="button" class="seg-chip">.parquet</button>
+        <button type="button" class="seg-chip">.xlsx</button>
+      </div>
+    </div>
+
+    <h3 id="c-buscador">Buscador y barra de dirección</h3>
+    <p>Una sola barra (<code>.fe-barra</code>), en la línea de control, alto 28, fondo <code>--surface-inset</code>. En reposo dice dónde estás; la lupa la convierte en buscador; Escape la devuelve.</p>
+    <div class="bv-lienzo bv-rejilla">
+      <div>
+        <div class="fe-barra">
+          <span class="fe-barra-ruta" style="font-size:var(--text-sm);color:var(--text-secondary);padding-left:8px">tienda-electronica / data</span>
+          <button type="button" class="fe-barra-boton" title="Search"><i data-i="search" data-s="14"></i></button>
+          <button type="button" class="fe-barra-boton" title="Filter by type"><i data-i="filter" data-s="14"></i></button>
+        </div>
+        <div class="bv-pie">Modo ruta</div>
+      </div>
+      <div>
+        <div class="fe-barra fe-barra--buscando">
+          <span class="fe-barra-lupa" style="padding-left:8px;display:flex"><i data-i="search" data-s="14"></i></span>
+          <input class="fe-barra-input" placeholder="Search files…" aria-label="Search files">
+          <button type="button" class="fe-barra-boton" title="Close search"><i data-i="x" data-s="14"></i></button>
+        </div>
+        <div class="bv-pie">Modo búsqueda: el borde toma el acento con el foco</div>
+      </div>
+    </div>
+    <p><strong>Un campo dentro de una caja no lleva caja propia.</strong> La regla global de <code>input[type="text"]</code> (y su <code>:focus</code>) le pone borde, fondo, radio y anillo, y pesa más que una sola clase: el campo de dentro se escribe con su contenedor delante (<code>.fe-barra .fe-barra-input</code>) y anula borde, fondo, radio, <code>outline</code> y <code>box-shadow</code> también en <code>:focus</code>. El foco lo enseña la caja con <code>:focus-within</code>.</p>
+
+    <h3 id="c-secciones">Secciones y filas</h3>
+    <div class="bv-lienzo bv-rejilla" style="padding:12px 0">
+      <div>
+        <div class="etiqueta-seccion"><span class="etiqueta-seccion-titulo">Sources</span><span class="etiqueta-seccion-n">4</span></div>
+        <div class="file-item"><i data-i="database" data-s="14"></i>ventas</div>
+        <div class="file-item file-item--selected"><i data-i="database" data-s="14"></i>clientes</div>
+        <div class="file-item"><i data-i="database" data-s="14"></i>productos</div>
+        <div class="bv-pie" style="padding:0 16px">Fila: alto 28 · fondo de 8 a 8 · icono 14 en 16 · hueco 6 · radio 6. Seleccionada: fondo del acento, sin franja.</div>
+      </div>
+      <div>
+        <button type="button" class="etiqueta-seccion"><span class="fe-flecha"><i data-i="chevron-down" data-s="12"></i></span><span class="etiqueta-seccion-titulo">Favorites</span><span class="etiqueta-seccion-n">2</span></button>
+        <div class="snip-fila"><div class="snip-fila-cabeza"><i data-i="code" data-s="14"></i><span class="snip-fila-nombre">Top 10 by revenue</span></div><div class="snip-fila-desc">The ten customers that bought the most.</div></div>
+        <div class="bv-pie" style="padding:0 16px">Una etiqueta plegable es un <code>&lt;button class="etiqueta-seccion"&gt;</code> con <code>aria-expanded</code>. Una fila de dos líneas: nombre 13 · descripción 12.</div>
+      </div>
+    </div>
+    <p>Una lista se recorre con el teclado mediante <code>hooks/useListaConTeclado.js</code> (una parada de Tab, flechas, letra, Enter, ← →, Shift+F10, F2, Supr). Nunca un <code>&lt;div onClick&gt;</code> suelto.</p>
+
+    <h3 id="c-insignias">Insignias, contadores, teclas</h3>
+    <div class="bv-lienzo bv-fila">
+      <span class="badge badge-neutral">table</span>
+      <span class="badge badge-neutral">I/O</span>
+      <span class="badge badge-error">failed</span>
+      <span class="etiqueta-seccion-n" style="font-size:11px;color:var(--text-tertiary)">56</span>
+      <kbd style="font-family:var(--font-mono);font-size:11px;padding:1px 6px;border-radius:var(--radius-sm);border:1px solid var(--border-default);background:var(--surface-inset);color:var(--text-secondary)">Ctrl+Enter</kbd>
+    </div>
+    <p>Un contador es meta (11, <code>--text-tertiary</code>, cifras tabulares). Una tecla, mono de 11 con borde y radio 4. Los tooltips basta con <code>title</code>: el componente <code>&lt;Tooltips&gt;</code> de la app los pinta y pone el atajo como tecla.</p>
+
+    <h3 id="c-menu">Menú</h3>
+    <div class="bv-lienzo bv-fila" style="align-items:flex-start">
+      <div class="menu bv-estatico" role="menu">
+        <div class="menu-item" role="menuitem"><i data-i="file" data-s="14"></i>Open</div>
+        <div class="menu-item" role="menuitem"><i data-i="copy" data-s="14"></i>Copy path</div>
+        <div class="menu-sep"></div>
+        <div class="menu-item" role="menuitem" style="color:var(--color-error-text)"><i data-i="trash" data-s="14"></i>Delete</div>
+      </div>
+      <p style="flex:1;min-width:220px"><code>&lt;Menu x y onCerrar&gt;</code> (<span class="bv-ruta">components/base/Menu.jsx</span>) con <code>.menu-item</code> y <code>.menu-sep</code>. Se coloca sin salirse de la ventana, en <code>--z-menu</code>; ↑ ↓ Inicio Fin, Enter, Escape. Lo destructivo, al final y en el color de error.</p>
+    </div>
+
+    <h3 id="c-dialogo">Diálogo</h3>
+    <div class="bv-lienzo bv-lienzo--hondo">
+      <div class="dialogo-panel dialogo-panel--relleno bv-estatico" style="width:420px">
+        <div style="font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:8px">Delete «ventas_2025.sql»?</div>
+        <p style="font-size:13px;color:var(--text-secondary);margin:0 0 24px">The file goes to the recycle bin. Its charts stay in the project.</p>
+        <div class="fila" style="justify-content:flex-end"><button type="button" class="btn-secundario">Cancel</button><button type="button" class="btn-primario">Delete</button></div>
+      </div>
+    </div>
+    <p><code>&lt;Dialogo onCerrar&gt;</code> (<span class="bv-ruta">components/base/Dialogo.jsx</span>): el foco entra, no sale con Tab y vuelve al cerrar; Escape cierra el de encima. Radio 12, título 14 semibold, botones a la derecha separados por 8, el primario al final. Nunca un <code>modal-overlay</code> hecho a mano.</p>
+
+    <h3 id="c-estados">Cargando, vacío, error</h3>
+    <div class="bv-lienzo bv-rejilla">
+      <div><div class="estado-cargando" role="status"><i data-i="loader" data-s="14" class="girando"></i><span>Loading the schema…</span></div><div class="bv-pie">&lt;Cargando texto&gt;</div></div>
+      <div><div class="estado-vacio"><i data-i="inbox" data-s="20" data-w="1.5" class="estado-vacio-icono"></i><div class="estado-vacio-titulo">No snippets yet</div><div class="estado-vacio-texto">Save a query you use often and it will be here.</div><div class="estado-vacio-accion"><button type="button" class="btn-primario btn--peq">New snippet</button></div></div><div class="bv-pie">&lt;Vacio icono titulo texto accion&gt; · <code>compacto</code> dentro de una lista</div></div>
+      <div><div class="estado-fallo" role="alert"><div class="estado-fallo-cab"><i data-i="alert" data-s="14"></i><span class="estado-fallo-titulo">Couldn't read this folder</span></div><div class="estado-fallo-detalle">EACCES: permission denied</div><div class="estado-fallo-acciones"><button type="button" class="btn-secundario btn--peq">Retry</button></div></div><div class="bv-pie">&lt;Fallo titulo detalle onReintentar&gt;</div></div>
+    </div>
+    <p>De <span class="bv-ruta">components/base/Estados.jsx</span>. Nunca un «Loading…» suelto, un spinner propio ni un error en un rojo escrito a mano. Un vacío dice qué falta («No tables yet»), no «No X found.».</p>
+
+    <h3 id="c-datos">Datos</h3>
+    <div class="bv-lienzo" style="overflow-x:auto">
+      <table class="bv-tabla-datos">
+        <thead><tr><th>region</th><th class="celda-num">orders</th><th class="celda-num">revenue</th><th>first_order</th><th>notes</th></tr></thead>
+        <tbody>
+          <tr><td>North</td><td class="celda-num">1,284</td><td class="celda-num">98,430.50</td><td>2025-01-04</td><td><span class="celda-nula">NULL</span></td></tr>
+          <tr><td>South</td><td class="celda-num">907</td><td class="celda-num">61,002.00</td><td>2025-02-11</td><td>Pilot region</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Toda celda de datos pasa por <code>&lt;Celda valor tipo /&gt;</code> y <code>claseDeCelda(tipo)</code>: números a la derecha con cifras tabulares (la cabecera también), separador de miles de la máquina, los decimales de su DECIMAL, NULL siempre tenue y en cursiva. Nunca <code>String(valor)</code>. Las tablas paginan: <strong>nunca virtualización</strong>.</p>
+
+    <h3 id="c-codigo">Código</h3>
+    <pre class="bv-codigo"><span class="bv-c">-- Ventas por región</span>
+<span class="bv-k">SELECT</span> region, <span class="bv-f">sum</span>(total)::<span class="bv-ty">DECIMAL</span>(<span class="bv-n">18</span>,<span class="bv-n">2</span>) <span class="bv-k">AS</span> revenue
+<span class="bv-k">FROM</span> <span class="bv-f">read_csv</span>(<span class="bv-s">'ventas.csv'</span>)
+<span class="bv-k">GROUP BY</span> region</pre>
+    <p>Un bloque de SQL fuera de Monaco: <code>--surface-inset</code>, mono 12–13, radio 8, los colores de <code>--syntax-*</code>. Para colorearlo sin cargar Monaco, <code>resaltarSql</code> de <span class="bv-ruta">components/funciones/fichaDeFuncion.js</span>.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="anatomias">
+    <h2>Anatomías</h2>
+    <h3>Panel lateral</h3>
+    <pre class="bv-codigo">┌ cabecera 36 ─────────────────────────────┐  título a 16 · acciones 24×24 a 8 del borde
+│ [icono 14] Files              + ⟳ ⋯     │
+├──────────────────────────────────────────┤  la ÚNICA línea del panel
+│ 12                                        │
+│ [buscador / barra 28 — línea de control]  │
+│ 12                                        │
+│ ETIQUETA DE SECCIÓN                     n │  12 arriba, 4 abajo
+│ fila 28 · fila 28 · fila 28  (1 entre)    │
+│ ETIQUETA DE SECCIÓN                     n │
+└──────────────────────────────────────────┘</pre>
+    <p>Con pestañas (Library, History, dbt): el control segmentado va bajo la cabecera, en la línea de control; el título de cada pestaña es una fila de 28, 4 debajo.</p>
+    <h3>Barra de herramientas</h3>
+    <p>Alto 36, relleno 0 12. A la izquierda lo que dice <em>dónde estoy</em> (nombre, ruta); a la derecha lo que <em>hago</em>. Grupos separados por 8, botones de un grupo por 4. Un solo primario.</p>
+    <h3>Detalle con mucho y con poco</h3>
+    <p>Un detalle toma la forma de lo que trae (Functions, 6.0.2): si trae mucho (decenas de parámetros, varios ejemplos) va en pestañas segmentadas a ¾ del panel; si trae poco, apilado, y mide lo que trae. Nunca un hueco reservado para algo que no hay.</p>
+    <h3>Formulario y Settings</h3>
+    <p>La etiqueta encima del control, salvo interruptores y casillas (<code>control · 8 · texto</code>). La ayuda bajo el control, a 4, en secundario. Una sección: título de vista + 16 + campos.</p>
+    <h3>Tarjeta y aviso</h3>
+    <p>Relleno 12, radio 8, hueco 8. El estado se dice con palabras o con el fondo (<code>--color-*-bg</code>), nunca con una franja lateral.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="textos">
+    <h2>Textos de la interfaz</h2>
+    <ul>
+      <li><strong>En inglés</strong>, siempre.</li>
+      <li><strong>Mayúscula sólo al inicio</strong> y en nombres propios: AmoxSQL, DuckDB, Data Flow, Story Flow, Report Flow, Deep Dive, Canvas, Assistant… y los pasos de Data Flow tal como están en <code>chainNodeTypes.js</code>.</li>
+      <li><strong>«…»</strong>, nunca «...». En un botón, sólo si pide algo más antes de hacerse («Save as…»). En un estado, siempre («Loading…»).</li>
+      <li><strong>Sin «!»</strong>. «Saved», no «Saved!».</li>
+      <li><strong>Sin emojis</strong>: un icono de Lucide.</li>
+      <li>Cuando una frase nombra un sitio, lleva su mayúscula: «Settings › Behavior», «Library › Snippets».</li>
+    </ul>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="nunca">
+    <h2>Lo que nunca</h2>
+    <p>Cada uno de estos ya pasó, y cada uno tiene una prueba que lo para.</p>
+    <div class="bv-par">
+      <div class="bv-caso bv-caso--no"><div class="bv-caso-cab"><i data-i="x" data-s="12"></i>No · la «C»</div><div class="bv-caso-cuerpo"><div class="bv-malo-c">top_productos.sql</div></div><div class="bv-caso-nota">Una raya del acento a la izquierda de algo redondeado sigue la curva y se ve como una C.</div></div>
+      <div class="bv-caso bv-caso--si"><div class="bv-caso-cab"><i data-i="check" data-s="12"></i>Sí · el fondo</div><div class="bv-caso-cuerpo"><div class="file-item file-item--selected" style="margin:0"><i data-i="file" data-s="14" data-c="--icon-sql"></i>top_productos.sql</div></div><div class="bv-caso-nota">Lo seleccionado lleva el fondo del acento. <code>probarIndicadorSinCurva</code></div></div>
+    </div>
+    <div class="bv-par">
+      <div class="bv-caso bv-caso--no"><div class="bv-caso-cab"><i data-i="x" data-s="12"></i>No · pestaña subrayada</div><div class="bv-caso-cuerpo"><div class="bv-malo-tabs"><span class="bv-malo-tab bv-malo-tab--on">Examples</span><span class="bv-malo-tab">Parameters</span><span class="bv-malo-tab">Details</span></div></div><div class="bv-caso-nota">La raya de abajo con esquinas redondeadas vuelve a dibujar la C. Y es otro lenguaje que el resto de la app.</div></div>
+      <div class="bv-caso bv-caso--si"><div class="bv-caso-cab"><i data-i="check" data-s="12"></i>Sí · control segmentado</div><div class="bv-caso-cuerpo"><div class="seg seg--fill"><span class="seg-item seg-item--active">Examples</span><span class="seg-item">Parameters</span><span class="seg-item">Details</span></div></div><div class="bv-caso-nota"><code>.seg</code> / <code>.seg-item--active</code>. La prueba falla con un <code>border-bottom</code> del acento en lo activo.</div></div>
+    </div>
+    <div class="bv-par">
+      <div class="bv-caso bv-caso--no"><div class="bv-caso-cab"><i data-i="x" data-s="12"></i>No · un título inventado</div><div class="bv-caso-cuerpo"><div class="bv-malo-titulo">Open Editors</div></div><div class="bv-caso-nota">12,5 px, acento, 1,4 px de espaciado: había 46 variantes así.</div></div>
+      <div class="bv-caso bv-caso--si"><div class="bv-caso-cab"><i data-i="check" data-s="12"></i>Sí · la etiqueta de sección</div><div class="bv-caso-cuerpo" style="padding:4px 0"><div class="etiqueta-seccion"><span class="etiqueta-seccion-titulo">Open editors</span><span class="etiqueta-seccion-n">2</span></div></div><div class="bv-caso-nota">Una clase: <code>.etiqueta-seccion</code>. <code>probarArquitecturaVisual</code></div></div>
+    </div>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Nunca</th><th>En su lugar</th><th>Lo para</th></tr></thead><tbody>
+      <tr><td>Un valor fuera de escala (5, 7, 10, 14, 18 px; 12,5 px de letra; radio 3)</td><td>El token de la escala</td><td class="bv-mono">probarArquitecturaVisual</td></tr>
+      <tr><td>Texto de menos de 11 px</td><td><code>--text-xs</code></td><td class="bv-mono">probarTamanoMinimo</td></tr>
+      <tr><td>Un color literal en un componente</td><td>Un token</td><td class="bv-mono">checkThemeContrast</td></tr>
+      <tr><td><code>style={{…}}</code> nuevo</td><td><code>fila</code>, <code>columna</code>, <code>hueco-N</code>, <code>texto-secundario</code> o una clase</td><td class="bv-mono">probarEstilosEnLinea</td></tr>
+      <tr><td><code>z-index</code> de 100 o más a mano; sombra negra a mano</td><td><code>--z-*</code>, <code>--shadow-*</code></td><td class="bv-mono">probarCapas</td></tr>
+      <tr><td>Un <code>modal-overlay</code>, un menú o un botón primario hechos a mano</td><td><code>&lt;Dialogo&gt;</code>, <code>&lt;Menu&gt;</code>, <code>btn-primario</code></td><td class="bv-mono">probarComponentes</td></tr>
+      <tr><td>«Loading…» suelto, spinner propio, vacío con clase propia</td><td><code>&lt;Cargando&gt;</code>, <code>&lt;Vacio&gt;</code>, <code>&lt;Fallo&gt;</code></td><td class="bv-mono">probarEstados</td></tr>
+      <tr><td><code>String(valor)</code> o un NULL a mano en una tabla</td><td><code>&lt;Celda&gt;</code></td><td class="bv-mono">probarDatos</td></tr>
+      <tr><td>Icono de 13, 15, 18 px o con otro trazo; emojis</td><td>12 · 14 · 16 · 20</td><td class="bv-mono">probarIconos</td></tr>
+      <tr><td><code>&lt;div onClick&gt;</code> sin teclado; botón de icono sin nombre</td><td><code>&lt;button&gt;</code>, <code>useListaConTeclado</code>, <code>title</code></td><td class="bv-mono">probarTeclado</td></tr>
+      <tr><td>Title Case, «...», «!», español en la interfaz</td><td>Sentence case, «…»</td><td class="bv-mono">probarTextos · probarTextosEnIngles</td></tr>
+      <tr><td>Un campo con su propio borde o anillo dentro de una barra que ya tiene borde</td><td><code>.contenedor .campo</code> que anula borde, fondo y sombra; foco con <code>:focus-within</code> en la barra</td><td class="bv-mono">—</td></tr>
+      <tr><td><code>fitView</code> al abrir un lienzo</td><td><code>useEncuadreInicial</code></td><td class="bv-mono">—</td></tr>
+      <tr><td>Virtualizar una lista o tabla</td><td>Paginar</td><td class="bv-mono">—</td></tr>
+      <tr><td>Nombrar tecnologías o productos ajenos</td><td>Sólo lo que AmoxSQL usa o integra</td><td class="bv-mono">—</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
+  <section id="comprobar">
+    <h2>Checklist y pruebas</h2>
+    <ol>
+      <li>¿La pieza ya existe en esta página? Úsala.</li>
+      <li>¿Todos los colores son tokens? ¿Todas las medidas, de la escala?</li>
+      <li>¿Cae en la caja (8), el control (12) o el contenido (16)? ¿Alturas de 36 / 28?</li>
+      <li>¿Un solo <code>btn-primario</code> en la vista?</li>
+      <li>¿Lo seleccionado tiene fondo, sin rayas? ¿Las pestañas son <code>.seg</code>?</li>
+      <li>¿Se usa con el teclado? ¿Los botones de icono tienen <code>title</code>?</li>
+      <li>¿Textos en inglés, sentence case, «…»?</li>
+      <li>¿Lo miraste en Amox Dark y Amox Light, en la app real?</li>
+      <li><code>pnpm test:rapidas</code> en verde.</li>
+      <li>¿Es una pieza nueva? Añádela a esta biblia.</li>
+    </ol>
+    <pre class="bv-codigo">pnpm test:rapidas                         <span class="bv-c"># todas las suites de diseño, en segundos</span>
+node scripts/checkThemeContrast.cjs --all  <span class="bv-c"># contraste de los diez temas</span></pre>
+    <p class="bv-pie">Esta página: <span class="bv-ruta">docs/dev/biblia_visual.html</span>. Se lee del CSS real; si algo aquí se ve mal, el problema está en <span class="bv-ruta">client/src/estilos</span>.</p>
+  </section>
+</main>
+</div>
+
+<script>
+(function () {
+  // ── Iconos (Lucide, trazos de serie) ──
+  var I = {
+    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+    'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/>',
+    folder: '<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
+    filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
+    inbox: '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>',
+    alert: '<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+    loader: '<path d="M21 12a9 9 0 1 1-6.219-8.56"/>',
+    plus: '<path d="M5 12h14"/><path d="M12 5v14"/>',
+    play: '<polygon points="6 3 20 12 6 21 6 3"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    trash: '<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+    database: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/>',
+    chart: '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>',
+    code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>'
+  };
+  document.querySelectorAll('i[data-i]').forEach(function (el) {
+    var s = el.getAttribute('data-s') || 14, w = el.getAttribute('data-w') || 2, c = el.getAttribute('data-c');
+    var span = document.createElement('span');
+    span.className = 'bv-ico ' + (el.className || '');
+    if (c) span.style.color = 'var(' + c + ')';
+    span.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[el.getAttribute('data-i')] || '') + '</svg>';
+    el.replaceWith(span);
+  });
+
+  // ── Temas y acentos: los mismos que la app (theme.js · Apariencia.jsx) ──
+  var TEMAS = [
+    ['amoxdark', 'Amox Dark', 'dark', 'El de la casa: carbón frío, cian de marca', '#22d3ee'],
+    ['amoxlight', 'Amox Light', 'light', 'El claro de la casa: teal de marca', '#007584'],
+    ['sterlingdeep', 'Sterling Deep', 'dark', 'Gris violeta hondo, acento lima', '#b6f09c'],
+    ['sterlinglight', 'Sterling Light', 'light', 'Lavanda, acento violeta', '#6b49cb'],
+    ['deepdark', 'Deep Dark', 'dark', 'Negro de verdad, rojo neón', '#ff525b'],
+    ['mist', 'Mist', 'light', 'Niebla fría', '#4e61a0'],
+    ['obsidian', 'Obsidian', 'dark', 'El oscuro original (:root)', '#ad8dfd'],
+    ['ember', 'Ember', 'dark', 'Frío con sintaxis cálida, coral', '#eb5e7c'],
+    ['islands', 'Dark Islands', 'dark', 'Islas de superficie, azul', '#548af7'],
+    ['nord', 'Nord', 'dark', 'Escarcha, azul ártico', '#81a1c1']
+  ];
+  var ACENTOS = ['tema', 'cyan', 'blue', 'violet', 'magenta', 'pink', 'red', 'orange', 'yellow', 'lime', 'green', 'sage', 'sand', 'clay', 'mauve', 'steel', 'graphite'];
+  var estado = { tema: 'amoxdark', acento: 'tema' };
+  try { var g = JSON.parse(localStorage.getItem('amoxsql-biblia') || '{}'); if (g.tema) estado.tema = g.tema; if (g.acento) estado.acento = g.acento; } catch (e) {}
+
+  var sel = document.getElementById('bv-tema');
+  TEMAS.forEach(function (t) { var o = document.createElement('option'); o.value = t[0]; o.textContent = t[1] + (t[2] === 'light' ? ' · light' : ''); sel.appendChild(o); });
+  var caja = document.getElementById('bv-acentos');
+  ACENTOS.forEach(function (a) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'bv-acento' + (a === 'tema' ? ' bv-acento--tema' : ' accent-' + a);
+    b.title = a === 'tema' ? 'Theme (the theme\'s own)' : a;
+    b.setAttribute('data-acento', a);
+    if (a !== 'tema') b.style.background = 'oklch(var(--acc-l) var(--acc-c) var(--acc-h))';
+    b.onclick = function () { estado.acento = a; aplicar(); };
+    caja.appendChild(b);
+  });
+  sel.onchange = function () { estado.tema = sel.value; aplicar(); };
+  document.getElementById('bv-lineas').onchange = function (e) { document.body.classList.toggle('bv-lineas-off', !e.target.checked); };
+
+  var cs = function (t) { return getComputedStyle(document.body).getPropertyValue(t).trim(); };
+  var aRgb = (function () {
+    var cv = document.createElement('canvas'); cv.width = cv.height = 1; var cx = cv.getContext('2d', { willReadFrequently: true });
+    return function (col) { cx.clearRect(0, 0, 1, 1); cx.fillStyle = '#000'; cx.fillStyle = col; cx.fillRect(0, 0, 1, 1); var d = cx.getImageData(0, 0, 1, 1).data; return d[3] < 255 ? 'rgba(' + d[0] + ', ' + d[1] + ', ' + d[2] + ', ' + (d[3] / 255).toFixed(2) + ')' : '#' + [d[0], d[1], d[2]].map(function (n) { return n.toString(16).padStart(2, '0'); }).join(''); };
+  })();
+  var resuelto = function (token) { var p = document.createElement('span'); p.style.color = 'var(' + token + ')'; document.body.appendChild(p); var v = getComputedStyle(p).color; p.remove(); return v; };
+
+  function pintarTablas() {
+    document.querySelectorAll('table[data-tokens]').forEach(function (t) {
+      var filas = t.getAttribute('data-tokens').split('|').map(function (x) { var i = x.indexOf(':'); return [x.slice(0, i), x.slice(i + 1)]; });
+      t.innerHTML = '<thead><tr><th>Token</th><th></th><th>Valor ahora</th><th>Para qué</th></tr></thead><tbody>' + filas.map(function (f) {
+        var v = resuelto(f[0]);
+        return '<tr><td class="bv-mono">' + f[0] + '</td><td><span class="bv-muestra" style="background:var(' + f[0] + ')"></span></td><td class="bv-mono">' + aRgb(v) + '</td><td>' + f[1] + '</td></tr>';
+      }).join('') + '</tbody>';
+    });
+    document.querySelectorAll('table[data-capas]').forEach(function (t) {
+      var filas = t.getAttribute('data-capas').split('|').map(function (x) { var i = x.indexOf(':'); return [x.slice(0, i), x.slice(i + 1)]; });
+      t.innerHTML = '<thead><tr><th>Capa</th><th>Valor</th><th>Qué va</th></tr></thead><tbody>' + filas.map(function (f) {
+        return '<tr><td class="bv-mono">' + f[0] + '</td><td class="bv-mono">' + cs(f[0]) + '</td><td>' + f[1] + '</td></tr>';
+      }).join('') + '</tbody>';
+    });
+    var tb = document.querySelector('#bv-tabla-temas tbody');
+    tb.innerHTML = TEMAS.map(function (t) {
+      var clase = 'theme-' + t[0];
+      return '<tr><td>' + t[1] + (t[0] === estado.tema ? ' <span class="badge badge-neutral">active</span>' : '') + '</td><td class="bv-mono">' + clase + '</td><td>' + t[2] + '</td>' +
+        '<td><span class="bv-muestra" data-sup="' + t[0] + ':--surface-base"></span></td><td><span class="bv-muestra" data-sup="' + t[0] + ':--surface-raised"></span></td><td><span class="bv-muestra" data-sup="' + t[0] + ':acc"></span></td><td>' + t[3] + '</td></tr>';
+    }).join('');
+    // Muestras de los otros temas: un elemento con su clase, fuera de la vista
+    tb.querySelectorAll('[data-sup]').forEach(function (m) {
+      var p = m.getAttribute('data-sup').split(':'); var tema = p[0], tok = p[1];
+      if (tok === 'acc') { m.style.background = TEMAS.filter(function (t) { return t[0] === tema; })[0][4]; return; }
+      // Obsidian no tiene clase de superficies: las suyas son las de :root
+      if (tema === 'obsidian') { m.style.background = getComputedStyle(document.documentElement).getPropertyValue(tok).trim(); return; }
+      var sonda = document.createElement('div');
+      sonda.className = 'theme-' + tema + ' ' + (TEMAS.filter(function (t) { return t[0] === tema; })[0][2] === 'light' ? 'mode-light' : 'mode-dark');
+      sonda.style.cssText = 'position:absolute;left:-9999px';
+      var dentro = document.createElement('span');
+      dentro.style.color = 'var(' + tok + ')';
+      sonda.appendChild(dentro); document.body.appendChild(sonda);
+      m.style.background = getComputedStyle(dentro).color; sonda.remove();
+    });
+    var der = document.getElementById('bv-derivados-acento');
+    der.innerHTML = ['--accent-primary', '--accent-muted', '--accent-subtle', '--focus-ring'].map(function (t) {
+      return '<div style="display:flex;align-items:center;gap:8px"><span class="bv-muestra" style="width:40px;height:28px;background:var(' + t + ')"></span><code>' + t + '</code></div>';
+    }).join('') + '<div class="bv-pie" style="width:100%;margin:0">--acc-l ' + cs('--acc-l') + ' · --acc-c ' + cs('--acc-c') + ' · --acc-h ' + cs('--acc-h') + '</div>';
+    var fb = document.getElementById('bv-feedback');
+    fb.innerHTML = [['success', 'Saved', 'check'], ['warning', '2 rows skipped', 'alert'], ['error', 'The import failed', 'x'], ['info', 'dbt is running', 'loader']].map(function (f) {
+      return '<div style="flex:1;min-width:180px;padding:12px;border-radius:var(--radius-lg);background:var(--color-' + f[0] + '-bg);border:1px solid var(--feedback-' + f[0] + '-border);color:var(--color-' + f[0] + '-text);font-size:13px">' +
+        '<strong style="color:inherit">' + f[1] + '</strong><div class="bv-mono" style="font-family:var(--font-mono);font-size:11px;opacity:.85;margin-top:4px">--color-' + f[0] + '(-bg · -text)</div></div>';
+    }).join('');
+  }
+
+  function aplicar() {
+    var t = TEMAS.filter(function (x) { return x[0] === estado.tema; })[0] || TEMAS[0];
+    var lineas = document.body.classList.contains('bv-lineas-off');
+    document.body.className = 'bv theme-' + t[0] + ' mode-' + t[2] + (estado.acento !== 'tema' ? ' accent-' + estado.acento : '') + (lineas ? ' bv-lineas-off' : '');
+    sel.value = t[0];
+    caja.querySelectorAll('.bv-acento').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-acento') === estado.acento)); });
+    try { localStorage.setItem('amoxsql-biblia', JSON.stringify(estado)); } catch (e) {}
+    requestAnimationFrame(pintarTablas);
+  }
+
+  // La escala de espacio, medida del token
+  var esc = document.getElementById('bv-escala');
+  [['--space-0_5', 'Sólo dentro de un control'], ['--space-1', 'Entre filas; icono ↔ texto pequeño'], ['--space-1_5', 'Icono ↔ texto en una fila; sólo dentro'], ['--space-2', 'Relleno de fila y control; hueco entre controles'], ['--space-3', 'Entre bloques de un panel'], ['--space-4', 'Margen de contenido; entre secciones'], ['--space-5', 'Relleno de un diálogo'], ['--space-6', 'Entre grupos de un diálogo'], ['--space-8', 'Respiración de una página'], ['--space-10', 'Página'], ['--space-12', 'Página']].forEach(function (s) {
+    esc.insertAdjacentHTML('beforeend', '<code>' + s[0] + '</code><span class="bv-mono">' + Math.round(parseFloat(cs(s[0])) * 16) + ' px</span><div style="display:flex;align-items:center;gap:12px;min-width:0"><span class="bv-escala-barra" style="width:var(' + s[0] + ');flex-shrink:0"></span><span style="color:var(--text-tertiary);font-size:12px">' + s[1] + '</span></div>');
+  });
+
+  aplicar();
+})();
+</script>
+</body>
+</html>

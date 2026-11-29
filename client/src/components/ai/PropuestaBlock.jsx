@@ -39,7 +39,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
     if (enCurso) {
         return (
             <div className="ai-propuesta ai-propuesta--compacta">
-                {nuevo ? <LuFilePlus2 size={13} /> : <LuFilePen size={13} />}
+                {nuevo ? <LuFilePlus2 size={14} /> : <LuFilePen size={14} />}
                 <span>{nuevo ? <>Proposing <code>{r.path}</code></> : esDeRango(r) ? `Proposing a change to ${describirPropuesta(r).replace(/^(Change to|Insert) /, '')}` : (esDeCelda(r) || esDeLamina(r) || esDeGrafico(r) || esDePasos(r) || esDeTarjeta(r) || esDeDiagrama(r)) ? `Proposing: ${describirPropuesta(r)}` : 'Proposing a change to this file'}</span>
             </div>
         );
@@ -59,7 +59,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
         const aplicada = estado === 'aplicada';
         return (
             <div className={`ai-propuesta ai-propuesta--compacta${aplicada ? ' ai-propuesta--aplicada' : ''}`}>
-                {aplicada ? <LuCheck size={13} /> : <LuX size={13} />}
+                {aplicada ? <LuCheck size={14} /> : <LuX size={14} />}
                 <span>
                     {aplicada
                         ? (nuevo ? <>Created <code>{r.path}</code></> : 'Applied to the editor')
@@ -74,7 +74,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
         return (
             <div className="ai-propuesta ai-propuesta--aviso">
                 <div className="ai-propuesta__fila">
-                    <LuHistory size={13} />
+                    <LuHistory size={14} />
                     <span>
                         {estado === 'caducada'
                             ? (esDeRango(r)
@@ -204,7 +204,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
         return (
             <div className="ai-edit-proposal">
                 <div className="ai-edit-proposal__header">
-                    <span className="ai-propuesta__titulo"><Icono size={13} /> <span>{describirPropuesta(r)}</span></span>
+                    <span className="ai-propuesta__titulo"><Icono size={14} /> <span>{describirPropuesta(r)}</span></span>
                 </div>
                 {r.resumen && <div className="ai-propuesta__desc-fila">{r.resumen}</div>}
                 <ul className="ai-propuesta__cambios">
@@ -221,7 +221,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
                         <LuX size={12} /> Reject
                     </button>
                     <button type="button" className="ai-edit-proposal__btn ai-edit-proposal__btn--accept" onClick={aceptar} disabled={ocupada}>
-                        {ocupada ? <LuLoader size={12} className="ai-tool-spinner" /> : <LuCheck size={12} />} Accept
+                        {ocupada ? <LuLoader size={12} className="girando" /> : <LuCheck size={12} />} Accept
                     </button>
                 </div>
                 {error && <div className="ai-propuesta__error">{error}</div>}
@@ -250,7 +250,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
             <div className="ai-edit-proposal__header">
                 <button type="button" className="ai-propuesta__titulo" onClick={() => setVerContenido(v => !v)}>
                     {verContenido ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
-                    <LuFilePlus2 size={13} />
+                    <LuFilePlus2 size={14} />
                     <span>New file</span>
                 </button>
                 <div className="ai-edit-proposal__actions">
@@ -258,7 +258,7 @@ const PropuestaBlock = ({ tc, contenidoActual, enCurso = false, onAccept, onReje
                         <LuX size={12} /> Dismiss
                     </button>
                     <button type="button" className="ai-edit-proposal__btn ai-edit-proposal__btn--accept" onClick={aceptar} disabled={ocupada} title="Create the file and open it">
-                        {ocupada ? <LuLoader size={12} className="ai-tool-spinner" /> : <LuCheck size={12} />} Create
+                        {ocupada ? <LuLoader size={12} className="girando" /> : <LuCheck size={12} />} Create
                     </button>
                 </div>
             </div>

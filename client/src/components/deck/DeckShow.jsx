@@ -62,7 +62,7 @@ const Cronometro = memo(function Cronometro({ desde }) {
     const s = Math.max(0, Math.floor((ahora - desde) / 1000));
     const mm = String(Math.floor(s / 60)).padStart(2, '0');
     const ss = String(s % 60).padStart(2, '0');
-    return <span className="deck-show-reloj"><LuTimer size={13} />{mm}:{ss}</span>;
+    return <span className="deck-show-reloj"><LuTimer size={14} />{mm}:{ss}</span>;
 });
 
 /**
@@ -349,28 +349,28 @@ const DeckShow = ({
             {/* ── Barra de control ── */}
             <div className="deck-show-bar">
                 <button type="button" onClick={anterior} disabled={index === 0} title="Previous (←)">
-                    <LuChevronLeft size={19} />
+                    <LuChevronLeft size={20} />
                 </button>
                 <button type="button" onClick={siguiente} disabled={index === total - 1} title="Next (→)">
-                    <LuChevronRight size={19} />
+                    <LuChevronRight size={20} />
                 </button>
                 <span className="deck-show-contador">{index + 1} <i>/</i> {total}</span>
                 <Cronometro desde={inicioReloj} />
                 <span className="deck-show-bar-sep" />
                 <button type="button" onClick={abrirVistaGeneral} data-on={panel === 'overview' ? '' : undefined} title="Overview (O)">
-                    <LuGrid2X2 size={18} />
+                    <LuGrid2X2 size={16} />
                 </button>
                 <button type="button" onClick={() => setNotas((v) => !v)} data-on={notas ? '' : undefined} title="Speaker notes (S)">
-                    <LuNotebookPen size={18} />
+                    <LuNotebookPen size={16} />
                 </button>
                 <button type="button" onClick={alternarPantallaCompleta} title="Full screen (F)">
-                    {pantallaCompleta ? <LuMinimize size={18} /> : <LuMaximize size={18} />}
+                    {pantallaCompleta ? <LuMinimize size={16} /> : <LuMaximize size={16} />}
                 </button>
                 <button type="button" onClick={() => setPanel((p) => (p === 'help' ? null : 'help'))} data-on={panel === 'help' ? '' : undefined} title="Shortcuts (?)">
-                    <LuKeyboard size={18} />
+                    <LuKeyboard size={16} />
                 </button>
                 <button type="button" className="deck-show-salir" onClick={onClose} title="Close (Esc)">
-                    <LuX size={18} />
+                    <LuX size={16} />
                 </button>
             </div>
 

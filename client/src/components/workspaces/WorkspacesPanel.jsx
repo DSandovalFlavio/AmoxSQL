@@ -116,7 +116,7 @@ function Formulario({ inicial, etiqueta, onGuardar, onCancelar }) {
             </div>
 
             <div className="wsx-bloque">
-                <span className="wsx-bloque-titulo"><LuShieldCheck size={13} /> AI policy</span>
+                <span className="wsx-bloque-titulo"><LuShieldCheck size={14} /> AI policy</span>
                 <Opciones etiqueta="AI models" valor={proveedores} onChange={setProveedores}
                     opciones={[['nube', 'Local and cloud models'], ['local', 'Local models only']]} />
                 {proveedores === 'nube' && (
@@ -138,26 +138,26 @@ function Formulario({ inicial, etiqueta, onGuardar, onCancelar }) {
             </div>
 
             <div className="wsx-bloque">
-                <span className="wsx-bloque-titulo"><LuImage size={13} /> Brand — new decks and charts start with it</span>
+                <span className="wsx-bloque-titulo"><LuImage size={14} /> Brand — new decks and charts start with it</span>
                 <div className="wsx-paleta">
                     {paleta.map((c, i) => (
                         <span key={i} className="wsx-paleta-color">
                             <input type="color" value={c} aria-label={`Palette color ${i + 1}`}
                                 onChange={e => setPaleta(p => p.map((x, j) => (j === i ? e.target.value : x)))} />
                             <button type="button" className="wsx-paleta-quitar" aria-label="Remove color"
-                                onClick={() => setPaleta(p => p.filter((_, j) => j !== i))}><LuX size={10} /></button>
+                                onClick={() => setPaleta(p => p.filter((_, j) => j !== i))}><LuX size={12} /></button>
                         </span>
                     ))}
                     {paleta.length < 8 && (
                         <button type="button" className="stg-btn" onClick={() => setPaleta(p => [...p, p.length ? p[p.length - 1] : color])}>
-                            <LuPlus size={13} /> Color
+                            <LuPlus size={14} /> Color
                         </button>
                     )}
                 </div>
                 <div className="wsx-logo">
                     {logo ? <img src={logo} alt="Logo" /> : <span className="stg-row-desc">No logo</span>}
                     <label className="stg-btn">
-                        <LuImage size={13} /> {logo ? 'Replace' : 'Add logo'}
+                        <LuImage size={14} /> {logo ? 'Replace' : 'Add logo'}
                         <input type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden
                             onChange={async (e) => {
                                 const f = e.target.files?.[0];
@@ -168,7 +168,7 @@ function Formulario({ inicial, etiqueta, onGuardar, onCancelar }) {
                     </label>
                     {logo && (
                         <button type="button" className="stg-btn" aria-label="Remove logo" onClick={() => setLogo(null)}>
-                            <LuTrash2 size={13} />
+                            <LuTrash2 size={14} />
                         </button>
                     )}
                 </div>
@@ -235,7 +235,7 @@ export default function WorkspacesPanel() {
             {error && <p className="stg-row-desc" role="alert" style={{ color: 'var(--feedback-error-text)' }}>{error}</p>}
 
             <div className="stg-group">
-                {activos === null && <div className="stg-row"><LuLoader size={14} className="stg-spin" /></div>}
+                {activos === null && <div className="stg-row"><LuLoader size={14} className="girando" /></div>}
                 {activos && activos.length === 0 && editando !== 'nuevo' && (
                     <div className="stg-row"><p className="stg-row-desc">No {e.p} yet.</p></div>
                 )}
@@ -284,7 +284,7 @@ export default function WorkspacesPanel() {
             {archivados.length > 0 && (
                 <>
                     <button className="stg-btn wsx-ver-archivados" type="button" onClick={() => setVerArchivados(v => !v)}>
-                        <LuArchive size={13} /> {verArchivados ? 'Hide' : 'Show'} archived ({archivados.length})
+                        <LuArchive size={14} /> {verArchivados ? 'Hide' : 'Show'} archived ({archivados.length})
                     </button>
                     {verArchivados && (
                         <div className="stg-group stg-group--mt14">

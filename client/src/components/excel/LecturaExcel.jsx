@@ -12,6 +12,7 @@ import { LuCheck, LuTriangleAlert, LuLoader, LuArrowDownToLine } from 'react-ico
 import SelectorDeRango from './SelectorDeRango';
 import { probarLectura } from './api';
 
+import { Celda, claseDeCelda } from '../base/Celda';
 export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones, onOpciones, onResultado }) {
     const [resultado, setResultado] = useState(null);
     const [error, setError] = useState(null);
@@ -67,7 +68,7 @@ export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones
 
             {resultado && resultado.columnas.length > 0 && (
                 <div className="xle-relleno">
-                    <span className="fnt-etiqueta"><LuArrowDownToLine size={11} /> Fill down</span>
+                    <span className="fnt-etiqueta"><LuArrowDownToLine size={12} /> Fill down</span>
                     <span className="fnt-nota">Merged cells arrive filled only in their first row. Pick the columns whose empty cells take the value above.</span>
                     <div className="xle-chips">
                         {resultado.columnas.filter(c => c.nombre !== '_hoja').map(c => (
@@ -80,11 +81,11 @@ export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones
                 </div>
             )}
 
-            {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+            {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
             {resultado && (
                 <div className="fnt-vista">
                     <div className="fnt-vista-titulo">
-                        {leyendo ? <LuLoader size={13} className="stg-spin" /> : <LuCheck size={13} />}
+                        {leyendo ? <LuLoader size={14} className="girando" /> : <LuCheck size={14} />}
                         {resultado.columnas.length} columns · first {resultado.filas.length} rows, as they will be read
                     </div>
                     <div className="fnt-vista-tabla">
@@ -92,7 +93,7 @@ export default function LecturaExcel({ ruta, hoja = null, hojas = null, opciones
                             <thead><tr>{resultado.columnas.map(c => <th key={c.nombre} title={c.tipo}>{c.nombre}<small>{c.tipo.toLowerCase()}</small></th>)}</tr></thead>
                             <tbody>
                                 {resultado.filas.map((f, i) => (
-                                    <tr key={i}>{resultado.columnas.map(c => <td key={c.nombre}>{f[c.nombre] === null || f[c.nombre] === undefined ? <span className="fnt-nulo">null</span> : String(f[c.nombre])}</td>)}</tr>
+                                    <tr key={i}>{resultado.columnas.map(c => <td key={c.nombre} className={claseDeCelda(c.tipo)}><Celda valor={f[c.nombre]} tipo={c.tipo} /></td>)}</tr>
                                 ))}
                             </tbody>
                         </table>

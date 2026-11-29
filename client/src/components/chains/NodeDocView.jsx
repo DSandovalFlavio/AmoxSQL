@@ -84,7 +84,7 @@ const NodeDocView = ({ typeId, showHeader = true }) => {
                     <div className="node-doc-section-title">Tips</div>
                     <ul className="node-doc-list node-doc-tips">
                         {docs.tips.map((t, i) => (
-                            <li key={i}><LuLightbulb size={11} className="node-doc-tip-icon" />{t}</li>
+                            <li key={i}><LuLightbulb size={12} className="node-doc-tip-icon" />{t}</li>
                         ))}
                     </ul>
                 </div>

@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { LuX, LuGitCompare, LuPlus, LuMinus, LuPencil } from 'react-icons/lu';
 import { useEscape } from '../hooks/useEscape';
 
+import { Cargando } from './base/Estados';
+import Dialogo from './base/Dialogo';
 /**
  * SchemaDiffModal — Compare schemas of two tables side by side.
  * Shows added, removed, and type-changed columns.
@@ -81,51 +83,40 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
     const statusIcons = { added: <LuPlus size={12} />, removed: <LuMinus size={12} />, modified: <LuPencil size={12} />, unchanged: null };
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000,
-
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', width: '650px', maxHeight: '550px',
-                borderRadius: '12px', border: '1px solid var(--border-default)',
-                display: 'flex', flexDirection: 'column', overflow: 'hidden',
-                boxShadow: 'var(--shadow-lg)'
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="650px" altoMaximo="550px">
 
                 {/* Header */}
                 <div className="amox-modal-header">
                     <h2 className="amox-modal-title">
                         <LuGitCompare size={16} color="var(--accent-primary)" />
-                        Schema Diff
+                        Schema diff
                     </h2>
                     <button className="amox-modal-close" onClick={onClose} title="Close">
-                        <LuX size={18} />
+                        <LuX size={16} />
                     </button>
                 </div>
 
                 {/* Table Selection */}
-                <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', gap: '10px', alignItems: 'center' }}>
+                <div style={{ padding: '12px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', gap: '8px', alignItems: 'center' }}>
                     <select value={leftTable} onChange={e => setLeftTable(e.target.value)}
                         style={{ flex: 1, padding: '6px', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '12px' }}>
-                        <option value="">Select left table...</option>
+                        <option value="">Select left table…</option>
                         {tables.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}
                     </select>
                     <LuGitCompare size={16} color="var(--text-muted)" />
                     <select value={rightTable} onChange={e => setRightTable(e.target.value)}
                         style={{ flex: 1, padding: '6px', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)', borderRadius: '4px', fontSize: '12px' }}>
-                        <option value="">Select right table...</option>
+                        <option value="">Select right table…</option>
                         {tables.map(t => <option key={t.name} value={t.name}>{t.name}</option>)}
                     </select>
-                    <button onClick={handleCompare} disabled={!leftTable || !rightTable}
-                        style={{ padding: '6px 14px', fontSize: '12px', fontWeight: 600, backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', borderRadius: '4px', cursor: 'pointer', opacity: (!leftTable || !rightTable) ? 0.5 : 1 }}>
+                    <button onClick={handleCompare} disabled={!leftTable || !rightTable} className="btn-primario">
                         Compare
                     </button>
                 </div>
 
                 {/* Content */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '12px 20px' }}>
-                    {loading && <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-muted)' }}>Loading schemas...</div>}
+                    {loading && <Cargando texto="Loading schemas…" />}
 
                     {!loading && diffRows.length > 0 && (
                         <>
@@ -177,8 +168,7 @@ const SchemaDiffModal = ({ isOpen, onClose, tables = [] }) => {
                         </div>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

@@ -18,7 +18,7 @@ export default function PoliticaIAChip({ compacto = false }) {
     const titulo = `AI policy of the ${e.s} “${w.nombre}”: ${texto}. AmoxSQL enforces it before anything is sent to a model.`;
     return (
         <span className={`wsx-politica${compacto ? ' wsx-politica--compacto' : ''}`} title={titulo} aria-label={titulo}>
-            <LuShieldCheck size={compacto ? 11 : 12} />
+            <LuShieldCheck size={compacto ? 12 : 12} />
             {!compacto && texto}
         </span>
     );

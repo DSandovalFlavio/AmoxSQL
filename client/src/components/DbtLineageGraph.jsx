@@ -167,7 +167,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
     if (loading) {
         return (
             <div className="dbt-loading" style={{ padding: '40px', textAlign: 'center' }}>
-                <LuLoader size={20} className="dbt-spin" /> Loading lineage...
+                <LuLoader size={20} className="girando" /> Loading lineage…
             </div>
         );
     }
@@ -181,10 +181,10 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                     terminar, amox_dbt_cambio recarga el linaje. */}
                 <div className="fila dbt-linaje-acciones">
                     <button className="btn-primario btn--peq" onClick={() => dbt.correr('dbt compile')} disabled={!!dbt.ocupado}>
-                        {dbt.ocupado ? <LuLoader size={13} className="dbt-spin" /> : <LuPlay size={13} />} {dbt.ocupado ? 'Compiling…' : 'Compile'}
+                        {dbt.ocupado ? <LuLoader size={14} className="girando" /> : <LuPlay size={14} />} {dbt.ocupado ? 'Compiling…' : 'Compile'}
                     </button>
                     <button className="btn-texto btn--peq" onClick={fetchManifest} disabled={!!dbt.ocupado}>
-                        <LuRefreshCw size={13} /> Retry
+                        <LuRefreshCw size={14} /> Retry
                     </button>
                 </div>
                 {dbt.error && <p className="dbt-linaje-error">{dbt.error}</p>}
@@ -197,7 +197,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
             <div style={{ padding: '20px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
                 <p style={{ fontSize: '12px' }}>No models found in manifest.</p>
                 <button className="dbt-btn dbt-btn--ghost" onClick={fetchManifest}>
-                    <LuRefreshCw size={13} /> Refresh
+                    <LuRefreshCw size={14} /> Refresh
                 </button>
             </div>
         );
@@ -215,14 +215,14 @@ const DbtLineageGraph = ({ onFileOpen }) => {
     return (
         <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             {/* Toolbar */}
-            <div style={{ display: 'flex', gap: '6px', padding: '6px 10px', borderBottom: '1px solid var(--border-subtle)', alignItems: 'center' }}>
-                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom In"><LuZoomIn size={14} /></button>
-                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.2, z - 0.15))} title="Zoom Out"><LuZoomOut size={14} /></button>
-                <button className="dbt-icon-btn" onClick={resetView} title="Reset View"><LuMaximize2 size={14} /></button>
+            <div style={{ display: 'flex', gap: '6px', padding: '6px 12px', borderBottom: '1px solid var(--border-subtle)', alignItems: 'center' }}>
+                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.min(3, z + 0.15))} title="Zoom in"><LuZoomIn size={14} /></button>
+                <button className="dbt-icon-btn" onClick={() => setZoom(z => Math.max(0.2, z - 0.15))} title="Zoom out"><LuZoomOut size={14} /></button>
+                <button className="dbt-icon-btn" onClick={resetView} title="Reset view"><LuMaximize2 size={14} /></button>
                 <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', marginLeft: 'auto' }}>
                     {data.nodes.length} nodes · {data.edges.length} edges · {Math.round(zoom * 100)}%
                 </span>
-                <button className="dbt-icon-btn" onClick={fetchManifest} title="Refresh"><LuRefreshCw size={13} /></button>
+                <button className="dbt-icon-btn" onClick={fetchManifest} title="Refresh"><LuRefreshCw size={14} /></button>
             </div>
 
             {/* SVG Canvas */}
@@ -360,7 +360,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                         <div style={{
                             position: 'absolute', bottom: '12px', left: '12px',
                             background: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                            borderRadius: '8px', padding: '10px 14px', fontSize: '11px',
+                            borderRadius: '8px', padding: '12px 16px', fontSize: '11px',
                             color: 'var(--text-primary)',
                             boxShadow: 'var(--shadow-lg)', maxWidth: '300px', zIndex: 10,
                             pointerEvents: 'none',
@@ -411,10 +411,10 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                                 <ul className="lin-panel-tests">
                                     {tt.lista.map(x => (
                                         <li key={x.id} className={`lin-test--${x.estado}`}>
-                                            {['fail', 'error'].includes(x.estado) ? <LuCircleAlert size={11} /> : x.estado === 'warn' ? <LuTriangleAlert size={11} /> : <LuCheck size={11} />}
+                                            {['fail', 'error'].includes(x.estado) ? <LuCircleAlert size={12} /> : x.estado === 'warn' ? <LuTriangleAlert size={12} /> : <LuCheck size={12} />}
                                             <span title={x.nombre}>{x.nombre}</span>
                                             {x.fallos ? <em>{x.fallos} rows</em> : null}
-                                            {x.filas && <button type="button" onClick={() => verFilasDeTest(x.id)} title="Open the rows that fail it"><LuTable size={11} /> See rows</button>}
+                                            {x.filas && <button type="button" onClick={() => verFilasDeTest(x.id)} title="Open the rows that fail it"><LuTable size={12} /> See rows</button>}
                                         </li>
                                     ))}
                                 </ul>
@@ -423,7 +423,7 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                                 <div className="lin-panel-acciones">
                                     {node.path && <button type="button" onClick={() => onFileOpen && onFileOpen(node.path)}><LuFileCode size={12} /> Open</button>}
                                     <button type="button" disabled={!!dbt.ocupado} onClick={() => dbt.correr(`dbt build --select ${sel}+`)} title={`This and what depends on it: dbt build --select ${sel}+`}>
-                                        {dbt.ocupado ? <LuLoader size={12} className="dbt-spin" /> : <LuPlay size={12} />} Run from here
+                                        {dbt.ocupado ? <LuLoader size={12} className="girando" /> : <LuPlay size={12} />} Run from here
                                     </button>
                                     <button type="button" disabled={!!dbt.ocupado} onClick={() => dbt.correr(`dbt build --select +${sel}`)} title={`This and everything it needs: dbt build --select +${sel}`}>
                                         <LuChevronsLeft size={12} /> Build up to here
@@ -458,8 +458,8 @@ const DbtLineageGraph = ({ onFileOpen }) => {
                     fontSize: '11px', color: 'var(--text-tertiary)',
                 }}>
                     {Object.entries(TYPE_COLORS).map(([type, colors]) => (
-                        <span key={type} style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
-                            <div style={{ width: '8px', height: '8px', borderRadius: '2px', background: colors.border }} />
+                        <span key={type} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                            <div style={{ width: '8px', height: '8px', borderRadius: '4px', background: colors.border }} />
                             {type}
                         </span>
                     ))}

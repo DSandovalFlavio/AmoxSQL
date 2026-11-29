@@ -125,7 +125,7 @@ const BarraModelo = ({ archivo, onRunSql, version = 0, contenido = '', onOpenFil
     const n = info.nombre;
     const boton = (clave, icono, etiqueta, accion, titulo) => (
         <button type="button" className="dbt-modelo-btn" onClick={accion} disabled={!!ocupado} title={titulo}>
-            {ocupado === clave ? <LuLoader size={12} className="dbt-spin" /> : icono}<span>{etiqueta}</span>
+            {ocupado === clave ? <LuLoader size={12} className="girando" /> : icono}<span>{etiqueta}</span>
         </button>
     );
 
@@ -149,7 +149,7 @@ const BarraModelo = ({ archivo, onRunSql, version = 0, contenido = '', onOpenFil
 
             {confirmar && (
                 <div className="dbt-modelo-aviso dbt-modelo-aviso--prod">
-                    <LuTriangleAlert size={13} />
+                    <LuTriangleAlert size={14} />
                     <span>{confirmar.motivo} Type <b>{confirmar.target}</b>:</span>
                     <input value={texto} onChange={e => setTexto(e.target.value)} placeholder={confirmar.target} autoFocus aria-label="Target name"
                         onKeyDown={e => { if (e.key === 'Enter' && texto === confirmar.target) correr(confirmar.comando, confirmar.target); }} />
@@ -157,13 +157,13 @@ const BarraModelo = ({ archivo, onRunSql, version = 0, contenido = '', onOpenFil
                     <button type="button" className="dbt-modelo-btn" onClick={() => setConfirmar(null)}>Cancel</button>
                 </div>
             )}
-            {error && <div className="dbt-modelo-aviso dbt-modelo-aviso--error"><LuCircleAlert size={13} /><pre>{error}</pre><button type="button" className="dbt-modelo-btn" onClick={() => setError(null)}><LuX size={12} /></button></div>}
+            {error && <div className="dbt-modelo-aviso dbt-modelo-aviso--error"><LuCircleAlert size={14} /><pre>{error}</pre><button aria-label="Dismiss" type="button" className="dbt-modelo-btn" onClick={() => setError(null)}><LuX size={12} /></button></div>}
             {resumen && (
                 <div className={`dbt-modelo-aviso dbt-modelo-aviso--${resumen.estado}`}>
-                    {resumen.estado === 'ok' ? <LuCheck size={13} /> : <LuCircleAlert size={13} />}
+                    {resumen.estado === 'ok' ? <LuCheck size={14} /> : <LuCircleAlert size={14} />}
                     <span>{resumen.linea}{resumen.fallidos?.length ? ` — ${resumen.fallidos.slice(0, 3).map(f => f.nombre).join(', ')}` : ''}</span>
                     {resumen.runId && <button type="button" className="dbt-modelo-btn" onClick={() => emitir('amox_abrir_ejecucion', { runId: resumen.runId })}>Details</button>}
-                    <button type="button" className="dbt-modelo-btn" onClick={() => setResumen(null)}><LuX size={12} /></button>
+                    <button aria-label="Dismiss" type="button" className="dbt-modelo-btn" onClick={() => setResumen(null)}><LuX size={12} /></button>
                 </div>
             )}
             {verCompilado && info.compilado && (

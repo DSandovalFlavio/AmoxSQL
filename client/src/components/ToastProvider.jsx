@@ -66,7 +66,7 @@ export function ToastProvider({ children }) {
                 position: 'fixed',
                 bottom: '16px',
                 right: '16px',
-                zIndex: 9999,
+                zIndex: 'var(--z-aviso)',
                 display: 'flex',
                 flexDirection: 'column-reverse',
                 gap: '8px',
@@ -82,8 +82,8 @@ export function ToastProvider({ children }) {
                             style={{
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: '10px',
-                                padding: '10px 14px',
+                                gap: '8px',
+                                padding: '12px 16px',
                                 backgroundColor: colors.bg,
                                 border: `1px solid ${colors.border}`,
                                 borderRadius: '8px',
@@ -126,7 +126,7 @@ export function ToastProvider({ children }) {
                                     onClick={(e) => { e.stopPropagation(); try { t.action.onClick?.(); } catch (err) { /* noop */ } removeToast(t.id); }}
                                     style={{
                                         flexShrink: 0, background: 'transparent', border: `1px solid ${colors.border}`,
-                                        color: 'var(--text-active)', borderRadius: '6px', padding: '3px 10px',
+                                        color: 'var(--text-active)', borderRadius: '6px', padding: '4px 12px',
                                         fontSize: '12px', fontWeight: 600, cursor: 'pointer',
                                     }}
                                 >

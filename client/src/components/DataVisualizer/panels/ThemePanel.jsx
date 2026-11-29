@@ -13,7 +13,7 @@ const PalettePreview = memo(({ colors, isActive, onClick }) => (
         onClick={onClick}
         style={{
             display: 'flex', gap: '2px', padding: '4px 6px',
-            cursor: 'pointer', borderRadius: '5px',
+            cursor: 'pointer', borderRadius: '6px',
             border: isActive ? '2px solid var(--accent-color-user)' : '1px solid var(--border-color)',
             background: isActive ? 'var(--accent-subtle)' : 'transparent',
             transition: 'all 0.15s',
@@ -22,7 +22,7 @@ const PalettePreview = memo(({ colors, isActive, onClick }) => (
     >
         {colors.slice(0, 8).map((c, i) => (
             <div key={i} style={{
-                width: '14px', height: '14px', borderRadius: '3px',
+                width: '14px', height: '14px', borderRadius: '4px',
                 backgroundColor: c, flexShrink: 0,
             }} />
         ))}
@@ -63,14 +63,14 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
     return (
         <>
             {/* ── Color Palette ── */}
-            <Section title="Color Palette">
+            <Section title="Color palette">
                 <div style={{ maxHeight: '200px', overflowY: 'auto', paddingRight: '4px' }}>
                     {Array.isArray(brandColors) && brandColors.length > 0 && (
                         <div style={{ marginBottom: '8px' }}>
                             <span title="The palette of this project's brand" style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--text-muted)', letterSpacing: '0.3px' }}>
                                 Brand
                             </span>
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginTop: '3px' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '4px' }}>
                                 <PalettePreview
                                     colors={brandColors}
                                     isActive={colorTheme === 'brand'}
@@ -86,10 +86,10 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                                     href="https://github.com/LaMatemaga/sterling"
                                     onClick={openSterling}
                                     title={group.title}
-                                    style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--accent-color-user)', letterSpacing: '0.3px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '3px', cursor: 'pointer' }}
+                                    style={{ fontSize: '11px', textTransform: 'uppercase', color: 'var(--accent-color-user)', letterSpacing: '0.3px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}
                                 >
                                     {group.label}
-                                    <LuExternalLink size={9} />
+                                    <LuExternalLink size={12} />
                                 </a>
                             ) : (
                                 <span
@@ -104,7 +104,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                                     {group.purpose}
                                 </div>
                             )}
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '3px', marginTop: '3px' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '4px' }}>
                                 {group.keys.filter(k => COLOR_PALETTES[k]).map(key => (
                                     <PalettePreview
                                         key={key}
@@ -122,12 +122,12 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
             {/* ── Series Colors ── */}
             <Section title="Series: colors & names">
                 {isDonut ? (
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '5px' }}>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '4px' }}>
                         {(donutData || []).map((d, i) => {
                             const key = d[state.xAxisKey];
                             const color = seriesConfig[key]?.color || activeColors[i % activeColors.length];
                             return (
-                                <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                                <div key={key} style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                                     <SimpleColorPicker
                                         color={color}
                                         swatches={activeColors}
@@ -156,7 +156,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                                         display: 'block', fontSize: '11px', color: 'var(--text-secondary)',
                                         marginBottom: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'
                                     }}>{key}</label>
-                                    <div style={{ display: 'flex', gap: '5px' }}>
+                                    <div style={{ display: 'flex', gap: '4px' }}>
                                         <SimpleColorPicker
                                             color={currentColor}
                                             swatches={activeColors}
@@ -177,7 +177,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                                                 style={{
                                                     flex: 1, backgroundColor: 'var(--input-bg)',
                                                     color: 'var(--text-active)', border: '1px solid var(--border-color)',
-                                                    fontSize: '11px', borderRadius: '3px',
+                                                    fontSize: '11px', borderRadius: '4px',
                                                 }}
                                             >
                                                 <option value="solid">Solid</option>
@@ -198,7 +198,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
             {(chartType === 'line' || chartType === 'area') && (
                 <Section title="Fill">
                     <SelectField
-                        label="Area Fill"
+                        label="Area fill"
                         value={fillStyle}
                         onChange={v => setField('fillStyle', v)}
                     >
@@ -211,14 +211,14 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
             {/* ── Font & Text ── */}
             <Section title="Typography">
                 <SelectField
-                    label="Font Family"
+                    label="Font family"
                     value={fontFamily}
                     onChange={v => setField('fontFamily', v)}
                     options={FONT_OPTIONS}
                     style={{ marginBottom: '8px' }}
                 />
                 <SliderField
-                    label="Text Size Scale"
+                    label="Text size scale"
                     value={textScale * 100}
                     min={75} max={200}
                     onChange={v => setField('textScale', v / 100)}
@@ -250,14 +250,14 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                             color={customBgColor || 'var(--surface-base)'}
                             onChange={v => setField('customBgColor', v)}
                         />
-                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Custom Background</span>
+                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Custom background</span>
                     </div>
                 )}
             
                 <Toggle label="Drop shadow" checked={!!cardStyle.shadow}
                     onChange={v => setField('cardStyle', { ...cardStyle, shadow: v })} />
                 <SliderField
-                    label="Corner Radius"
+                    label="Corner radius"
                     value={cardStyle.radius ?? 8}
                     min={0} max={28}
                     onChange={v => setField('cardStyle', { ...cardStyle, radius: v })}
@@ -296,7 +296,7 @@ const ThemePanel = memo(({ state, setField, activeColors, seriesKeys, donutData 
                             color={borderColor || 'var(--border-color)'}
                             onChange={v => setField('borderColor', v)}
                         />
-                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Border Color</span>
+                        <span style={{ fontSize: '11px', color: 'var(--text-muted)' }}>Border color</span>
                     </div>
                 )}
                         </Section>

@@ -112,7 +112,7 @@ function DocPanel({
                                         title={t.done ? 'Desmarcar' : 'Marcar como hecha'}
                                         onClick={(e) => { e.stopPropagation(); onToggleTask?.(t.line); }}
                                     >
-                                        {t.done && <LuCheck size={9} strokeWidth={3.5} />}
+                                        {t.done && <LuCheck size={12} strokeWidth={3.5} />}
                                     </button>
                                     <span className="mde-panel-tarea-txt">
                                         {t.text}
@@ -144,7 +144,7 @@ function DocPanel({
                             <button key={`s-${e.path}`} className="mde-panel-link" title={e.path} onClick={() => onAbrir?.(e.path)}>
                                 <Icono size={12} />
                                 <span className="mde-panel-link-n">{e.text}</span>
-                                <LuArrowRight size={10} className="mde-panel-link-d" />
+                                <LuArrowRight size={12} className="mde-panel-link-d" />
                             </button>
                         );
                     })}
@@ -152,7 +152,7 @@ function DocPanel({
                         <button key={`e-${r.path}`} className="mde-panel-link" title={`${r.path} enlaza a este documento`} onClick={() => onAbrir?.(r.path)}>
                             <LuFileText size={12} />
                             <span className="mde-panel-link-n">{r.title || r.path.split('/').pop()}</span>
-                            <LuArrowLeft size={10} className="mde-panel-link-d entra" />
+                            <LuArrowLeft size={12} className="mde-panel-link-d entra" />
                         </button>
                     ))}
                 </div>
@@ -165,16 +165,16 @@ function DocPanel({
                 <div className="mde-panel-title"><span>Acciones</span></div>
                 {onBuscar && (
                     <button className="mde-panel-act" onClick={onBuscar}>
-                        <LuSearch size={13} /> <span>Search in project</span>
+                        <LuSearch size={14} /> <span>Search in project</span>
                         <kbd>Ctrl+Shift+F</kbd>
                     </button>
                 )}
                 <button className="mde-panel-act" onClick={onExportar} disabled={exportando}>
-                    <LuDownload size={13} /> {exportando ? 'Exportando…' : 'Exportar a PDF'}
+                    <LuDownload size={14} /> {exportando ? 'Exportando…' : 'Exportar a PDF'}
                 </button>
                 {onGuardarComo && (
                     <button className="mde-panel-act" onClick={onGuardarComo}>
-                        <LuSave size={13} /> Guardar como…
+                        <LuSave size={14} /> Guardar como…
                     </button>
                 )}
                 {/* La medida del lienzo es fija, así que el ancho solo afecta a
@@ -182,7 +182,7 @@ function DocPanel({
                     tablas anchas, que es justo cuando estorba leer a 66. */}
                 {onAncho && (
                     <button className="mde-panel-act" onClick={onAncho}>
-                        {widthMode === 'full' ? <LuAlignCenter size={13} /> : <LuStretchHorizontal size={13} />}
+                        {widthMode === 'full' ? <LuAlignCenter size={14} /> : <LuStretchHorizontal size={14} />}
                         {widthMode === 'full' ? 'Ancho de lectura' : 'Ancho completo'}
                     </button>
                 )}

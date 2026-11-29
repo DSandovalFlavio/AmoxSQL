@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { LuBrain, LuTrash2, LuPencil, LuCheck, LuX, LuRefreshCw } from 'react-icons/lu';
 import { API_BASE as API } from '../../api.js';
 
+import { Cargando, Vacio } from '../base/Estados';
 const CATEGORY_LABELS = {
     global_rule: 'Rule',
     personal_fact: 'Fact',
@@ -73,9 +74,7 @@ const MemoriesPanel = () => {
 
     if (isLoading) {
         return (
-            <div style={{ padding: '24px', color: 'var(--text-muted)', textAlign: 'center' }}>
-                Loading memories...
-            </div>
+            <Cargando texto="Loading memories…" />
         );
     }
 
@@ -84,7 +83,7 @@ const MemoriesPanel = () => {
             <div className="mem-panel__header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <LuBrain size={16} style={{ color: 'var(--accent-primary)' }} />
-                    <span style={{ fontWeight: 600, fontSize: 13 }}>AI Memories</span>
+                    <span style={{ fontWeight: 600, fontSize: 13 }}>AI memories</span>
                     <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>({memories.length})</span>
                 </div>
                 <button
@@ -92,18 +91,12 @@ const MemoriesPanel = () => {
                     onClick={loadMemories}
                     title="Refresh memories"
                 >
-                    <LuRefreshCw size={13} />
+                    <LuRefreshCw size={14} />
                 </button>
             </div>
 
             {memories.length === 0 ? (
-                <div className="mem-panel__empty">
-                    <LuBrain size={28} style={{ color: 'var(--text-muted)', marginBottom: 8 }} />
-                    <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>No memories yet.</p>
-                    <p style={{ margin: '4px 0 0', fontSize: 11, color: 'var(--text-tertiary)' }}>
-                        Memories are extracted automatically from your conversations.
-                    </p>
-                </div>
+                <Vacio icono={LuBrain} titulo="No memories yet" texto="Memories are taken from your conversations as you work." />
             ) : (
                 <div className="mem-panel__list">
                     {memories.map(memory => (
@@ -127,10 +120,10 @@ const MemoriesPanel = () => {
                                     />
                                     <div className="mem-item__edit-actions">
                                         <button className="mem-item__action-btn mem-item__action-btn--save" onClick={handleSaveEdit} title="Save">
-                                            <LuCheck size={13} /> Save
+                                            <LuCheck size={14} /> Save
                                         </button>
                                         <button className="mem-item__action-btn mem-item__action-btn--cancel" onClick={handleCancelEdit} title="Cancel">
-                                            <LuX size={13} /> Cancel
+                                            <LuX size={14} /> Cancel
                                         </button>
                                     </div>
                                 </div>

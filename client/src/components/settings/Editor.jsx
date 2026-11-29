@@ -38,7 +38,7 @@ export default function Editor({
                     >
                         <div className="stg-layout-label">
                             <div className="stg-radio">{currentLayout !== 'vertical' && <div className="stg-radio-dot" />}</div>
-                            <LuRows3 size={18} /> Horizontal
+                            <LuRows3 size={16} /> Horizontal
                         </div>
                         <div className="stg-layout-preview stg-layout-preview--h">
                             <div className="stg-layout-preview-pane stg-layout-preview-pane--editor">EDITOR</div>
@@ -51,7 +51,7 @@ export default function Editor({
                     >
                         <div className="stg-layout-label">
                             <div className="stg-radio">{currentLayout === 'vertical' && <div className="stg-radio-dot" />}</div>
-                            <LuColumns3 size={18} /> Vertical
+                            <LuColumns3 size={16} /> Vertical
                         </div>
                         <div className="stg-layout-preview stg-layout-preview--v">
                             <div className="stg-layout-preview-pane stg-layout-preview-pane--editor">EDITOR</div>
@@ -66,7 +66,7 @@ export default function Editor({
                 <h3 className="stg-section-title">Typography</h3>
                 <div className="stg-group stg-group--mt14">
                     <div className="stg-row">
-                        <span className="stg-row-label">Font Family</span>
+                        <span className="stg-row-label">Font family</span>
                         <select
                             className="stg-select stg-select--w200"
                             value={editorSettings.fontFamily || "'JetBrains Mono', 'Consolas', monospace"}
@@ -83,7 +83,7 @@ export default function Editor({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Code Font Size</span>
+                            <span className="stg-row-label">Code font size</span>
                             <p className="stg-row-desc">Controls text size inside the SQL editor only</p>
                         </div>
                         <div className="stg-flex">
@@ -95,7 +95,7 @@ export default function Editor({
                         </div>
                     </div>
                     <div className="stg-row">
-                        <span className="stg-row-label">Tab Size</span>
+                        <span className="stg-row-label">Tab size</span>
                         <div className="stg-flex--gap-sm">
                             {[2, 4].map(size => (
                                 <button
@@ -124,28 +124,28 @@ export default function Editor({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Word Wrap</span>
+                            <span className="stg-row-label">Word wrap</span>
                             <p className="stg-row-desc">Wrap lines that exceed the editor width</p>
                         </div>
                         <Toggle on={editorSettings.wordWrap === 'on'} onChange={() => onEditorSettingsChange?.({ wordWrap: editorSettings.wordWrap === 'on' ? 'off' : 'on' })} />
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Line Numbers</span>
+                            <span className="stg-row-label">Line numbers</span>
                             <p className="stg-row-desc">Show line numbers in the gutter</p>
                         </div>
                         <Toggle on={(editorSettings.lineNumbers ?? 'on') === 'on'} onChange={() => onEditorSettingsChange?.({ lineNumbers: (editorSettings.lineNumbers ?? 'on') === 'on' ? 'off' : 'on' })} />
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Bracket Pair Colorization</span>
+                            <span className="stg-row-label">Bracket pair colorization</span>
                             <p className="stg-row-desc">Color matches brackets to make them easier to identify</p>
                         </div>
                         <Toggle on={(editorSettings.bracketPairColorization ?? true)} onChange={() => onEditorSettingsChange?.({ bracketPairColorization: !(editorSettings.bracketPairColorization ?? true) })} />
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Render Whitespace</span>
+                            <span className="stg-row-label">Render whitespace</span>
                             <p className="stg-row-desc">Show dots for spaces and arrows for tabs</p>
                         </div>
                         <select
@@ -161,7 +161,7 @@ export default function Editor({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Smooth Scrolling</span>
+                            <span className="stg-row-label">Smooth scrolling</span>
                             <p className="stg-row-desc">Enable animated smooth scrolling in the editor</p>
                         </div>
                         <Toggle on={(editorSettings.smoothScrolling ?? false)} onChange={() => onEditorSettingsChange?.({ smoothScrolling: !(editorSettings.smoothScrolling ?? false) })} />
@@ -176,7 +176,7 @@ export default function Editor({
                 <h3 className="stg-section-title">Cursor</h3>
                 <div className="stg-group stg-group--mt14">
                     <div className="stg-row">
-                        <span className="stg-row-label">Cursor Style</span>
+                        <span className="stg-row-label">Cursor style</span>
                         <select
                             className="stg-select stg-select--w120"
                             value={editorSettings.cursorStyle || 'line'}
@@ -185,13 +185,13 @@ export default function Editor({
                             <option value="line">Line</option>
                             <option value="block">Block</option>
                             <option value="underline">Underline</option>
-                            <option value="line-thin">Line Thin</option>
-                            <option value="block-outline">Block Outline</option>
-                            <option value="underline-thin">Underline Thin</option>
+                            <option value="line-thin">Line thin</option>
+                            <option value="block-outline">Block outline</option>
+                            <option value="underline-thin">Underline thin</option>
                         </select>
                     </div>
                     <div className="stg-row">
-                        <span className="stg-row-label">Cursor Blinking</span>
+                        <span className="stg-row-label">Cursor blinking</span>
                         <select
                             className="stg-select stg-select--w120"
                             value={editorSettings.cursorBlinking || 'blink'}
@@ -214,7 +214,7 @@ export default function Editor({
                 <h3 className="stg-section-title">Results</h3>
                 <div className="stg-group stg-group--mt14">
                     <div className="stg-row">
-                        <span className="stg-row-label">Results Font Size</span>
+                        <span className="stg-row-label">Results font size</span>
                         <div className="stg-flex">
                             <input type="range" className="stg-range" min="11" max="16"
                                 value={editorSettings.resultsFontSize || 13}
@@ -225,7 +225,7 @@ export default function Editor({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Show Row Numbers</span>
+                            <span className="stg-row-label">Show row numbers</span>
                             <p className="stg-row-desc">Adds a row-number column on the left of the table</p>
                         </div>
                         <Toggle
@@ -236,7 +236,7 @@ export default function Editor({
                     {editorSettings.showRowNumbers !== false && (
                         <div className="stg-row">
                             <div>
-                                <span className="stg-row-label">Pin Row Numbers</span>
+                                <span className="stg-row-label">Pin row numbers</span>
                                 <p className="stg-row-desc">Keeps the number column visible as you scroll sideways</p>
                             </div>
                             <Toggle
@@ -246,7 +246,7 @@ export default function Editor({
                         </div>
                     )}
                     <div className="stg-row">
-                        <span className="stg-row-label">Default Results View</span>
+                        <span className="stg-row-label">Default results view</span>
                         <select
                             className="stg-select stg-select--w120"
                             value={editorSettings.defaultViewMode || 'table'}
@@ -259,7 +259,7 @@ export default function Editor({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Default Results Limit</span>
+                            <span className="stg-row-label">Default results limit</span>
                             <p className="stg-row-desc">Maximum number of rows to return on quick SELECT operations</p>
                         </div>
                         <select
@@ -288,13 +288,13 @@ export default function Editor({
 
             {/* Editor Intelligence */}
             <div>
-                <h3 className="stg-section-title">Editor Intelligence</h3>
+                <h3 className="stg-section-title">Editor intelligence</h3>
                 <div className="stg-card stg-card--mt14">
                     <div className="stg-card-header">
-                        <h4 className="stg-card-title">DuckDB Function Catalog</h4>
+                        <h4 className="stg-card-title">DuckDB function catalog</h4>
                         <button onClick={handleRefreshCatalog} disabled={isRefreshingCatalog} className="stg-btn">
-                            {isRefreshingCatalog && <LuLoader size={12} className="stg-spin" />}
-                            {catalogStats.cacheExists ? 'Refresh Cache' : 'Generate Cache'}
+                            {isRefreshingCatalog && <LuLoader size={12} className="girando" />}
+                            {catalogStats.cacheExists ? 'Refresh cache' : 'Generate cache'}
                         </button>
                     </div>
                     <p className="stg-card-desc">
@@ -303,7 +303,7 @@ export default function Editor({
                     </p>
                     <div className="stg-mb6">
                         <div className="stg-row stg-row--mb6">
-                            <span className="stg-stat-label">Rich Documentation Coverage</span>
+                            <span className="stg-stat-label">Rich documentation coverage</span>
                             <span className="stg-stat-label">{catalogStats.documented} / {catalogStats.total > 0 ? catalogStats.total : '?'}</span>
                         </div>
                         <div className="stg-progress">
@@ -337,11 +337,11 @@ export default function Editor({
             <hr className="stg-divider" />
             {/* Markdown Editor */}
             <div>
-                <h3 className="stg-section-title">Markdown Editor</h3>
+                <h3 className="stg-section-title">Markdown editor</h3>
                 <div className="stg-group stg-group--mt14">
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Default View Mode</span>
+                            <span className="stg-row-label">Default view mode</span>
                             <p className="stg-row-desc">Starting view when opening a .md file</p>
                         </div>
                         <select
@@ -356,7 +356,7 @@ export default function Editor({
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Show Formatting Toolbar</span>
+                            <span className="stg-row-label">Show formatting toolbar</span>
                             <p className="stg-row-desc">Display the markdown formatting toolbar in .md files</p>
                         </div>
                         <Toggle
@@ -370,7 +370,7 @@ export default function Editor({
             {/* ── Formatting (merged into the same section) ── */}
             {<div className="stg-subtab-content">
             <div>
-                <h3 className="stg-section-title">SQL Formatter</h3>
+                <h3 className="stg-section-title">SQL formatter</h3>
                 <p className="stg-row-desc stg-row-desc--mb14">
                     Configure how SQL is formatted when using Ctrl+K / Shift+Alt+F.
                     Changes apply immediately to future format operations.
@@ -378,7 +378,7 @@ export default function Editor({
                 <div className="stg-group stg-group--mt14">
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Keyword Case</span>
+                            <span className="stg-row-label">Keyword case</span>
                             <p className="stg-row-desc">Controls capitalization of SQL keywords (SELECT, FROM, WHERE…)</p>
                         </div>
                         <select
@@ -394,7 +394,7 @@ export default function Editor({
 
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Tab Width</span>
+                            <span className="stg-row-label">Tab width</span>
                             <p className="stg-row-desc">Number of spaces per indentation level</p>
                         </div>
                         <input
@@ -408,7 +408,7 @@ export default function Editor({
 
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Lines Between Queries</span>
+                            <span className="stg-row-label">Lines between queries</span>
                             <p className="stg-row-desc">Blank lines inserted between separate SQL statements</p>
                         </div>
                         <input
@@ -422,7 +422,7 @@ export default function Editor({
 
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Indent Style</span>
+                            <span className="stg-row-label">Indent style</span>
                             <p className="stg-row-desc">Controls how indentation is applied to clauses</p>
                         </div>
                         <select
@@ -431,20 +431,20 @@ export default function Editor({
                             onChange={e => setFormatterConfig(c => ({ ...c, indentStyle: e.target.value }))}
                         >
                             <option value="standard">Standard</option>
-                            <option value="tabsLeftAlign">Tabs Left Align</option>
+                            <option value="tabsLeftAlign">Tabs left align</option>
                         </select>
                     </div>
 
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Format on Save</span>
+                            <span className="stg-row-label">Format on save</span>
                             <p className="stg-row-desc">Automatically format SQL when manually saving</p>
                         </div>
                         <Toggle on={(editorSettings.formatOnSave ?? false)} onChange={() => onEditorSettingsChange?.({ formatOnSave: !(editorSettings.formatOnSave ?? false) })} />
                     </div>
                     <div className="stg-row">
                         <div>
-                            <span className="stg-row-label">Format on Paste</span>
+                            <span className="stg-row-label">Format on paste</span>
                             <p className="stg-row-desc">Format SQL automatically when pasting content</p>
                         </div>
                         <Toggle on={(editorSettings.formatOnPaste ?? false)} onChange={() => onEditorSettingsChange?.({ formatOnPaste: !(editorSettings.formatOnPaste ?? false) })} />
@@ -454,14 +454,14 @@ export default function Editor({
 
             <div className="stg-row" style={{ marginTop: 8 }}>
                 <div>
-                    <span className="stg-row-label">Save Formatter Settings</span>
+                    <span className="stg-row-label">Save formatter settings</span>
                     <p className="stg-row-desc">Persist your current formatting preferences</p>
                 </div>
                 <button
                     className="stg-btn stg-btn--primary"
                     onClick={saveFormatterConfig}
                 >
-                    {formatterSaved ? <><LuCheck size={14} /> Saved!</> : 'Apply & Save'}
+                    {formatterSaved ? <><LuCheck size={14} /> Saved</> : 'Apply & Save'}
                 </button>
             </div>
             </div>}

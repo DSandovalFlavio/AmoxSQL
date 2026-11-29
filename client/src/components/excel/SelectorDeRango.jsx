@@ -58,7 +58,7 @@ export default function SelectorDeRango({ ruta, hoja, rango, onRango }) {
         onRango(escribirRango({ ...base, desde, hasta: letra }));
     };
 
-    if (cargando && !vista) return <div className="xsr-estado"><LuLoader size={14} className="stg-spin" /> Reading the sheet…</div>;
+    if (cargando && !vista) return <div className="xsr-estado"><LuLoader size={14} className="girando" /> Reading the sheet…</div>;
     if (error) return <div className="xsr-estado xsr-estado--mal"><LuTriangleAlert size={14} /> {error}</div>;
     if (!vista) return null;
     if (!vista.columnas.length) return <div className="xsr-estado">This sheet is empty.</div>;

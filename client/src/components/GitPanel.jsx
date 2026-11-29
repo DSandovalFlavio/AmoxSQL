@@ -14,6 +14,8 @@ import {
 import { API_BASE as API } from '../api.js';
 import { CambiosDeProceso } from './CambiosDeProceso';
 
+import Menu from './base/Menu';
+import { useListaConTeclado } from '../hooks/useListaConTeclado';
 /* ── Status badge helpers ─────────────────────────────────────── */
 const STATUS_META = {
     M: { label: 'M', title: 'Modified',  color: 'var(--color-warning)',  Icon: LuFilePen  },
@@ -41,7 +43,7 @@ function FileRow({ file, onStage, onUnstage, onDiscard, onViewDiff, onContextMen
             style={{ cursor: 'pointer' }}
         >
             <span className="git-file-icon">
-                <IconComp size={13} color={meta.color} />
+                <IconComp size={14} color={meta.color} />
             </span>
             <span className="git-file-name">{name}</span>
             {dir && <span className="git-file-dir">{dir}</span>}
@@ -64,9 +66,9 @@ function FileRow({ file, onStage, onUnstage, onDiscard, onViewDiff, onContextMen
 /* ── Section header ───────────────────────────────────────────── */
 function SectionHeader({ label, count, expanded, onToggle, action }) {
     return (
-        <div className="git-section-header" onClick={onToggle}>
+        <div className="git-section-header" aria-expanded={!!expanded} onClick={onToggle}>
             <span className="git-section-chevron">
-                {expanded ? <LuChevronDown size={13} /> : <LuChevronRight size={13} />}
+                {expanded ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}
             </span>
             <span className="git-section-label">{label}</span>
             {count != null && <span className="git-section-count">{count}</span>}
@@ -77,6 +79,9 @@ function SectionHeader({ label, count, expanded, onToggle, action }) {
 
 /* ── Main component ───────────────────────────────────────────── */
 function GitPanel({ projectPath, onFileClick }) {
+    // Sistema de diseño S7: los archivos y las secciones se recorren con el teclado.
+    const panelRef = useRef(null);
+    useListaConTeclado(panelRef, { items: '.git-section-header, .git-file-row', etiqueta: 'Source control' });
     const [gitAvailable, setGitAvailable]   = useState(null);
     const [isRepo,       setIsRepo]         = useState(false);
     const [status,       setStatus]         = useState(null);
@@ -269,7 +274,7 @@ function GitPanel({ projectPath, onFileClick }) {
     if (gitAvailable === null) {
         return (
             <div className="git-panel git-panel--center">
-                <LuLoader size={18} className="git-spin" />
+                <LuLoader size={16} className="girando" />
             </div>
         );
     }
@@ -297,8 +302,8 @@ function GitPanel({ projectPath, onFileClick }) {
                     onClick={handleInit}
                     disabled={initing}
                 >
-                    {initing ? <LuLoader size={14} className="git-spin" /> : <LuGitBranch size={14} />}
-                    {initing ? 'Initializing…' : 'Initialize Repository'}
+                    {initing ? <LuLoader size={14} className="girando" /> : <LuGitBranch size={14} />}
+                    {initing ? 'Initializing…' : 'Initialize repository'}
                 </button>
             </div>
         );
@@ -306,7 +311,7 @@ function GitPanel({ projectPath, onFileClick }) {
 
     /* ── render: repo ──────────────────────────────────────────── */
     return (
-        <div className="git-panel">
+        <div className="git-panel" ref={panelRef}>
             {/* Header */}
             <div className="git-panel-header">
                 <div className="git-panel-title">
@@ -319,12 +324,12 @@ function GitPanel({ projectPath, onFileClick }) {
                 <div style={{ display: 'flex', gap: 2, alignItems: 'center' }}>
                     {/* Quick Ignore popover trigger */}
                     <div style={{ position: 'relative' }}>
-                        <button className="git-icon-btn" title="Quick Ignore Data Files" onClick={() => setIgnorePopover(p => !p)}>
-                            <LuShield size={13} />
+                        <button className="git-icon-btn" title="Quick ignore data files" onClick={() => setIgnorePopover(p => !p)}>
+                            <LuShield size={14} />
                         </button>
                         {ignorePopover && (
                             <div className="git-ignore-popover">
-                                <div className="git-ignore-popover-title">Quick Ignore Patterns</div>
+                                <div className="git-ignore-popover-title">Quick ignore patterns</div>
                                 {DATA_PATTERNS.map(dp => {
                                     const active = ignorePatterns.has(dp.pattern);
                                     return (
@@ -334,8 +339,8 @@ function GitPanel({ projectPath, onFileClick }) {
                                             disabled={active}
                                             title={active ? `${dp.pattern} already in .gitignore` : `Add ${dp.pattern} to .gitignore`}
                                         >
-                                            <LuEyeOff size={10} /> {dp.label}
-                                            {active && <LuCheck size={10} />}
+                                            <LuEyeOff size={12} /> {dp.label}
+                                            {active && <LuCheck size={12} />}
                                         </button>
                                     );
                                 })}
@@ -344,15 +349,15 @@ function GitPanel({ projectPath, onFileClick }) {
                     </div>
                     {/* Stash */}
                     {(unstaged.length > 0 || staged.length > 0) && (
-                        <button className="git-icon-btn" title="Stash changes" onClick={handleStash}><LuArchive size={13} /></button>
+                        <button className="git-icon-btn" title="Stash changes" onClick={handleStash}><LuArchive size={14} /></button>
                     )}
                     {stashCount > 0 && (
                         <button className="git-icon-btn" title={`Pop stash (${stashCount})`} onClick={handleStashPop}>
-                            <LuArchiveRestore size={13} />
+                            <LuArchiveRestore size={14} />
                         </button>
                     )}
                     <button className="git-icon-btn" onClick={refresh} title="Refresh" disabled={loading}>
-                        <LuRefreshCw size={13} className={loading ? 'amox-spin' : ''} />
+                        <LuRefreshCw size={14} className={loading ? 'girando' : ''} />
                     </button>
                 </div>
             </div>
@@ -360,7 +365,7 @@ function GitPanel({ projectPath, onFileClick }) {
             {error && (
                 <div className="git-error-bar">
                     <LuCircleAlert size={12} /> {error}
-                    <button onClick={() => setError(null)} className="git-icon-btn git-error-close"><LuX size={10} /></button>
+                    <button aria-label="Dismiss" onClick={() => setError(null)} className="git-icon-btn git-error-close"><LuX size={12} /></button>
                 </div>
             )}
 
@@ -371,7 +376,7 @@ function GitPanel({ projectPath, onFileClick }) {
                         <textarea
                             ref={commitRef}
                             className="git-commit-input"
-                            placeholder={suggestedMsg || (staged.length ? 'Commit message...' : 'Stage changes to commit')}
+                            placeholder={suggestedMsg || (staged.length ? 'Commit message…' : 'Stage changes to commit')}
                             value={commitMsg}
                             onChange={e => setCommitMsg(e.target.value)}
                             onKeyDown={e => {
@@ -386,8 +391,8 @@ function GitPanel({ projectPath, onFileClick }) {
                         <button className="git-commit-btn" onClick={handleCommit} disabled={!canCommit}
                             title={amendMode ? 'Amend last commit (Ctrl+Enter)' : 'Commit staged changes (Ctrl+Enter)'}
                         >
-                            {committing ? <LuLoader size={13} className="git-spin" /> : <LuCheck size={13} />}
-                            {committing ? 'Committing...' : `Commit${staged.length ? ` (${staged.length})` : ''}`}
+                            {committing ? <LuLoader size={14} className="girando" /> : <LuCheck size={14} />}
+                            {committing ? 'Committing…' : `Commit${staged.length ? ` (${staged.length})` : ''}`}
                         </button>
                         <button
                             className={`git-icon-btn git-amend-toggle${amendMode ? ' git-amend-toggle--active' : ''}`}
@@ -453,7 +458,7 @@ function GitPanel({ projectPath, onFileClick }) {
                         {showNewBranch && (
                             <div className="git-new-branch-row">
                                 <input className="git-new-branch-input" autoFocus
-                                    placeholder="Branch name..." value={newBranchName}
+                                    placeholder="Branch name…" value={newBranchName}
                                     onChange={e => setNewBranchName(e.target.value)}
                                     onKeyDown={e => { if (e.key === 'Enter') handleCreateBranch(); if (e.key === 'Escape') setShowNewBranch(false); }}
                                 />
@@ -467,13 +472,13 @@ function GitPanel({ projectPath, onFileClick }) {
                                 onClick={() => !b.current && handleCheckout(b.name)}
                                 title={b.current ? 'Current branch' : `Checkout ${b.name}`}
                             >
-                                <LuGitBranch size={13} style={{ flexShrink: 0 }} />
+                                <LuGitBranch size={14} style={{ flexShrink: 0 }} />
                                 <span className="git-branch-row-name">{b.name}</span>
                                 {b.current && <span className="git-branch-current-badge">current</span>}
                                 {!b.current && (
                                     <button className="git-icon-btn git-branch-delete" title="Delete branch"
                                         onClick={e => { e.stopPropagation(); handleDeleteBranch(b.name); }}>
-                                        <LuTrash2 size={11} />
+                                        <LuTrash2 size={12} />
                                     </button>
                                 )}
                             </div>
@@ -489,7 +494,7 @@ function GitPanel({ projectPath, onFileClick }) {
                             ? <p className="git-empty-hint">No commits yet</p>
                             : log.map(c => (
                                 <div key={c.hash} className="git-log-row" title={`${c.hash}\n${c.author}\n${c.date}`}>
-                                    <LuGitMerge size={13} style={{ flexShrink: 0, opacity: 0.5 }} />
+                                    <LuGitMerge size={14} style={{ flexShrink: 0, opacity: 0.5 }} />
                                     <div className="git-log-info">
                                         <span className="git-log-msg">{c.message}</span>
                                         <span className="git-log-meta">{c.author} · {new Date(c.date).toLocaleDateString()}</span>
@@ -504,13 +509,13 @@ function GitPanel({ projectPath, onFileClick }) {
 
             {/* ── Context Menu ── */}
             {contextMenu && (
-                <div ref={ctxRef} className="git-ctx-menu" style={{ top: contextMenu.y, left: contextMenu.x }}>
+                <Menu x={contextMenu.x} y={contextMenu.y} onCerrar={() => setContextMenu(null)} ref={ctxRef} className="git-ctx-menu">
                     <div className="context-menu-item" onClick={() => { handleViewDiff(contextMenu.file, contextMenu.staged); setContextMenu(null); }}>
-                        <LuFile size={14} /> View Diff
+                        <LuFile size={14} /> View diff
                     </div>
                     {onFileClick && (
                         <div className="context-menu-item" onClick={() => { onFileClick(contextMenu.file.path); setContextMenu(null); }}>
-                            <LuFilePen size={14} /> Open File
+                            <LuFilePen size={14} /> Open file
                         </div>
                     )}
                     <div style={{ height: 1, background: 'var(--border-default)', margin: '4px 8px' }} />
@@ -520,7 +525,7 @@ function GitPanel({ projectPath, onFileClick }) {
                     }
                     {!contextMenu.staged && (
                         <div className="context-menu-item context-menu-item--danger" onClick={() => { handleDiscard(contextMenu.file.path); setContextMenu(null); }}>
-                            <LuUndo2 size={14} /> Discard Changes
+                            <LuUndo2 size={14} /> Discard changes
                         </div>
                     )}
                     <div style={{ height: 1, background: 'var(--border-default)', margin: '4px 8px' }} />
@@ -530,7 +535,7 @@ function GitPanel({ projectPath, onFileClick }) {
                     }}>
                         <LuEyeOff size={14} /> Add to .gitignore
                     </div>
-                </div>
+                </Menu>
             )}
 
             {/* ── Diff Modal ── */}
@@ -538,14 +543,14 @@ function GitPanel({ projectPath, onFileClick }) {
                 <div className="git-diff-overlay" onClick={() => setDiffModal(null)}>
                     <div className="git-diff-modal" onClick={e => e.stopPropagation()}>
                         <div className="git-diff-modal-header">
-                            <span>{diffModal.file.path.split(/[/\\]/).pop()} — {diffModal.staged ? 'Staged' : 'Working Tree'} Diff</span>
+                            <span>{diffModal.file.path.split(/[/\\]/).pop()} — {diffModal.staged ? 'Staged' : 'Working tree'} Diff</span>
                             {/\.(sqlchain|amoxcanvas)$/i.test(diffModal.file.path) && (
                                 <span className="git-diff-vista">
                                     <button className={`cpe-pestana${diffModal.pasos ? ' cpe-pestana--on' : ''}`} onClick={() => setDiffModal(m => ({ ...m, pasos: true }))}>Steps</button>
                                     <button className={`cpe-pestana${!diffModal.pasos ? ' cpe-pestana--on' : ''}`} onClick={() => setDiffModal(m => ({ ...m, pasos: false }))}>Text</button>
                                 </span>
                             )}
-                            <button className="git-icon-btn" onClick={() => setDiffModal(null)}><LuX size={14} /></button>
+                            <button aria-label="Close" className="git-icon-btn" onClick={() => setDiffModal(null)}><LuX size={14} /></button>
                         </div>
                         {diffModal.pasos ? (
                             <CambiosDeProceso ruta={diffModal.file.path} antes={diffModal.staged ? 'HEAD' : 'index'} despues={diffModal.staged ? 'index' : 'disco'} />

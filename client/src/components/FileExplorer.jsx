@@ -9,7 +9,7 @@ import {
     LuFileCode2, LuPackage, LuBot,
     LuFolderInput, LuEyeOff, LuExternalLink, LuScissors, LuCheck, LuSquare, LuSquareCheck, LuFiles, LuSparkles,
     LuPresentation, LuPlus, LuEllipsis, LuLink,
-    LuChevronsDownUp, LuChevronRight, LuStar, LuFilter, LuColumns2,
+    LuChevronsDownUp, LuChevronRight, LuStar, LuFilter, LuColumns2, LuX,
 } from "react-icons/lu";
 import DeleteConfirmModal from './DeleteConfirmModal';
 import AlertDialog from './AlertDialog';
@@ -26,6 +26,9 @@ import { anidarRelacionados } from '../utils/anidarArchivos';
 import { TIPOS_DE_FILTRO, buscarEnProyecto, carpetasConCambios } from '../utils/filtroDeArchivos';
 import { EditoresAbiertos, Favoritos } from './explorador/SeccionesExplorador';
 
+import { Cargando, Fallo, Vacio } from './base/Estados';
+import Menu from './base/Menu';
+import { useListaConTeclado } from '../hooks/useListaConTeclado';
 /**
  * A partir de aquí se pregunta antes de abrir en el editor.
  *
@@ -120,6 +123,10 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [searchQuery, setSearchQuery] = useState('');
+    // 6.0.2: una sola barra. Muestra la ruta; la lupa la vuelve buscador.
+    const [modoBusqueda, setModoBusqueda] = useState(false);
+    const busquedaRef = useRef(null);
+    useEffect(() => { if (modoBusqueda) busquedaRef.current?.focus(); }, [modoBusqueda]);
     const deferredSearchQuery = useDeferredValue(searchQuery);
     // 6.0 (M11): con texto o con un tipo marcado se busca en TODO el proyecto
     // (el índice de /api/files/index), no sólo en la carpeta en pantalla.
@@ -562,8 +569,8 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
     const SORT_MODES = ['default', 'name', 'modified', 'type', 'extension', 'size'];
     const SORT_LABELS = {
         default: 'Default (dirs first)',
-        name: 'By Name (A→Z)',
-        modified: 'By Date Modified (newest first)',
+        name: 'By name (A→Z)',
+        modified: 'By date modified (newest first)',
         type: 'By Category',
         extension: 'By Extension',
         size: 'By Size (largest first)'
@@ -709,7 +716,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
             setRenamingFile(null);
             fetchFiles(currentPath, { silent: true });
         } catch (err) {
-            setAlertData({ isOpen: true, message: `Rename failed: ${err.message}`, title: 'Rename Error', type: 'error' });
+            setAlertData({ isOpen: true, message: `Rename failed: ${err.message}`, title: 'Rename error', type: 'error' });
             setRenamingFile(null);
         }
     };
@@ -853,7 +860,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
             });
             if (!res.ok) {
                 const d = await res.json();
-                setAlertData({ isOpen: true, message: d.error, title: 'Move Error', type: 'error' });
+                setAlertData({ isOpen: true, message: d.error, title: 'Move error', type: 'error' });
             }
             fetchFiles(currentPath, { silent: true });
         } catch { /* silent */ }
@@ -912,7 +919,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
         if (creatingNotebook || !onCreateNotebookFromFiles) return;
         const supported = files.filter(f => !f.isDirectory && /\.(sql|amoxvis|md)$/i.test(f.name));
         if (supported.length === 0) {
-            setAlertData({ isOpen: true, title: 'Create Notebook', type: 'info', message: 'None of the selected files can become notebook cells — pick .sql, .amoxvis, or .md files.' });
+            setAlertData({ isOpen: true, title: 'Create notebook', type: 'info', message: 'None of the selected files can become notebook cells — pick .sql, .amoxvis, or .md files.' });
             return;
         }
         setCreatingNotebook(true);
@@ -935,7 +942,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 }
             }
             if (cells.length === 0) {
-                setAlertData({ isOpen: true, title: 'Create Notebook', type: 'error', message: 'Could not read any of the selected files.' });
+                setAlertData({ isOpen: true, title: 'Create notebook', type: 'error', message: 'Could not read any of the selected files.' });
                 return;
             }
             const payload = JSON.stringify({ version: '3.0', cells, environment: {} }, null, 2);
@@ -944,7 +951,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
             setSelectedFiles(new Set());
             setMultiSelectMode(false);
         } catch (err) {
-            setAlertData({ isOpen: true, title: 'Create Notebook', type: 'error', message: err.message });
+            setAlertData({ isOpen: true, title: 'Create notebook', type: 'error', message: err.message });
         } finally {
             setCreatingNotebook(false);
         }
@@ -1018,6 +1025,21 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
         setMultiSelectMode(false);
     }, [currentPath]);
 
+    // Sistema de diseño S7: la lista se recorre con el teclado.
+    const archivoDe = (el) => files.find((x) => x.path.replace(/\\/g, '/') === el?.dataset?.ruta) || null;
+    useListaConTeclado(listaRef, {
+        items: '.file-item',
+        etiqueta: 'Files',
+        // → en una carpeta (vista de carpetas) entra; en un .sql con gráficos, los despliega.
+        onDerecha: (el) => {
+            if (el.dataset.carpeta !== undefined) { el.click(); return; }
+            el.querySelector('.fe-flecha:not(.fe-flecha--abierta):not(.fe-flecha--hueco)')?.click();
+        },
+        onIzquierda: () => { if (!vistaArbol && currentPath) handleUp(); },
+        onRenombrar: (el) => { const a = archivoDe(el); if (a) startRename(a); },
+        onBorrar: (el) => { const a = archivoDe(el); if (a) handleDeleteClick(a); },
+    });
+
     return (
         <div ref={wrapperRef} className="fe-raiz" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             {/* Header */}
@@ -1035,10 +1057,10 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         aria-haspopup="menu"
                         aria-expanded={menuCabecera === 'nuevo'}
                     >
-                        <LuPlus size={13} /> New
+                        <LuPlus size={14} /> New
                     </button>
                     <button onClick={() => fetchFiles(currentPath)} title="Refresh" className="fe-header-btn">
-                        <LuRefreshCw size={13} />
+                        <LuRefreshCw size={14} />
                     </button>
                     <button
                         onClick={() => setMenuCabecera(m => (m === 'mas' ? null : 'mas'))}
@@ -1053,8 +1075,8 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     {menuCabecera === 'nuevo' && (
                         <div className="fe-header-menu" role="menu">
                             {[
-                                ['sql', LuFilePlus, 'SQL Query'],
-                                ['sqlnb', LuBookOpen, 'SQL Notebook'],
+                                ['sql', LuFilePlus, 'SQL query'],
+                                ['sqlnb', LuBookOpen, 'SQL notebook'],
                                 ['sqlchain', LuLink, 'Data Flow'],
                                 ['amoxdeck', LuPresentation, 'Report Flow deck'],
                                 ['amoxcanvas', LuLayoutDashboard, 'Canvas'],
@@ -1063,13 +1085,13 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             ].map(([tipo, Icono, nombre]) => (
                                 <button key={tipo} role="menuitem" className="fe-header-menu-item"
                                     onClick={() => { setMenuCabecera(null); onNewFile(currentPath, tipo); }}>
-                                    <Icono size={13} /> {nombre}
+                                    <Icono size={14} /> {nombre}
                                 </button>
                             ))}
                             <div className="fe-header-menu-sep" />
                             <button role="menuitem" className="fe-header-menu-item"
                                 onClick={() => { setMenuCabecera(null); onNewFolder(currentPath); }}>
-                                <LuFolderPlus size={13} /> Folder
+                                <LuFolderPlus size={14} /> Folder
                             </button>
                         </div>
                     )}
@@ -1079,24 +1101,24 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             {SORT_MODES.map(modo => (
                                 <button key={modo} role="menuitemradio" aria-checked={sortMode === modo} className="fe-header-menu-item"
                                     onClick={() => { setMenuCabecera(null); elegirOrden(modo); }}>
-                                    {sortMode === modo ? <LuCheck size={13} /> : <span style={{ width: 13 }} />} {SORT_LABELS[modo]}
+                                    {sortMode === modo ? <LuCheck size={14} /> : <span style={{ width: 13 }} />} {SORT_LABELS[modo]}
                                 </button>
                             ))}
                             <div className="fe-header-menu-sep" />
                             <button role="menuitemcheckbox" aria-checked={mostrarOcultos} className="fe-header-menu-item"
                                 onClick={() => { setMenuCabecera(null); alternarOcultos(); }}>
-                                {mostrarOcultos ? <LuCheck size={13} /> : <span className="fe-hueco-icono" />} Show hidden files
+                                {mostrarOcultos ? <LuCheck size={14} /> : <span className="fe-hueco-icono" />} Show hidden files
                             </button>
                             {vistaArbol && (
                                 <button role="menuitem" className="fe-header-menu-item" onClick={() => { setMenuCabecera(null); plegarTodo(); }}>
-                                    <LuChevronsDownUp size={13} /> Collapse all
+                                    <LuChevronsDownUp size={14} /> Collapse all
                                 </button>
                             )}
                             {currentPath && !vistaArbol && (
                                 <>
                                     <div className="fe-header-menu-sep" />
                                     <button role="menuitem" className="fe-header-menu-item" onClick={() => { setMenuCabecera(null); handleUp(); }}>
-                                        <LuArrowUp size={13} /> Go up
+                                        <LuArrowUp size={14} /> Go up
                                     </button>
                                 </>
                             )}
@@ -1107,78 +1129,106 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
 
             {/* Breadcrumb + Search */}
             <div className="fe-nav-section">
-                {/* Search — always directly under the header */}
-                <div className="fe-search">
-                    <LuSearch size={12} className="fe-search-icon" />
-                    <input
-                        type="text"
-                        placeholder="Search files..."
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="fe-search-input"
-                    />
-                    <div className="fe-filtro" ref={menuFiltroRef}>
-                        <button
-                            type="button"
-                            className={`fe-filtro-boton${tiposFiltro.size ? ' fe-filtro-boton--activo' : ''}`}
-                            title="Filter by type"
-                            aria-expanded={menuFiltro}
-                            onClick={() => setMenuFiltro(v => !v)}
-                        >
-                            <LuFilter size={12} />
-                            {tiposFiltro.size > 0 && <span>{tiposFiltro.size}</span>}
-                        </button>
-                        {menuFiltro && (
-                            <div className="fe-filtro-menu" role="menu">
-                                <div className="fe-filtro-titulo">Show only</div>
-                                {TIPOS_DE_FILTRO.map(t => (
-                                    <button key={t.id} type="button" role="menuitemcheckbox" aria-checked={tiposFiltro.has(t.id)} className="fe-filtro-opcion" onClick={() => alternarTipo(t.id)}>
-                                        {tiposFiltro.has(t.id) ? <LuCheck size={13} /> : <span className="fe-hueco-icono" />} {t.etiqueta}
+                {/* 6.0.2: la ruta y el buscador son UNA barra. Con texto o con un tipo
+                    marcado la lista es de todo el proyecto, así que la barra sigue
+                    buscando; en la vista de árbol no hay ruta y siempre busca. */}
+                {(() => {
+                    const buscando = vistaArbol || modoBusqueda || !!searchQuery || tiposFiltro.size > 0;
+                    const cerrarBusqueda = () => { setSearchQuery(''); setModoBusqueda(false); };
+                    return (
+                        <div className={`fe-barra${buscando ? ' fe-barra--buscando' : ''}`}>
+                            {buscando ? (
+                                <>
+                                    <LuSearch size={12} className="fe-barra-lupa" />
+                                    <input
+                                        ref={busquedaRef}
+                                        type="text"
+                                        placeholder={vistaArbol ? 'Search files…' : 'Search in the project…'}
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        onKeyDown={(e) => { if (e.key === 'Escape' && !vistaArbol) { e.preventDefault(); cerrarBusqueda(); } }}
+                                        onBlur={(e) => {
+                                            if (e.currentTarget.closest('.fe-barra')?.contains(e.relatedTarget)) return;
+                                            if (!searchQuery) setModoBusqueda(false);
+                                        }}
+                                        className="fe-barra-input"
+                                        aria-label="Search files"
+                                    />
+                                    {!vistaArbol && (
+                                        <button type="button" className="fe-barra-boton" onClick={cerrarBusqueda} title="Back to the path (Esc)" aria-label="Back to the path">
+                                            <LuX size={12} />
+                                        </button>
+                                    )}
+                                </>
+                            ) : (
+                                <>
+                                    {currentPath && (
+                                        <button onClick={handleUp} className="fe-breadcrumb-up" title="Go up">
+                                            <LuArrowUp size={12} />
+                                        </button>
+                                    )}
+                                    <div className="fe-barra-ruta">
+                                        {(() => {
+                                            const parts = currentPath ? currentPath.split('/').filter(Boolean) : [];
+                                            const crumbs = [{ label: '/', path: '' }, ...parts.map((seg, idx) => ({
+                                                label: seg, path: parts.slice(0, idx + 1).join('/'),
+                                            }))];
+                                            const total = crumbs.length;
+                                            return crumbs.map((c, i) => {
+                                                const isLast = i === total - 1;
+                                                const pct = total > 1 ? Math.round((i / (total - 1)) * 100) : 100;
+                                                const color = `color-mix(in oklch, var(--text-primary) ${pct}%, var(--text-tertiary))`;
+                                                return (
+                                                    <span key={c.path || 'root'} className="fe-breadcrumb-part">
+                                                        {i > 0 && <span className="fe-breadcrumb-sep">/</span>}
+                                                        <span
+                                                            onClick={() => { if (!isLast) setCurrentPath(c.path); }}
+                                                            className={`fe-breadcrumb-segment${isLast ? ' active' : ''}`}
+                                                            style={{ color, fontWeight: isLast ? 600 : 400 }}
+                                                            title={c.label}
+                                                        >
+                                                            {c.label}
+                                                        </span>
+                                                    </span>
+                                                );
+                                            });
+                                        })()}
+                                    </div>
+                                    <button type="button" className="fe-barra-boton" onClick={() => setModoBusqueda(true)} title="Search files" aria-label="Search files">
+                                        <LuSearch size={12} />
                                     </button>
-                                ))}
-                                {tiposFiltro.size > 0 && (
-                                    <button type="button" className="fe-filtro-opcion fe-filtro-opcion--limpiar" onClick={() => { limpiarTipos(); setMenuFiltro(false); }}>
-                                        <span className="fe-hueco-icono" /> Show all types
-                                    </button>
+                                </>
+                            )}
+                            <div className="fe-filtro" ref={menuFiltroRef}>
+                                <button
+                                    type="button"
+                                    className={`fe-filtro-boton${tiposFiltro.size ? ' fe-filtro-boton--activo' : ''}`}
+                                    title="Filter by type"
+                                    aria-expanded={menuFiltro}
+                                    onClick={() => setMenuFiltro(v => !v)}
+                                >
+                                    <LuFilter size={12} />
+                                    {tiposFiltro.size > 0 && <span>{tiposFiltro.size}</span>}
+                                </button>
+                                {menuFiltro && (
+                                    <div className="fe-filtro-menu" role="menu">
+                                        <div className="fe-filtro-titulo">Show only</div>
+                                        {TIPOS_DE_FILTRO.map(t => (
+                                            <button key={t.id} type="button" role="menuitemcheckbox" aria-checked={tiposFiltro.has(t.id)} className="fe-filtro-opcion" onClick={() => alternarTipo(t.id)}>
+                                                {tiposFiltro.has(t.id) ? <LuCheck size={14} /> : <span className="fe-hueco-icono" />} {t.etiqueta}
+                                            </button>
+                                        ))}
+                                        {tiposFiltro.size > 0 && (
+                                            <button type="button" className="fe-filtro-opcion fe-filtro-opcion--limpiar" onClick={() => { limpiarTipos(); setMenuFiltro(false); }}>
+                                                <span className="fe-hueco-icono" /> Show all types
+                                            </button>
+                                        )}
+                                    </div>
                                 )}
                             </div>
-                        )}
-                    </div>
-                </div>
-
-                {/* Breadcrumbs / path — depth shown by a color gradient (dim root → bright current) */}
-                {!vistaArbol && !buscandoEnProyecto && <div className="fe-breadcrumb">
-                    {currentPath && (
-                        <button onClick={handleUp} className="fe-breadcrumb-up" title="Go up">
-                            <LuArrowUp size={12} />
-                        </button>
-                    )}
-                    {(() => {
-                        const parts = currentPath ? currentPath.split('/').filter(Boolean) : [];
-                        const crumbs = [{ label: '/', path: '' }, ...parts.map((seg, idx) => ({
-                            label: seg, path: parts.slice(0, idx + 1).join('/'),
-                        }))];
-                        const total = crumbs.length;
-                        return crumbs.map((c, i) => {
-                            const isLast = i === total - 1;
-                            const pct = total > 1 ? Math.round((i / (total - 1)) * 100) : 100;
-                            const color = `color-mix(in oklch, var(--text-primary) ${pct}%, var(--text-tertiary))`;
-                            return (
-                                <span key={c.path || 'root'} className="fe-breadcrumb-part">
-                                    {i > 0 && <span className="fe-breadcrumb-sep">/</span>}
-                                    <span
-                                        onClick={() => { if (!isLast) setCurrentPath(c.path); }}
-                                        className={`fe-breadcrumb-segment${isLast ? ' active' : ''}`}
-                                        style={{ color, fontWeight: isLast ? 600 : 400 }}
-                                        title={c.label}
-                                    >
-                                        {c.label}
-                                    </span>
-                                </span>
-                            );
-                        });
-                    })()}
-                </div>}
+                        </div>
+                    );
+                })()}
             </div>
             <div className="fe-secciones">
                 <EditoresAbiertos
@@ -1196,27 +1246,17 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 />
             </div>
             <ul className="file-list" ref={listaRef}>
-                {loading && <div style={{ padding: '10px', color: 'var(--text-muted)' }}>Loading...</div>}
-                {error && <div style={{ color: 'red', padding: '10px' }}>{error}</div>}
+                {loading && <Cargando />}
+                {error && <Fallo titulo="Couldn't read this folder" detalle={error} onReintentar={() => fetchFiles(currentPath)} />}
                 {!loading && !error && files.length === 0 && (
-                    <div style={{ padding: '32px 20px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-                        <LuFolder size={32} color="var(--text-muted)" style={{ opacity: 0.4 }} />
-                        <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>This folder is empty</span>
-                        <div style={{ display: 'flex', gap: '6px' }}>
-                            <button
-                                onClick={() => onNewFile(currentPath, 'sql')}
-                                style={{ fontSize: '11px', padding: '4px 10px', backgroundColor: 'var(--accent-primary)', color: 'var(--surface-base)', border: 'none', fontWeight: '600' }}
-                            >
-                                New SQL File
-                            </button>
-                            <button
-                                onClick={() => onNewFolder(currentPath)}
-                                style={{ fontSize: '11px', padding: '4px 10px' }}
-                            >
-                                New Folder
-                            </button>
-                        </div>
-                    </div>
+                    <Vacio
+                        icono={LuFolder}
+                        titulo="This folder is empty"
+                        accion={<>
+                            <button type="button" className="btn-primario btn--peq" onClick={() => onNewFile(currentPath, 'sql')}>New SQL file</button>
+                            <button type="button" className="btn-secundario btn--peq" onClick={() => onNewFolder(currentPath)}>New folder</button>
+                        </>}
+                    />
                 )}
                 {!loading && !error && (() => {
                     // Con flecha: en árbol, o si en esta carpeta hay algún .sql con gráficos (alinea los nombres).
@@ -1226,7 +1266,10 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         <li
                             key={file.path}
                             data-ruta={file.path.replace(/\\/g, '/')}
-                            style={vistaArbol || nivel > 0 ? { paddingLeft: 8 + nivel * 14 } : undefined}
+                            data-carpeta={file.isDirectory ? '' : undefined}
+                            aria-expanded={vistaArbol && file.isDirectory ? estaAbierta(file) : undefined}
+                            aria-selected={selectedFiles.has(file.path) || undefined}
+                            style={vistaArbol || nivel > 0 ? { paddingLeft: 8 + nivel * 16 } : undefined}
                             className={`file-item${activoNorm && file.path.replace(/\\/g, '/') === activoNorm ? ' file-item--activo' : ''}${selectedFiles.has(file.path) ? ' file-item--selected' : ''}${clipboardMode === 'cut' && clipboardFiles.some(c => c.path === file.path) ? ' file-item--cut' : ''}${dragOverFolder === file.path ? ' file-item--drop-target' : ''}`}
                             draggable
                             onDragStart={(e) => {
@@ -1277,7 +1320,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                                         background: 'var(--input-bg)',
                                         color: 'var(--text-active)',
                                         border: '1px solid var(--accent-color-user)',
-                                        borderRadius: '2px',
+                                        borderRadius: '4px',
                                         padding: '1px 4px',
                                         fontSize: '13px',
                                         outline: 'none',
@@ -1341,7 +1384,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                                         </span>
                                     )}
                                     <span
-                                        style={{ marginLeft: 'auto', flexShrink: 0, fontSize: '12px', color: 'var(--text-muted)', cursor: 'context-menu', padding: '0 0 0 5px', display: 'flex', alignItems: 'center' }}
+                                        style={{ marginLeft: 'auto', flexShrink: 0, fontSize: '12px', color: 'var(--text-muted)', cursor: 'context-menu', padding: '0 0 0 6px', display: 'flex', alignItems: 'center' }}
                                         onClick={(e) => { e.stopPropagation(); handleContextMenu(e, file); }}
                                     >
                                         <LuEllipsisVertical size={14} />
@@ -1387,19 +1430,9 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         // Grouped view (type or extension)
                         return Object.entries(groupedFiles).map(([groupLabel, groupItems]) => (
                             <div key={groupLabel}>
-                                <div style={{
-                                    padding: '6px 10px 2px',
-                                    fontSize: '11px',
-                                    fontWeight: 600,
-                                    color: 'var(--text-muted)',
-                                    userSelect: 'none',
-                                    marginTop: '8px',
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                }}>
-                                    <span>{groupLabel}</span>
-                                    <span style={{ fontSize: '11px', opacity: 0.6, fontWeight: 500 }}>{groupItems.length}</span>
+                                <div className="etiqueta-seccion">
+                                    <span className="etiqueta-seccion-titulo">{groupLabel}</span>
+                                    <span className="etiqueta-seccion-n">{groupItems.length}</span>
                                 </div>
                                 {groupItems.map(f => renderFileItem(f))}
                             </div>
@@ -1421,19 +1454,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
 
             {/* Context Menu Overlay */}
             {contextMenu && (
-                <div ref={contextMenuRef} style={{
-                    position: 'fixed',
-                    top: contextMenu.y,
-                    left: contextMenu.x,
-                    backgroundColor: 'var(--surface-overlay)',
-                    border: '1px solid var(--border-default)',
-                    borderRadius: '8px',
-                    boxShadow: 'var(--shadow-md)',
-                    zIndex: 9999,
-                    minWidth: '180px',
-                    padding: '4px',
-
-                }}>
+                <Menu x={contextMenu.x} y={contextMenu.y} onCerrar={() => setContextMenu(null)} ref={contextMenuRef}>
                     {/* ── Multi-selection: consolidate into a notebook (Fase 4) ── */}
                     {selectedFiles.size > 1 && selectedFiles.has(contextMenu.file.path) && onCreateNotebookFromFiles && (
                         <>
@@ -1441,7 +1462,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                                 onClick={() => createNotebookFromSelection(getSelectedFileObjects())}
                                 className="context-menu-item"
                             >
-                                {creatingNotebook ? <LuLoader size={14} className="spin" /> : <LuBookOpen size={14} />} Create Notebook from Selection ({selectedFiles.size})
+                                {creatingNotebook ? <LuLoader size={14} className="girando" /> : <LuBookOpen size={14} />} Create Notebook from Selection ({selectedFiles.size})
                             </div>
                             <div style={{ height: '1px', backgroundColor: 'var(--border-default)', margin: '4px 8px' }} />
                         </>
@@ -1463,7 +1484,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                       */}
                     {!contextMenu.file.isDirectory && onAbrirAlLado && !['binario', 'datos'].includes(tipoDeArchivo(contextMenu.file.name).tipo) && (
                         <div onClick={() => { const f = contextMenu.file; setContextMenu(null); onAbrirAlLado(f.path); }} className="context-menu-item">
-                            <LuColumns2 size={14} /> Open to the Side
+                            <LuColumns2 size={14} /> Open to the side
                         </div>
                     )}
                     {tipoDeArchivo(contextMenu.file.name).tipo !== 'binario' && (
@@ -1482,12 +1503,12 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     )}
                     {contextMenu.file.name.match(/\.(csv|tsv|parquet|json|xlsx|xls)$/i) && (
                         <div onClick={() => { olvidarApertura(projectPath, contextMenu.file.path); onImportFile(contextMenu.file.path, false); }} className="context-menu-item">
-                            <LuDatabase size={14} /> Import to Database...
+                            <LuDatabase size={14} /> Import to database…
                         </div>
                     )}
                     {contextMenu.file.name.match(/\.(csv|parquet|json)$/i) && (
                         <div onClick={() => { olvidarApertura(projectPath, contextMenu.file.path); setPreviewFilePath(contextMenu.file.path); setContextMenu(null); }} className="context-menu-item">
-                            <LuFileSpreadsheet size={14} /> Quick Preview
+                            <LuFileSpreadsheet size={14} /> Quick preview
                         </div>
                     )}
                     {/* Consultar es una elección tan explícita como «abrir como
@@ -1496,7 +1517,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         discutiendo con él. Lo mismo vale para las dos de arriba. */}
                     {contextMenu.file.name.match(/\.(csv|tsv|xlsx|xls|parquet|json)$/i) && (
                         <div onClick={() => { olvidarApertura(projectPath, contextMenu.file.path); onQueryFile(contextMenu.file.path); setContextMenu(null); }} className="context-menu-item">
-                            <LuSearch size={14} /> Direct Query
+                            <LuSearch size={14} /> Direct query
                         </div>
                     )}
                     {contextMenu.file.name.match(/\.(csv|tsv|xlsx|xls|parquet|json)$/i) && (
@@ -1530,7 +1551,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             className="context-menu-item"
                             style={copyingColumns ? { cursor: 'wait' } : undefined}
                         >
-                            {copyingColumns ? <LuLoader size={14} className="spin" /> : <LuColumns3 size={14} />} {copyingColumns ? 'Reading...' : 'Copy Column Names'}
+                            {copyingColumns ? <LuLoader size={14} className="girando" /> : <LuColumns3 size={14} />} {copyingColumns ? 'Reading…' : 'Copy column names'}
                         </div>
                     )}
                     {contextMenu.file.name.match(/\.(csv|tsv|txt|json|parquet|xlsx|xls)$/i) && (
@@ -1538,13 +1559,13 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             onClick={() => { setAiContextFile({ path: contextMenu.file.path, name: contextMenu.file.name }); setContextMenu(null); }}
                             className="context-menu-item"
                         >
-                            <LuSparkles size={14} /> Metadata for AI...
+                            <LuSparkles size={14} /> Metadata for AI…
                         </div>
                     )}
                     {contextMenu.file.name.endsWith('.amoxvis') && (
                         <>
                             <div onClick={() => onEditChart && onEditChart(contextMenu.file.path)} className="context-menu-item">
-                                <LuChartBar size={14} /> Open Chart
+                                <LuChartBar size={14} /> Open chart
                             </div>
                             <div onClick={() => onEditChartWithSql && onEditChartWithSql(contextMenu.file.path)} className="context-menu-item">
                                 <LuCode size={14} /> Edit query
@@ -1570,7 +1591,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             }}
                             className="context-menu-item"
                         >
-                            {exportSqlLoading ? <LuLoader size={14} className="spin" /> : <LuFileSpreadsheet size={14} />} Export results...
+                            {exportSqlLoading ? <LuLoader size={14} className="girando" /> : <LuFileSpreadsheet size={14} />} Export results…
                         </div>
                     )}
                     {/* .sql — Fase 3 reverse lookup: which charts point back at this query */}
@@ -1600,12 +1621,12 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             }}
                             className="context-menu-item"
                         >
-                            {linkedChartsLoading ? <LuLoader size={14} className="spin" /> : <LuChartBar size={14} />} Charts using this query...
+                            {linkedChartsLoading ? <LuLoader size={14} className="girando" /> : <LuChartBar size={14} />} Charts using this query…
                         </div>
                     )}
                     {contextMenu.file.isDirectory && (
                         <div onClick={() => onImportFile(contextMenu.file.path, true)} className="context-menu-item">
-                            <LuDatabase size={14} /> Import Folder to Database...
+                            <LuDatabase size={14} /> Import folder to database…
                         </div>
                     )}
 
@@ -1614,10 +1635,10 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         <>
                             <div style={{ height: '1px', backgroundColor: 'var(--border-default)', margin: '4px 8px' }} />
                             <div onClick={() => { setContextMenu(null); onNewFile(contextMenu.file.path, 'sql'); }} className="context-menu-item">
-                                <LuFilePlus size={14} /> New File Here...
+                                <LuFilePlus size={14} /> New file here…
                             </div>
                             <div onClick={() => { setContextMenu(null); onNewFolder(contextMenu.file.path); }} className="context-menu-item">
-                                <LuFolderPlus size={14} /> New Folder Here
+                                <LuFolderPlus size={14} /> New folder here
                             </div>
                         </>
                     )}
@@ -1643,7 +1664,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         <LuCopy size={14} /> Duplicate
                     </div>
                     <div onClick={() => openMoveTo([contextMenu.file])} className="context-menu-item">
-                        <LuFolderInput size={14} /> Move To...
+                        <LuFolderInput size={14} /> Move to…
                     </div>
                     <div onClick={() => startRename(contextMenu.file)} className="context-menu-item">
                         <LuPencil size={14} /> Rename
@@ -1663,7 +1684,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     <div style={{ height: '1px', backgroundColor: 'var(--border-default)', margin: '4px 8px' }} />
 
                     <div onClick={() => { alternarFavorito(contextMenu.file); setContextMenu(null); }} className="context-menu-item">
-                        <LuStar size={14} /> {esFavorito(contextMenu.file) ? 'Remove from Favorites' : 'Add to Favorites'}
+                        <LuStar size={14} /> {esFavorito(contextMenu.file) ? 'Remove from favorites' : 'Add to favorites'}
                     </div>
                     <div onClick={() => revealInExplorer(contextMenu.file)} className="context-menu-item">
                         <LuExternalLink size={14} /> Reveal in Explorer
@@ -1672,30 +1693,23 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         normalized relative path below, and its label implied an absolute path it
                         never produced — removed. */}
                     <div onClick={() => { navigator.clipboard.writeText(rutaAbsoluta(contextMenu.file)); setContextMenu(null); }} className="context-menu-item">
-                        <LuClipboard size={14} /> Copy Path
+                        <LuClipboard size={14} /> Copy path
                     </div>
                     <div onClick={() => { navigator.clipboard.writeText(contextMenu.file.path.replace(/\\/g, '/')); setContextMenu(null); }} className="context-menu-item">
-                        <LuClipboard size={14} /> Copy Relative Path
+                        <LuClipboard size={14} /> Copy relative path
                     </div>
                     <div onClick={() => { navigator.clipboard.writeText(contextMenu.file.name); setContextMenu(null); }} className="context-menu-item">
-                        <LuType size={14} /> Copy Name
+                        <LuType size={14} /> Copy name
                     </div>
-                </div>
+                </Menu>
             )}
 
             {/* Fase 3 — procedencia, reverse lookup popover: which charts are
                 linked to the .sql file just right-clicked. Only shown when
                 there's more than one match (a single match opens directly). */}
             {linkedChartsMenu && (
-                <div style={{
-                    position: 'fixed', top: linkedChartsMenu.y, left: linkedChartsMenu.x, zIndex: 1000,
-                    minWidth: '220px', maxWidth: '320px',
-                    backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                    borderRadius: '6px', boxShadow: 'var(--shadow-md)', padding: '4px', fontSize: '13px',
-                }} onClick={(e) => e.stopPropagation()}>
-                    <div style={{ padding: '4px 8px', color: 'var(--text-tertiary)', fontSize: '11px', fontWeight: 600, textTransform: 'uppercase' }}>
-                        {linkedChartsMenu.charts.length} charts use this query
-                    </div>
+                <Menu x={linkedChartsMenu.x} y={linkedChartsMenu.y} onCerrar={() => setLinkedChartsMenu(null)} etiqueta="Charts that use this query">
+                    <div className="etiqueta-seccion">{linkedChartsMenu.charts.length} charts use this query</div>
                     {linkedChartsMenu.charts.map((c) => (
                         <div
                             key={c.path}
@@ -1705,14 +1719,14 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                             <LuChartBar size={14} /> {c.name}
                         </div>
                     ))}
-                </div>
+                </Menu>
             )}
 
             <DeleteConfirmModal
                 isOpen={deleteModalOpen}
                 onClose={() => setDeleteModalOpen(false)}
                 onConfirm={confirmDelete}
-                itemName={deleteTargets.length > 1 ? `${deleteTargets.length} elementos` : fileToDelete?.name}
+                itemName={deleteTargets.length > 1 ? `${deleteTargets.length} items` : fileToDelete?.name}
                 itemType={deleteTargets.length > 1 ? 'Items' : (fileToDelete?.isDirectory ? 'Folder' : 'File')}
             />
 
@@ -1748,7 +1762,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                 <div className="fe-move-modal-overlay" onClick={() => setMoveToModal(null)}>
                     <div className="fe-move-modal" onClick={e => e.stopPropagation()}>
                         <h4 style={{ margin: '0 0 12px', fontSize: 13, fontWeight: 600, color: 'var(--text-primary)' }}>
-                            Move {moveToModal.files.length === 1 ? `"${moveToModal.files[0].name}"` : `${moveToModal.files.length} items`} to...
+                            Move {moveToModal.files.length === 1 ? `"${moveToModal.files[0].name}"` : `${moveToModal.files.length} items`} to…
                         </h4>
                         <div className="fe-move-folder-list">
                             {folderList.map(f => (
@@ -1764,7 +1778,7 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                         </div>
                         <button
                             onClick={() => setMoveToModal(null)}
-                            style={{ marginTop: 10, padding: '6px 16px', fontSize: 12, background: 'var(--surface-inset)', border: '1px solid var(--border-default)', borderRadius: 6, color: 'var(--text-primary)', cursor: 'pointer' }}
+                            style={{ marginTop: 8, padding: '6px 16px', fontSize: 12, background: 'var(--surface-inset)', border: '1px solid var(--border-default)', borderRadius: 6, color: 'var(--text-primary)', cursor: 'pointer' }}
                         >
                             Cancel
                         </button>

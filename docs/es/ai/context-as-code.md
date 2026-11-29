@@ -24,8 +24,8 @@ Aparte, un archivo `RULES.md` en la raíz define **cómo debe comportarse** la I
 
 ### Crear la carpeta desde Ajustes
 1. Abre **Ajustes → IA** y ve a la tab de contexto (*AI Context*).
-2. Si no existe `context/`, verás el botón **Create Context Folder**. Marca qué archivos quieres (métricas, joins, glosario, ejemplos) y créalos.
-3. AmoxSQL genera la estructura con ejemplos comentados que puedes editar. Si la carpeta ya existe, el botón pasa a **Add Missing Files**.
+2. Si no existe `context/`, verás el botón **Create context folder**. Marca qué archivos quieres (métricas, joins, glosario, ejemplos) y créalos.
+3. AmoxSQL genera la estructura con ejemplos comentados que puedes editar. Si la carpeta ya existe, el botón pasa a **Add missing files**.
 
 ### Definir métricas — `context/metrics.yml`
 Cada métrica lleva su expresión SQL de DuckDB, una descripción y opcionalmente `grain` y `table`. La IA la consulta con la herramienta `lookup_metric` antes de calcular.

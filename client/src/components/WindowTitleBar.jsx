@@ -103,27 +103,27 @@ const WindowTitleBar = ({
           {openMenu === 'app' && (
             <div className="wtb-dropdown wtb-dropdown--app" role="menu">
               <button className="wtb-dropdown-item" role="menuitem" onClick={runAndClose(onOpenCommandPalette)}>
-                <LuSearch size={13} className="wtb-dropdown-item-icon" />
-                <span>Command Palette</span>
+                <LuSearch size={14} className="wtb-dropdown-item-icon" />
+                <span>Command palette</span>
                 <span className="wtb-dropdown-item-key">Ctrl K</span>
               </button>
               <button className="wtb-dropdown-item" role="menuitem" onClick={runAndClose(onOpenSettings)}>
-                <LuSettings size={13} className="wtb-dropdown-item-icon" />
+                <LuSettings size={14} className="wtb-dropdown-item-icon" />
                 <span>Settings</span>
                 <span className="wtb-dropdown-item-key">Ctrl ,</span>
               </button>
               <button className="wtb-dropdown-item" role="menuitem" onClick={runAndClose(onOpenShortcuts)}>
-                <LuKeyboard size={13} className="wtb-dropdown-item-icon" />
-                <span>Keyboard Shortcuts</span>
+                <LuKeyboard size={14} className="wtb-dropdown-item-icon" />
+                <span>Keyboard shortcuts</span>
               </button>
               <button className="wtb-dropdown-item" role="menuitem" onClick={runAndClose(() => emitir('amox_abrir_operacion'))}>
-                <LuCalendarClock size={13} className="wtb-dropdown-item-icon" />
+                <LuCalendarClock size={14} className="wtb-dropdown-item-icon" />
                 <span>Operations</span>
               </button>
               <div className="wtb-dropdown-divider" />
               <button className="wtb-dropdown-item" role="menuitem" onClick={runAndClose(() => window.location.reload())}>
-                <LuRefreshCw size={13} className="wtb-dropdown-item-icon" />
-                <span>Reload Window</span>
+                <LuRefreshCw size={14} className="wtb-dropdown-item-icon" />
+                <span>Reload window</span>
               </button>
             </div>
           )}
@@ -152,21 +152,21 @@ const WindowTitleBar = ({
               <span className="wtb-crumb-sep">/</span>
               <span className="wtb-crumb-db">{dbName}</span>
               <span className={`wtb-mode-badge ${modeClass}`}>{modeLabel}</span>
-              <LuChevronDown size={10} className={`wtb-chevron ${openMenu === 'workspace' ? 'wtb-chevron--open' : ''}`} />
+              <LuChevronDown size={12} className={`wtb-chevron ${openMenu === 'workspace' ? 'wtb-chevron--open' : ''}`} />
             </button>
 
             {openMenu === 'workspace' && (
               <div className="wtb-dropdown" role="menu">
-                <div className="wtb-dropdown-section-label">Current Project</div>
+                <div className="wtb-dropdown-section-label">Current project</div>
                 <div className="wtb-dropdown-current">
                   <div className="wtb-dropdown-current-row">
-                    <LuFolder size={13} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
+                    <LuFolder size={14} style={{ color: 'var(--accent-primary)', flexShrink: 0 }} />
                     <span className="wtb-dropdown-current-name">{projectName}</span>
                   </div>
                   <div className="wtb-dropdown-current-row wtb-dropdown-current-db">
                     {isAttached
-                      ? <LuDatabase size={11} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
-                      : <LuBrain size={11} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
+                      ? <LuDatabase size={12} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
+                      : <LuBrain size={12} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
                     }
                     <span>{dbName}</span>
                     <span className={`wtb-mode-badge ${modeClass}`}>{modeLabel}</span>
@@ -182,7 +182,7 @@ const WindowTitleBar = ({
                 {recentProjects.length > 0 && (
                   <>
                     <div className="wtb-dropdown-divider" />
-                    <div className="wtb-dropdown-section-label">Recent Projects</div>
+                    <div className="wtb-dropdown-section-label">Recent projects</div>
                     {recentProjects.map((path, i) => {
                       const name = path.split(/[/\\]/).pop();
                       return (
@@ -215,7 +215,7 @@ const WindowTitleBar = ({
                 <div className="wtb-dropdown-divider" />
                 <button className="wtb-dropdown-item wtb-dropdown-item--danger" role="menuitem" onClick={handleCloseWorkspace}>
                   <LuX size={12} className="wtb-dropdown-item-icon" />
-                  <span>Close Project</span>
+                  <span>Close project</span>
                 </button>
               </div>
             )}
@@ -228,8 +228,8 @@ const WindowTitleBar = ({
       <div className="drag-region wtb-center">
         {projectPath && (
           <button className="wtb-omnibox" onClick={() => onOpenCommandPalette?.()}>
-            <LuSearch size={13} className="wtb-omnibox-icon" />
-            <span className="wtb-omnibox-text">Search commands...</span>
+            <LuSearch size={14} className="wtb-omnibox-icon" />
+            <span className="wtb-omnibox-text">Search commands…</span>
             <span className="wtb-omnibox-kbd">Ctrl K</span>
           </button>
         )}

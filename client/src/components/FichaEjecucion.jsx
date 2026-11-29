@@ -19,6 +19,8 @@ import { marcarVistas } from './operacion/Atencion';
 import CompararEntrega from './CompararEntrega';
 import { useEscape } from '../hooks/useEscape';
 
+import { Cargando, Fallo } from './base/Estados';
+import Dialogo from './base/Dialogo';
 /** `C:\…\tienda\flujos\x.sqlchain` en el proyecto `C:\…\tienda` → `flujos/x.sqlchain`. */
 const rutaEnProyecto = (ruta, proyecto) => {
     if (!ruta) return '';
@@ -78,19 +80,19 @@ export default function FichaEjecucion({ runId, onClose, onAbrirProceso }) {
     const nombre = res?.nombre || (e?.proceso || '').split(/[\\/]/).pop()?.replace(/\.sqlchain$/i, '') || 'Process';
 
     return createPortal(
-        <div className="modal-overlay cvp-fondo" onClick={onClose}>
-            <div className="modal-panel cvp-panel fej-panel" role="dialog" aria-labelledby="fej-titulo" onClick={ev => ev.stopPropagation()}>
+        <>
+            <Dialogo onCerrar={onClose} cerrarAlPulsarFuera claseVelo="cvp-fondo" encima relleno={false} etiquetadoPor="fej-titulo" className="cvp-panel fej-panel">
                 <div className="cvp-cabecera">
-                    <div className="cvp-titulo"><LuHistory size={15} /><span id="fej-titulo">{nombre}</span></div>
-                    <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={15} /></button>
+                    <div className="cvp-titulo"><LuHistory size={16} /><span id="fej-titulo">{nombre}</span></div>
+                    <button className="cvp-cerrar" onClick={onClose} aria-label="Close"><LuX size={16} /></button>
                 </div>
                 <div className="cvp-cuerpo">
-                    {!d && !error && <p className="cvp-nota"><LuLoader size={12} className="lote-gira" /> Loading…</p>}
-                    {error && <p className="chain-config-hint-error">{error}</p>}
+                    {!d && !error && <Cargando texto="Loading the run…" />}
+                    {error && <Fallo titulo="Couldn't load this run" detalle={error} onReintentar={() => cargar(runId)} />}
                     {e && (
                         <>
                             <div className={`fej-estado fej-estado--${ok ? 'ok' : e.estado === 'en_curso' ? 'curso' : 'mal'}`}>
-                                {ok ? <LuCircleCheck size={18} /> : e.estado === 'en_curso' ? <LuLoader size={18} className="lote-gira" /> : <LuCircleAlert size={18} />}
+                                {ok ? <LuCircleCheck size={16} /> : e.estado === 'en_curso' ? <LuLoader size={16} className="girando" /> : <LuCircleAlert size={16} />}
                                 <div>
                                     <strong>{ESTADO[e.estado] || e.estado}{d.dbt && res?.estado === 'aviso' ? ` with ${res.tests?.warn === 1 ? '1 warning' : `${res.tests?.warn} warnings`}` : ''}{res?.duracionMs != null ? ` in ${duracion(res.duracionMs)}` : ''}</strong>
                                     {!ok && res?.fallo && <p>{res.fallo.paso ? <>The step <b>{res.fallo.paso}</b> failed: </> : null}{String(res.fallo.error || e.error || '').split('\n')[0]}</p>}
@@ -127,14 +129,14 @@ export default function FichaEjecucion({ runId, onClose, onAbrirProceso }) {
                                             const Icono = /\.xls[xm]$/i.test(n) ? LuFileSpreadsheet : LuFile;
                                             return (
                                                 <li key={g.ruta} className="cf-archivo">
-                                                    <Icono size={18} aria-hidden="true" />
+                                                    <Icono size={16} aria-hidden="true" />
                                                     <div className="cf-archivo-texto">
                                                         <strong title={g.ruta}>{n}</strong>
                                                         <small>{[g.paso, g.filas != null ? `${Number(g.filas).toLocaleString()} rows` : null, tamano(g.bytes), g.existe === false ? 'no longer there' : null].filter(Boolean).join(' · ')}</small>
                                                     </div>
-                                                    {g.existe && !g.remoto && window.electronAPI?.openPath && <button type="button" className="cf-boton" onClick={() => window.electronAPI.openPath(g.ruta)}><LuExternalLink size={13} /> Open</button>}
-                                                    {g.existe && !g.remoto && window.electronAPI?.showItemInFolder && <button type="button" className="cf-boton" onClick={() => window.electronAPI.showItemInFolder(g.ruta)}><LuFolderOpen size={13} /> Show in folder</button>}
-                                                    {g.existe && g.anterior && <button type="button" className="cf-boton" onClick={() => setComparando(g.anterior.ruta)} title="What changed against the file it replaced"><LuGitCompareArrows size={13} /> Compare with the previous one</button>}
+                                                    {g.existe && !g.remoto && window.electronAPI?.openPath && <button type="button" className="cf-boton" onClick={() => window.electronAPI.openPath(g.ruta)}><LuExternalLink size={14} /> Open</button>}
+                                                    {g.existe && !g.remoto && window.electronAPI?.showItemInFolder && <button type="button" className="cf-boton" onClick={() => window.electronAPI.showItemInFolder(g.ruta)}><LuFolderOpen size={14} /> Show in folder</button>}
+                                                    {g.existe && g.anterior && <button type="button" className="cf-boton" onClick={() => setComparando(g.anterior.ruta)} title="What changed against the file it replaced"><LuGitCompareArrows size={14} /> Compare with the previous one</button>}
                                                 </li>
                                             );
                                         })}
@@ -149,7 +151,7 @@ export default function FichaEjecucion({ runId, onClose, onAbrirProceso }) {
                                     <ol className="fej-pasos">
                                         {d.pasos.map((p, i) => (
                                             <li key={i} className={`fej-paso fej-paso--${p.estado}`}>
-                                                <span className="fej-icono" aria-hidden="true">{p.estado === 'success' ? <LuCircleCheck size={13} /> : p.estado === 'failed' ? <LuCircleAlert size={13} /> : p.estado === 'warn' ? <LuTriangleAlert size={13} /> : <span className="lote-punto" />}</span>
+                                                <span className="fej-icono" aria-hidden="true">{p.estado === 'success' ? <LuCircleCheck size={14} /> : p.estado === 'failed' ? <LuCircleAlert size={14} /> : p.estado === 'warn' ? <LuTriangleAlert size={14} /> : <span className="lote-punto" />}</span>
                                                 <span className="fej-nodo">{p.nodo}</span>
                                                 <span className="fej-meta">{[p.filas != null ? `${Number(p.filas).toLocaleString()} rows` : null, duracion(p.ms), p.reintentos ? `${p.reintentos} ${p.reintentos === 1 ? 'retry' : 'retries'}` : null, p.estado === 'skipped' ? 'skipped' : null].filter(Boolean).join(' · ')}</span>
                                                 {p.error && <span className="fej-error">{String(p.error).split('\n')[0]}</span>}
@@ -161,18 +163,18 @@ export default function FichaEjecucion({ runId, onClose, onAbrirProceso }) {
 
                             <div className="lote-pie">
                                 {d.procesoEnProyecto && onAbrirProceso
-                                    ? <button type="button" className="cf-editar" onClick={() => { onAbrirProceso(d.procesoEnProyecto); onClose(); }}><LuPencil size={13} /> Open the process</button>
+                                    ? <button type="button" className="cf-editar" onClick={() => { onAbrirProceso(d.procesoEnProyecto); onClose(); }}><LuPencil size={14} /> Open the process</button>
                                     : <span className="cvp-nota">{e.proyecto ? `Project: ${e.proyecto}` : ''}</span>}
                                 <button type="button" className="lote-correr" disabled={repitiendo || e.estado === 'en_curso'} onClick={repetir}>
-                                    {repitiendo ? <LuLoader size={13} className="lote-gira" /> : <LuRotateCcw size={13} />} Run again
+                                    {repitiendo ? <LuLoader size={14} className="girando" /> : <LuRotateCcw size={14} />} Run again
                                 </button>
                             </div>
                         </>
                     )}
                 </div>
-            </div>
+            </Dialogo>
             {comparando && <CompararEntrega copia={comparando} onClose={() => setComparando(null)} />}
-        </div>,
+        </>,
         document.body
     );
 }

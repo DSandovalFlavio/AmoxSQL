@@ -60,7 +60,7 @@ const BarraTarget = ({ onCambio, showToast = () => {}, recargar = 0 }) => {
             )}
             {soloUno && (
                 <button className="dbt-btn dbt-btn--ghost" onClick={crearDev} disabled={creando} title="Add a dev target with its own database, to try changes before production">
-                    {creando ? <LuLoader size={12} className="dbt-spin" /> : <LuPlus size={12} />} Create a dev target
+                    {creando ? <LuLoader size={12} className="girando" /> : <LuPlus size={12} />} Create a dev target
                 </button>
             )}
             {t.produccion === null && (

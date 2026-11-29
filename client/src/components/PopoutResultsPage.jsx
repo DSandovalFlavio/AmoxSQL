@@ -62,7 +62,7 @@ const PopoutResultsPage = () => {
                 lleva los controles. */}
             <div className="popout-header">
                 <span className="popout-title">
-                    <LuLink size={13} />
+                    <LuLink size={14} />
                     Detached Results
                     {resultsData.cellTitle && ` — ${resultsData.cellTitle}`}
                 </span>
@@ -87,7 +87,7 @@ const PopoutResultsPage = () => {
                             <LuMinus size={12} />
                         </button>
                         <button onClick={() => window.electronAPI?.windowControl?.maximize()} className="control-btn maximize" title="Maximizar">
-                            <LuSquare size={10} />
+                            <LuSquare size={12} />
                         </button>
                         <button onClick={() => window.electronAPI?.windowControl?.close()} className="control-btn close" title="Close">
                             <LuX size={12} />

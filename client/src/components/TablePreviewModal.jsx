@@ -2,6 +2,10 @@ import { API_BASE } from '../api.js';
 import { useState, useEffect } from 'react';
 import { LuSearch, LuX } from "react-icons/lu";
 
+import { Cargando } from './base/Estados';
+import { Celda, claseDeCelda } from './base/Celda';
+import { esNumerica, tiposDeColumnas } from '../utils/celda';
+import Dialogo from './base/Dialogo';
 const TablePreviewModal = ({ tableName, schema, onClose }) => {
     const [data, setData] = useState([]);
     const [columns, setColumns] = useState([]);
@@ -55,35 +59,14 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
         return () => window.removeEventListener('keydown', handleEsc);
     }, [onClose]);
 
+    // Sistema de diseño S4: la vista previa no trae el tipo; se deduce de los valores.
+    const tipos = tiposDeColumnas(data, columns);
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed',
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: 'var(--overlay-bg)',
-            display: 'flex',
-            justifyContent: 'center',
-            alignItems: 'center',
-            zIndex: 1000,
-
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)',
-                color: 'var(--text-secondary)',
-                width: '90%',
-                height: '80%',
-                borderRadius: '12px',
-                display: 'flex',
-                flexDirection: 'column',
-                boxShadow: 'var(--shadow-lg)',
-                border: '1px solid var(--border-default)'
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="90%" alto="80%">
 
                 {/* Header */}
                 <div style={{
-                    padding: '15px 20px',
+                    padding: '16px 20px',
                     borderBottom: '1px solid var(--border-subtle)',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -92,16 +75,16 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                     borderTopLeftRadius: '12px',
                     borderTopRightRadius: '12px'
                 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <LuSearch size={18} />
-                        <h2 style={{ margin: 0, fontSize: '16px', fontWeight: '500' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <LuSearch size={16} />
+                        <h2 style={{ margin: 0, fontSize: '14px', fontWeight: '500' }}>
                             Preview: <span style={{ color: 'var(--accent-color-user)', fontFamily: 'monospace' }}>{tableName}</span>
                         </h2>
-                        <span style={{ fontSize: '12px', color: 'var(--text-tertiary)', marginLeft: '10px' }}>
+                        <span style={{ fontSize: '12px', color: 'var(--text-tertiary)', marginLeft: '8px' }}>
                             (First 50 rows)
                         </span>
                     </div>
-                    <button
+                    <button aria-label="Close"
                         onClick={onClose}
                         style={{
                             background: 'transparent',
@@ -109,7 +92,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                             color: 'var(--text-secondary)',
                             fontSize: '20px',
                             cursor: 'pointer',
-                            padding: '0 5px',
+                            padding: '0 6px',
                             display: 'flex',
                             alignItems: 'center'
                         }}
@@ -122,7 +105,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                 <div style={{ flex: 1, overflow: 'auto', padding: '0' }}>
                     {loading && (
                         <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-tertiary)' }}>
-                            Loading preview...
+                            <Cargando texto="Loading preview…" />
                         </div>
                     )}
 
@@ -144,7 +127,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                                 <tr>
                                     {columns.map(col => (
                                         <th key={col} style={{
-                                            textAlign: 'left',
+                                            textAlign: esNumerica(tipos[col]) ? 'right' : 'left',
                                             padding: '8px 12px',
                                             borderBottom: '1px solid var(--border-color)',
                                             backgroundColor: 'var(--header-bg)',
@@ -161,16 +144,14 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                                 {data.map((row, idx) => (
                                     <tr key={idx} style={{ backgroundColor: idx % 2 === 0 ? 'var(--panel-bg)' : 'var(--input-bg)' }}>
                                         {columns.map(col => (
-                                            <td key={`${idx}-${col}`} style={{
+                                            <td key={`${idx}-${col}`} className={claseDeCelda(tipos[col])} style={{
                                                 padding: '6px 12px',
                                                 borderBottom: '1px solid var(--border-color)',
                                                 whiteSpace: 'nowrap',
                                                 maxWidth: '300px',
                                                 overflow: 'hidden',
-                                                textOverflow: 'ellipsis',
-                                                color: row[col] === null ? 'var(--text-muted)' : 'var(--text-color)'
-                                            }}>
-                                                {row[col] === null ? 'NULL' : String(row[col])}
+                                                textOverflow: 'ellipsis', color: 'var(--text-primary)' }}>
+                                                <Celda valor={row[col]} tipo={tipos[col]} />
                                             </td>
                                         ))}
                                     </tr>
@@ -179,8 +160,7 @@ const TablePreviewModal = ({ tableName, schema, onClose }) => {
                         </table>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

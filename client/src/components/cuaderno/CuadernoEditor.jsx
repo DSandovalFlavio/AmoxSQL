@@ -1091,10 +1091,10 @@ const CuadernoEditor = ({
         <div className={`cdn-hueco${fin ? ' cdn-hueco--fin' : ''}`} key={`h${indice}`}>
             <div className="cdn-hueco-btns">
                 <button type="button" className="cdn-btn" onClick={() => anadir('sql', indice)}>
-                    <LuPlus size={11} /> SQL
+                    <LuPlus size={12} /> SQL
                 </button>
                 <button type="button" className="cdn-btn" onClick={() => anadir('texto', indice)}>
-                    <LuFileText size={11} /> Text
+                    <LuFileText size={12} /> Text
                 </button>
             </div>
         </div>
@@ -1189,7 +1189,7 @@ const CuadernoEditor = ({
                                 disabled={!!sacando}
                                 title="A document that travels: it gets commented on, signed, attached"
                             >
-                                {sacando === 'word' ? <LuLoaderCircle size={12} className="spin" /> : <LuFileType2 size={12} />}
+                                {sacando === 'word' ? <LuLoaderCircle size={12} className="girando" /> : <LuFileType2 size={12} />}
                                 Word
                             </button>
                             <button
@@ -1199,7 +1199,7 @@ const CuadernoEditor = ({
                                 disabled={!!sacando}
                                 title="Take the text and the figures to a Report Flow deck"
                             >
-                                {sacando === 'tablero' ? <LuLoaderCircle size={12} className="spin" /> : <LuPresentation size={12} />}
+                                {sacando === 'tablero' ? <LuLoaderCircle size={12} className="girando" /> : <LuPresentation size={12} />}
                                 Deck
                             </button>
                         </div>
@@ -1211,7 +1211,7 @@ const CuadernoEditor = ({
                         )}
                         {/* 6.0 (M4): the notebook tour is offered once; here it is always at hand. */}
                         <button type="button" className="cdn-btn cdn-btn--icono" onClick={() => openTour('notebooks')} title="How notebooks work (tour)" aria-label="How notebooks work">
-                            <LuCircleHelp size={13} />
+                            <LuCircleHelp size={14} />
                         </button>
                     </div>
                 </div>

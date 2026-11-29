@@ -37,8 +37,8 @@ Arrastra el borde derecho del encabezado de una columna para ajustar su ancho (m
 ### Menú contextual de columna
 Haz **clic derecho** sobre el encabezado de una columna para:
 
-- **Copy Column Name** — copia el nombre de esa columna.
-- **Copy All Column Names** — copia todos los nombres, separados por comas.
+- **Copy column name** — copia el nombre de esa columna.
+- **Copy all column names** — copia todos los nombres, separados por comas.
 - **Sort Ascending / Sort Descending** — ordena por esa columna.
 
 ### Valores anidados

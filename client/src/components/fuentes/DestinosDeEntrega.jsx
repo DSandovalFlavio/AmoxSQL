@@ -82,7 +82,7 @@ export default function DestinosDeEntrega({ variante = 'arbol', workspace = null
             <>
                 <div className="wsv-etq fnt-etq">
                     <LuSend size={12} />Destinations
-                    <button className="wsv-btn wsv-btn--fant fnt-etq-btn" type="button" onClick={() => setEditor({})}><LuPlus size={13} />New destination</button>
+                    <button className="wsv-btn wsv-btn--fant fnt-etq-btn" type="button" onClick={() => setEditor({})}><LuPlus size={14} />New destination</button>
                 </div>
                 <div className="wsv-caja">
                     <table className="wsv-tabla">
@@ -104,9 +104,9 @@ export default function DestinosDeEntrega({ variante = 'arbol', workspace = null
                                         </td>
                                         <td>{problema ? <span className="wsv-chip wsv-chip--warn">{problema.toLowerCase()}</span> : <span className="wsv-chip">ready</span>}</td>
                                         <td className="wsv-td-acciones">
-                                            <button className="wsv-btn" type="button" onClick={() => ubicar(d)} title="Set the folder on this machine"><LuFolderOpen size={13} />Set folder</button>
-                                            <button className="wsv-btn" type="button" onClick={() => setEditor({ destino: d })} aria-label={`Edit ${d.nombre}`}><LuPencil size={13} /></button>
-                                            <button className="wsv-btn wsv-btn--fant" type="button" onClick={() => setABorrar(d)} aria-label={`Remove ${d.nombre}`}><LuTrash2 size={13} /></button>
+                                            <button className="wsv-btn" type="button" onClick={() => ubicar(d)} title="Set the folder on this machine"><LuFolderOpen size={14} />Set folder</button>
+                                            <button className="wsv-btn" type="button" onClick={() => setEditor({ destino: d })} aria-label={`Edit ${d.nombre}`}><LuPencil size={14} /></button>
+                                            <button className="wsv-btn wsv-btn--fant" type="button" onClick={() => setABorrar(d)} aria-label={`Remove ${d.nombre}`}><LuTrash2 size={14} /></button>
                                         </td>
                                     </tr>
                                 );
@@ -123,11 +123,11 @@ export default function DestinosDeEntrega({ variante = 'arbol', workspace = null
         <div className="db-schema-group fnt-grupo">
             <div className="db-schema-row" onClick={() => setAbierta(a => !a)}>
                 <div className="db-chevron">{abierta ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}</div>
-                <LuSend size={13} className="db-schema-icon fnt-icono" />
+                <LuSend size={14} className="db-schema-icon fnt-icono" />
                 <span className="db-schema-name">Destinations</span>
                 <span className="db-schema-count">{lista?.length ?? 0}</span>
                 <button className="db-schema-er-btn fnt-nueva" title="New destination" onClick={(e) => { e.stopPropagation(); setEditor({}); }}>
-                    <LuPlus size={13} />
+                    <LuPlus size={14} />
                 </button>
             </div>
             {abierta && (
@@ -145,7 +145,7 @@ export default function DestinosDeEntrega({ variante = 'arbol', workspace = null
                                 <div className="db-table-row edd-fila-arbol" title={d.ubicacionAqui || ''}>
                                     <LuSend size={12} className="db-table-icon" />
                                     <span className="db-table-name">{d.nombre}</span>
-                                    {problema && <span className="fnt-problema" title={problema}><LuTriangleAlert size={11} /> {problema}</span>}
+                                    {problema && <span className="fnt-problema" title={problema}><LuTriangleAlert size={12} /> {problema}</span>}
                                     <span className="edd-acciones">
                                         <button type="button" className="edd-boton" onClick={() => ubicar(d)} title="Set the folder on this machine" aria-label={`Set the folder of ${d.nombre}`}><LuFolderOpen size={12} /></button>
                                         <button type="button" className="edd-boton" onClick={() => setEditor({ destino: d })} title="Edit" aria-label={`Edit ${d.nombre}`}><LuPencil size={12} /></button>

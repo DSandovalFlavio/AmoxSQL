@@ -37,7 +37,7 @@ El botón de diagrama (icono de flujo) abre el [Diagrama ER](er-diagram.md) del 
 
 ### Operar sobre una tabla
 Clic derecho sobre una tabla abre el menú:
-- **Select Top 100** — inserta `SELECT * FROM tabla LIMIT 100` en el editor.
+- **Select top 100** — inserta `SELECT * FROM tabla LIMIT 100` en el editor.
 - **Vista previa** — abre un modal con filas de la tabla.
 - **Copiar nombre** — nombre calificado por schema al portapapeles.
 - **Ver detalles** — abre el modal de detalles (pestañas Schema, Profile, Details, Preview, DDL).

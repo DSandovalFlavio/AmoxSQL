@@ -1427,7 +1427,7 @@ const ChainEditorInner = ({ content, onChange, filePath, onOpenFile, onSave, tab
                     {execution.runStatus === 'running' && (
                         <>
                             <span className="chain-status-dot chain-status-dot-running" />
-                            Executing...
+                            Executing…
                             {execution.progress.total > 0 && (
                                 <span className="chain-status-progress">
                                     {execution.progress.completed} / {execution.progress.total} nodes
@@ -1436,9 +1436,9 @@ const ChainEditorInner = ({ content, onChange, filePath, onOpenFile, onSave, tab
                             )}
                         </>
                     )}
-                    {execution.runStatus === 'completed' && <><LuCheck size={13} /> Chain completed</>}
-                    {execution.runStatus === 'failed' && <><LuX size={13} /> Chain failed — check logs</>}
-                    {execution.runStatus === 'paused' && <><LuPause size={13} /> Paused at checkpoint</>}
+                    {execution.runStatus === 'completed' && <><LuCheck size={14} /> Chain completed</>}
+                    {execution.runStatus === 'failed' && <><LuX size={14} /> Chain failed — check logs</>}
+                    {execution.runStatus === 'paused' && <><LuPause size={14} /> Paused at checkpoint</>}
                     {execution.runStatus === 'cancelled' && 'Cancelled'}
                 </div>
             )}
@@ -1455,12 +1455,12 @@ const ChainEditorInner = ({ content, onChange, filePath, onOpenFile, onSave, tab
 
             {/* "What is Data Flow?" reference drawer */}
             {showGuide && (
-                <div onClick={() => setShowGuide(false)} style={{ position: 'fixed', inset: 0, background: 'var(--overlay-bg)', zIndex: 10000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
-                    <div onClick={e => e.stopPropagation()} style={{ position: 'relative', background: 'var(--panel-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', width: '100%', maxWidth: '560px', maxHeight: '80vh', overflowY: 'auto', padding: '20px 22px' }}>
+                <div onClick={() => setShowGuide(false)} style={{ position: 'fixed', inset: 0, background: 'var(--overlay-bg)', zIndex: 'var(--z-dialogo)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '24px' }}>
+                    <div onClick={e => e.stopPropagation()} style={{ position: 'relative', background: 'var(--panel-bg)', border: '1px solid var(--border-color)', borderRadius: '12px', width: '100%', maxWidth: '560px', maxHeight: '80vh', overflowY: 'auto', padding: '20px 24px' }}>
                         <button onClick={() => setShowGuide(false)} title="Close" style={{ position: 'absolute', top: '12px', right: '12px', background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', display: 'flex' }}>
-                            <LuX size={18} />
+                            <LuX size={16} />
                         </button>
-                        <h2 style={{ margin: '0 0 12px', fontSize: '15px', color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: '7px' }}>
+                        <h2 style={{ margin: '0 0 12px', fontSize: '16px', color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: '8px' }}>
                             <LuInfo size={16} /> Data Flow
                         </h2>
                         <DataFlowGuide />
@@ -1473,7 +1473,7 @@ const ChainEditorInner = ({ content, onChange, filePath, onOpenFile, onSave, tab
                 <div className="chain-doc-modal-backdrop" onClick={() => setNodeDocsFor(null)}>
                     <div className="chain-doc-modal" onClick={(e) => e.stopPropagation()}>
                         <button className="chain-doc-modal-close" onClick={() => setNodeDocsFor(null)} aria-label="Close">
-                            <LuX size={15} />
+                            <LuX size={16} />
                         </button>
                         <NodeDocView typeId={nodeDocsFor} />
                     </div>

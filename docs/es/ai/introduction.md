@@ -58,7 +58,7 @@ Hay además un **tercer camino sin modelo local ni clave**: descarga una *Skill*
 - **Local es privado de verdad:** con un modelo de Ollama, ni tus datos ni tus preguntas salen de tu máquina — el motor y el modelo corren en local.
 - **Promueve una conversación:** puedes escalar un chat del Asistente a Deep Dive sin perder el contexto.
 - **Arrastra contexto:** suelta una tabla o un archivo sobre el chat para que la IA lo tenga presente.
-- **Los números citan su fuente:** en la prosa, los valores enlazan a la query que los produjo (clic → "Source Query").
+- **Los números citan su fuente:** en la prosa, los valores enlazan a la query que los produjo (clic → "Source query").
 - **El tier del modelo manda:** modelos pequeños (<3B) usan un [modo prompt-only](prompt-only-mode.md) más simple; los medianos y de nube desbloquean tools, gráficos y notebooks.
 
 ## Relacionado

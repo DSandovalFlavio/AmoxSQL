@@ -12,6 +12,9 @@ import { LuGitCompareArrows, LuX, LuPlus, LuMinus, LuPencil, LuTriangleAlert, Lu
 import { API_BASE } from '../api.js';
 import { useEscape } from '../hooks/useEscape';
 
+import { Vacio } from './base/Estados';
+import { Celda, claseDeCelda } from './base/Celda';
+import { tiposDeColumnas } from '../utils/celda';
 const cuando = (iso) => (iso ? new Date(iso).toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '—');
 const num = (n) => Number(n || 0).toLocaleString();
 
@@ -23,21 +26,22 @@ async function pedir(ruta, cuerpo) {
 }
 
 function Tabla({ filas, columnas, cambios = false }) {
-    if (!filas?.length) return <div className="cr-empty">No rows in this section</div>;
+    if (!filas?.length) return <Vacio compacto titulo="No rows in this section" />;
     const cols = columnas || Object.keys(filas[0]).filter(c => c !== '__cambiaron' && !/ \(before\)$/.test(c));
+    const tipos = tiposDeColumnas(filas, cols);
     return (
         <div className="cr-mini-table-wrap">
             <table className="cr-mini-table">
-                <thead><tr>{cols.map(c => <th key={c} className="cr-mini-th">{c}</th>)}</tr></thead>
+                <thead><tr>{cols.map(c => <th key={c} className={`cr-mini-th ${claseDeCelda(tipos[c])}`}>{c}</th>)}</tr></thead>
                 <tbody>
                     {filas.map((f, i) => (
                         <tr key={i} className="cr-mini-row">
                             {cols.map(c => {
                                 const cambio = cambios && f.__cambiaron?.includes(c);
                                 return (
-                                    <td key={c} className={`cr-mini-td${cambio ? ' cpe-cambio' : ''}`}>
-                                        {cambio && <span className="cpe-antes">{f[`${c} (before)`] ?? 'NULL'}</span>}
-                                        {f[c] == null ? <span className="cr-null">NULL</span> : String(f[c])}
+                                    <td key={c} className={`cr-mini-td ${claseDeCelda(tipos[c])}${cambio ? ' cpe-cambio' : ''}`}>
+                                        {cambio && <span className="cpe-antes"><Celda valor={f[`${c} (before)`]} tipo={tipos[c]} /></span>}
+                                        <Celda valor={f[c]} tipo={tipos[c]} />
                                     </td>
                                 );
                             })}
@@ -113,7 +117,7 @@ export default function CompararEntrega({ copia, onClose }) {
                         </div>
                     )}
 
-                    {ocupado && !r && <p className="fnt-nota"><LuLoader size={13} className="spin" /> Comparing…</p>}
+                    {ocupado && !r && <p className="fnt-nota"><LuLoader size={14} className="girando" /> Comparing…</p>}
                     {r && (
                         <>
                             <p className="cpe-resumen">
@@ -122,7 +126,7 @@ export default function CompararEntrega({ copia, onClose }) {
                             </p>
                             {(r.columnas.anadidas.length > 0 || r.columnas.quitadas.length > 0) && (
                                 <p className="cpe-columnas">
-                                    <LuTriangleAlert size={13} />
+                                    <LuTriangleAlert size={14} />
                                     <span>
                                         {r.columnas.anadidas.length > 0 && <>New columns: <code>{r.columnas.anadidas.join(', ')}</code>. </>}
                                         {r.columnas.quitadas.length > 0 && <>Gone: <code>{r.columnas.quitadas.join(', ')}</code>. </>}
@@ -130,7 +134,7 @@ export default function CompararEntrega({ copia, onClose }) {
                                     </span>
                                 </p>
                             )}
-                            {r.repetidas > 0 && <p className="cpe-columnas"><LuTriangleAlert size={13} /><span>{num(r.repetidas)} values of <code>{r.clave.join(', ')}</code> repeat: it does not identify one row. Choose another column, or compare whole rows.</span></p>}
+                            {r.repetidas > 0 && <p className="cpe-columnas"><LuTriangleAlert size={14} /><span>{num(r.repetidas)} values of <code>{r.clave.join(', ')}</code> repeat: it does not identify one row. Choose another column, or compare whole rows.</span></p>}
                             {!igual && (
                                 <>
                                     <div className="cpe-pestanas" role="tablist">
@@ -146,7 +150,7 @@ export default function CompararEntrega({ copia, onClose }) {
                             )}
                         </>
                     )}
-                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
                 </div>
 
                 <div className="ww-actions wsx-actions">

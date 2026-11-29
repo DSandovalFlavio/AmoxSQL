@@ -18,7 +18,7 @@ const GuiaStoryFlow = lazy(() => import('./GuiaStoryFlow'));
 const GuiaDataFlow = lazy(() => import('./GuiaDataFlow'));
 
 const SECCIONES = [
-    { id: 'shortcuts', icono: LuKeyboard, etiqueta: 'Keyboard Shortcuts', Contenido: Atajos },
+    { id: 'shortcuts', icono: LuKeyboard, etiqueta: 'Keyboard shortcuts', Contenido: Atajos },
     { id: 'storyflow', icono: LuSparkles, etiqueta: 'Story Flow', Contenido: GuiaStoryFlow },
     { id: 'dataflow', icono: LuGitBranch, etiqueta: 'Data Flow', Contenido: GuiaDataFlow },
 ];
@@ -53,7 +53,7 @@ export default function Ayuda({ seccion = 'shortcuts', onClose }) {
                 <div className="stg-content">
                     <div className="stg-content-header">
                         <h2 className="stg-content-title">{actual.etiqueta}</h2>
-                        <button onClick={onClose} className="stg-close-btn" aria-label="Close"><LuX size={18} /></button>
+                        <button onClick={onClose} className="stg-close-btn" aria-label="Close"><LuX size={16} /></button>
                     </div>
                     <div className="stg-content-body" ref={cuerpo}>
                         <Suspense fallback={null}><Contenido /></Suspense>

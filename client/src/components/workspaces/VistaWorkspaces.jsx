@@ -81,7 +81,7 @@ function Avatar({ w, grande = false }) {
 
 function ChipPolitica({ p }) {
     const t = resumenPolitica(p);
-    return t ? <span className="wsv-chip wsv-chip--acc"><LuShieldCheck size={11} />{t}</span> : null;
+    return t ? <span className="wsv-chip wsv-chip--acc"><LuShieldCheck size={12} />{t}</span> : null;
 }
 
 /** Lo que corrió hace poco: una celda por ejecución. */
@@ -95,7 +95,7 @@ function Ejecuciones({ lista }) {
                 return (
                     <div key={e.id} className={`wsv-run${!ok && !corre ? ' wsv-run--falla' : ''}`} title={e.proceso}>
                         <div className="wsv-run-q">
-                            {ok ? <LuCircleCheck size={13} className="wsv-ok" /> : corre ? <LuCircleDot size={13} className="wsv-acc" /> : <LuCircleX size={13} className="wsv-err" />}
+                            {ok ? <LuCircleCheck size={14} className="wsv-ok" /> : corre ? <LuCircleDot size={14} className="wsv-acc" /> : <LuCircleX size={14} className="wsv-err" />}
                             {e.nombreProceso}
                         </div>
                         <div className="wsv-run-d">
@@ -274,10 +274,10 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
         <tr key={p.id}>
             <td><b>{p.nombre}</b></td>
             <td className="wsv-mono" title={p.ruta}>{rutaCorta(p.ruta)}</td>
-            <td>{p.existe === false ? <span className="wsv-chip wsv-chip--warn"><LuTriangleAlert size={11} />not found</span> : hace(p.ultimoAbierto || p.ultimo_abierto)}</td>
+            <td>{p.existe === false ? <span className="wsv-chip wsv-chip--warn"><LuTriangleAlert size={12} />not found</span> : hace(p.ultimoAbierto || p.ultimo_abierto)}</td>
             <td className="wsv-td-acciones">
                 {conEnlace && ws.length > 0 && <SelectorEnlace workspaces={ws} etiqueta={e} onElegir={(id) => enlazar(p.ruta, id)} />}
-                <button className="wsv-btn" type="button" disabled={p.existe === false} onClick={() => onAbrir(p.ruta)}><LuFolderOpen size={13} />Open</button>
+                <button className="wsv-btn" type="button" disabled={p.existe === false} onClick={() => onAbrir(p.ruta)}><LuFolderOpen size={14} />Open</button>
             </td>
         </tr>
     );
@@ -314,9 +314,9 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
                         </div>
                     </div>
                     <span className="wsv-sep" />
-                    <button className="wsv-btn" type="button" onClick={() => setContexto(actual)}><LuFileText size={13} />Context</button>
-                    <button className="wsv-btn" type="button" onClick={ajustes}><LuPencil size={13} />Edit</button>
-                    <button className="wsv-btn" type="button" onClick={() => exportar(actual)}><LuDownload size={13} />Export</button>
+                    <button className="wsv-btn" type="button" onClick={() => setContexto(actual)}><LuFileText size={14} />Context</button>
+                    <button className="wsv-btn" type="button" onClick={ajustes}><LuPencil size={14} />Edit</button>
+                    <button className="wsv-btn" type="button" onClick={() => exportar(actual)}><LuDownload size={14} />Export</button>
                 </div>
 
                 {/* 5.13 (Dec-45): lo de este workspace que falló sin nadie delante. */}
@@ -344,7 +344,7 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
                                     </td>
                                     <td>{p.existe === false ? <span className="wsv-chip wsv-chip--warn">not found</span> : hace(p.ultimo_abierto)}</td>
                                     <td className="wsv-td-acciones">
-                                        <button className="wsv-btn" type="button" disabled={p.existe === false} onClick={() => onAbrir(p.ruta)}><LuFolderOpen size={13} />Open</button>
+                                        <button className="wsv-btn" type="button" disabled={p.existe === false} onClick={() => onAbrir(p.ruta)}><LuFolderOpen size={14} />Open</button>
                                     </td>
                                 </tr>
                             ))}
@@ -361,7 +361,7 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
 
                 <div className="wsv-pie-acciones">
                     <button className="wsv-btn wsv-btn--fant" type="button" onClick={async () => { try { await archivarWorkspace(actual.id, true); setSel(null); cargar(); } catch (err) { avisar(err.message); } }}>
-                        <LuArchive size={13} />Archive {e.s}
+                        <LuArchive size={14} />Archive {e.s}
                     </button>
                 </div>
             </>
@@ -390,7 +390,7 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
                             <td><span className="wsv-nombre"><Avatar w={w} />{w.nombre}</span></td>
                             <td>{w.proyectos} project{w.proyectos === 1 ? '' : 's'}</td>
                             <td className="wsv-td-acciones">
-                                <button className="wsv-btn" type="button" onClick={async () => { await archivarWorkspace(w.id, false); cargar(); }}><LuArchiveRestore size={13} />Restore</button>
+                                <button className="wsv-btn" type="button" onClick={async () => { await archivarWorkspace(w.id, false); cargar(); }}><LuArchiveRestore size={14} />Restore</button>
                             </td>
                         </tr>
                     ))}
@@ -465,10 +465,10 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
                 </div>
                 <nav className="wsv-lista" aria-label={e.P}>
                     <button type="button" className={`wsv-it${sel === null && !resultados ? ' wsv-it--on' : ''}`} onClick={() => { setSel(null); setBusca(''); }}>
-                        <LuHardDrive size={13} />Overview
+                        <LuHardDrive size={14} />Overview
                     </button>
                     <button type="button" className={`wsv-it${sel === 'operacion' && !resultados ? ' wsv-it--on' : ''}`} onClick={() => { setSel('operacion'); setBusca(''); }}>
-                        <LuCalendarClock size={13} />Operations
+                        <LuCalendarClock size={14} />Operations
                     </button>
                     {ws.map(w => (
                         <button key={w.id} type="button" className={`wsv-it${sel === w.id ? ' wsv-it--on' : ''}`} onClick={() => { setSel(w.id); setBusca(''); }}>
@@ -481,10 +481,10 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
                 <hr />
                 <nav className="wsv-lista">
                     <button type="button" className={`wsv-it${sel === 'sueltos' ? ' wsv-it--on' : ''}`} onClick={() => { setSel('sueltos'); setBusca(''); }}>
-                        <LuFolder size={13} />Unassigned<span className="wsv-n">{datos?.sinWorkspace?.length ?? 0}</span>
+                        <LuFolder size={14} />Unassigned<span className="wsv-n">{datos?.sinWorkspace?.length ?? 0}</span>
                     </button>
                     <button type="button" className={`wsv-it${sel === 'archivados' ? ' wsv-it--on' : ''}`} onClick={() => { setSel('archivados'); setBusca(''); }}>
-                        <LuArchive size={13} />Archived<span className="wsv-n">{datos?.archivados?.length ?? 0}</span>
+                        <LuArchive size={14} />Archived<span className="wsv-n">{datos?.archivados?.length ?? 0}</span>
                     </button>
                 </nav>
                 <div className="wsv-pie">
@@ -495,18 +495,18 @@ export default function VistaWorkspaces({ onVolver, onAbrir, inicial = null }) {
             <main className="wsv-principal">
                 <div className="wsv-barra">
                     <label className="wsv-buscar">
-                        <LuSearch size={13} />
+                        <LuSearch size={14} />
                         <input value={busca} onChange={(ev) => setBusca(ev.target.value)} placeholder="Search all projects by name or folder" aria-label="Search all projects" />
                         {busca && <button type="button" onClick={() => setBusca('')} aria-label="Clear search"><LuX size={12} /></button>}
                     </label>
                     <span className="wsv-sep" />
-                    <button className="wsv-btn wsv-btn--fant" type="button" onClick={() => setDesdePaquete(true)} title="Start a project from a .amoxproject package (or a template)"><LuFolderOpen size={13} />From a package…</button>
-                    <button className="wsv-btn wsv-btn--fant" type="button" onClick={() => archivoRef.current?.click()}><LuUpload size={13} />Import…</button>
+                    <button className="wsv-btn wsv-btn--fant" type="button" onClick={() => setDesdePaquete(true)} title="Start a project from a .amoxproject package (or a template)"><LuFolderOpen size={14} />From a package…</button>
+                    <button className="wsv-btn wsv-btn--fant" type="button" onClick={() => archivoRef.current?.click()}><LuUpload size={14} />Import…</button>
                     <input ref={archivoRef} type="file" accept=".amoxworkspace,.json" hidden onChange={elegirArchivo} />
-                    <button className="wsv-btn wsv-btn--pri" type="button" onClick={ajustes}><LuPlus size={13} />New {e.s}</button>
+                    <button className="wsv-btn wsv-btn--pri" type="button" onClick={ajustes}><LuPlus size={14} />New {e.s}</button>
                 </div>
                 {error && <p className="wsx-error">{error}</p>}
-                {!datos && !error ? <LuLoader size={16} className="stg-spin" /> : principal}
+                {!datos && !error ? <LuLoader size={16} className="girando" /> : principal}
                 {aviso && <div className="wsv-aviso" role="status">{aviso}</div>}
                 {desdePaquete && <DesdePaquete onClose={() => setDesdePaquete(false)} onAbrir={(raiz) => { setDesdePaquete(false); onAbrir?.(raiz); }} />}
             </main>

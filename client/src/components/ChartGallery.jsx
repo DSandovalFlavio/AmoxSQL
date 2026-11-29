@@ -17,6 +17,7 @@ import {
 } from 'react-icons/lu';
 import { useToast } from './ToastProvider';
 
+import { Cargando, Vacio } from './base/Estados';
 // ─── Category Filters ────────────────────────────────────────────────────────
 const CATEGORIES = [
     { key: 'all', label: 'All' },
@@ -82,7 +83,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
 
         setGenerating(false);
         await fetchCharts(); // Refresh list
-        toast.success('Gallery thumbnails generated!');
+        toast.success('Gallery thumbnails generated');
     }, [charts, fetchCharts]);
 
     // Regenerate all thumbnails
@@ -101,7 +102,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
 
         setGenerating(false);
         await fetchCharts();
-        toast.success('All thumbnails regenerated!');
+        toast.success('All thumbnails regenerated');
     }, [fetchCharts]);
 
     // Handle card click — open .amoxvis
@@ -170,7 +171,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
                         onClick={regenerateAll}
                         disabled={generating}
                     >
-                        <LuRefreshCw size={14} className={generating ? 'spinning' : ''} />
+                        <LuRefreshCw size={14} className={generating ? 'girando' : ''} />
                         Regenerate
                     </button>
                 )}
@@ -191,16 +192,13 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
 
             {/* Loading State */}
             {loading && (
-                <div className="chart-gallery-empty">
-                    <LuLoader size={32} className="spinning" />
-                    <p>Loading gallery...</p>
-                </div>
+                <Cargando texto="Loading the gallery…" />
             )}
 
             {/* Generate Prompt */}
             {!loading && !allHaveThumbnails && !generating && (
                 <div className="chart-gallery-generate-prompt">
-                    <LuImage size={40} style={{ opacity: 0.5 }} />
+                    <LuImage size={32} style={{ opacity: 0.5 }} />
                     <h4>{missingCount === charts.length
                         ? 'Generate Chart Gallery'
                         : `${missingCount} thumbnails missing`
@@ -208,7 +206,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
                     <p>Generate preview thumbnails for all {charts.length} chart examples.
                     This renders each chart once and saves an image to disk.</p>
                     <button className="stg-btn chart-gallery-generate-btn" onClick={generateThumbnails}>
-                        <LuImage size={14} /> Generate Gallery
+                        <LuImage size={14} /> Generate gallery
                     </button>
                 </div>
             )}
@@ -292,9 +290,7 @@ const ChartGallery = memo(({ onOpenChart, onClose }) => {
 
             {/* Empty filtered state */}
             {!loading && !generating && filteredCharts.length === 0 && charts.length > 0 && (
-                <div className="chart-gallery-empty">
-                    <p>No charts in this category</p>
-                </div>
+                <Vacio compacto titulo="No charts in this category" />
             )}
         </div>
     );

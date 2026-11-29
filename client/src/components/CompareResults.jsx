@@ -1,6 +1,9 @@
 import { useState, useMemo } from 'react';
 import { LuX, LuPlus, LuMinus, LuEqual, LuPencil } from 'react-icons/lu';
 
+import { Vacio } from './base/Estados';
+import { Celda, claseDeCelda } from './base/Celda';
+import { tiposDeColumnas } from '../utils/celda';
 const igual = (x, y) => (x === null || x === undefined ? y === null || y === undefined : String(x) === String(y));
 
 /**
@@ -29,14 +32,15 @@ const computeDiff = (a, b, keyCol) => {
 };
 
 const MiniTable = ({ rows, columns, colorClass }) => {
-    if (!rows || rows.length === 0) return <div className="cr-empty">No rows in this section</div>;
+    if (!rows || rows.length === 0) return <Vacio compacto titulo="No rows in this section" />;
+    const tipos = tiposDeColumnas(rows.slice(0, 100), columns);
     return (
         <div className="cr-mini-table-wrap">
             <table className="cr-mini-table">
                 <thead>
                     <tr>
                         {columns.map(col => (
-                            <th key={col} className="cr-mini-th">{col}</th>
+                            <th key={col} className={`cr-mini-th ${claseDeCelda(tipos[col])}`}>{col}</th>
                         ))}
                     </tr>
                 </thead>
@@ -44,14 +48,12 @@ const MiniTable = ({ rows, columns, colorClass }) => {
                     {rows.slice(0, 100).map((row, i) => (
                         <tr key={i} className={`cr-mini-row ${colorClass}`}>
                             {columns.map(col => (
-                                <td key={col} className="cr-mini-td">
+                                <td key={col} className={`cr-mini-td ${claseDeCelda(tipos[col])}`}>
                                     {row.__distintas?.has(col) ? (
                                         <span className="cr-cambio">
-                                            <s>{row.__antes[col] == null ? 'NULL' : String(row.__antes[col])}</s> → {row[col] == null ? 'NULL' : String(row[col])}
+                                            <s><Celda valor={row.__antes[col]} tipo={tipos[col]} /></s> → <Celda valor={row[col]} tipo={tipos[col]} />
                                         </span>
-                                    ) : row[col] === null || row[col] === undefined ? (
-                                        <span className="cr-null">NULL</span>
-                                    ) : String(row[col])}
+                                    ) : <Celda valor={row[col]} tipo={tipos[col]} />}
                                 </td>
                             ))}
                         </tr>
@@ -94,7 +96,7 @@ const CompareResults = ({ dataA, dataB, labelA = 'Result A', labelB = 'Result B'
             <div className="cr-modal">
                 <div className="cr-header">
                     <div className="cr-header-left">
-                        <span className="cr-title">Compare Results</span>
+                        <span className="cr-title">Compare results</span>
                         <span className="cr-labels">{labelA} vs {labelB}</span>
                     </div>
                     <button className="cr-close-btn" onClick={onClose} aria-label="Close">
@@ -104,7 +106,7 @@ const CompareResults = ({ dataA, dataB, labelA = 'Result A', labelB = 'Result B'
 
                 <div className="cr-controls">
                     <div className="cr-key-select">
-                        <label className="cr-key-label">Key Column:</label>
+                        <label className="cr-key-label">Key column:</label>
                         <select
                             className="cr-key-input"
                             value={keyCol}

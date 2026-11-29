@@ -32,7 +32,7 @@ const ESTADOS = { ok: 'On target', risk: 'At risk', bad: 'Off track' };
 function ErrorDeBloque({ lang, mensaje }) {
     return (
         <div className="deck-bloque-error">
-            <LuTriangleAlert size={13} />
+            <LuTriangleAlert size={14} />
             <span><code>{lang}</code> — {mensaje}</span>
         </div>
     );
@@ -45,7 +45,7 @@ function ErrorDeBloque({ lang, mensaje }) {
 function AvisoDeDiseno({ children }) {
     return (
         <span className="deck-aviso">
-            <LuTriangleAlert size={11} />
+            <LuTriangleAlert size={12} />
             {children}
         </span>
     );
@@ -59,7 +59,7 @@ function AvisoDeDiseno({ children }) {
 function AvisoDeDatos({ children }) {
     return (
         <span className="deck-aviso deck-aviso--datos">
-            <LuTriangleAlert size={11} />
+            <LuTriangleAlert size={12} />
             {children}
         </span>
     );
@@ -245,9 +245,9 @@ function BloqueRank({ raw }) {
         <>
         {descuadradas.length > 0 && (
             <AvisoDeDatos>
-                {descuadradas.length === 1 ? 'La fila' : 'Las filas'}{' '}
-                {descuadradas.map((f) => f.i + 1).join(', ')} no {descuadradas.length === 1 ? 'tiene' : 'tienen'}{' '}
-                {columnas.length} celdas. Si hay una coma dentro de un valor, entrecomíllalo.
+                {descuadradas.length === 1 ? 'Row' : 'Rows'}{' '}
+                {descuadradas.map((f) => f.i + 1).join(', ')} {descuadradas.length === 1 ? "doesn't" : "don't"} have{' '}
+                {columnas.length} cells. If a value has a comma in it, put it in quotes.
             </AvisoDeDatos>
         )}
         <table className="deck-rank">

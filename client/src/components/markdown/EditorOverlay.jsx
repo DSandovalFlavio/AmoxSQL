@@ -238,20 +238,20 @@ export default function EditorOverlay({ editor, content, onWrap, onLineMarker, o
                     onMouseDown={keepFocus}
                     onClick={() => onInsertar({ line: handle.line, top: handle.top, left: handle.left })}
                 >
-                    <LuPlus size={13} />
+                    <LuPlus size={14} />
                 </button>
             )}
 
             {selBubble && (
                 <div className="mde-overlay mde-bubble" style={{ top: selBubble.top, left: selBubble.left }} onMouseDown={keepFocus}>
-                    <button className="mde-overlay-btn" title="Bold (Ctrl+B)" onClick={() => onWrap('**')}><LuBold size={13} /></button>
-                    <button className="mde-overlay-btn" title="Italic (Ctrl+I)" onClick={() => onWrap('_')}><LuItalic size={13} /></button>
-                    <button className="mde-overlay-btn" title="Tachado" onClick={() => onWrap('~~')}><LuStrikethrough size={13} /></button>
-                    <button className="mde-overlay-btn" title="Inline code (Ctrl+E)" onClick={() => onWrap('`')}><LuCode size={13} /></button>
+                    <button className="mde-overlay-btn" title="Bold (Ctrl+B)" onClick={() => onWrap('**')}><LuBold size={14} /></button>
+                    <button className="mde-overlay-btn" title="Italic (Ctrl+I)" onClick={() => onWrap('_')}><LuItalic size={14} /></button>
+                    <button className="mde-overlay-btn" title="Tachado" onClick={() => onWrap('~~')}><LuStrikethrough size={14} /></button>
+                    <button className="mde-overlay-btn" title="Inline code (Ctrl+E)" onClick={() => onWrap('`')}><LuCode size={14} /></button>
                     <span className="mde-overlay-sep" />
-                    <button className="mde-overlay-btn" title="Link (Ctrl+K)" onClick={() => onWrap('link')}><LuLink size={13} /></button>
-                    <button className="mde-overlay-btn" title="Quote" onClick={() => onLineMarker('> ')}><LuQuote size={13} /></button>
-                    <button className="mde-overlay-btn" title="Make it a task (Ctrl+Shift+T)" onClick={() => onLineMarker('- [ ] ')}><LuListTodo size={13} /></button>
+                    <button className="mde-overlay-btn" title="Link (Ctrl+K)" onClick={() => onWrap('link')}><LuLink size={14} /></button>
+                    <button className="mde-overlay-btn" title="Quote" onClick={() => onLineMarker('> ')}><LuQuote size={14} /></button>
+                    <button className="mde-overlay-btn" title="Make it a task (Ctrl+Shift+T)" onClick={() => onLineMarker('- [ ] ')}><LuListTodo size={14} /></button>
                 </div>
             )}
 
@@ -273,7 +273,7 @@ export default function EditorOverlay({ editor, content, onWrap, onLineMarker, o
                 <div className="mde-overlay mde-blockbar" style={{ top: blockBar.top, left: blockBar.left }} onMouseDown={keepFocus}>
                     <div className="mde-lang-anchor">
                         <button className="mde-overlay-btn wide" title="Block language" onClick={() => setShowLangs(v => !v)}>
-                            {blockBar.lang || 'texto'} <LuChevronDown size={9} />
+                            {blockBar.lang || 'texto'} <LuChevronDown size={12} />
                         </button>
                         {showLangs && (
                             <div className="mde-lang-menu">

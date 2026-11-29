@@ -64,7 +64,7 @@ const NodeActionMenu = ({ x, y, disabled, failed = false, asistir = false, onAct
                         className={`chain-node-menu-item${it.danger ? ' chain-node-menu-item-danger' : ''}${it.asistir ? ' chain-node-menu-item-asistir' : ''}`}
                         onClick={() => { onAction(it.id); onClose(); }}
                     >
-                        <it.icon size={13} /><span>{it.label}</span>
+                        <it.icon size={14} /><span>{it.label}</span>
                     </button>
                 </div>
             ))}

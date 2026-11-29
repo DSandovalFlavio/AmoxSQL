@@ -94,7 +94,7 @@ const ChainBottomBar = ({
             <div className="chain-bottombar-row">
                 <span className="chain-bb-studio">Data Flow</span>
                 <button className="chain-bb-btn" onClick={onShowGuide} title="What is Data Flow?" aria-label="What is Data Flow?">
-                    <LuInfo size={13} />
+                    <LuInfo size={14} />
                 </button>
 
                 <span className="chain-bb-sep" />
@@ -127,10 +127,10 @@ const ChainBottomBar = ({
                 <span className="chain-bb-sep" />
 
                 <button className="chain-bb-btn" onClick={onAddSource} title="Add a data source — for flows that start from more than one file">
-                    <LuPlus size={13} /><span>Source</span>
+                    <LuPlus size={14} /><span>Source</span>
                 </button>
                 <button className="chain-bb-btn" onClick={onAutoLayout} title="Arrange all nodes — undoable">
-                    <LuLayoutDashboard size={13} />
+                    <LuLayoutDashboard size={14} />
                 </button>
 
                 <span className="chain-bb-gap" />
@@ -154,7 +154,7 @@ const ChainBottomBar = ({
 
                 <span className="chain-bb-zoom" title="Canvas zoom">{Math.round(zoom * 100)} %</span>
                 <button className="chain-bb-btn" onClick={onFitView} title="Fit the flow to the view">
-                    <LuMaximize size={13} />
+                    <LuMaximize size={14} />
                 </button>
 
                 <span className="chain-bb-sep" />
@@ -164,7 +164,7 @@ const ChainBottomBar = ({
                     onClick={onTogglePanel}
                     title={panelOpen ? 'Hide the data panel' : 'Show the data panel'}
                 >
-                    <LuPanelRight size={13} />
+                    <LuPanelRight size={14} />
                 </button>
 
                 {/* Guardar y, tras su flecha, lo que se hace AL archivo: renombrar */}
@@ -173,7 +173,7 @@ const ChainBottomBar = ({
                     onClick={onSave}
                     title={isDirty ? 'Save (Ctrl+S) — unsaved changes' : 'Save (Ctrl+S)'}
                 >
-                    <LuSave size={13} /><span>Save</span>
+                    <LuSave size={14} /><span>Save</span>
                     {isDirty && <span className="chain-bb-dot" aria-label="unsaved changes" />}
                 </button>
                 <button
@@ -240,7 +240,7 @@ const ChainBottomBar = ({
             </div>
 
             <div className="chain-bottombar-row chain-bottombar-ai">
-                <LuSparkles size={13} className="chain-bb-ai-icon" />
+                <LuSparkles size={14} className="chain-bb-ai-icon" />
                 <input
                     type="text"
                     className="chain-bb-ai-input"
@@ -259,7 +259,7 @@ const ChainBottomBar = ({
                     title="Ask Assist (Enter): the change comes as a proposal on the canvas"
                     aria-label="Ask Assist"
                 >
-                    {aiLoading ? <LuLoader size={12} className="chain-node-spin" /> : <LuSparkles size={12} />}
+                    {aiLoading ? <LuLoader size={12} className="girando" /> : <LuSparkles size={12} />}
                 </button>
             </div>
         </div>

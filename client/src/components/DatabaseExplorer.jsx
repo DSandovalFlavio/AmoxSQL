@@ -1,5 +1,5 @@
 import { API_BASE } from '../api.js';
-import { useState, useEffect, memo, useDeferredValue } from 'react';
+import { useState, useEffect, useRef, memo, useDeferredValue } from 'react';
 import { getCached, setCached } from '../state/sidebarCache';
 import TablePreviewModal from './TablePreviewModal';
 import TableDetailsModal from './TableDetailsModal';
@@ -21,6 +21,9 @@ import DestinosDeEntrega from './fuentes/DestinosDeEntrega';
 import { VersionesDelLago, NuevoLago, ComoEstaba, esLago } from './lago/Lago';
 import { LuWaves, LuPuzzle, LuHistory as LuVersiones } from 'react-icons/lu';
 
+import { Cargando, Vacio } from './base/Estados';
+import Menu from './base/Menu';
+import { useListaConTeclado } from '../hooks/useListaConTeclado';
 /**
  * Builds a schema-qualified name: "schema"."table" for non-main schemas, just "table" for main.
  */
@@ -54,6 +57,9 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
     const deferredSearchQuery = useDeferredValue(searchQuery);
     const [expandedTables, setExpandedTables] = useState({}); // { "schema.tableName": true/false }
     const [expandedSchemas, setExpandedSchemas] = useState({}); // { "schemaName": true/false }
+    // Sistema de diseño S7: el árbol se recorre con el teclado.
+    const arbolRef = useRef(null);
+    useListaConTeclado(arbolRef, { items: '.db-schema-row, .db-table-row, .db-column-row', etiqueta: 'Data' });
 
     // History Modal State
     const [showHistory, setShowHistory] = useState(false);
@@ -330,6 +336,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                         e.dataTransfer.setData('application/json', JSON.stringify({ type: 'table', name: table.name, schema }));
                     }}
                     onClick={() => toggleExpand(schema, table.name)}
+                    aria-expanded={!!isExpanded}
                     className="db-table-row"
                     title={`${dName}${table.descripcion ? `\n${table.descripcion}` : ''}${table.procedencia ? `\nLoaded ${table.procedencia.resumen}` : ''}${table.procedencia?.cambiados?.length ? `\n${table.procedencia.cambiados.join(', ')} changed after it was loaded` : ''}\nDrag to editor or right click for operations`}
                     onContextMenu={(e) => {
@@ -350,7 +357,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                     <span
                         className="db-copy-btn"
                         onClick={(e) => handleCopy(e, dName)}
-                        title="Copy Table Name"
+                        title="Copy table name"
                     >
                         <LuClipboard size={12} />
                     </span>
@@ -365,7 +372,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                             setContextMenu({ ...p, tableName: table.name, schema, esVista: table.type?.toLowerCase().includes('view') });
                         }}
                     >
-                        <LuEllipsisVertical size={13} />
+                        <LuEllipsisVertical size={14} />
                     </button>
                 </div>
 
@@ -408,7 +415,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                                         <span
                                             className="db-column-copy"
                                             onClick={(e) => handleCopy(e, col.column_name)}
-                                            title="Copy Column Name"
+                                            title="Copy column name"
                                         >
                                             <LuClipboard size={12} />
                                         </span>
@@ -434,7 +441,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                         <button
                             className="db-header-btn"
                             onClick={() => onOpenErDiagram && onOpenErDiagram(schemas[0].schema)}
-                            title={`ER Diagram (${schemas[0].schema})`}
+                            title={`ER diagram (${schemas[0].schema})`}
                         >
                             <LuWorkflow size={14} />
                         </button>
@@ -463,7 +470,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                         <input
                             className="db-search-input"
                             type="text"
-                            placeholder="Search sources, tables, views & columns..."
+                            placeholder="Search sources, tables, views & columns…"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
@@ -471,7 +478,7 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                     </div>
                 </div>
 
-                <div className="db-tree">
+                <div className="db-tree" ref={arbolRef}>
                     {/* Las fuentes con nombre (C1): arriba, porque son la entrada. */}
                     <FuentesExplorador
                         onSelectQuery={onSelectQuery}
@@ -485,13 +492,9 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                     {!deferredSearchQuery && <FormatoDeBase refresco={`${currentDb}|${onRefresh || ''}`} onActualizada={fetchSchemas} />}
                     {/* 5.12 (I8): las versiones del lago abierto */}
                     {!deferredSearchQuery && esLago(currentDb) && <VersionesDelLago refresco={`${currentDb}|${onRefresh || ''}`} onSelectQuery={onSelectQuery} />}
-                    {loading && <div className="db-loading">Loading...</div>}
+                    {loading && <Cargando texto="Loading the schema…" />}
                     {!loading && totalTables === 0 && (
-                        <div className="db-empty">
-                            <LuTable size={32} className="db-empty-icon" />
-                            <span className="db-empty-title">No tables found</span>
-                            <span className="db-empty-hint">Import files or run CREATE TABLE queries</span>
-                        </div>
+                        <Vacio icono={LuTable} titulo="No tables yet" texto="Import a file, or run a CREATE TABLE query." />
                     )}
 
                     {/* Multi-schema tree view */}
@@ -506,28 +509,29 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                                 <div key={schemaGroup.schema} className="db-schema-group">
                                     <div
                                         className="db-schema-row"
+                                        aria-expanded={!!isSchemaExpanded}
                                         onClick={() => toggleSchema(schemaGroup.schema)}
                                         onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); setContextMenu(null); setMenuNuevo(null); setMenuEsquema({ x: e.clientX, y: e.clientY, schema: schemaGroup.schema, tablas: schemaGroup.tables.length }); }}
                                     >
                                         <div className="db-chevron">
                                             {isSchemaExpanded ? <LuChevronDown size={14} /> : <LuChevronRight size={14} />}
                                         </div>
-                                        <LuDatabase size={13} className="db-schema-icon" />
+                                        <LuDatabase size={14} className="db-schema-icon" />
                                         <span className="db-schema-name">{schemaGroup.schema}</span>
                                         <span className="db-schema-count">{schemaGroup.tables.length}</span>
                                         <button
                                             className="db-schema-er-btn"
-                                            title={`ER Diagram (${schemaGroup.schema})`}
+                                            title={`ER diagram (${schemaGroup.schema})`}
                                             onClick={(e) => { e.stopPropagation(); if (onOpenErDiagram) onOpenErDiagram(schemaGroup.schema); }}
                                         >
-                                            <LuWorkflow size={13} />
+                                            <LuWorkflow size={14} />
                                         </button>
                                         <button
                                             className="db-schema-er-btn"
                                             title={`More (${schemaGroup.schema}): new table, drop…`}
                                             onClick={(e) => { e.stopPropagation(); const p = bajo(e); setContextMenu(null); setMenuNuevo(null); setMenuEsquema({ ...p, schema: schemaGroup.schema, tablas: schemaGroup.tables.length }); }}
                                         >
-                                            <LuEllipsisVertical size={13} />
+                                            <LuEllipsisVertical size={14} />
                                         </button>
                                     </div>
                                     {isSchemaExpanded && (
@@ -580,37 +584,37 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
 
             {/* Custom Context Menu */}
             {contextMenu && (
-                <div className="ctx-menu" ref={dentro} style={{ top: contextMenu.y, left: contextMenu.x }}>
+                <Menu x={contextMenu.x} y={contextMenu.y} onCerrar={() => setContextMenu(null)} ref={dentro} className="ctx-menu">
                     <div className="ctx-menu-item" onClick={() => {
                         const qName = qualifiedName(contextMenu.schema, contextMenu.tableName);
                         if (onSelectQuery) onSelectQuery(`SELECT * FROM ${qName} LIMIT 100; `);
                         setContextMenu(null);
                     }}>
-                        <LuCode size={14} /> Select Top 100
+                        <LuCode size={14} /> Select top 100
                     </div>
                     <div className="ctx-menu-item" onClick={() => {
                         setPreviewTable({ name: contextMenu.tableName, schema: contextMenu.schema });
                         setContextMenu(null);
                     }}>
-                        <LuEye size={14} /> Preview Table
+                        <LuEye size={14} /> Preview table
                     </div>
                     <div className="ctx-menu-item" onClick={() => {
                         navigator.clipboard.writeText(displayName(contextMenu.schema, contextMenu.tableName));
                         setContextMenu(null);
                     }}>
-                        <LuClipboard size={14} /> Copy Name
+                        <LuClipboard size={14} /> Copy name
                     </div>
                     <div className="ctx-menu-item" onClick={() => {
                         setDetailsTable({ name: contextMenu.tableName, schema: contextMenu.schema });
                         setContextMenu(null);
                     }}>
-                        <LuInfo size={14} /> View Details
+                        <LuInfo size={14} /> View details
                     </div>
                     <div className="ctx-menu-item" onClick={() => {
                         if (onQualityCheck) onQualityCheck({ name: contextMenu.tableName, schema: contextMenu.schema });
                         setContextMenu(null);
                     }}>
-                        <LuShieldCheck size={14} /> Quality Check
+                        <LuShieldCheck size={14} /> Quality check
                     </div>
                     {esLago(currentDb) && (
                         <div className="ctx-menu-item" onClick={() => {
@@ -642,9 +646,9 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                         setContextMenu(null);
                         setDeleteModalOpen(true);
                     }}>
-                        <LuTrash2 size={14} /> {contextMenu.esVista ? 'Drop View...' : 'Drop Table...'}
+                        <LuTrash2 size={14} /> {contextMenu.esVista ? 'Drop view…' : 'Drop table…'}
                     </div>
-                </div>
+                </Menu>
             )}
 
             {menuEsquema && (
@@ -661,16 +665,16 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                         </div>
                     )}
                     <div className="ctx-menu-item" onClick={() => { const s = menuEsquema.schema; setMenuEsquema(null); onOpenErDiagram?.(s); }}>
-                        <LuWorkflow size={14} /> ER Diagram
+                        <LuWorkflow size={14} /> ER diagram
                     </div>
                     <div className="ctx-menu-item" onClick={() => { navigator.clipboard.writeText(menuEsquema.schema); setMenuEsquema(null); }}>
-                        <LuClipboard size={14} /> Copy Name
+                        <LuClipboard size={14} /> Copy name
                     </div>
                     {menuEsquema.schema !== 'main' && (
                         <>
                             <div className="ctx-menu-separator" />
                             <div className="ctx-menu-item danger" onClick={() => { const m = menuEsquema; setMenuEsquema(null); borrarEsquema(m); }}>
-                                <LuTrash2 size={14} /> Drop Schema…
+                                <LuTrash2 size={14} /> Drop schema…
                             </div>
                         </>
                     )}

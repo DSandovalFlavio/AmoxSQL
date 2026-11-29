@@ -142,7 +142,7 @@ const AmoxChartEmbed = ({ src, variables = {}, refreshToken = 0, onProcedencia, 
     if (state.status === 'loading') {
         return (
             <div className="amoxchart-embed amoxchart-embed--status">
-                <LuLoaderCircle size={20} className="spin" />
+                <LuLoaderCircle size={20} className="girando" />
                 <span>Loading {src || 'chart'}…</span>
             </div>
         );

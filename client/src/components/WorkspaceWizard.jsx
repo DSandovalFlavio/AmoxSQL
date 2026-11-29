@@ -86,7 +86,7 @@ export default function WorkspaceWizard({ projectPath, onComplete, onSkip }) {
                         <LuSparkles size={20} />
                     </div>
                     <div className="ww-header-text">
-                        <h2 className="ww-title">Set Up Your Project</h2>
+                        <h2 className="ww-title">Set up your project</h2>
                         <p className="ww-subtitle">
                             {projectPath
                                 ? <><strong>{projectPath.split(/[/\\]/).pop()}</strong> looks like a new project.</>
@@ -116,14 +116,14 @@ export default function WorkspaceWizard({ projectPath, onComplete, onSkip }) {
                                         type="button"
                                     >
                                         <div className="ww-folder-icon" style={{ color: meta.color || 'var(--icon-folder)' }}>
-                                            <Icon size={22} />
+                                            <Icon size={20} />
                                         </div>
                                         <div className="ww-folder-info">
                                             <span className="ww-folder-name">{f.label}</span>
                                             <span className="ww-folder-desc">{f.description}</span>
                                         </div>
                                         <div className={`ww-folder-check ${checked ? 'ww-folder-check-on' : ''}`}>
-                                            {checked && <LuCheck size={11} />}
+                                            {checked && <LuCheck size={12} />}
                                         </div>
                                     </button>
                                 );
@@ -143,7 +143,7 @@ export default function WorkspaceWizard({ projectPath, onComplete, onSkip }) {
                                 {creating ? 'Creating…' : (
                                     <>
                                         Create {selected.size} folder{selected.size !== 1 ? 's' : ''}
-                                        <LuArrowRight size={15} />
+                                        <LuArrowRight size={16} />
                                     </>
                                 )}
                             </button>
@@ -152,18 +152,18 @@ export default function WorkspaceWizard({ projectPath, onComplete, onSkip }) {
                 ) : (
                     /* Done state */
                     <div className="ww-done">
-                        <div className="ww-done-icon"><LuCheck size={28} /></div>
-                        <h3 className="ww-done-title">Project ready!</h3>
+                        <div className="ww-done-icon"><LuCheck size={24} /></div>
+                        <h3 className="ww-done-title">Project ready</h3>
                         <div className="ww-done-list">
                             {created.map(p => (
                                 <div key={p} className="ww-done-item">
-                                    <LuFolderOpen size={13} />
+                                    <LuFolderOpen size={14} />
                                     <span>{p}</span>
                                 </div>
                             ))}
                         </div>
                         <button className="ww-btn-create" onClick={handleFinish}>
-                            Open Project <LuArrowRight size={15} />
+                            Open Project <LuArrowRight size={16} />
                         </button>
                     </div>
                 )}

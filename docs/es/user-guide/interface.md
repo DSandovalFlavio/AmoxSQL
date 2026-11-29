@@ -22,13 +22,15 @@ Siete entradas que cambian el contenido del panel lateral (desde la 6.0; antes e
 |---|---|
 | **Files** | El [explorador de archivos](../data/file-explorer.md) del proyecto. **+ New** crea cualquier tipo de archivo o una carpeta; **…** ordena la lista |
 | **Search** | Buscar en todo el proyecto |
-| **Data** | El [explorador de base de datos](../data/database-explorer.md): fuentes, destinos, esquemas y tablas. Las [extensiones de DuckDB](../data/duckdb-extensions.md) se abren con la pieza de su cabecera o con «Extensions» abajo, y ocupan el panel entero; «← Data» vuelve a las tablas |
-| **Library** | Cuatro pestañas: **Snippets** ([fragmentos SQL](../editor/snippets.md) y variables del proyecto), **Functions** (referencia de funciones), **History** ([historial](../editor/history-and-bookmarks.md)) y **Saved** ([análisis guardados](../ai/analysis-vault.md)). Se abre en la última que usaste |
+| **Data** | El [explorador de base de datos](../data/database-explorer.md): fuentes, destinos, esquemas y tablas. La pieza de su cabecera abre las extensiones |
+| **Functions** | La referencia de funciones: cada función de DuckDB, agrupada por para qué sirve, con sus parámetros y ejemplos |
+| **Library** | Tres pestañas: **Snippets** ([fragmentos SQL](../editor/snippets.md) y variables del proyecto), **History** ([historial](../editor/history-and-bookmarks.md)) y **Saved** ([análisis guardados](../ai/analysis-vault.md)). Se abre en la última que usaste |
+| **Extensions** | Las [extensiones de DuckDB](../data/duckdb-extensions.md): instalar, cargar e instalar desde un archivo |
 | **dbt** | [DBT Studio](../dbt/dbt-studio.md). Sólo aparece si la carpeta tiene `dbt_project.yml` |
 | **Git** | Estado de Git del proyecto. Sólo aparece si la carpeta es un repositorio |
 | **Deep Dive** | [Análisis agéntico profundo](../ai/deep-dive.md) |
 
-Abajo: plegar el panel lateral (**Ctrl+B**) y **Ajustes**. **New Data Flow** ya no está en la barra: está en el «+» de las pestañas, en la pantalla de un archivo nuevo y en la paleta (**Ctrl+K**). La **galería de gráficos** está en **Help › Story Flow** (**Ctrl+Shift+/**) y en la paleta («Open Chart Gallery»). Desde la paleta también se llega directo a cada panel (por ejemplo «Show Query History», o «Show DBT Studio» aunque la carpeta todavía no sea de dbt).
+Abajo: plegar el panel lateral (**Ctrl+B**) y **Ajustes**. **New Data Flow** ya no está en la barra: está en el «+» de las pestañas, en la pantalla de un archivo nuevo y en la paleta (**Ctrl+K**). La **galería de gráficos** está en **Help › Story Flow** (**Ctrl+Shift+/**) y en la paleta («Open Chart Gallery»). Desde la paleta también se llega directo a cada panel (por ejemplo «Show query history», o «Show DBT Studio» aunque la carpeta todavía no sea de dbt).
 
 Si prefieres ver el nombre bajo cada icono: **Ajustes → Appearance → Activity Bar → Show names under the icons**. Los atajos no cambiaron (**Ctrl+Shift+E** archivos, **Ctrl+Shift+F** buscar, **Ctrl+Shift+D** datos).
 

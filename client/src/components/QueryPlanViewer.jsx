@@ -154,7 +154,7 @@ const GraphView = ({ root }) => {
         })();
         return () => { alive = false; };
     }, [root]);
-    return <div dangerouslySetInnerHTML={{ __html: svg }} style={{ display: 'flex', justifyContent: 'center', padding: '10px', overflow: 'auto' }} />;
+    return <div dangerouslySetInnerHTML={{ __html: svg }} style={{ display: 'flex', justifyContent: 'center', padding: '12px', overflow: 'auto' }} />;
 };
 
 // ─── Tree node ─────────────────────────────────────────────────────────────────
@@ -198,7 +198,7 @@ const QueryPlanNode = ({ node, depth = 0, isLast = true, total = 0, slowest = nu
 
             <div style={{
                 marginBottom: '8px', backgroundColor: heatBg,
-                border: `1px solid ${heatBorder}`, borderRadius: '6px', padding: '8px 10px',
+                border: `1px solid ${heatBorder}`, borderRadius: '6px', padding: '8px 12px',
                 display: 'inline-block', minWidth: '320px', maxWidth: '560px'
             }}>
                 <div
@@ -215,7 +215,7 @@ const QueryPlanNode = ({ node, depth = 0, isLast = true, total = 0, slowest = nu
                         )}
                     </div>
                     {isBottleneck && (
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-error)', border: '1px solid color-mix(in srgb, var(--color-error) 50%, transparent)', borderRadius: '4px', padding: '1px 5px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-error)', border: '1px solid color-mix(in srgb, var(--color-error) 50%, transparent)', borderRadius: '4px', padding: '1px 6px', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
                             slowest
                         </span>
                     )}
@@ -231,8 +231,8 @@ const QueryPlanNode = ({ node, depth = 0, isLast = true, total = 0, slowest = nu
                 </div>
 
                 {badEstimate && (
-                    <div style={{ marginTop: '5px', fontSize: '11px', color: 'var(--color-warning)', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                        <LuTriangleAlert size={11} />
+                    <div style={{ marginTop: '4px', fontSize: '11px', color: 'var(--color-warning)', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                        <LuTriangleAlert size={12} />
                         Off estimate: the optimizer expected ~{fmtRows(estRows)} rows, got {fmtRows(realRows)}.
                     </div>
                 )}
@@ -266,7 +266,7 @@ const QueryPlanNode = ({ node, depth = 0, isLast = true, total = 0, slowest = nu
 const CostView = ({ root, total }) => {
     const ops = flattenOps(root).filter((o) => o.timing > 0).sort((a, b) => b.timing - a.timing);
     if (ops.length === 0) {
-        return <div style={{ color: 'var(--text-muted)', fontSize: '12px', padding: '10px' }}>No operator timings — switch to Actual mode to measure.</div>;
+        return <div style={{ color: 'var(--text-muted)', fontSize: '12px', padding: '12px' }}>No operator timings — switch to Actual mode to measure.</div>;
     }
     const max = ops[0].timing || 1;
     return (
@@ -276,7 +276,7 @@ const CostView = ({ root, total }) => {
                 const w = Math.max(2, (op.timing / max) * 100);
                 const strong = i === 0;
                 return (
-                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <div style={{ width: '160px', flexShrink: 0, textAlign: 'right', fontSize: '12px', color: 'var(--text-color)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={op.name}>
                             {friendly(op.name)}
                         </div>
@@ -309,26 +309,26 @@ const QueryPlanViewer = ({ plan, mode = 'analyze', metrics = null }) => {
 
     return (
         <div style={{ padding: '20px', overflow: 'auto', height: '100%', backgroundColor: 'var(--editor-bg)', borderRadius: '4px', fontFamily: 'var(--font-sans)' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '12px' }}>
-                <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>Query Execution Plan</h3>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginBottom: '12px' }}>
+                <h3 style={{ margin: 0, color: 'var(--text-active)', fontSize: '14px' }}>Query execution plan</h3>
                 <div className="seg">
                     <button onClick={() => setViewMode('tree')} className={`seg-item${viewMode === 'tree' ? ' seg-item--active' : ''}`}>
-                        <LuTreePine size={13} /> Tree
+                        <LuTreePine size={14} /> Tree
                     </button>
                     <button onClick={() => setViewMode('cost')} className={`seg-item${viewMode === 'cost' ? ' seg-item--active' : ''}`}>
-                        <LuGauge size={13} /> Cost
+                        <LuGauge size={14} /> Cost
                     </button>
                     <button onClick={() => setViewMode('graph')} className={`seg-item${viewMode === 'graph' ? ' seg-item--active' : ''}`}>
-                        <LuWorkflow size={13} /> Graph
+                        <LuWorkflow size={14} /> Graph
                     </button>
                 </div>
             </div>
 
             {/* Optimization hints */}
             {hints.length > 0 && (
-                <div style={{ marginBottom: '14px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                <div style={{ marginBottom: '16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
                     {hints.map((h, i) => (
-                        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '12px', color: 'var(--text-color)', backgroundColor: 'var(--panel-bg)', border: '1px solid var(--border-color)', borderLeft: `3px solid ${SEV_COLOR[h.severity] || SEV_COLOR.info}`, borderRadius: '6px', padding: '8px 10px' }}>
+                        <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '12px', color: 'var(--text-color)', backgroundColor: 'var(--panel-bg)', border: '1px solid var(--border-color)', borderLeft: `3px solid ${SEV_COLOR[h.severity] || SEV_COLOR.info}`, borderRadius: '6px', padding: '8px 12px' }}>
                             <LuLightbulb size={14} style={{ color: SEV_COLOR[h.severity] || SEV_COLOR.info, flexShrink: 0, marginTop: '1px' }} />
                             <span>{h.text}</span>
                         </div>
@@ -338,7 +338,7 @@ const QueryPlanViewer = ({ plan, mode = 'analyze', metrics = null }) => {
 
             {/* Bottleneck banner (analyze only) */}
             {mode === 'analyze' && slowest && (
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-color)', backgroundColor: 'color-mix(in srgb, var(--color-error) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--color-error) 30%, transparent)', borderRadius: '6px', padding: '7px 10px', marginBottom: '14px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '12px', color: 'var(--text-color)', backgroundColor: 'color-mix(in srgb, var(--color-error) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--color-error) 30%, transparent)', borderRadius: '6px', padding: '8px 12px', marginBottom: '16px' }}>
                     <LuGauge size={14} style={{ color: 'var(--color-error)' }} />
                     <span>Slowest step: <strong>{friendly(slowest.name)}</strong> — {fmtMs(slowest.timing)}{total > 0 ? ` (${((slowest.timing / total) * 100).toFixed(0)}% of operator time)` : ''}</span>
                 </div>

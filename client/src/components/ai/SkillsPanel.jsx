@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { LuZap, LuRefreshCw, LuChevronDown, LuChevronRight, LuTag } from 'react-icons/lu';
 import { API_BASE as API } from '../../api.js';
 
+import { Cargando, Vacio } from '../base/Estados';
 /**
  * SkillsPanel — Read-only list of available AI skills loaded from agent/skills/.
  * Shows name, description, keywords, and expandable content preview.
@@ -51,9 +52,7 @@ const SkillsPanel = () => {
 
     if (isLoading) {
         return (
-            <div style={{ padding: '24px', color: 'var(--text-muted)', textAlign: 'center' }}>
-                Loading skills...
-            </div>
+            <Cargando texto="Loading skills…" />
         );
     }
 
@@ -62,7 +61,7 @@ const SkillsPanel = () => {
             <div className="mem-panel__header">
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <LuZap size={16} style={{ color: 'var(--accent-primary)' }} />
-                    <span style={{ fontWeight: 600, fontSize: 13 }}>AI Skills</span>
+                    <span style={{ fontWeight: 600, fontSize: 13 }}>AI skills</span>
                     <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>({skills.length})</span>
                 </div>
                 <button
@@ -70,18 +69,12 @@ const SkillsPanel = () => {
                     onClick={loadSkills}
                     title="Refresh skills"
                 >
-                    <LuRefreshCw size={13} />
+                    <LuRefreshCw size={14} />
                 </button>
             </div>
 
             {skills.length === 0 ? (
-                <div className="mem-panel__empty">
-                    <LuZap size={28} style={{ color: 'var(--text-muted)', marginBottom: 8 }} />
-                    <p style={{ margin: 0, fontSize: 13, color: 'var(--text-muted)' }}>No skills found.</p>
-                    <p style={{ margin: '4px 0 0', fontSize: 11, color: 'var(--text-tertiary)' }}>
-                        Add skill files to <code style={{ fontSize: 11 }}>agent/skills/</code> in your project.
-                    </p>
-                </div>
+                <Vacio icono={LuZap} titulo="No skills yet" texto={<>Add skill files to <code>agent/skills/</code> in your project.</>} />
             ) : (
                 <div className="mem-panel__list">
                     {skills.map(skill => {
@@ -95,8 +88,8 @@ const SkillsPanel = () => {
                                 >
                                     <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4 }}>
                                         {isExpanded
-                                            ? <LuChevronDown size={13} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
-                                            : <LuChevronRight size={13} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+                                            ? <LuChevronDown size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
+                                            : <LuChevronRight size={14} style={{ color: 'var(--text-muted)', flexShrink: 0 }} />
                                         }
                                         <span style={{ fontWeight: 600, fontSize: 12, color: 'var(--text-primary)' }}>
                                             {skill.name}
@@ -105,19 +98,19 @@ const SkillsPanel = () => {
                                             {skill.id}
                                         </span>
                                     </div>
-                                    <p className="mem-item__content" style={{ marginLeft: 19, marginBottom: skill.keywords?.length ? 6 : 0 }}>
+                                    <p className="mem-item__content" style={{ marginLeft: 20, marginBottom: skill.keywords?.length ? 6 : 0 }}>
                                         {skill.description}
                                     </p>
                                     {skill.keywords?.length > 0 && (
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', marginLeft: 19 }}>
-                                            <LuTag size={10} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap', marginLeft: 20 }}>
+                                            <LuTag size={12} style={{ color: 'var(--text-tertiary)', flexShrink: 0 }} />
                                             {skill.keywords.slice(0, 8).map(kw => (
                                                 <span
                                                     key={kw}
                                                     style={{
                                                         fontSize: 11,
                                                         padding: '1px 6px',
-                                                        borderRadius: 3,
+                                                        borderRadius: 4,
                                                         background: 'var(--surface-overlay)',
                                                         color: 'var(--text-muted)',
                                                         border: '1px solid var(--border-subtle)',
@@ -138,13 +131,13 @@ const SkillsPanel = () => {
                                 {isExpanded && (
                                     <div style={{
                                         marginTop: 8,
-                                        padding: '10px 12px',
+                                        padding: '12px 12px',
                                         background: 'var(--surface-raised)',
                                         borderRadius: 4,
                                         border: '1px solid var(--border-subtle)',
                                     }}>
                                         {loadingContent === skill.id ? (
-                                            <span style={{ fontSize: 11, color: 'var(--text-muted)' }}>Loading...</span>
+                                            <Cargando enLinea />
                                         ) : (
                                             <pre style={{
                                                 margin: 0,

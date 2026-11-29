@@ -97,7 +97,7 @@ function GSheetsSection({ onQuerySheet }) {
             <div className="gsheets-header" onClick={() => setIsOpen(!isOpen)}>
                 <span className="gsheets-header-left">
                     {isOpen ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
-                    <LuFileSpreadsheet size={13} style={{ color: 'var(--color-success)' }} />
+                    <LuFileSpreadsheet size={14} style={{ color: 'var(--color-success)' }} />
                     <span className="gsheets-header-title">Google Sheets</span>
                     {sheets.length > 0 && <span className="gsheets-badge">{sheets.length}</span>}
                 </span>
@@ -107,7 +107,7 @@ function GSheetsSection({ onQuerySheet }) {
                         onClick={() => { setIsAdding(true); setIsOpen(true); }}
                         title="Add Google Sheet"
                     >
-                        <LuPlus size={13} />
+                        <LuPlus size={14} />
                     </button>
                     <button className="fe-header-btn" onClick={() => { fetchSheets(); fetchStatus(); }} title="Refresh">
                         <LuRefreshCw size={12} />
@@ -124,7 +124,7 @@ function GSheetsSection({ onQuerySheet }) {
                                 ref={inputRef}
                                 type="text"
                                 className="gsheets-add-input"
-                                placeholder="Paste Google Sheet URL..."
+                                placeholder="Paste Google Sheet URL…"
                                 value={addUrl}
                                 onChange={(e) => setAddUrl(e.target.value)}
                                 onKeyDown={(e) => {
@@ -135,9 +135,9 @@ function GSheetsSection({ onQuerySheet }) {
                             />
                             <div className="gsheets-add-actions">
                                 <button className="gsheets-add-btn" onClick={handleAdd} disabled={addLoading || !addUrl.trim()}>
-                                    {addLoading ? <LuLoader size={12} className="spinning" /> : <LuCheck size={12} />}
+                                    {addLoading ? <LuLoader size={12} className="girando" /> : <LuCheck size={12} />}
                                 </button>
-                                <button className="gsheets-add-btn" onClick={() => { setIsAdding(false); setAddUrl(''); setAddError(''); }}>
+                                <button aria-label="Cancel" className="gsheets-add-btn" onClick={() => { setIsAdding(false); setAddUrl(''); setAddError(''); }}>
                                     <LuX size={12} />
                                 </button>
                             </div>
@@ -162,8 +162,8 @@ function GSheetsSection({ onQuerySheet }) {
                                 onClick={() => setExpandedSheet(expandedSheet === sheet.id ? null : sheet.id)}
                             >
                                 <span className="gsheets-item-left">
-                                    {expandedSheet === sheet.id ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />}
-                                    <LuFileSpreadsheet size={13} style={{ color: 'var(--color-success)', flexShrink: 0 }} />
+                                    {expandedSheet === sheet.id ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
+                                    <LuFileSpreadsheet size={14} style={{ color: 'var(--color-success)', flexShrink: 0 }} />
                                     <span className="gsheets-item-name" title={sheet.name}>{sheet.name}</span>
                                 </span>
                                 <span className="gsheets-item-actions" onClick={e => e.stopPropagation()}>
@@ -172,14 +172,14 @@ function GSheetsSection({ onQuerySheet }) {
                                         onClick={() => window.open(sheet.url, '_blank')}
                                         title="Open in Google Sheets"
                                     >
-                                        <LuExternalLink size={11} />
+                                        <LuExternalLink size={12} />
                                     </button>
                                     <button
                                         className="gsheets-action-btn gsheets-action-btn--danger"
                                         onClick={() => handleRemove(sheet.id)}
                                         title="Remove"
                                     >
-                                        <LuTrash2 size={11} />
+                                        <LuTrash2 size={12} />
                                     </button>
                                 </span>
                             </div>
@@ -202,7 +202,7 @@ function GSheetsSection({ onQuerySheet }) {
                                                 onClick={() => handleCopySnippet(sheet, tab.title)}
                                                 title="Copy read_gsheet() snippet"
                                             >
-                                                {copiedId === `${sheet.id}-${tab.title}` ? <LuCheck size={10} /> : <LuCopy size={10} />}
+                                                {copiedId === `${sheet.id}-${tab.title}` ? <LuCheck size={12} /> : <LuCopy size={12} />}
                                             </button>
                                         </div>
                                     )) : (
@@ -220,7 +220,7 @@ function GSheetsSection({ onQuerySheet }) {
                                                 onClick={() => handleCopySnippet(sheet, null)}
                                                 title="Copy snippet"
                                             >
-                                                {copiedId === `${sheet.id}-default` ? <LuCheck size={10} /> : <LuCopy size={10} />}
+                                                {copiedId === `${sheet.id}-default` ? <LuCheck size={12} /> : <LuCopy size={12} />}
                                             </button>
                                         </div>
                                     )}

@@ -27,7 +27,7 @@ export default function AntesYPropuesta({
     return (
         <div className="amx-ayp" role="group" aria-label="Assist proposal" id={tc ? `amx-prop-${tc.toolCallId}` : undefined}>
             <div className="amx-ayp-fila">
-                <LuSparkles size={13} className="amx-ayp-icono" />
+                <LuSparkles size={14} className="amx-ayp-icono" />
                 <span className="amx-ayp-titulo">{titulo}</span>
                 {resumen && <span className="amx-ayp-resumen" title={resumen}>{resumen}</span>}
                 <span className="amx-ayp-hueco" />
@@ -40,7 +40,7 @@ export default function AntesYPropuesta({
                     <LuX size={12} /> Reject
                 </button>
                 <button type="button" className="amx-rev-btn amx-rev-btn--ok" onClick={aceptar} disabled={ocupada} title="Accept — apply it (not saved to disk until you save)">
-                    {ocupada ? <LuLoader size={12} className="spin" /> : <LuCheck size={12} />} Accept
+                    {ocupada ? <LuLoader size={12} className="girando" /> : <LuCheck size={12} />} Accept
                 </button>
                 {total > 1 && (
                     <button type="button" className="amx-rev-btn amx-rev-btn--fant" onClick={onSiguiente} title="Next proposal">

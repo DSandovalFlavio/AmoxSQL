@@ -21,7 +21,7 @@ import { NODE_TYPES, STATUS_COLORS, RESULT_TYPE_LABELS } from '../chainNodeTypes
 
 const statusIcons = {
     pending: null,
-    running: <LuLoader size={12} className="chain-node-spin" />,
+    running: <LuLoader size={12} className="girando" />,
     success: <LuCheck size={12} />,
     failed: <LuX size={12} />,
     skipped: <LuMinus size={12} />,
@@ -80,21 +80,21 @@ const BaseChainNode = ({ id, data, selected }) => {
             {showActionBar && (
                 <div className="chain-node-actionbar" onClick={(e) => e.stopPropagation()}>
                     <button className="chain-node-actionbar-key" onClick={act('configure')} title="Configure this node">
-                        <LuSlidersHorizontal size={11} /><span>Configure</span>
+                        <LuSlidersHorizontal size={12} /><span>Configure</span>
                     </button>
                     <span className="chain-node-actionbar-sep" />
                     <button onClick={act('run-to')} title="Run up to this node">
-                        <LuChevronLeft size={11} /><span>To here</span>
+                        <LuChevronLeft size={12} /><span>To here</span>
                     </button>
                     <button onClick={act('run-from')} title="Run from this node forward">
-                        <LuChevronRight size={11} /><span>From here</span>
+                        <LuChevronRight size={12} /><span>From here</span>
                     </button>
                     <span className="chain-node-actionbar-sep" />
                     <button onClick={act('view-data')} title="View this node's data">
-                        <LuEye size={11} />
+                        <LuEye size={12} />
                     </button>
                     <button onClick={act('menu')} title="More actions">
-                        <LuEllipsis size={13} />
+                        <LuEllipsis size={14} />
                     </button>
                 </div>
             )}
@@ -121,13 +121,13 @@ const BaseChainNode = ({ id, data, selected }) => {
                             title="Run only this node"
                             aria-label={`Run only ${data.label || nodeType.label}`}
                         >
-                            <LuPlay size={11} />
+                            <LuPlay size={12} />
                         </button>
                     )}
 
                     {disabled && (
                         <span className="chain-node-disabled-badge" title="Disabled — passes its input through unchanged">
-                            <LuPause size={10} />
+                            <LuPause size={12} />
                         </span>
                     )}
 
@@ -139,8 +139,8 @@ const BaseChainNode = ({ id, data, selected }) => {
                             title={hasErrors ? `${validationErrors.length} error(s)` : `${validationWarnings.length} warning(s)`}
                         >
                             {hasErrors
-                                ? <LuCircleAlert size={11} />
-                                : <LuTriangleAlert size={11} />
+                                ? <LuCircleAlert size={12} />
+                                : <LuTriangleAlert size={12} />
                             }
                         </button>
                     )}
@@ -181,7 +181,7 @@ const BaseChainNode = ({ id, data, selected }) => {
                 <div className="chain-node-result">
                     {stale && (
                         <span className="chain-node-stale-badge" title="The configuration changed after this result — re-run to refresh it">
-                            <LuHistory size={9} /><span>outdated</span>
+                            <LuHistory size={12} /><span>outdated</span>
                         </span>
                     )}
                     <span className="chain-node-result-type">
@@ -207,7 +207,7 @@ const BaseChainNode = ({ id, data, selected }) => {
             {/* Error message */}
             {status === 'failed' && data.errorMessage && (
                 <div className="chain-node-error">
-                    <LuCircleAlert size={10} />
+                    <LuCircleAlert size={12} />
                     <span>{data.errorMessage}</span>
                 </div>
             )}
@@ -217,13 +217,13 @@ const BaseChainNode = ({ id, data, selected }) => {
                 <div className="chain-node-validation-popup" onClick={(e) => e.stopPropagation()}>
                     {validationErrors.map((e, i) => (
                         <div key={`e${i}`} className="chain-node-validation-item chain-node-validation-item-error">
-                            <LuCircleAlert size={10} />
+                            <LuCircleAlert size={12} />
                             <span>{e}</span>
                         </div>
                     ))}
                     {validationWarnings.map((w, i) => (
                         <div key={`w${i}`} className="chain-node-validation-item chain-node-validation-item-warn">
-                            <LuTriangleAlert size={10} />
+                            <LuTriangleAlert size={12} />
                             <span>{w}</span>
                         </div>
                     ))}

@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from 'react';
 import { LuX, LuClipboard, LuStar, LuHistory, LuBookmark } from "react-icons/lu";
 import { useEscape } from '../hooks/useEscape';
 
+import { Cargando } from './base/Estados';
+import Dialogo from './base/Dialogo';
 const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
     useEscape(onClose, isOpen);
     const [history, setHistory] = useState([]);
@@ -98,55 +100,45 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
     const activeList = viewTab === 'history' ? filteredHistory : filteredBookmarks;
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 2000,
-
-        }} onClick={onClose}>
-            <div className="modal-panel" style={{
-                backgroundColor: 'var(--surface-overlay)', width: '800px', height: '600px',
-                borderRadius: '12px', border: '1px solid var(--border-default)',
-                display: 'flex', flexDirection: 'column', overflow: 'hidden',
-                color: 'var(--text-secondary)', fontFamily: 'inherit', boxShadow: 'var(--shadow-lg)'
-            }} onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="800px" alto="600px">
 
                 {/* Header */}
-                <div style={{ padding: '15px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--surface-raised)' }}>
+                <div style={{ padding: '16px 20px', borderBottom: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'var(--surface-raised)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                        <h2 style={{ margin: 0, fontSize: '16px', color: 'var(--text-active)' }}>
-                            {viewTab === 'history' ? 'Query History' : 'Bookmarked Queries'}
+                        <h2 style={{ margin: 0, fontSize: '14px', color: 'var(--text-active)' }}>
+                            {viewTab === 'history' ? 'Query history' : 'Bookmarked queries'}
                         </h2>
                         {/* Tab Switcher */}
                         <div style={{ display: 'flex', backgroundColor: 'var(--input-bg)', borderRadius: '4px', padding: '2px', border: '1px solid var(--border-color)' }}>
                             <button
                                 onClick={() => setViewTab('history')}
-                                style={{ padding: '3px 10px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: '600', backgroundColor: viewTab === 'history' ? 'var(--accent-color-user)' : 'transparent', color: viewTab === 'history' ? 'var(--button-text-color)' : 'var(--text-muted)', borderRadius: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                                style={{ padding: '4px 12px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: '600', backgroundColor: viewTab === 'history' ? 'var(--accent-color-user)' : 'transparent', color: viewTab === 'history' ? 'var(--button-text-color)' : 'var(--text-muted)', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}
                             >
                                 <LuHistory size={12} /> History
                             </button>
                             <button
                                 onClick={() => setViewTab('bookmarks')}
-                                style={{ padding: '3px 10px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: '600', backgroundColor: viewTab === 'bookmarks' ? 'var(--accent-color-user)' : 'transparent', color: viewTab === 'bookmarks' ? 'var(--button-text-color)' : 'var(--text-muted)', borderRadius: '3px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                                style={{ padding: '4px 12px', border: 'none', cursor: 'pointer', fontSize: '11px', fontWeight: '600', backgroundColor: viewTab === 'bookmarks' ? 'var(--accent-color-user)' : 'transparent', color: viewTab === 'bookmarks' ? 'var(--button-text-color)' : 'var(--text-muted)', borderRadius: '4px', display: 'flex', alignItems: 'center', gap: '4px' }}
                             >
                                 <LuBookmark size={12} /> Bookmarks{bookmarks.length > 0 ? ` (${bookmarks.length})` : ''}
                             </button>
                         </div>
                     </div>
-                    <div style={{ display: 'flex', gap: '10px' }}>
+                    <div style={{ display: 'flex', gap: '8px' }}>
                         <input
                             type="text"
-                            placeholder="Search..."
+                            placeholder="Search…"
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
-                            style={{ padding: '5px 10px', borderRadius: '4px', border: '1px solid var(--border-color)', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', fontSize: '13px' }}
+                            style={{ padding: '6px 12px', borderRadius: '4px', border: '1px solid var(--border-color)', backgroundColor: 'var(--input-bg)', color: 'var(--text-active)', fontSize: '13px' }}
                         />
-                        <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '18px' }}>✕</button>
+                        <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', fontSize: '16px' }}>✕</button>
                     </div>
                 </div>
 
                 {/* List */}
                 <div style={{ flex: 1, overflowY: 'auto', padding: '0' }}>
-                    {loading && viewTab === 'history' && <div style={{ padding: '20px', textAlign: 'center' }}>Loading history...</div>}
+                    {loading && viewTab === 'history' && <Cargando texto="Loading history…" />}
                     {!loading && activeList.length === 0 && (
                         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-tertiary)' }}>
                             {viewTab === 'history' ? 'No history found (RW mode required)' : 'No bookmarked queries yet. Star ⭐ queries from the History tab.'}
@@ -164,7 +156,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                                 borderBottom: '1px solid var(--border-color)',
                                 display: 'flex',
                                 flexDirection: 'column',
-                                gap: '5px',
+                                gap: '4px',
                                 cursor: 'pointer',
                                 transition: 'background 0.2s'
                             }}
@@ -182,7 +174,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                                         {viewTab === 'history' ? (
                                             <button
                                                 onClick={(e) => toggleBookmark(query, e)}
-                                                title={starred ? "Remove Bookmark" : "Bookmark this query"}
+                                                title={starred ? "Remove bookmark" : "Bookmark this query"}
                                                 style={{ background: 'transparent', border: 'none', color: starred ? 'var(--color-warning)' : 'var(--text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', transition: 'color 120ms ease' }}
                                             >
                                                 <LuStar size={14} fill={starred ? 'var(--color-warning)' : 'none'} />
@@ -190,7 +182,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                                         ) : (
                                             <button
                                                 onClick={(e) => removeBookmark(query, e)}
-                                                title="Remove Bookmark"
+                                                title="Remove bookmark"
                                                 style={{ background: 'transparent', border: 'none', color: 'var(--color-warning)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                             >
                                                 <LuStar size={14} fill="var(--color-warning)" />
@@ -198,7 +190,7 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                                         )}
                                         <button
                                             onClick={(e) => handleCopy(query, e)}
-                                            title="Copy to Clipboard"
+                                            title="Copy to clipboard"
                                             style={{ background: 'transparent', border: 'none', color: 'var(--accent-color-user)', cursor: 'pointer', display: 'flex', alignItems: 'center' }}
                                         >
                                             <LuClipboard size={14} />
@@ -223,14 +215,13 @@ const QueryHistoryModal = ({ isOpen, onClose, onSelect }) => {
                 </div>
 
                 {/* Footer */}
-                <div style={{ padding: '10px 20px', borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--surface-raised)', fontSize: '12px', color: 'var(--text-tertiary)', textAlign: 'right' }}>
+                <div style={{ padding: '12px 20px', borderTop: '1px solid var(--border-subtle)', backgroundColor: 'var(--surface-raised)', fontSize: '12px', color: 'var(--text-tertiary)', textAlign: 'right' }}>
                     {viewTab === 'history'
                         ? 'Auto-prunes records older than 30 days. Click to insert query. ⭐ to bookmark.'
                         : `${bookmarks.length} bookmarked quer${bookmarks.length !== 1 ? 'ies' : 'y'}. Click to insert.`
                     }
                 </div>
-            </div>
-        </div >
+            </Dialogo>
     );
 };
 

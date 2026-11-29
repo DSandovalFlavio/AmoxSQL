@@ -37,8 +37,8 @@ Drag the right edge of a column header to adjust its width (minimum 50 px). Widt
 ### Column context menu
 **Right-click** a column header to:
 
-- **Copy Column Name** — copies that column's name.
-- **Copy All Column Names** — copies all names, comma-separated.
+- **Copy column name** — copies that column's name.
+- **Copy all column names** — copies all names, comma-separated.
 - **Sort Ascending / Sort Descending** — sorts by that column.
 
 ### Nested values

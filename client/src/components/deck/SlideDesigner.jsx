@@ -216,7 +216,7 @@ function RegionFigura({
         return (
             <div {...comun} className={`${comun.className} deck-chart-slot--empty`}>
                 <button type="button" className="deck-chart-slot-cta" onClick={(e) => { e.stopPropagation(); onRequestAdd(); }}>
-                    <LuChartBar size={22} />
+                    <LuChartBar size={20} />
                     <span>Add a figure</span>
                     <span className="deck-chart-slot-sub">{region.pista}</span>
                 </button>
@@ -226,7 +226,7 @@ function RegionFigura({
     return (
         <div {...comun}>
             <button type="button" className="deck-chart-remove" title="Remove the figure" onClick={(e) => { e.stopPropagation(); onRemove(); }}>
-                <LuX size={13} />
+                <LuX size={14} />
             </button>
             {/* La paleta del deck también aquí. Sin ella el diseñador pintaba
                 la figura con la del `.amoxvis` y la vista Review con la del
@@ -254,9 +254,9 @@ function NotesPanel({ notes, onCommit }) {
     return (
         <div className={`deck-notes-panel${open ? ' deck-notes-panel--open' : ''}`}>
             <button type="button" className="deck-notes-toggle" onClick={() => setOpen((v) => !v)}>
-                <LuNotebookPen size={13} />
+                <LuNotebookPen size={14} />
                 <span>Speaker notes{notes.trim() ? '' : ' (empty)'}</span>
-                {open ? <LuChevronUp size={13} /> : <LuChevronDown size={13} />}
+                {open ? <LuChevronUp size={14} /> : <LuChevronDown size={14} />}
             </button>
             {open && (
                 <textarea
@@ -543,7 +543,7 @@ const SlideDesigner = ({
                 propuesta: su medición de desborde observa ese mismo nodo. */}
             {lienzoPropuesto && (
                 <div className="deck-design-canvas deck-propuesta-lienzo" style={{ aspectRatio }}>
-                    <span className="deck-propuesta-etiqueta"><LuSparkles size={11} /> Proposal</span>
+                    <span className="deck-propuesta-etiqueta"><LuSparkles size={12} /> Proposal</span>
                     {lienzoPropuesto}
                 </div>
             )}

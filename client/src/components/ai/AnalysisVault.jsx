@@ -7,6 +7,7 @@ import {
 
 import { API_BASE } from '../../api.js';
 import { openTour, hasSeenTour, ofrecerTour } from '../onboarding/tourRegistry';
+import { Cargando, Vacio } from '../base/Estados';
 const PAGE_SIZE = 50;
 
 /**
@@ -176,12 +177,12 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                     <input
                         type="text"
                         className="vault-search-input"
-                        placeholder="Search analyses..."
+                        placeholder="Search analyses…"
                         value={searchText}
                         onChange={e => setSearchText(e.target.value)}
                     />
                     {searchText && (
-                        <button className="vault-search-clear" onClick={() => setSearchText('')}>
+                        <button aria-label="Clear" className="vault-search-clear" onClick={() => setSearchText('')}>
                             <LuX size={12} />
                         </button>
                     )}
@@ -191,12 +192,12 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                     <input
                         type="text"
                         className="vault-tag-filter"
-                        placeholder="Filter by tag..."
+                        placeholder="Filter by tag…"
                         value={tagFilter}
                         onChange={e => setTagFilter(e.target.value)}
                     />
                     {tagFilter && (
-                        <button className="vault-search-clear" onClick={() => setTagFilter('')}>
+                        <button aria-label="Clear" className="vault-search-clear" onClick={() => setTagFilter('')}>
                             <LuX size={12} />
                         </button>
                     )}
@@ -208,7 +209,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                 <div className="vault-error">
                     <LuTriangleAlert size={14} />
                     <span>{error}</span>
-                    <button className="vault-error-dismiss" onClick={() => setError(null)}>
+                    <button aria-label="Dismiss" className="vault-error-dismiss" onClick={() => setError(null)}>
                         <LuX size={12} />
                     </button>
                 </div>
@@ -217,17 +218,11 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
             {/* Entry list */}
             <div className="vault-list">
                 {loading && entries.length === 0 && (
-                    <div className="vault-loading">Loading...</div>
+                    <Cargando />
                 )}
 
                 {!loading && entries.length === 0 && (
-                    <div className="vault-empty">
-                        <LuPackage size={40} strokeWidth={1} />
-                        <p className="vault-empty-title">No saved analyses</p>
-                        <p className="vault-empty-subtitle">
-                            Analyses saved from AI conversations will appear here.
-                        </p>
-                    </div>
+                    <Vacio icono={LuPackage} titulo="No saved analyses" texto="Analyses you save from a conversation with the Assistant appear here." />
                 )}
 
                 {entries.map(entry => (
@@ -308,7 +303,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                         if (e.key === 'Enter') saveEdit(entry.id);
                                         if (e.key === 'Escape') cancelEdit();
                                     }}
-                                    placeholder="tag1, tag2, ..."
+                                    placeholder="tag1, tag2, …"
                                 />
                             </div>
                         ) : (
@@ -336,8 +331,8 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                 disabled={!entry.sql_content}
                                 title="Open SQL in editor"
                             >
-                                <LuFileCode size={13} />
-                                Open in Editor
+                                <LuFileCode size={14} />
+                                Open in editor
                             </button>
 
                             {editingId !== entry.id && (
@@ -346,7 +341,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                     onClick={() => startEditing(entry)}
                                     title="Edit title & tags"
                                 >
-                                    <LuPencil size={13} />
+                                    <LuPencil size={14} />
                                 </button>
                             )}
 
@@ -358,14 +353,14 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                         onClick={() => handleDelete(entry.id)}
                                         title="Confirm delete"
                                     >
-                                        <LuCheck size={13} />
+                                        <LuCheck size={14} />
                                     </button>
                                     <button
                                         className="vault-icon-btn"
                                         onClick={() => setDeletingId(null)}
                                         title="Cancel"
                                     >
-                                        <LuX size={13} />
+                                        <LuX size={14} />
                                     </button>
                                 </div>
                             ) : (
@@ -374,7 +369,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
                                     onClick={() => setDeletingId(entry.id)}
                                     title="Delete entry"
                                 >
-                                    <LuTrash2 size={13} />
+                                    <LuTrash2 size={14} />
                                 </button>
                             )}
                         </div>
@@ -383,7 +378,7 @@ const AnalysisVault = ({ onOpenInEditor, onClose }) => {
 
                 {hasMore && (
                     <button className="vault-load-more" onClick={loadMore} disabled={loading}>
-                        {loading ? 'Loading...' : 'Load more'}
+                        {loading ? 'Loading…' : 'Load more'}
                     </button>
                 )}
             </div>

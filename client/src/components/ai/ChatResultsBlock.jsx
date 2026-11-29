@@ -260,14 +260,14 @@ const ChatResultsBlock = ({ chartConfig, allMessages, isDiving, onExportNotebook
                 <button
                     className="ai-chart-btn"
                     onClick={handleToggleFullscreen}
-                    title="Toggle Fullscreen"
+                    title="Toggle fullscreen"
                 >
-                    <LuMaximize2 size={13} />
+                    <LuMaximize2 size={14} />
                 </button>
             </div>
 
             {/* Chart Area */}
-            <div id={`${chartDOMId}-area`} className={`ai-chart-area${isExpandedMode ? ' ai-chart-area--expanded' : ''}`} style={{ padding: '10px 0' }}>
+            <div id={`${chartDOMId}-area`} className={`ai-chart-area${isExpandedMode ? ' ai-chart-area--expanded' : ''}`} style={{ padding: '12px 0' }}>
                 <ChartErrorBoundary>
                     {spec && (
                         <FiguraVega
@@ -315,7 +315,7 @@ const ChatResultsBlock = ({ chartConfig, allMessages, isDiving, onExportNotebook
                     )}
                     <div className="ai-chart-menu" ref={menuRef}>
                         <button className="ai-chart-btn" onClick={() => setMenu(v => !v)} title="More actions" aria-haspopup="menu" aria-expanded={menu}>
-                            <LuEllipsis size={13} />
+                            <LuEllipsis size={14} />
                         </button>
                         {menu && (
                             <div className="ai-chart-menu-lista" role="menu">

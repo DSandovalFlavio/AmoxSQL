@@ -44,7 +44,7 @@ export function CambiosDeProceso({ ruta, antes = 'HEAD', despues = 'disco' }) {
             .catch(e => setError(e.message));
     }, [ruta, antes, despues]);
 
-    if (error) return <p className="cdp-error"><LuTriangleAlert size={13} /> {error}</p>;
+    if (error) return <p className="cdp-error"><LuTriangleAlert size={14} /> {error}</p>;
     if (!d) return <p className="cdp-nada">Reading the two versions…</p>;
     // 5.15: también un Canvas; cambian las palabras, no la forma.
     const lienzo = /\.amoxcanvas$/i.test(ruta);

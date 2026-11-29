@@ -79,9 +79,9 @@ export const StoryFlowGuide = memo(() => (
         {STORY_FLOW_STAGES.map((s, i) => {
             const Icon = s.icon;
             return (
-                <div key={s.key} style={{ display: 'flex', gap: '12px', padding: '10px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
-                    <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '7px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
-                        <Icon size={15} />
+                <div key={s.key} style={{ display: 'flex', gap: '12px', padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
+                    <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '8px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
+                        <Icon size={16} />
                     </div>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
@@ -97,20 +97,20 @@ export const StoryFlowGuide = memo(() => (
             );
         })}
 
-        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '18px 0 8px' }}>
+        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '16px 0 8px' }}>
             Storytelling principles
         </h3>
         {STORY_FLOW_PRINCIPLES.map((p, i) => (
             <div key={i} style={{ marginBottom: '8px' }}>
-                <div style={{ color: 'var(--text-active)', fontWeight: 600, fontSize: '12.5px' }}>{p.title}</div>
+                <div style={{ color: 'var(--text-active)', fontWeight: 600, fontSize: '13px' }}>{p.title}</div>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{p.desc}</div>
             </div>
         ))}
 
         {/* Credit: the Sterling palette system + editorial ideas are by La Matemaga */}
         <div style={{
-            marginTop: '18px', paddingTop: '12px', borderTop: '1px solid var(--border-subtle, var(--border-color))',
-            fontSize: '11.5px', color: 'var(--text-muted)', lineHeight: 1.5,
+            marginTop: '16px', paddingTop: '12px', borderTop: '1px solid var(--border-subtle, var(--border-color))',
+            fontSize: '12px', color: 'var(--text-muted)', lineHeight: 1.5,
         }}>
             The Sterling themes, editorial palettes and inline-legend idea are adapted from{' '}
             <a
@@ -118,7 +118,7 @@ export const StoryFlowGuide = memo(() => (
                 onClick={openSterling}
                 style={{ color: 'var(--accent-color-user)', textDecoration: 'none', fontWeight: 600, whiteSpace: 'nowrap' }}
             >
-                Sterling by La Matemaga <LuExternalLink size={11} style={{ verticalAlign: '-1px' }} />
+                Sterling by La Matemaga <LuExternalLink size={12} style={{ verticalAlign: '-1px' }} />
             </a>
             {' '}— an open-source (MIT) editorial figure system. Thank you. ✦
         </div>

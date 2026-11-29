@@ -722,7 +722,8 @@ async function fase5(app0) {
 
 // ── Fase 4: atajos, Escape, búsqueda ────────────────────────────────────────
 async function fase4(app) {
-    const cuenta = () => app.js(`return [...document.querySelectorAll('.modal-overlay')].length`);
+    // Los diálogos: <Dialogo> (sistema de diseño S6) y, por si queda alguno, el velo viejo.
+    const cuenta = () => app.js(`return [...document.querySelectorAll('.dialogo-velo, .modal-overlay')].length`);
     console.log('— atajos desde el editor');
     // After the recovery of fase5 the window may be behind another one, and on Windows a
     // covered window counts as hidden and gets no keys (CDP's bringToFront doesn't change

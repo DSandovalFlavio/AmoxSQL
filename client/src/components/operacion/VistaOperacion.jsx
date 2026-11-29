@@ -23,6 +23,7 @@ import { API_BASE } from '../../api.js';
 import { useEtiqueta } from '../../etiqueta';
 import { emitir } from '../../eventos.js';
 
+import { Cargando, Fallo } from '../base/Estados';
 async function pedir(metodo, ruta, cuerpo) {
     const r = await fetch(`${API_BASE}${ruta}`, { method: metodo, headers: cuerpo ? { 'Content-Type': 'application/json' } : undefined, body: cuerpo ? JSON.stringify(cuerpo) : undefined });
     const d = await r.json().catch(() => ({}));
@@ -99,16 +100,16 @@ export default function VistaOperacion({ onClose, incrustada = false }) {
     const refrescar = <button type="button" className="opx-icono" onClick={cargar} title="Refresh" aria-label="Refresh"><LuRefreshCw size={14} /></button>;
     const contenido = (
         <>
-            {error && <p className="chain-config-hint-error opx-error">{error}</p>}
-            {!d && !error && <p className="opx-cargando"><LuLoader size={14} className="lote-gira" /> Loading…</p>}
+            {error && <Fallo titulo="Couldn't load Operations" detalle={error} onReintentar={cargar} />}
+            {!d && !error && <Cargando />}
 
             {d && (
                 <div className="opx-cuerpo">
                     {pausada ? (
                         <div className="opx-pausa" role="status">
-                            <LuCirclePause size={18} />
+                            <LuCirclePause size={16} />
                             <div><strong>Everything is paused until {diaHora(new Date(pausada))}.</strong> Nothing scheduled runs until then; what was due is not caught up.</div>
-                            <button type="button" className="lote-correr" disabled={ocupado === 'pausa'} onClick={() => accion('pausa', () => pedir('PUT', '/api/programaciones/pausa', { hasta: null }))}><LuCirclePlay size={13} /> Resume now</button>
+                            <button type="button" className="lote-correr" disabled={ocupado === 'pausa'} onClick={() => accion('pausa', () => pedir('PUT', '/api/programaciones/pausa', { hasta: null }))}><LuCirclePlay size={14} /> Resume now</button>
                         </div>
                     ) : null}
 
@@ -126,7 +127,7 @@ export default function VistaOperacion({ onClose, incrustada = false }) {
                                     <input type="date" className="cvp-input" value={pausaHasta} min={new Date().toISOString().slice(0, 10)} onChange={e => setPausaHasta(e.target.value)} aria-label="Pause everything until" />
                                     <button type="button" className="cf-editar" disabled={!pausaHasta || ocupado === 'pausa'}
                                         onClick={() => accion('pausa', () => pedir('PUT', '/api/programaciones/pausa', { hasta: new Date(`${pausaHasta}T23:59:59`).toISOString() }))}>
-                                        <LuCirclePause size={13} /> Pause everything until then
+                                        <LuCirclePause size={14} /> Pause everything until then
                                     </button>
                                 </span>
                             )}
@@ -203,10 +204,10 @@ export default function VistaOperacion({ onClose, incrustada = false }) {
                                                     </small>
                                                 </div>
                                                 <button type="button" className="edd-boton" title="Run now" aria-label={`Run ${p.nombre} now`} disabled={ocupado === p.id}
-                                                    onClick={() => accion(p.id, () => pedir('POST', `/api/programaciones/${p.id}/correr`))}>{ocupado === p.id ? <LuLoader size={13} className="lote-gira" /> : <LuPlay size={13} />}</button>
+                                                    onClick={() => accion(p.id, () => pedir('POST', `/api/programaciones/${p.id}/correr`))}>{ocupado === p.id ? <LuLoader size={14} className="girando" /> : <LuPlay size={14} />}</button>
                                                 {quieta
-                                                    ? <button type="button" className="edd-boton" title="Resume" aria-label={`Resume ${p.nombre}`} onClick={() => accion(`p${p.id}`, () => pedir('POST', `/api/programaciones/${p.id}/pausar`, { reanudar: true }))}><LuCirclePlay size={13} /></button>
-                                                    : <button type="button" className="edd-boton" title="Pause" aria-label={`Pause ${p.nombre}`} onClick={() => accion(`p${p.id}`, () => pedir('POST', `/api/programaciones/${p.id}/pausar`, {}))}><LuCirclePause size={13} /></button>}
+                                                    ? <button type="button" className="edd-boton" title="Resume" aria-label={`Resume ${p.nombre}`} onClick={() => accion(`p${p.id}`, () => pedir('POST', `/api/programaciones/${p.id}/pausar`, { reanudar: true }))}><LuCirclePlay size={14} /></button>
+                                                    : <button type="button" className="edd-boton" title="Pause" aria-label={`Pause ${p.nombre}`} onClick={() => accion(`p${p.id}`, () => pedir('POST', `/api/programaciones/${p.id}/pausar`, {}))}><LuCirclePause size={14} /></button>}
                                             </div>
                                         );
                                     })}
@@ -302,7 +303,7 @@ export function BotonOperacion() {
     return (
         <button type="button" className={`opx-boton${c.mal ? ' opx-boton--mal' : ''}`} title={c.mal ? `${c.mal} run${c.mal === 1 ? '' : 's'} need${c.mal === 1 ? 's' : ''} attention` : `${c.total} scheduled today`}
             onClick={() => emitir('amox_abrir_operacion')}>
-            {c.mal ? <LuCircleAlert size={13} /> : <LuCalendarClock size={13} />}
+            {c.mal ? <LuCircleAlert size={14} /> : <LuCalendarClock size={14} />}
             <span>{c.total}</span>
         </button>
     );

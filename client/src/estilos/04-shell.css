@@ -40,7 +40,7 @@
 
 /* La barra conserva su capa: con z-index 1, la bienvenida (hermana posterior)
    se pintaba encima del menú de la aplicación y no se podía elegir nada. */
-.app-shell--welcome > .window-title-bar { z-index: 9999; }
+.app-shell--welcome > .window-title-bar { z-index: var(--z-ventana); }
 
 .app-shell--welcome::before {
   content: '';
@@ -134,7 +134,7 @@
   transform: translateY(-50%);
   width: 3px;
   height: 0;
-  border-radius: 2px;
+  border-radius: 4px;
   background-color: var(--accent-primary);
   transition: height var(--transition-fast);
 }
@@ -163,36 +163,74 @@
 }
 
 /* 6.0 (M3): names under the icons (Appearance › Show names in the activity bar) */
+/* Con nombres: 80 de ancho y botones de 72, para que el nombre más largo
+   («Extensions», 11 px, que es el mínimo de la app) no toque los bordes. */
 .activity-bar--nombres {
-  width: 66px;
-  min-width: 66px;
+  width: 80px;
+  min-width: 80px;
 }
 .activity-bar--nombres .activity-bar-btn:not(.activity-bar-btn--bottom) {
-  width: 58px;
+  width: 72px;
   height: 50px;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 .activity-bar-nombre {
-  font-size: var(--text-xxs);
-  font-weight: var(--weight-semibold);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
   line-height: 1;
   white-space: nowrap;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
 }
 
 /* Library's tabs, above its panel */
+/* Las pestañas de Library SON la cabecera del grupo: 36, con su línea; la
+   cabecera de cada panel de dentro queda como su título, sin otra línea. */
 .sidebar-pestanas {
   display: flex;
+  align-items: center;
   gap: 2px;
-  padding: 0 8px 6px;
+  box-sizing: border-box;
+  height: var(--alto-cabecera);
+  padding: 0 var(--linea-caja);
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
 }
+.sidebar-pestanas ~ * :is(.sidebar-header, .vault-header, .fnref-title, .db-header, .git-panel-header) { border-bottom: none; }
+/* Sin su línea, una cabecera de 36 dejaba el título flotando lejos de su
+   buscador. Dentro de Library el título es una fila de 28, 4 bajo las pestañas,
+   y el buscador va 8 debajo (no 12). */
+.sidebar-pestanas ~ * :is(.sidebar-header, .vault-header, .fnref-title, .db-header, .git-panel-header) {
+  height: var(--alto-control);
+  margin-top: var(--space-1);
+}
+.sidebar-pestanas ~ * :is(.fe-nav-section, .vault-search, .ai-conv-search, .seg-wrap) { padding-top: var(--space-2); }
+.sidebar-pestanas ~ * .fnref-header { gap: var(--space-2); }
+
+/* Un snippet: nombre arriba, descripción debajo, todo a la izquierda. */
+.snip-fila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0 var(--linea-caja);
+  padding: var(--space-1_5) var(--space-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.snip-fila:hover { background-color: var(--hover-bg); }
+.snip-fila-cabeza { display: flex; align-items: center; gap: var(--space-1_5); min-width: 0; }
+.snip-fila-nombre { font-weight: var(--weight-medium); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.snip-fila-acciones { margin-left: auto; display: flex; gap: var(--space-1); flex-shrink: 0; }
+.snip-fila-accion { display: flex; align-items: center; opacity: 0.5; color: var(--text-tertiary); }
+.snip-fila-accion:hover { opacity: 1; }
+.snip-fila-accion--borrar { color: var(--color-error); }
+.snip-fila-desc { margin-left: var(--space-3); padding-left: var(--space-1_5); /* bajo el nombre: icono 12 + hueco 6 */ font-size: var(--text-xs); color: var(--text-tertiary); }
 .sidebar-pestana {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   font: inherit;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
@@ -200,7 +238,8 @@
   background: transparent;
   border: none;
   border-radius: var(--radius-sm, 4px);
-  padding: 5px 4px;
+  height: 24px;
+  padding: 0 4px;
   flex: 1 1 0;
   justify-content: center;
   min-width: 0;
@@ -211,57 +250,6 @@
 .sidebar-pestana:hover { color: var(--text-primary); background-color: var(--hover-bg, rgba(255, 255, 255, 0.04)); }
 .sidebar-pestana--activa,
 .sidebar-pestana--activa:hover { color: var(--accent-primary); background-color: var(--accent-subtle); }
-
-/* A section folded at the bottom of a panel (Extensions inside Data) */
-.sidebar-seccion-plegable {
-  flex-shrink: 0;
-  border-top: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-.sidebar-seccion-plegable--abierta {
-  flex: 1 1 auto;
-  border-top: none;
-}
-/* Abierta, la cabecera es la vuelta a Data: se lee como un enlace, no como una etiqueta. */
-.sidebar-seccion-plegable--abierta .sidebar-seccion-plegable__cabecera {
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: var(--text-sm);
-  font-weight: var(--weight-medium, 500);
-  color: var(--text-secondary);
-  border-bottom: 1px solid var(--border-subtle);
-}
-.sidebar-relleno { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
-.sidebar-oculto { display: none; }
-.sidebar-seccion-plegable__cabecera {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  padding: 8px 12px;
-  font: inherit;
-  font-size: var(--text-mini);
-  font-weight: var(--weight-bold, 700);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-}
-.sidebar-seccion-plegable__cabecera:hover { color: var(--text-secondary); }
-.sidebar-seccion-plegable__flecha { transition: transform var(--transition-fast); }
-.sidebar-seccion-plegable--abierta .sidebar-seccion-plegable__flecha { transform: rotate(90deg); }
-.sidebar-seccion-plegable__cuerpo {
-  flex: 1;
-  min-height: 0;
-  overflow: auto;
-  display: flex;
-  flex-direction: column;
-}
 
 /* ── Activity Bar Spacer (pushes collapse + settings to bottom) ── */
 .activity-bar-spacer {
@@ -307,7 +295,9 @@
   border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
-  padding-top: 6px;
+  /* Sin relleno arriba: la cabecera del panel empieza en el borde de la tarjeta,
+     como la fila de pestañas en la suya, y las dos acaban en la misma línea. */
+  padding-top: 0;
   transition: width var(--transition-base), opacity var(--transition-base);
   overflow-x: hidden;
   overflow-y: auto;
@@ -340,8 +330,13 @@
   background-color: var(--accent-primary);
 }
 
+/* Retícula: 36 de alto, igual que la fila de pestañas del editor; el título en
+   la línea de contenido (16) y los botones a 8 del borde derecho. */
 .sidebar-header {
-  padding: 8px 14px;
+  box-sizing: border-box;
+  height: var(--alto-cabecera);
+  flex-shrink: 0;
+  padding: 0 var(--linea-caja) 0 var(--linea-contenido);
   font-weight: var(--weight-semibold);
   color: var(--text-secondary);
   font-size: var(--text-sm);
@@ -356,7 +351,7 @@
   flex: 1;
   overflow-y: auto;
   list-style: none;
-  padding: 6px 0;
+  padding: 0 0 var(--space-3);
   margin: 0;
   /* Own compositor layer so scrolling here doesn't repaint adjacent heavy
      content (e.g. a large chart in the editor). */
@@ -364,14 +359,17 @@
   contain: layout paint;
 }
 
-/* Linear-style sidebar items */
+/* Una fila de lista (guía §6.2): 28 de alto, el fondo desde la línea de caja
+   (8) y el icono en la línea de contenido (8 + 8 = 16). */
 .file-item {
-  padding: 6px 8px;
-  margin: 1px 6px;
+  box-sizing: border-box;
+  height: var(--alto-fila);
+  padding: 0 var(--space-2);
+  margin: 0 var(--linea-caja);
   cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-1_5);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -382,6 +380,10 @@
   font-weight: 450;
   font-size: var(--text-base);
 }
+
+.file-item + .file-item { margin-top: 1px; }
+/* Sin etiqueta delante, la primera fila deja el mismo aire que una sección. */
+.file-list > .file-item:first-child { margin-top: var(--space-3); }
 
 .file-item:hover {
   background-color: var(--hover-bg);
@@ -444,7 +446,7 @@
   position: fixed;
   inset: 0;
   background: var(--overlay-bg);
-  z-index: 10000;
+  z-index: var(--z-dialogo);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -528,7 +530,7 @@
   background: var(--surface-overlay);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-lg);
 }
 .fe-header-menu-item {
   display: flex;
@@ -549,7 +551,7 @@
 }
 .fe-header-menu-item svg { color: var(--text-secondary); flex-shrink: 0; }
 .fe-header-menu-item:hover { background: var(--accent-subtle); }
-.fe-header-menu-sep { height: 1px; background: var(--border-subtle); margin: 3px 2px; }
+.fe-header-menu-sep { height: 1px; background: var(--border-subtle); margin: 4px 2px; }
 /* 6.0 (M3, U4): the file name comes first. Size and age show on hover, or
    always when the sidebar is wide enough for them not to cut the name. */
 .fe-raiz { container-type: inline-size; container-name: explorador; }
@@ -561,9 +563,9 @@
 }
 .fe-header-menu-titulo {
   padding: 4px 8px 2px;
-  font-size: var(--text-mini);
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-tertiary);
 }
@@ -588,11 +590,13 @@
   background-color: var(--hover-bg);
 }
 
+/* Buscador y barra de dirección: 12 bajo la cabecera, 8 entre ellos, en la
+   línea de caja. */
 .fe-nav-section {
-  padding: 14px 14px 0;
+  padding: var(--space-3) var(--linea-control) 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--space-2);
 }
 
 .fe-breadcrumb {
@@ -601,11 +605,11 @@
   gap: 1px;
   width: 100%;
   box-sizing: border-box;
-  min-height: 28px;
+  height: var(--alto-control);
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 2px 8px;
+  padding: 0 var(--space-2);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -690,8 +694,11 @@
   color: var(--text-primary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  padding: 5px 8px 5px 26px;
-  font-size: 11px;
+  box-sizing: border-box;
+  height: var(--alto-control);
+  /* el texto deja sitio a la lupa: 8 hasta ella, 12 de icono, 8 de aire */
+  padding: 0 var(--space-2) 0 calc(var(--space-2) + 12px + var(--space-2));
+  font-size: var(--text-sm);
   outline: none;
   transition: border-color var(--transition-fast);
 }
@@ -711,13 +718,13 @@
    full-round pills (those are reserved for badges/counters/avatars).
    ═══════════════════════════════════════════════════════════════ */
 .seg-wrap {
-  padding: 8px 14px 0;
+  padding: var(--space-3) var(--linea-control) 0;
   flex-shrink: 0;
 }
 .seg {
   display: flex;
   gap: 2px;
-  padding: 3px;
+  padding: 4px;
   background: var(--surface-inset);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -737,8 +744,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  padding: 5px 11px;
+  gap: 4px;
+  padding: 6px 12px;
   border: none;
   background: transparent;
   color: var(--text-tertiary);
@@ -763,12 +770,12 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 8px 16px;
 }
 .seg-chip {
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
+  padding: 4px 12px;
   font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   color: var(--text-tertiary);
@@ -801,7 +808,7 @@
 /* ── Toolbar — Linear: compact, minimal chrome ── */
 .toolbar {
   height: 36px;
-  padding: 0 10px;
+  padding: 0 12px;
   background-color: var(--surface-base);
   border-bottom: 1px solid var(--border-subtle);
   display: flex;
@@ -828,7 +835,7 @@
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-md);
-  z-index: 999;
+  z-index: var(--z-menu);
   padding: 4px;
   min-width: 160px;
 
@@ -854,7 +861,7 @@
 
 .toolbar-dropdown-item .shortcut {
   margin-left: auto;
-  font-size: var(--text-mini);
+  font-size: var(--text-xs);
   color: var(--text-disabled);
 }
 
@@ -864,7 +871,7 @@
   left: auto;
   right: 0;
   width: 240px;
-  padding: 10px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -901,9 +908,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 4px;
   width: 100%;
-  padding: 6px 10px;
+  padding: 6px 12px;
   font-size: var(--text-xs);
   font-weight: var(--weight-medium);
   background: var(--accent-primary);
@@ -1000,7 +1007,7 @@
   box-shadow: var(--shadow-md);
   min-width: 160px;
   padding: 4px 0;
-  z-index: 1000;
+  z-index: var(--z-menu);
 }
 
 .tab-bar-new-menu-item {
@@ -1067,7 +1074,7 @@
 
 .tab-item .tab-dirty {
   color: var(--accent-primary);
-  font-size: var(--text-2xs);
+  font-size: var(--text-xs);
   flex-shrink: 0;
 }
 
@@ -1135,7 +1142,7 @@
 .tab-bar-lista-menu {
   position: absolute; top: calc(100% + 4px); right: 0; z-index: 60;
   width: 300px; max-height: 420px; overflow: auto;
-  display: flex; flex-direction: column; gap: 1px; padding: 5px;
+  display: flex; flex-direction: column; gap: 1px; padding: 6px;
   background: var(--surface-overlay); border: 1px solid var(--border-default);
   border-radius: var(--radius-md); box-shadow: var(--shadow-md);
 }
@@ -1164,10 +1171,13 @@
 }
 .fe-flecha--abierta { transform: rotate(90deg); }
 .fe-flecha--hueco { visibility: hidden; }
+/* El archivo abierto: sólo el fondo del acento. Nada de franja a la izquierda:
+   sobre una fila redondeada se dobla y queda una «C». */
 .file-item--activo {
   color: var(--text-primary);
-  box-shadow: inset 2px 0 0 var(--accent-primary);
+  background-color: color-mix(in oklch, var(--accent-primary) 14%, transparent);
 }
+.file-item--activo:hover { background-color: color-mix(in oklch, var(--accent-primary) 20%, transparent); }
 .fe-hueco-icono {
   display: inline-block;
   width: 13px;
@@ -1181,23 +1191,30 @@
 
 /* 6.0 (M11): encima del árbol, las pestañas abiertas y los favoritos. */
 .fe-secciones { flex-shrink: 0; }
-.fe-seccion { border-bottom: 1px solid var(--border-subtle); padding-bottom: 2px; }
-.fe-seccion-cabecera {
-  display: flex; align-items: center; gap: 6px; width: 100%;
-  padding: 4px 10px; background: none; border: none; cursor: pointer;
-  color: var(--text-tertiary); font-size: var(--text-xs); font-weight: 600;
-  letter-spacing: 0.04em; text-transform: uppercase;
-}
-.fe-seccion-cabecera:hover { color: var(--text-secondary); }
-.fe-seccion-titulo { flex: 1; text-align: left; }
-.fe-seccion-n { font-weight: 500; opacity: 0.8; }
-.fe-seccion-lista { list-style: none; margin: 0; padding: 0; max-height: 168px; overflow-y: auto; }
-.fe-seccion-grupo { padding: 2px 14px; font-size: var(--text-xs); color: var(--text-tertiary); }
+/* Sin línea propia: las secciones se separan con aire y su etiqueta
+   (.etiqueta-seccion). Sus filas, como las de la lista. */
+.fe-seccion-lista { list-style: none; margin: 0; padding: 0; max-height: 176px; overflow-y: auto; }
+.fe-seccion-grupo { padding: var(--space-1) var(--linea-contenido) 0; font-size: var(--text-xs); color: var(--text-tertiary); }
 .fe-seccion-fila {
-  display: flex; align-items: center; gap: 6px; margin: 1px 6px; padding: 3px 8px 3px 22px;
-  border-radius: 6px; cursor: pointer; color: var(--text-secondary); font-size: var(--text-sm);
+  box-sizing: border-box; height: var(--alto-fila);
+  display: flex; align-items: center; gap: var(--space-1_5); margin: 0 var(--linea-caja); padding: 0 var(--space-2);
+  border-radius: var(--radius-md); cursor: pointer; color: var(--text-secondary); font-size: var(--text-base);
   white-space: nowrap; min-width: 0;
 }
+.fe-seccion-fila + .fe-seccion-fila { margin-top: 1px; }
+/* El icono de una fila empieza en la línea de contenido; su hueco de 16 sigue
+   alineando los nombres aunque un icono sea más estrecho. */
+.file-item > .icon,
+.fe-seccion-fila > .icon {
+  /* El icono, centrado en la fila como el nombre. Como texto (inline), el dibujo
+     se apoyaba en la línea base y quedaba 2.75 px más arriba que las letras. */
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  align-self: stretch;
+}
+.file-item > .icon > svg,
+.fe-seccion-fila > .icon > svg { display: block; flex-shrink: 0; }
 .fe-seccion-fila:hover { background: var(--hover-bg); color: var(--text-primary); }
 .fe-seccion-fila--activa { color: var(--text-primary); background: var(--active-bg); }
 .fe-seccion-nombre { overflow: hidden; text-overflow: ellipsis; flex-shrink: 1; min-width: 2em; }
@@ -1211,10 +1228,10 @@
 .fe-seccion-quitar:hover { color: var(--text-primary); background: var(--hover-bg); }
 
 /* 6.0 (M11): filtrar por tipo, buscar en todo el proyecto, cambios de git en carpetas. */
-.fe-search .fe-search-input { padding-right: 34px; }
+.fe-search .fe-search-input { padding-right: 32px; }
 .fe-filtro { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); }
 .fe-filtro-boton {
-  display: flex; align-items: center; gap: 3px; padding: 3px 5px; border: none; border-radius: 4px;
+  display: flex; align-items: center; gap: 4px; padding: 4px 6px; border: none; border-radius: 4px;
   background: none; color: var(--text-tertiary); cursor: pointer; font-size: var(--text-xs);
 }
 .fe-filtro-boton:hover { color: var(--text-primary); background: var(--hover-bg); }
@@ -1225,16 +1242,97 @@
 }
 .fe-filtro-titulo { padding: 4px 8px; font-size: var(--text-xs); color: var(--text-tertiary); }
 .fe-filtro-opcion {
-  display: flex; align-items: center; gap: 8px; width: 100%; padding: 5px 8px; border: none; border-radius: 5px;
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 8px; border: none; border-radius: 6px;
   background: none; color: var(--text-secondary); cursor: pointer; font-size: var(--text-sm); text-align: left;
 }
 .fe-filtro-opcion:hover { background: var(--hover-bg); color: var(--text-primary); }
-.fe-filtro-opcion--limpiar { border-top: 1px solid var(--border-subtle); margin-top: 2px; border-radius: 0 0 5px 5px; }
+.fe-filtro-opcion--limpiar { border-top: 1px solid var(--border-subtle); margin-top: 2px; border-radius: 0 0 6px 6px; }
 .fe-carpeta-pista {
   flex: 1; min-width: 0; margin-left: 8px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   font-size: var(--text-xs); color: var(--text-tertiary);
 }
-.fe-aviso-lista { padding: 10px 14px; font-size: var(--text-sm); }
+.fe-aviso-lista { padding: var(--space-3) var(--linea-contenido); font-size: var(--text-sm); }
 .fe-git-punto { width: 6px; height: 6px; border-radius: 50%; background: var(--color-warning); flex-shrink: 0; margin-left: 6px; }
 /* El menú del filtro va por encima de la lista que tiene debajo. */
 .fe-search { z-index: 20; }
+
+/* ── La barra del explorador (6.0.2): ruta y buscador en una ──
+   Muestra la ruta con la lupa y el filtro al final; la lupa la vuelve buscador
+   (Esc o la ✕ devuelven la ruta). El menú del filtro cuelga de ella, por eso la
+   ruta desplaza en su propio contenedor y la barra no recorta. */
+.fe-barra {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  height: var(--alto-control);
+  padding: 0 var(--space-1) 0 var(--space-2);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast);
+}
+.fe-barra--buscando:focus-within { border-color: var(--accent-primary); }
+.fe-barra-ruta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fe-barra-ruta::-webkit-scrollbar { display: none; }
+.fe-barra .fe-breadcrumb-up { margin-right: 0; flex-shrink: 0; }
+.fe-barra-lupa { flex-shrink: 0; color: var(--text-disabled); }
+/* Con `.fe-barra` delante: la regla global de `input[type="text"]` (y su :focus)
+   pesa más que una sola clase y le ponía su propio borde, fondo y anillo dentro
+   de la barra. El borde y el foco son de la barra (:focus-within), no del campo. */
+.fe-barra .fe-barra-input,
+.fe-barra .fe-barra-input:focus,
+.fe-barra .fe-barra-input:focus-visible {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+.fe-barra-input::placeholder { color: var(--text-disabled); }
+.fe-barra-boton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+.fe-barra-boton:hover { color: var(--text-primary); background: var(--hover-bg); }
+.fe-barra .fe-filtro { position: relative; right: auto; top: auto; transform: none; flex-shrink: 0; }
+.fe-barra .fe-filtro-boton { height: 22px; padding: 0 var(--space-1_5); }
+
+/* Una etiqueta de sección que se pliega (Open Editors, Favorites): el fondo del
+   hover va en la línea de caja y redondeado, como una fila; antes iba de borde
+   a borde y tapaba los lados del panel. La flecha sigue en la de contenido. */
+button.etiqueta-seccion {
+  width: calc(100% - 2 * var(--linea-caja));
+  height: var(--alto-fila);
+  margin: var(--space-2) var(--linea-caja) var(--space-0_5);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+}
+button.etiqueta-seccion:hover { background-color: var(--hover-bg); }
+

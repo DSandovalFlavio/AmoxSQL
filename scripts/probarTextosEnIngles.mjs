@@ -23,7 +23,9 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CLIENTE = path.join(RAIZ, 'client', 'src');
 const FUERA = [/ai[\\/]exportConversation\.js$/, /AiSidebar\.jsx$/];
 const PERMITIDO = /La Matemaga/;
-const PALABRAS = /\b(no se pudo|para|desde|con|sin|del|las|los|una|esto|este|esta|aquí|todavía|guardar|abrir|cerrar|copiar|buscar|nuevo|nueva|archivo|carpeta|fuente|datos|igualmente|copiado|contenido|cursiva|negrita|enlace|cita|etapa|empezar|descubrir|añadir|quitar|línea|tamaño|demás|ocultar|mostrar|pendientes)\b/i;
+const PALABRAS = /\b(no se pudo|para|desde|con|sin|del|las|los|una|esto|este|esta|aquí|todavía|guardar|abrir|cerrar|copiar|buscar|nuevo|nueva|archivo|carpeta|fuente|datos|igualmente|copiado|contenido|cursiva|negrita|enlace|cita|etapa|empezar|descubrir|añadir|quitar|línea|tamaño|demás|ocultar|mostrar|pendientes|guardado|guardada|guardando|cargando|ejecutando|abierto|cerrado|listo|hecho|vacío|vacio)\b/i;
+// Una sola palabra también cuenta si es una de estas (el «guardado» de la barra del Markdown se escapó así).
+const SUELTAS = /^(guardado|guardada|guardando|cargando|ejecutando|abierto|cerrado|listo|hecho|vacío|vacio|nuevo|nueva|abrir|cerrar|guardar)$/i;
 
 const hallazgos = [];
 const recorrer = (d) => {
@@ -43,6 +45,8 @@ const recorrer = (d) => {
             for (const m of s.matchAll(/\b(title|placeholder|aria-label|label|confirmLabel|cancelLabel)\s*[=:]\s*(["'`])([^"'`]{2,})\2/g)) textos.push(m[3]);
             for (const m of s.matchAll(/toast\.\w+\(\s*(["'`])([^"'`]{2,})\1/g)) textos.push(m[2]);
             for (const m of s.matchAll(/>([^<>{}]{3,})</g)) textos.push(m[1]);
+            // Las dos ramas de un `cond ? 'a' : 'b'` (sistema de diseño S2: así se escapó «sin guardar» / «guardado»).
+            for (const m of s.matchAll(/\?\s*(["'])([^"'\n]{2,})\1\s*:\s*(["'])([^"'\n]{2,})\3/g)) textos.push(m[2], m[4]);
             // texto JSX en su propia línea (sin código alrededor)
             if (/^[A-ZÁÉÍÓÚÑ¿¡][^<>{}=;()]{5,}$/.test(t) && !/[;{}=]/.test(t)) textos.push(t);
             for (const x of textos) {
@@ -52,7 +56,7 @@ const recorrer = (d) => {
                 // Una comparación del código atrapada entre < y > no es texto.
                 if (/&&|\|\||[=!<>]=|=>/.test(v)) continue;
                 // Una sola palabra sin acentos (un nombre de columna en <code>) tampoco.
-                if (!/\s/.test(v) && !/[áéíóúñ]/i.test(v)) continue;
+                if (!/\s/.test(v) && !/[áéíóúñ]/i.test(v) && !SUELTAS.test(v)) continue;
                 if (/[áéíóúñ¿¡]/i.test(v) || PALABRAS.test(v)) hallazgos.push(`${path.relative(RAIZ, p).split(path.sep).join('/')}:${i + 1}  ${v.slice(0, 90)}`);
             }
         });

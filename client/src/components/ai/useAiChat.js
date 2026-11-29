@@ -15,8 +15,8 @@ function genId() {
 export const DEFAULT_GEMINI_MODELS = [
     { id: 'gemini-2.5-flash-lite', label: 'Gemini 2.5 Flash-Lite', size: 'Cloud' },
     { id: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', size: 'Cloud' },
-    { id: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', size: 'Cloud' },
-    { id: 'custom', label: 'Custom Model...', size: 'Cloud' }
+    { id: 'gemini-2.5-pro', label: 'Gemini 2.5 pro', size: 'Cloud' },
+    { id: 'custom', label: 'Custom model…', size: 'Cloud' }
 ];
 
 export const fetchGeminiModels = async () => {
@@ -35,14 +35,14 @@ export const ANTHROPIC_MODELS = [
     { id: 'claude-3-5-sonnet', label: 'Claude 3.5 Sonnet', size: 'Cloud' },
     { id: 'claude-3-opus', label: 'Claude 3 Opus', size: 'Cloud' },
     { id: 'claude-3-5-haiku', label: 'Claude 3.5 Haiku', size: 'Cloud' },
-    { id: 'custom', label: 'Custom Model...', size: 'Cloud' }
+    { id: 'custom', label: 'Custom model…', size: 'Cloud' }
 ];
 
 export const MINIMAX_MODELS = [
     { id: 'MiniMax-M2.7', label: 'MiniMax M2.7', size: 'Cloud' },
     { id: 'MiniMax-M2.5', label: 'MiniMax M2.5', size: 'Cloud' },
     { id: 'MiniMax-M2-Her', label: 'MiniMax M2 Her', size: 'Cloud' },
-    { id: 'custom', label: 'Custom Model...', size: 'Cloud' }
+    { id: 'custom', label: 'Custom model…', size: 'Cloud' }
 ];
 
 // Hardcoded lists are now only FALLBACKS. The real list is discovered live per
@@ -67,7 +67,7 @@ export const fetchCloudModels = async (provider) => {
         const data = await res.json();
         const models = (data.models || []).map(m => ({ id: m.id, label: m.label || m.id, size: 'Cloud' }));
         if (!models.length) return fallback;
-        return [...models, { id: 'custom', label: 'Custom Model...', size: 'Cloud' }];
+        return [...models, { id: 'custom', label: 'Custom model…', size: 'Cloud' }];
     } catch {
         return fallback;
     }

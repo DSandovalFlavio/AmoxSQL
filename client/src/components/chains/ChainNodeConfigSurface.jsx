@@ -62,7 +62,7 @@ const ChainNodeConfigSurface = ({
             >
                 <div className="chain-config-surface-head">
                     <span className="chain-config-surface-icon">
-                        <Icon size={15} />
+                        <Icon size={16} />
                     </span>
                     <span className="chain-config-surface-name">{node.data.label || nodeType.label}</span>
                     <span className="chain-config-surface-type">{nodeType.label}</span>
@@ -94,7 +94,7 @@ const ChainNodeConfigSurface = ({
                             onClick={() => onRunOnly(node.id)}
                             title="Run only this node with the settings above"
                         >
-                            <LuPlay size={11} /><span>Test</span>
+                            <LuPlay size={12} /><span>Test</span>
                         </button>
                     )}
                     <span className="chain-config-surface-hint">Esc to go back</span>

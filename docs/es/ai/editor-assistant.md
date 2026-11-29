@@ -136,7 +136,7 @@ En la barra inferior del chat eliges el **modelo** (ver [Proveedores y modelos](
 | Preguntar desde el editor | La barra sobre la selección, **Fix with Assist** en un error, **Explain** en los resultados, **Assist** en su pestaña Chart |
 | Proponer archivos nuevos | Ruta y contenido con **Create**; nunca sobrescribe |
 | Proponer gráficos | Gráfico configurado con **Apply to chart** hacia Story Flow |
-| Citar números | Los valores enlazan a su query de origen ("Source Query") |
+| Citar números | Los valores enlazan a su query de origen ("Source query") |
 | Contexto por arrastre | Tablas y archivos soltados en el chat |
 
 ### Contexto que ve automáticamente

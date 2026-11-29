@@ -28,16 +28,16 @@ export default function AcercaDe({ duckdbVersion, openExternalLink }) {
             <hr className="stg-divider" />
 
             <div>
-                <h3 className="stg-section-heading stg-section-heading--mb10">Key Features</h3>
+                <h3 className="stg-section-heading stg-section-heading--mb10">Key features</h3>
                 <ul className="stg-about-features">
-                    <li><strong>100% Offline & Private:</strong> Process data and run AI entirely on your local machine.</li>
-                    <li><strong>Blazing Fast:</strong> Built on DuckDB for unmatched analytical performance.</li>
-                    <li><strong>Smart Visualization:</strong> Create and save advanced Recharts configurations instantly.</li>
-                    <li><strong>Integrated AI Assistance:</strong> Support for local Ollama models and Google Gemini.</li>
-                    <li><strong>Drag & Drop Workflow:</strong> Seamlessly move tables and columns into the powerful Monaco Editor.</li>
-                    <li><strong>Extension Gallery:</strong> Explore and install DuckDB extensions with a visual gallery.</li>
-                    <li><strong>Vertical Split Layout:</strong> Arrange editor and results side-by-side for ultrawide monitors.</li>
-                    <li><strong>Premium Animations:</strong> Smooth transitions across all modals, panels, and view modes.</li>
+                    <li><strong>100% offline & private:</strong> Process data and run AI entirely on your local machine.</li>
+                    <li><strong>Blazing fast:</strong> Built on DuckDB for unmatched analytical performance.</li>
+                    <li><strong>Smart visualization:</strong> Create and save advanced Recharts configurations instantly.</li>
+                    <li><strong>Integrated AI assistance:</strong> Support for local Ollama models and Google Gemini.</li>
+                    <li><strong>Drag & drop workflow:</strong> Seamlessly move tables and columns into the powerful Monaco editor.</li>
+                    <li><strong>Extension gallery:</strong> Explore and install DuckDB extensions with a visual gallery.</li>
+                    <li><strong>Vertical split layout:</strong> Arrange editor and results side-by-side for ultrawide monitors.</li>
+                    <li><strong>Premium animations:</strong> Smooth transitions across all modals, panels, and view modes.</li>
                 </ul>
             </div>
 
@@ -54,7 +54,7 @@ export default function AcercaDe({ duckdbVersion, openExternalLink }) {
                     onClick={(e) => openExternalLink(e, 'https://github.com/sponsors/dsandovalflavio')}
                     className="stg-sponsor-btn"
                 >
-                    <LuHeart size={14} /> Become a Sponsor
+                    <LuHeart size={14} /> Become a sponsor
                 </a>
             </div>
 
@@ -65,10 +65,10 @@ export default function AcercaDe({ duckdbVersion, openExternalLink }) {
                 </p>
                 <div className="stg-flex--wrap">
                     <a href="https://github.com/dsandovalflavio/amoxsql" onClick={(e) => openExternalLink(e, 'https://github.com/dsandovalflavio/amoxsql')} className="stg-link-btn">
-                        <LuGithub size={14} /> GitHub Repository
+                        <LuGithub size={14} /> GitHub repository
                     </a>
                     <a href="https://github.com/dsandovalflavio" onClick={(e) => openExternalLink(e, 'https://github.com/dsandovalflavio')} className="stg-link-btn">
-                        <LuGlobe size={14} /> Creator Profile
+                        <LuGlobe size={14} /> Creator profile
                     </a>
                     <a href="https://github.com/sponsors/dsandovalflavio" onClick={(e) => openExternalLink(e, 'https://github.com/sponsors/dsandovalflavio')} className="stg-link-btn stg-link-btn--danger">
                         <LuHeart size={14} /> Sponsor

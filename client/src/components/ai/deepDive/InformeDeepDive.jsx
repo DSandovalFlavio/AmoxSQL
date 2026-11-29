@@ -112,7 +112,7 @@ function Seccion({ seccion, episodio, allMessages, acciones }) {
                 <header className="ddr-sec-cab">
                     {seccion.numero && <span className="ddr-sec-num">{seccion.numero}</span>}
                     <h3>{seccion.titulo}</h3>
-                    {estado && <span className={`ddr-estado ddr-estado--${estado.cls}`}>{vivo ? <><LuLoader size={11} className="ddr-gira" /> Working</> : estado.texto}</span>}
+                    {estado && <span className={`ddr-estado ddr-estado--${estado.cls}`}>{vivo ? <><LuLoader size={12} className="ddr-gira" /> Working</> : estado.texto}</span>}
                     <span className="ddr-sec-acc">
                         {tieneTrabajo && (
                             <button className="ddr-enlace" onClick={() => acciones.verSeccion(seccion)}><LuCode size={12} /> How I got this</button>
@@ -131,7 +131,7 @@ function Seccion({ seccion, episodio, allMessages, acciones }) {
             )}
             <Bloques seccion={seccion} enVivo={episodio.enCurso} allMessages={allMessages} acciones={acciones} />
             {seccion.nota && (
-                <p className="ddr-concl"><LuLightbulb size={13} /> <span>{seccion.nota}</span></p>
+                <p className="ddr-concl"><LuLightbulb size={14} /> <span>{seccion.nota}</span></p>
             )}
             {!seccion.titulo && !seccion.numero && tieneTrabajo && !episodio.enCurso && (
                 <button className="ddr-enlace ddr-enlace--suelto" onClick={() => acciones.verSeccion(seccion)}><LuCode size={12} /> How I got this</button>
@@ -154,7 +154,7 @@ function Trabajando({ actividad }) {
     const seg = actividad?.inicio ? Math.max(0, Math.floor((ahora - actividad.inicio) / 1000)) : 0;
     return (
         <p className="ddr-trabajando">
-            <LuLoader size={13} className="ddr-gira" />
+            <LuLoader size={14} className="ddr-gira" />
             {actividad ? `${actividad.etiqueta}…` : 'The analyst is thinking…'}
             {seg >= 2 && <span className="ddr-trabajando-t">{seg} s</span>}
         </p>
@@ -171,13 +171,13 @@ function Confianza({ episodio }) {
         <div className="ddr-confianza">
             {pasos.length > 0 && (
                 <span className={`ddr-chip${noHechos ? ' ddr-chip--aviso' : ''}`}>
-                    {noHechos ? <LuTriangleAlert size={11} /> : <LuCircleCheck size={11} />}
+                    {noHechos ? <LuTriangleAlert size={12} /> : <LuCircleCheck size={12} />}
                     {hechos} of {pasos.length} steps{noHechos ? ` · ${noHechos} not done` : ''}
                 </span>
             )}
-            <span className="ddr-chip"><LuDatabase size={11} /> {episodio.consultas} {episodio.consultas === 1 ? 'query' : 'queries'}</span>
-            {episodio.graficos > 0 && <span className="ddr-chip"><LuChartColumn size={11} /> {episodio.graficos} {episodio.graficos === 1 ? 'chart' : 'charts'}</span>}
-            {salvedades > 0 && <span className="ddr-chip ddr-chip--aviso"><LuTriangleAlert size={11} /> {salvedades} {salvedades === 1 ? 'caveat' : 'caveats'}</span>}
+            <span className="ddr-chip"><LuDatabase size={12} /> {episodio.consultas} {episodio.consultas === 1 ? 'query' : 'queries'}</span>
+            {episodio.graficos > 0 && <span className="ddr-chip"><LuChartColumn size={12} /> {episodio.graficos} {episodio.graficos === 1 ? 'chart' : 'charts'}</span>}
+            {salvedades > 0 && <span className="ddr-chip ddr-chip--aviso"><LuTriangleAlert size={12} /> {salvedades} {salvedades === 1 ? 'caveat' : 'caveats'}</span>}
         </div>
     );
 }
@@ -191,7 +191,7 @@ const Episodio = memo(function Episodio({ episodio, esUltimo, anclaRef, allMessa
 
             {respuesta && (
                 <div id={`${episodio.id}-respuesta`} className="ddr-respuesta" ref={esUltimo ? anclaRef : undefined}>
-                    <span className="ddr-respuesta-et"><LuSparkles size={13} /> Answer</span>
+                    <span className="ddr-respuesta-et"><LuSparkles size={14} /> Answer</span>
                     {respuesta.prosa && <Prosa texto={respuesta.prosa} onVerConsulta={acciones.verConsulta} />}
                     <Confianza episodio={episodio} />
                     <NarrativeCard
@@ -214,7 +214,7 @@ const Episodio = memo(function Episodio({ episodio, esUltimo, anclaRef, allMessa
 
             {episodio.enCurso && (
                 acciones.esperandoCuota
-                    ? <p className="ddr-trabajando"><LuHourglass size={13} /> Waiting for the model's quota. The analysis resumes on its own.</p>
+                    ? <p className="ddr-trabajando"><LuHourglass size={14} /> Waiting for the model's quota. The analysis resumes on its own.</p>
                     : <Trabajando actividad={acciones.actividad} />
             )}
 
@@ -224,7 +224,7 @@ const Episodio = memo(function Episodio({ episodio, esUltimo, anclaRef, allMessa
                 const vacio = !respuesta && !hayCamino;
                 return (
                     <p className={`ddr-corte${vacio ? ' ddr-corte--vacio' : ''}`}>
-                        <LuCloudOff size={13} />
+                        <LuCloudOff size={14} />
                         <span><b>{vacio ? 'No answer yet. ' : 'Stopped here. '}</b>{t.titulo}{!vacio && ' Everything above is kept.'}</span>
                     </p>
                 );

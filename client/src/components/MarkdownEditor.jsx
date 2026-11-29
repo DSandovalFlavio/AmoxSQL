@@ -1172,21 +1172,21 @@ ${snippet}` : snippet);
                             El hueco se reserva para que la barra no baile. */}
                         <span className={`mde-topbar-state${isDirty ? ' sucio' : ''}`}>
                             <i className="mde-topbar-dot" />
-                            {isDirty ? 'sin guardar' : 'guardado'}
+                            {isDirty ? 'unsaved' : 'saved'}
                         </span>
 
                         <span className="mde-topbar-gap" />
 
                         {focusMode ? (
                             <button className="mde-top-ghost" onClick={() => setFocusMode(false)}>
-                                <LuX size={13} /> Salir del foco
+                                <LuX size={14} /> Salir del foco
                             </button>
                         ) : (
                             <>
                                 <span className="mde-topbar-save">
                                     {isDirty && (
                                         <button className="mde-top-ghost acento" onClick={handleSave} title="Save (Ctrl+S)">
-                                            <LuSave size={13} /> Save <kbd>Ctrl+S</kbd>
+                                            <LuSave size={14} /> Save <kbd>Ctrl+S</kbd>
                                         </button>
                                     )}
                                 </span>
@@ -1199,7 +1199,7 @@ ${snippet}` : snippet);
                                             title={title}
                                             onClick={() => switchView(id)}
                                         >
-                                            <Icon size={13} /> <span>{label}</span>
+                                            <Icon size={14} /> <span>{label}</span>
                                         </button>
                                     ))}
                                 </div>
@@ -1211,7 +1211,7 @@ ${snippet}` : snippet);
                                         title="Assist (Ctrl+L)"
                                         aria-pressed={!!showAiSidebar}
                                     >
-                                        <LuSparkles size={13} />
+                                        <LuSparkles size={14} />
                                         <span>Assist</span>
                                     </button>
                                 )}
@@ -1278,7 +1278,7 @@ ${snippet}` : snippet);
                             {/* E3: en lectura no hay líneas donde pintar el cambio; se dice y se lleva a verlo. */}
                             {viewMode === 'preview' && pendientesAsistente.length > 0 && (
                                 <div className="mde-asistente-aviso" role="status">
-                                    <LuSparkles size={13} />
+                                    <LuSparkles size={14} />
                                     <span>Assist proposes {pendientesAsistente.length === 1 ? 'a change' : `${pendientesAsistente.length} changes`} to this document.</span>
                                     <button type="button" onClick={() => {
                                         setViewMode('split');
@@ -1336,7 +1336,7 @@ ${snippet}` : snippet);
                     )}
                     <span className="mde-status-gap" />
                     <button className="mde-status-btn" onClick={() => setFocusMode(v => !v)}>
-                        {focusMode ? 'Salir del foco' : 'Foco'} <kbd>Ctrl+Shift+M</kbd>
+                        {focusMode ? 'Exit focus' : 'Focus'} <kbd>Ctrl+Shift+M</kbd>
                     </button>
                 </div>
 

@@ -136,7 +136,7 @@ In the chat's bottom bar you pick the **model** (see [Providers & models](provid
 | Ask from the editor | The bar over a selection, **Fix with Assist** on an error, **Explain** on results, **Assist** in their Chart tab |
 | Propose new files | Path and content with **Create**; never overwrites |
 | Propose charts | Configured chart with **Apply to chart** into Story Flow |
-| Cite numbers | Values link back to their source query ("Source Query") |
+| Cite numbers | Values link back to their source query ("Source query") |
 | Drag-drop context | Tables and files dropped on the chat |
 
 ### Context it sees automatically

@@ -20,7 +20,8 @@ import { esDeTarjeta } from './archivos/lienzo.js';
 import { esDeDiagrama } from './archivos/diagrama.js';
 import { publicarPropuestas, pedirRevision } from './propuestasEnEditor.js';
 
-import { API_BASE as API } from '../../api.js';
+import { API_BASE as API } from '../../api.js';
+
 import { esSinModelo, BotonAjustesIA } from './SinModelo.jsx';
 
 /**
@@ -447,7 +448,7 @@ const AiAssistantPanel = ({
         return (
             <div className="ai-panel">
                 <div className="ai-resize-handle" onMouseDown={handleResizeMouseDown}>
-                    <LuGripVertical size={10} />
+                    <LuGripVertical size={12} />
                 </div>
                 <div className="ai-header">
                     <div className="ai-header-left">
@@ -455,14 +456,14 @@ const AiAssistantPanel = ({
                         <span className="ai-title">AmoxSQL AI</span>
                     </div>
                     <div className="ai-header-right">
-                        <button className="ai-icon-btn" onClick={onClose}>
+                        <button aria-label="Close" className="ai-icon-btn" onClick={onClose}>
                             <LuX size={16} />
                         </button>
                     </div>
                 </div>
                 <div className="ai-empty-state" style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <div className="ai-empty-state-icon">
-                        <LuFile size={28} />
+                        <LuFile size={24} />
                     </div>
                     <div className="ai-empty-state-hint">
                         Open a file to start chatting.
@@ -479,7 +480,7 @@ const AiAssistantPanel = ({
         return (
             <div className="ai-panel">
                 <div className="ai-resize-handle" onMouseDown={handleResizeMouseDown}>
-                    <LuGripVertical size={10} />
+                    <LuGripVertical size={12} />
                 </div>
                 <FileConversationList
                     filePath={activeFilePath}
@@ -503,7 +504,7 @@ const AiAssistantPanel = ({
         <div className="ai-panel">
             {/* ─── Resize Handle (left edge) ─── */}
             <div className="ai-resize-handle" onMouseDown={handleResizeMouseDown}>
-                <LuGripVertical size={10} />
+                <LuGripVertical size={12} />
             </div>
 
             {/* ─── Header: Title + History toggle + Actions ─── */}
@@ -558,7 +559,7 @@ const AiAssistantPanel = ({
                     <button className="ai-icon-btn" onClick={() => setShowModesGuide(true)} title="About the AI modes">
                         <LuCircleHelp size={14} />
                     </button>
-                    <button className="ai-icon-btn" onClick={onClose}>
+                    <button aria-label="Close" className="ai-icon-btn" onClick={onClose}>
                         <LuX size={16} />
                     </button>
                 </div>
@@ -573,14 +574,14 @@ const AiAssistantPanel = ({
                     <LuFile size={12} />
                     <span className="ai-archivo-barra-nombre">{activeFilePath.split(/[\\/]/).pop()}</span>
                     <span className="ai-archivo-barra-nota">this file's chat</span>
-                    <LuHistory size={11} className="ai-archivo-barra-icono" />
+                    <LuHistory size={12} className="ai-archivo-barra-icono" />
                 </button>
             )}
 
             {status === 'LOADING' && (
                 <div className="ai-loading">
-                    <LuLoader size={30} style={{ marginBottom: '15px', animation: 'spin 2s linear infinite', color: 'var(--accent-primary)' }} />
-                    <h3>Loading AI Engine...</h3>
+                    <LuLoader size={32} style={{ marginBottom: '16px', animation: 'spin 2s linear infinite', color: 'var(--accent-primary)' }} />
+                    <h3>Loading AI engine…</h3>
                 </div>
             )}
 
@@ -598,7 +599,7 @@ const AiAssistantPanel = ({
                         {messages.length === 0 && !isGenerating && (
                             <div className="ai-empty-state">
                                 <div className="ai-empty-state-icon">
-                                    <LuSparkles size={28} />
+                                    <LuSparkles size={24} />
                                 </div>
                                 <h2 className="ai-empty-state-title">Assist</h2>
                                 <div className="ai-empty-state-hint">
@@ -671,7 +672,7 @@ const AiAssistantPanel = ({
                         <div className="ai-error-bar">
                             <span>{errorMsg}</span>
                             {esSinModelo(errorMsg) && <BotonAjustesIA />}
-                            <button onClick={() => setErrorMsg(null)}>
+                            <button aria-label="Dismiss" onClick={() => setErrorMsg(null)}>
                                 <LuX size={12} />
                             </button>
                         </div>
@@ -690,7 +691,7 @@ const AiAssistantPanel = ({
                             <div className="ai-composer-ctx ai-qobjects" title="Assist knows the columns of these objects your query reads">
                                 {queryObjects.map((o, i) => (
                                     <div key={i} className="ai-composer-chip ai-qobject-chip" style={{ position: 'relative' }}>
-                                        {o.kind === 'file' ? <LuFile size={10} /> : <LuTable size={10} />}
+                                        {o.kind === 'file' ? <LuFile size={12} /> : <LuTable size={12} />}
                                         <span
                                             style={{ cursor: 'pointer' }}
                                             onClick={() => setExpandedObj(expandedObj === i ? null : i)}
@@ -718,15 +719,15 @@ const AiAssistantPanel = ({
                             <div className="ai-composer-ctx ai-composer-refs">
                                 {pendingReferences.map((ref, i) => (
                                     <div key={ref.key || i} className="ai-composer-chip ai-composer-chip--ref" title={ref.label}>
-                                        {ref.type === 'chart' ? <LuChartColumn size={10} />
-                                            : ref.type === 'query' ? <LuDatabase size={10} />
-                                            : ref.type === 'step' ? <LuListChecks size={10} />
-                                            : ref.type === 'finding' ? <LuLightbulb size={10} />
-                                            : ref.type === 'table' ? <LuTable size={10} />
-                                            : <LuAtSign size={10} />}
+                                        {ref.type === 'chart' ? <LuChartColumn size={12} />
+                                            : ref.type === 'query' ? <LuDatabase size={12} />
+                                            : ref.type === 'step' ? <LuListChecks size={12} />
+                                            : ref.type === 'finding' ? <LuLightbulb size={12} />
+                                            : ref.type === 'table' ? <LuTable size={12} />
+                                            : <LuAtSign size={12} />}
                                         <span>{ref.label}</span>
-                                        <button onClick={() => removeReference(i)} className="ai-composer-chip-x">
-                                            <LuX size={9} />
+                                        <button aria-label="Remove" onClick={() => removeReference(i)} className="ai-composer-chip-x">
+                                            <LuX size={12} />
                                         </button>
                                     </div>
                                 ))}
@@ -737,7 +738,7 @@ const AiAssistantPanel = ({
                         {seleccion && (
                             <div className="ai-composer-ctx">
                                 <div className="ai-composer-chip ai-composer-chip--ref" title="Assist works on the text selected in the editor">
-                                    <LuTextSelect size={10} />
+                                    <LuTextSelect size={12} />
                                     <span>Selection · {seleccion.desde === seleccion.hasta ? `line ${seleccion.desde}` : `lines ${seleccion.desde}–${seleccion.hasta}`}</span>
                                 </div>
                             </div>
@@ -749,12 +750,12 @@ const AiAssistantPanel = ({
                                 {contextObjects.map((obj, i) => (
                                     <div key={i} className="ai-composer-chip">
                                         {obj.type === 'table'
-                                            ? <LuTable size={10} />
-                                            : <LuFile size={10} />
+                                            ? <LuTable size={12} />
+                                            : <LuFile size={12} />
                                         }
                                         <span>{obj.name}</span>
-                                        <button onClick={() => removeContextObj(i)} className="ai-composer-chip-x">
-                                            <LuX size={9} />
+                                        <button aria-label="Remove" onClick={() => removeContextObj(i)} className="ai-composer-chip-x">
+                                            <LuX size={12} />
                                         </button>
                                     </div>
                                 ))}
@@ -768,7 +769,7 @@ const AiAssistantPanel = ({
                             value={inputText}
                             onChange={(e) => setInputText(e.target.value)}
                             onKeyDown={handleKeyDown}
-                            placeholder={contextObjects.length > 0 ? 'Ask about the attached context...' : 'Ask about your data \u2014 drop tables here...'}
+                            placeholder={contextObjects.length > 0 ? 'Ask about the attached context…' : 'Ask about your data \u2014 drop tables here…'}
                             rows={1}
                             onInput={(e) => {
                                 e.target.style.height = 'auto';
@@ -807,7 +808,7 @@ const AiAssistantPanel = ({
                                     onClick={isGenerating ? handleCancel : () => handleSend()}
                                     disabled={!isGenerating && !inputText.trim()}
                                 >
-                                    {isGenerating ? <LuX size={16} strokeWidth={2.5} /> : <LuArrowUp size={18} strokeWidth={2.5} />}
+                                    {isGenerating ? <LuX size={16} /> : <LuArrowUp size={16} />}
                                 </button>
                             </div>
                         </div>

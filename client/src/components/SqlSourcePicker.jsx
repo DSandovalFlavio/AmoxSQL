@@ -22,6 +22,7 @@ import { LuSearch, LuFileCode2, LuChartBar, LuChevronLeft } from 'react-icons/lu
 import { API_BASE } from '../api.js';
 import { splitSqlStatements } from '../utils/sqlSplitter';
 
+import { Cargando } from './base/Estados';
 /**
  * ¿Esta sentencia devuelve filas? Un gráfico de un CREATE TABLE no significa
  * nada. Se mira el primer verbo del código ya sin comentarios.
@@ -143,7 +144,7 @@ const SqlSourcePicker = ({ onPick, onClose }) => {
 
                 {!paso2 && !sinArchivos && (
                     <div className="ssp-search">
-                        <LuSearch size={13} />
+                        <LuSearch size={14} />
                         <input
                             ref={inputRef}
                             type="text"
@@ -157,7 +158,7 @@ const SqlSourcePicker = ({ onPick, onClose }) => {
                 )}
 
                 <div className="ssp-list">
-                    {(cargando || cargandoArchivo) && <div className="ssp-empty">Loading…</div>}
+                    {(cargando || cargandoArchivo) && <Cargando />}
 
                     {!paso2 && !cargando && !sinArchivos && filtrados.length === 0 && (
                         <div className="ssp-empty">No .sql file matches that.</div>

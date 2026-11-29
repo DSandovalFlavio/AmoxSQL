@@ -4,6 +4,9 @@ import { LuSearch, LuPlus, LuStar, LuTrash2, LuMessageSquare, LuPencil, LuCheck,
 import { API_BASE as API } from '../../api.js';
 import { useDialog } from '../dialogs/DialogProvider';
 import { emitir } from '../../eventos.js';
+import { Cargando, Vacio } from '../base/Estados';
+import Menu from '../base/Menu';
+import { useListaConTeclado } from '../../hooks/useListaConTeclado';
 const PAGE_SIZE = 20;
 
 /**
@@ -19,6 +22,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
     const [renameValue, setRenameValue] = useState('');
     const [menu, setMenu] = useState(null); // { x, y, conv } — row options (kebab)
     const listRef = useRef(null);
+    useListaConTeclado(listRef, { items: '.ai-conv-item', rol: 'option', rolContenedor: 'listbox', etiqueta: 'Conversations' });
     const dialog = useDialog();
 
     // Sesiones de Deep Dive que esperan tu respuesta (una pregunta del analista, o
@@ -190,7 +194,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                         onDoubleClick={(e) => startRename(e, conv)}
                         className={`ai-conv-item${conv.id === activeId ? ' ai-conv-item--active' : ''}`}
                     >
-                        <LuMessageSquare size={13} className="ai-conv-item-icon" />
+                        <LuMessageSquare size={14} className="ai-conv-item-icon" />
                         {renamingId === conv.id ? (
                             <input
                                 type="text"
@@ -225,7 +229,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                             ) : (
                                 <>
                                     {conv.is_starred && (
-                                        <LuStar size={11} className="ai-conv-star-indicator" fill="currentColor" />
+                                        <LuStar size={12} className="ai-conv-star-indicator" fill="currentColor" />
                                     )}
                                     <button
                                         onClick={(e) => { e.stopPropagation(); setMenu({ x: Math.min(e.clientX, window.innerWidth - 190), y: e.clientY, conv }); }}
@@ -251,8 +255,8 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                     <LuSparkles size={14} /> Conversations
                 </span>
                 <div className="fe-header-actions">
-                    <button onClick={onNew} title="New Conversation" className="fe-header-btn">
-                        <LuPlus size={13} />
+                    <button onClick={onNew} title="New conversation" className="fe-header-btn">
+                        <LuPlus size={14} />
                     </button>
                 </div>
             </div>
@@ -265,7 +269,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                         type="text"
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder="Search conversations..."
+                        placeholder="Search conversations…"
                         className="fe-search-input"
                     />
                 </div>
@@ -274,11 +278,9 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
             {/* Conversation List */}
             <div className="ai-conv-list" ref={listRef} onScroll={handleScroll}>
                 {loading ? (
-                    <div className="ai-conv-empty">Loading...</div>
+                    <Cargando texto="Loading conversations…" />
                 ) : conversations.length === 0 ? (
-                    <div className="ai-conv-empty">
-                        {search ? 'No conversations found.' : 'No conversations yet.'}
-                    </div>
+                    <Vacio compacto titulo={search ? 'No conversations match' : 'No conversations yet'} />
                 ) : (
                     <>
                         {renderGroup('Starred', grouped.starred)}
@@ -287,24 +289,14 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                         {renderGroup('This Week', grouped.thisWeek)}
                         {renderGroup('Older', grouped.older)}
                         {hasMore && (
-                            <div style={{ padding: '12px', textAlign: 'center', fontSize: '11px', color: 'var(--text-muted)' }}>
-                                Loading more...
-                            </div>
+                            <Cargando texto="Loading more…" />
                         )}
                     </>
                 )}
             </div>
 
             {menu && (
-                <div
-                    onClick={(e) => e.stopPropagation()}
-                    style={{
-                        position: 'fixed', top: menu.y, left: menu.x,
-                        backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                        borderRadius: '8px', boxShadow: 'var(--shadow-md)', zIndex: 9999,
-                        minWidth: '170px', padding: '4px',
-                    }}
-                >
+                <Menu x={menu.x} y={menu.y} onCerrar={() => setMenu(null)}>
                     <div className="context-menu-item" onClick={(e) => { startRename(e, menu.conv); setMenu(null); }}>
                         <LuPencil size={14} /> Rename
                     </div>
@@ -314,7 +306,7 @@ const ConversationList = ({ activeId, onSelect, onNew, mode }) => {
                     <div className="context-menu-item" style={{ color: 'var(--color-error-text)' }} onClick={(e) => { const conv = menu.conv; setMenu(null); handleDelete(e, conv); }}>
                         <LuTrash2 size={14} /> Delete
                     </div>
-                </div>
+                </Menu>
             )}
         </div>
     );

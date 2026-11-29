@@ -23,6 +23,7 @@ import {
 import { nodeToText, remarkAlerts, isExternalHref, cleanRelPath, rutasDeEnlace, INTERNAL_LINK_RE } from './markdownUtils';
 import { isLightTheme } from '../../theme.js';
 
+import { Cargando } from '../base/Estados';
 // ── Fullscreen zoom/pan viewer (portal) ─────────────────────────────────────
 function FullscreenViewer({ onClose, children }) {
     const [scale, setScale] = useState(1);
@@ -88,7 +89,7 @@ function FullscreenViewer({ onClose, children }) {
             <div className="mde-fs-toolbar">
                 <button onClick={() => setScale((s) => clamp(s * 1.2))} title="Zoom in"><LuZoomIn size={16} /></button>
                 <button onClick={() => setScale((s) => clamp(s * 0.83))} title="Zoom out"><LuZoomOut size={16} /></button>
-                <button onClick={reset} title="Reset"><LuRotateCcw size={15} /></button>
+                <button onClick={reset} title="Reset"><LuRotateCcw size={16} /></button>
                 <button onClick={onClose} title="Close (Esc)"><LuX size={16} /></button>
             </div>
             <div
@@ -144,7 +145,7 @@ function MermaidDiagram({ code, theme, onEditar }) {
                     </button>
                 )}
                 <button className="mde-mermaid-expand" title="Expand diagram" onClick={() => setFs(true)}>
-                    <LuMaximize2 size={13} />
+                    <LuMaximize2 size={14} />
                 </button>
                 <div className="mermaid-diagram" dangerouslySetInnerHTML={{ __html: svg }} />
             </div>
@@ -294,19 +295,19 @@ function FileLink({ href, children, onOpenFile, baseDir }) {
                 <span className="mde-link-popover" style={{
                     position: 'absolute', bottom: '100%', left: 0, marginBottom: 8, padding: 12,
                     background: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                    borderRadius: 8, zIndex: 1000, width: 350, boxShadow: 'var(--shadow-md)',
+                    borderRadius: 8, zIndex: 'var(--z-menu)', width: 350, boxShadow: 'var(--shadow-md)',
                     fontFamily: 'var(--font-sans)', fontSize: 12, color: 'var(--text-color)', textAlign: 'left', display: 'block',
                 }}>
                     <span style={{ fontWeight: 600, marginBottom: 8, color: 'var(--text-active)', display: 'flex', alignItems: 'center', gap: 6 }}>
                         {isSql ? <LuFileCode2 size={14} /> : <LuEye size={14} />} Preview: {href.split('/').pop()}
                     </span>
-                    {loading ? <span style={{ opacity: 0.7, display: 'block' }}>Loading preview...</span> : isSql && typeof previewContent === 'string' ? (
+                    {loading ? <Cargando texto="Loading preview…" enLinea /> : isSql && typeof previewContent === 'string' ? (
                         <span style={{ margin: 0, padding: 8, background: 'var(--surface-base)', borderRadius: 4, fontSize: 11, fontFamily: 'var(--font-mono)', border: '1px solid var(--border-default)', display: 'block', whiteSpace: 'pre-wrap' }}>
                             {previewContent}
                         </span>
                     ) : isAmoxvis && previewContent && !previewContent.error ? (
                         <span style={{ background: 'var(--surface-base)', borderRadius: 4, padding: 12, border: '1px solid var(--border-default)', display: 'block' }}>
-                            <span style={{ fontWeight: 500, color: 'var(--text-primary)', marginBottom: 4, display: 'block' }}>Chart Configuration</span>
+                            <span style={{ fontWeight: 500, color: 'var(--text-primary)', marginBottom: 4, display: 'block' }}>Chart configuration</span>
                             <span style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, opacity: 0.8 }}>
                                 <span><strong>Type:</strong> {previewContent.config?.chartType || previewContent.chartType || 'Auto'}</span>
                                 <span><strong>X-Axis:</strong> {previewContent.config?.xAxisKey || previewContent.xAxisKey || '-'}</span>
@@ -486,7 +487,7 @@ const MarkdownPreview = ({ content, theme, onOpenFile, widthMode = 'compact', bo
                 const { Icon, label } = ALERT_META[type];
                 return (
                     <blockquote className={className} {...props}>
-                        <div className="mde-alert-head"><Icon size={15} /> {label}</div>
+                        <div className="mde-alert-head"><Icon size={16} /> {label}</div>
                         {children}
                     </blockquote>
                 );

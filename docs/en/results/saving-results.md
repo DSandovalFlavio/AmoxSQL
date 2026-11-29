@@ -24,7 +24,7 @@ In the [results table](results-table.md) bar, **Save / Share ▾** ends with the
 
 - **Export CSV** — CSV with a BOM mark and headers.
 - **Export JSON** — all rows as JSON.
-- **Copy to Clipboard** — copies as TSV (pasteable into a spreadsheet).
+- **Copy to clipboard** — copies as TSV (pasteable into a spreadsheet).
 
 The work runs in a *Web Worker* so the UI doesn't freeze. It's the fastest way to grab a sample.
 

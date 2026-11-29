@@ -31,7 +31,7 @@ const TabWithSubTabs = memo(function TabWithSubTabs({ tabs, activeTab, onChange 
                         <span style={{
                             marginLeft: '4px', fontSize: 'var(--text-2xs)',
                             background: 'var(--accent-muted)', color: 'var(--accent-primary)',
-                            borderRadius: 'var(--radius-full)', padding: '0 5px', lineHeight: '15px',
+                            borderRadius: 'var(--radius-full)', padding: '0 6px', lineHeight: '15px',
                         }}>{tab.badge}</span>
                     )}
                 </button>

@@ -20,6 +20,7 @@ import LecturaExcel from '../excel/LecturaExcel';
 import { lecturaRecordada } from '../excel/api';
 import { archivosDeLaCarpeta, elegirCarpeta, credencialesDeNube, explorarLago } from './api';
 
+import { Celda, claseDeCelda } from '../base/Celda';
 const FORMATOS = { xlsx: 'Excel', csv: 'CSV', parquet: 'Parquet', json: 'JSON' };
 
 export default function EditorDeFuente({ fuente = null, workspaceId = null, workspaceNombre = null, enProyecto = true, onClose }) {
@@ -460,14 +461,14 @@ export default function EditorDeFuente({ fuente = null, workspaceId = null, work
                     {vista && (
                         <div className="fnt-vista">
                             <div className="fnt-vista-titulo">
-                                <LuCheck size={13} /> {vista.columnas.length} columns · first {vista.filas.length} rows
+                                <LuCheck size={14} /> {vista.columnas.length} columns · first {vista.filas.length} rows
                             </div>
                             <div className="fnt-vista-tabla">
                                 <table>
                                     <thead><tr>{vista.columnas.map(c => <th key={c.nombre} title={c.tipo}>{c.nombre}<small>{c.tipo.toLowerCase()}</small></th>)}</tr></thead>
                                     <tbody>
                                         {vista.filas.map((f, i) => (
-                                            <tr key={i}>{vista.columnas.map(c => <td key={c.nombre}>{f[c.nombre] === null || f[c.nombre] === undefined ? <span className="fnt-nulo">null</span> : String(f[c.nombre])}</td>)}</tr>
+                                            <tr key={i}>{vista.columnas.map(c => <td key={c.nombre} className={claseDeCelda(c.tipo)}><Celda valor={f[c.nombre]} tipo={c.tipo} /></td>)}</tr>
                                         ))}
                                     </tbody>
                                 </table>
@@ -475,14 +476,14 @@ export default function EditorDeFuente({ fuente = null, workspaceId = null, work
                         </div>
                     )}
 
-                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={13} /> {error}</p>}
+                    {error && <p className="wsx-error fnt-error"><LuTriangleAlert size={14} /> {error}</p>}
                 </div>
 
                 <div className="ww-actions wsx-actions">
                     {formato === 'xlsx' ? <span style={{ marginRight: 'auto' }} /> : (
                         <button className="ww-btn-skip fnt-btn" type="button" style={{ marginRight: 'auto' }}
                             onClick={previsualizar} disabled={!ruta.trim() || ocupado}>
-                            <LuPlay size={13} /> {esNube ? 'Test connection' : 'Preview'}
+                            <LuPlay size={14} /> {esNube ? 'Test connection' : 'Preview'}
                         </button>
                     )}
                     <button className="ww-btn-skip" type="button" onClick={() => onClose?.(null)}>Cancel</button>

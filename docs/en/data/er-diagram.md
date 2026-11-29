@@ -37,7 +37,7 @@ It's scoped to one schema. You open it from the [Database explorer](database-exp
 ### Generate DDL
 1. Click a table to select it (a panel appears with its summary: columns, PK, FK).
 2. Use **Copy DDL** to copy its `CREATE TABLE` (with NOT NULL, PRIMARY KEY, and FOREIGN KEY) to the clipboard.
-3. Or **Open in Editor** to send the DDL to a new SQL tab.
+3. Or **Open in editor** to send the DDL to a new SQL tab.
 
 ## Reference
 

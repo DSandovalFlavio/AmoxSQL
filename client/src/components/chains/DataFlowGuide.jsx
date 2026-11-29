@@ -39,7 +39,7 @@ export const DATA_FLOW_STAGES = [
         key: 'enrich', icon: LuSparkles, title: 'Enrich', tagline: 'Add AI-derived columns',
         headline: 'Augment rows with the AI model',
         desc: 'Apply an LLM per row to classify, extract, summarize, or redact — like a smart derived column.',
-        points: ['Uses the provider/model from Settings → AI', 'Keep Max Rows modest — one call per row'],
+        points: ['Uses the provider/model from Settings → AI', 'Keep Max rows modest — one call per row'],
     },
     {
         key: 'output', icon: LuUpload, title: 'Output', tagline: 'Persist or export',
@@ -48,7 +48,7 @@ export const DATA_FLOW_STAGES = [
         points: ['Create Table for reuse in other chains', 'Export CSV/Parquet/Excel — local or partitioned cloud'],
     },
     {
-        key: 'run', icon: LuShieldCheck, title: 'Run & Verify', tagline: 'Execute with guard rails',
+        key: 'run', icon: LuShieldCheck, title: 'Run & verify', tagline: 'Execute with guard rails',
         headline: 'Run it — and trust the result',
         desc: 'Execute the whole flow or from any node, with checkpoints and quality gates along the way.',
         points: ['Run all, run-from, or run-to a node', 'Assert & Schema Validation stop bad data; Checkpoint resumes'],
@@ -74,9 +74,9 @@ export const DataFlowGuide = memo(() => (
         {DATA_FLOW_STAGES.map((s, i) => {
             const Icon = s.icon;
             return (
-                <div key={s.key} style={{ display: 'flex', gap: '12px', padding: '10px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
-                    <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '7px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
-                        <Icon size={15} />
+                <div key={s.key} style={{ display: 'flex', gap: '12px', padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
+                    <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '8px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
+                        <Icon size={16} />
                     </div>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
@@ -92,17 +92,17 @@ export const DataFlowGuide = memo(() => (
             );
         })}
 
-        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '18px 0 8px' }}>
+        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '16px 0 8px' }}>
             Pipeline principles
         </h3>
         {DATA_FLOW_PRINCIPLES.map((p, i) => (
             <div key={i} style={{ marginBottom: '8px' }}>
-                <div style={{ color: 'var(--text-active)', fontWeight: 600, fontSize: '12.5px' }}>{p.title}</div>
+                <div style={{ color: 'var(--text-active)', fontWeight: 600, fontSize: '13px' }}>{p.title}</div>
                 <div style={{ fontSize: '12px', color: 'var(--text-muted)' }}>{p.desc}</div>
             </div>
         ))}
 
-        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '18px 0 8px' }}>
+        <h3 style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.4px', color: 'var(--text-active)', margin: '16px 0 8px' }}>
             Tip
         </h3>
         <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-muted)' }}>

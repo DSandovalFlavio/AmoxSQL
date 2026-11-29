@@ -65,7 +65,7 @@ export default function CredentialsPanel() {
     };
 
     if (estado.cargando) {
-        return <div className="stg-section"><LuLoader size={14} className="stg-spin" /> Reading the keychain…</div>;
+        return <div className="stg-section"><LuLoader size={14} className="girando" /> Reading the keychain…</div>;
     }
 
     return (
@@ -103,7 +103,7 @@ export default function CredentialsPanel() {
                     )}
                     {estado.credenciales.map(c => (
                         <div key={c.nombre} className="stg-row">
-                            <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start', minWidth: 0, flex: 1 }}>
+                            <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start', minWidth: 0, flex: 1 }}>
                                 {c.legible
                                     ? <LuShieldCheck size={16} style={{ color: 'var(--feedback-success)', flex: 'none', marginTop: 2 }} />
                                     : <LuTriangleAlert size={16} style={{ color: 'var(--feedback-warning)', flex: 'none', marginTop: 2 }} />}
@@ -136,8 +136,8 @@ export default function CredentialsPanel() {
 
             {estado.modo === 'llavero' && <NuevaCredencialNube onCreada={() => cargar()} />}
 
-            <p className="stg-row-desc" style={{ marginTop: 14, display: 'flex', gap: 6, alignItems: 'center' }}>
-                <LuKeyRound size={13} style={{ flex: 'none' }} />
+            <p className="stg-row-desc" style={{ marginTop: 16, display: 'flex', gap: 6, alignItems: 'center' }}>
+                <LuKeyRound size={14} style={{ flex: 'none' }} />
                 <span>Projects only record credential <em>names</em>, so a shared project never carries a key.</span>
             </p>
         </div>

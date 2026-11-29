@@ -20,7 +20,7 @@
   color: var(--text-disabled);
   user-select: none;
   border-bottom: none;
-  z-index: 9999;
+  z-index: var(--z-ventana);
   position: sticky;
   top: 0;
   width: 100%;
@@ -103,7 +103,7 @@
 .wtb-crumb-ws {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
   max-width: 180px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -134,7 +134,7 @@
   gap: 8px;
   width: min(420px, 40vw);
   height: 26px;
-  padding: 0 9px;
+  padding: 0 8px;
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   background: color-mix(in oklch, var(--surface-base) 55%, transparent);
@@ -162,7 +162,7 @@
 .wtb-omnibox-kbd {
   margin-left: auto;
   flex: none;
-  padding: 1px 5px;
+  padding: 1px 6px;
   border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.07);
   color: var(--text-tertiary);
@@ -186,7 +186,7 @@
   font-size: 11px;
   font-weight: var(--weight-semibold);
   padding: 0px 4px;
-  border-radius: 3px;
+  border-radius: 4px;
   border: 1px solid;
   line-height: 14px;
   letter-spacing: 0.3px;
@@ -234,21 +234,21 @@
   padding: 4px;
   box-shadow: var(--shadow-lg);
 
-  z-index: 10000;
+  z-index: var(--z-menu);
   animation: dropdown-in 0.12s ease-out;
 }
 
 .wtb-dropdown-section-label {
-  font-size: 11px;
+  font-size: var(--text-xs);
   font-weight: var(--weight-semibold);
   color: var(--text-tertiary);
   text-transform: uppercase;
-  letter-spacing: 0.6px;
-  padding: 6px 10px 4px 10px;
+  letter-spacing: 0.06em;
+  padding: 6px 12px 4px 12px;
 }
 
 .wtb-dropdown-current {
-  padding: 6px 10px;
+  padding: 6px 12px;
   border-radius: var(--radius-md);
   background: var(--hover-bg);
   margin: 0 2px 2px 2px;
@@ -270,13 +270,13 @@
 }
 
 .wtb-dropdown-current-db {
-  font-size: var(--text-xxs);
+  font-size: var(--text-xs);
   color: var(--text-tertiary);
 }
 
 .wtb-dropdown-current-db .wtb-mode-badge {
   font-size: 11px;
-  padding: 0 3px;
+  padding: 0 4px;
   line-height: 14px;
 }
 
@@ -290,7 +290,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 10px;
+  padding: 6px 12px;
   border: none;
   background: transparent;
   width: 100%;
@@ -332,7 +332,7 @@
 }
 
 .wtb-dropdown-item-path {
-  font-size: var(--text-xxs);
+  font-size: var(--text-xs);
   color: var(--text-tertiary);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -411,10 +411,12 @@
   overflow: visible;
 }
 
+/* La línea de abajo de la tarjeta cae donde la de la cabecera del panel
+   (que lleva su borde dentro de sus 36). */
 .tab-bar-card .tab-bar {
   border-bottom: none;
   background: transparent;
-  height: 32px;
+  height: calc(var(--alto-cabecera) - 1px);
 }
 
 /* ── Column Context Menu ── */
@@ -424,18 +426,18 @@
   border-radius: 8px;
   padding: 4px;
   min-width: 200px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  box-shadow: var(--shadow-lg);
 
   animation: dropdown-in 0.12s ease-out;
 }
 .column-context-menu-item {
-  padding: 7px 12px;
+  padding: 8px 12px;
   font-size: var(--text-sm);
   color: var(--text-secondary, #aaa);
   display: flex;
   align-items: center;
   gap: 8px;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   transition: background 120ms ease, color 120ms ease;
   user-select: none;
@@ -451,9 +453,6 @@
 }
 
 /* ── Generic spin class (keyframe `spin` defined once near :root) ── */
-.spin {
-  animation: spin 1s linear infinite;
-}
 
 
 /* 6.0 (M11): el menú de una pestaña, con su atajo a la derecha. */

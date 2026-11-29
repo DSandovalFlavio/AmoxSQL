@@ -10,6 +10,7 @@ import { useApariencia } from '../shell/Apariencia.jsx';
 import { modeClassFor } from '../theme.js';
 import { emitir } from '../eventos.js';
 
+import { Cargando } from './base/Estados';
 // Cada sección vive en settings/ y se carga la primera vez que se abre (6.0, M8).
 const SeccionApariencia = lazy(() => import('./settings/Apariencia'));
 const SeccionEditor = lazy(() => import('./settings/Editor'));
@@ -70,13 +71,13 @@ function WorkspaceSettingsPanel() {
         }
     };
 
-    if (!status) return <div className="stg-section" style={{ color: 'var(--text-muted)', fontSize: 13 }}>Loading…</div>;
+    if (!status) return <Cargando />;
 
     const hasMissing = (status.folders || []).some(f => !f.exists);
 
     return (
         <div className="stg-section">
-            <h3 className="stg-section-title">Folder Structure</h3>
+            <h3 className="stg-section-title">Folder structure</h3>
             <p className="stg-row-desc stg-row-desc--mb14">
                 Standard project folders help keep your work organized.
                 Missing folders can be created at any time.
@@ -90,10 +91,10 @@ function WorkspaceSettingsPanel() {
                         </div>
                         {f.exists
                             ? <span style={{ color: 'var(--feedback-success, #4caf50)', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
-                                <LuCircleCheck size={13} /> Present
+                                <LuCircleCheck size={14} /> Present
                               </span>
                             : <span style={{ color: 'var(--text-muted)', fontSize: 12, display: 'flex', alignItems: 'center', gap: 4 }}>
-                                <LuCircle size={13} /> Not created
+                                <LuCircle size={14} /> Not created
                               </span>
                         }
                     </div>
@@ -108,7 +109,7 @@ function WorkspaceSettingsPanel() {
                     >
                         {creating
                             ? <><LuLoader size={14} style={{ animation: 'spin 1.5s linear infinite' }} /> Creating…</>
-                            : <><LuFolderOpen size={14} /> Create Missing Folders</>
+                            : <><LuFolderOpen size={14} /> Create missing folders</>
                         }
                     </button>
                 </div>
@@ -119,7 +120,7 @@ function WorkspaceSettingsPanel() {
                         className="stg-btn"
                         onClick={() => emitir('amox_open_workspace_wizard')}
                     >
-                        Open Project Setup
+                        Open project setup
                     </button>
                 </div>
             )}
@@ -131,14 +132,14 @@ function WorkspaceSettingsPanel() {
 function SourceControlPanel() {
     return (
         <div className="stg-section">
-            <h3 className="stg-section-title">Git Integration</h3>
+            <h3 className="stg-section-title">Git integration</h3>
             <p className="stg-row-desc stg-row-desc--mb14">
                 Local Git support (commit, stage, branch) is available from the Source Control sidebar panel.
                 No remote push/pull — designed for local version control of your SQL projects.
             </p>
             <div className="stg-group stg-group--mt14">
                 <div className="stg-row">
-                    <span className="stg-row-label">Git Panel</span>
+                    <span className="stg-row-label">Git panel</span>
                     <span style={{ fontSize: 12, color: 'var(--text-muted)' }}>Available in the left sidebar (Ctrl+Shift+G)</span>
                 </div>
                 <div className="stg-row">
@@ -445,7 +446,7 @@ const SettingsModal = ({ isOpen, onClose, initialTab, onTabReset }) => {
     const handleDownloadModel = async (modelId) => {
         if (!modelId.trim() || isDownloading) return;
         setIsDownloading(true);
-        setDownloadProgress({ status: 'Starting download...', percent: 0 });
+        setDownloadProgress({ status: 'Starting download…', percent: 0 });
 
         try {
             const response = await fetch(`${API}/api/settings/ollama/pull`, {
@@ -552,7 +553,7 @@ const SettingsModal = ({ isOpen, onClose, initialTab, onTabReset }) => {
                     <div className="stg-sidebar-title">Settings</div>
                     <input
                         type="search"
-                        placeholder="Search settings..."
+                        placeholder="Search settings…"
                         value={settingsSearch}
                         onChange={e => setSettingsSearch(e.target.value)}
                         className="stg-search-input"
@@ -599,7 +600,7 @@ const SettingsModal = ({ isOpen, onClose, initialTab, onTabReset }) => {
                 <div className="stg-content">
                     <div className="stg-content-header">
                         <h2 className="stg-content-title">{activeTab === 'workspaces' ? etiqueta.P : TAB_TITLES[activeTab]}</h2>
-                        <button onClick={onClose} className="stg-close-btn"><LuX size={18} /></button>
+                        <button aria-label="Close" onClick={onClose} className="stg-close-btn"><LuX size={16} /></button>
                     </div>
 
                     <div className="stg-content-body" ref={contentRef}>

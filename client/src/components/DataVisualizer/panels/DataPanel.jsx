@@ -44,15 +44,15 @@ const DataPanel = memo(({ state, columns, isDateColumn, setField, onYAxisChange 
         <>
             {/* ── 1. Columns ── */}
             <Section title="Columns">
-                <SelectField label={xLabel} value={xAxisKey} onChange={v => setField('xAxisKey', v)} style={{ marginBottom: '10px' }}>
+                <SelectField label={xLabel} value={xAxisKey} onChange={v => setField('xAxisKey', v)} style={{ marginBottom: '8px' }}>
                     {opciones(columns)}
                 </SelectField>
 
                 {!sinY && (
-                    <div style={{ marginBottom: '10px' }}>
+                    <div style={{ marginBottom: '8px' }}>
                         <label style={panelStyles.labelSmall}>
                             {yLabel}
-                            {splitByKey && !cap.unaY && <span style={{ color: 'var(--accent-color-user)', marginLeft: 5 }}>(one, split by color)</span>}
+                            {splitByKey && !cap.unaY && <span style={{ color: 'var(--accent-color-user)', marginLeft: 4 }}>(one, split by color)</span>}
                         </label>
                         {unaSola ? (
                             <select value={yAxisKeys[0] || ''} onChange={e => setField('yAxisKeys', [e.target.value])} style={panelStyles.select}>
@@ -61,7 +61,7 @@ const DataPanel = memo(({ state, columns, isDateColumn, setField, onYAxisChange 
                         ) : (
                             <div style={{ maxHeight: '140px', overflowY: 'auto', border: '1px solid var(--border-color)', padding: '4px', borderRadius: '4px', backgroundColor: 'var(--input-bg)' }}>
                                 {columns.map(col => (
-                                    <label key={col} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '3px 6px', cursor: 'pointer', fontSize: '11px', color: yAxisKeys.includes(col) ? 'var(--text-active)' : 'var(--text-secondary)' }}>
+                                    <label key={col} style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '4px 6px', cursor: 'pointer', fontSize: '11px', color: yAxisKeys.includes(col) ? 'var(--text-active)' : 'var(--text-secondary)' }}>
                                         <input type="checkbox" checked={yAxisKeys.includes(col)} onChange={() => onYAxisChange(col)}
                                             disabled={yAxisKeys.length === 1 && yAxisKeys.includes(col)} style={{ accentColor: 'var(--accent-primary)' }} />
                                         {col}

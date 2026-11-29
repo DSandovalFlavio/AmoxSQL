@@ -48,7 +48,7 @@ function ModelDropdown({ provider, selectedModel, setSelectedModel, installedMod
     // Determine display text
     let displayText = selectedModel;
     if (provider === 'ollama' && isModelsLoading) {
-        displayText = 'Loading...';
+        displayText = 'Loading…';
     } else {
         displayText = options.find(o => o.value === selectedModel)?.label || selectedModel;
     }
@@ -66,14 +66,14 @@ function ModelDropdown({ provider, selectedModel, setSelectedModel, installedMod
             {isOpen && (
                 <div 
                     className="column-context-menu" 
-                    style={{ position: 'absolute', bottom: 'calc(100% + 8px)', left: 0, zIndex: 1000, minWidth: '180px', maxHeight: '320px', overflowY: 'auto', display: 'flex', flexDirection: 'column' }} 
+                    style={{ position: 'absolute', bottom: 'calc(100% + 8px)', left: 0, zIndex: 'var(--z-menu)', minWidth: '180px', maxHeight: '320px', overflowY: 'auto', display: 'flex', flexDirection: 'column' }} 
                     onClick={e => e.stopPropagation()}
                 >
                     {options.length > 5 && (
                         <div style={{ padding: '6px', position: 'sticky', top: 0, background: 'var(--surface-overlay)', zIndex: 2, borderBottom: '1px solid var(--border-subtle)' }}>
                             <input 
                                 type="text"
-                                placeholder="Search models..."
+                                placeholder="Search models…"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
                                 style={{ width: '100%', padding: '6px 8px', fontSize: '11px', background: 'var(--surface-base)', border: '1px solid var(--border-default)', borderRadius: '4px', color: 'var(--text-primary)', outline: 'none' }}

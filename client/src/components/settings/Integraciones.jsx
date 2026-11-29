@@ -36,13 +36,13 @@ export default function Integraciones({
             {/* ── Cloud Storage (S3 / GCS) ── */}
             <div className="stg-row stg-row--top">
                 <div>
-                    <h3 className="stg-section-heading stg-section-heading--mb8"><LuCloud size={14} /> Cloud Storage Export</h3>
+                    <h3 className="stg-section-heading stg-section-heading--mb8"><LuCloud size={14} /> Cloud storage export</h3>
                     <p className="stg-row-desc stg-row-desc--maxw480">
                         Connect your cloud storage buckets to export query results directly to S3 or Google Cloud Storage using DuckDB's native httpfs extension.
                     </p>
                 </div>
                 <button onClick={handleSaveConfig} disabled={isSaving} className="stg-btn stg-btn--primary" title="Saves the whole configuration (AI, cloud, editor, etc.)">
-                    {isSaving ? 'Saving...' : 'Save Settings'}
+                    {isSaving ? 'Saving…' : 'Save settings'}
                 </button>
             </div>
 
@@ -58,16 +58,16 @@ export default function Integraciones({
                     <div className="stg-card-header">
                         <h4 className="stg-card-title"><LuCloud size={14} /> Amazon S3</h4>
                         <button onClick={() => handleTestCloudConnection('s3')} disabled={isTestingCloud} className="stg-btn">
-                            {isTestingCloud ? 'Testing...' : 'Test Connection'}
+                            {isTestingCloud ? 'Testing…' : 'Test connection'}
                         </button>
                     </div>
                     <div className="stg-flex-col--gap10">
                         {[
-                            { label: 'Access Key ID', key: 'accessKeyId', placeholder: 'AKIAIOSFODNN7EXAMPLE' },
-                            { label: 'Secret Access Key', key: 'secretKey', placeholder: 'wJalrXUtnFEMI/K7MDENG...', type: 'password', mono: true },
+                            { label: 'Access key ID', key: 'accessKeyId', placeholder: 'AKIAIOSFODNN7EXAMPLE' },
+                            { label: 'Secret access key', key: 'secretKey', placeholder: 'wJalrXUtnFEMI/K7MDENG…', type: 'password', mono: true },
                             { label: 'Region', key: 'region', placeholder: 'us-east-1' },
-                            { label: 'Endpoint (Optional)', key: 'endpoint', placeholder: 's3.us-east-1.amazonaws.com' },
-                            { label: 'Default Bucket', key: 'defaultBucket', placeholder: 'my-bucket-name' },
+                            { label: 'Endpoint (optional)', key: 'endpoint', placeholder: 's3.us-east-1.amazonaws.com' },
+                            { label: 'Default bucket', key: 'defaultBucket', placeholder: 'my-bucket-name' },
                         ].map(f => (
                             <div key={f.key}>
                                 <div className="stg-field-label">{f.label}</div>
@@ -88,7 +88,7 @@ export default function Integraciones({
                     <div className="stg-card-header">
                         <h4 className="stg-card-title"><LuCloud size={14} /> Google Cloud Storage</h4>
                         <button onClick={() => handleTestCloudConnection('gcs')} disabled={isTestingCloud} className="stg-btn">
-                            {isTestingCloud ? 'Testing...' : 'Test HMAC'}
+                            {isTestingCloud ? 'Testing…' : 'Test HMAC'}
                         </button>
                     </div>
                     <p className="stg-card-desc">
@@ -96,9 +96,9 @@ export default function Integraciones({
                     </p>
                     <div className="stg-flex-col--gap10">
                         {[
-                            { label: 'HMAC Access ID', key: 'accessKeyId', placeholder: 'GOOG1EQX...' },
-                            { label: 'HMAC Secret', key: 'secretKey', placeholder: '...', type: 'password', mono: true },
-                            { label: 'Default Bucket', key: 'defaultBucket', placeholder: 'gs://my-bucket' },
+                            { label: 'HMAC access ID', key: 'accessKeyId', placeholder: 'GOOG1EQX…' },
+                            { label: 'HMAC secret', key: 'secretKey', placeholder: '...', type: 'password', mono: true },
+                            { label: 'Default bucket', key: 'defaultBucket', placeholder: 'gs://my-bucket' },
                         ].map(f => (
                             <div key={f.key}>
                                 <div className="stg-field-label">{f.label}</div>
@@ -132,7 +132,7 @@ export default function Integraciones({
                         <LuFileSpreadsheet size={14} style={{ color: 'var(--color-success)' }} /> Google Sheets
                     </h3>
                     <p className="stg-row-desc stg-row-desc--maxw480">
-                        Connect Google Sheets as queryable data sources via DuckDB. Each spreadsheet appears as a virtual database in the File Explorer — every sheet tab is a table you can query with SQL.
+                        Connect Google Sheets as queryable data sources via DuckDB. Each spreadsheet appears as a virtual database in the file explorer — every sheet tab is a table you can query with SQL.
                     </p>
                 </div>
                 <button
@@ -164,13 +164,13 @@ export default function Integraciones({
                     disabled={isTestingGSheets || !gsheetsKeyPath.trim()}
                     className="stg-btn stg-btn--primary"
                 >
-                    {isTestingGSheets ? 'Connecting...' : 'Save & Connect'}
+                    {isTestingGSheets ? 'Connecting…' : 'Save & connect'}
                 </button>
             </div>
 
             <div className="stg-card" style={{ marginTop: 12 }}>
                 <div className="stg-card-header">
-                    <h4 className="stg-card-title"><LuFileSpreadsheet size={14} style={{ color: 'var(--color-success)' }} /> Service Account Configuration</h4>
+                    <h4 className="stg-card-title"><LuFileSpreadsheet size={14} style={{ color: 'var(--color-success)' }} /> Service account configuration</h4>
                     <span style={{ fontSize: '11px', color: gsheetsStatus.isConfigured ? '#34a853' : 'var(--text-tertiary)' }}>
                         {gsheetsStatus.isConfigured ? '● Connected' : '○ Not configured'}
                     </span>
@@ -190,9 +190,9 @@ export default function Integraciones({
 
                     {gsheetsEmail && (
                         <div>
-                            <div className="stg-field-label">Service Account Email</div>
+                            <div className="stg-field-label">Service account email</div>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                                <code className="stg-input stg-input--mono" style={{ flex: 1, padding: '8px 10px', background: 'var(--surface-inset)', border: '1px solid var(--border-default)', borderRadius: 6, fontSize: '11px' }}>
+                                <code className="stg-input stg-input--mono" style={{ flex: 1, padding: '8px 12px', background: 'var(--surface-inset)', border: '1px solid var(--border-default)', borderRadius: 6, fontSize: '11px' }}>
                                     {gsheetsEmail}
                                 </code>
                                 <button
@@ -215,7 +215,7 @@ export default function Integraciones({
                 </div>
 
                 <div style={{ marginTop: 16, padding: '12px', background: 'var(--surface-inset)', borderRadius: 8, fontSize: '11px', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
-                    <strong>Minimum Permissions Required:</strong>
+                    <strong>Minimum permissions required:</strong>
                     <ul style={{ margin: '6px 0 0 16px', padding: 0 }}>
                         <li><strong>Google Sheets API</strong> — Must be enabled in your GCP project.</li>
                         <li><strong>Role:</strong> <code>roles/viewer</code> (read-only) or <code>roles/editor</code> (read + write).</li>
@@ -226,7 +226,7 @@ export default function Integraciones({
             </div>
 
             {gsheetsTestResult && (
-                <div className={`stg-alert stg-alert--${gsheetsTestResult.type}`} style={{ marginTop: 10 }}>
+                <div className={`stg-alert stg-alert--${gsheetsTestResult.type}`} style={{ marginTop: 8 }}>
                     {gsheetsTestResult.type === 'success' ? <LuCheck size={14} /> : <LuX size={14} />}
                     {gsheetsTestResult.text}
                 </div>

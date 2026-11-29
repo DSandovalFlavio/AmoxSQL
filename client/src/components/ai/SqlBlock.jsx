@@ -54,7 +54,7 @@ const SqlBlock = ({ sql, onRun, onInsert, defaultExpanded = true, enChat = false
                         onClick={handleCopy}
                         title="Copy SQL"
                     >
-                        <LuCopy size={11} /> {copied ? 'Copied!' : 'Copy'}
+                        <LuCopy size={12} /> {copied ? 'Copied!' : 'Copy'}
                     </button>
 
                     {onInsert && (
@@ -63,7 +63,7 @@ const SqlBlock = ({ sql, onRun, onInsert, defaultExpanded = true, enChat = false
                             onClick={() => onInsert(sql)}
                             title="Insert at the cursor, or replace the selected text (Ctrl+Z undoes it)"
                         >
-                            <LuFileInput size={11} /> Insert
+                            <LuFileInput size={12} /> Insert
                         </button>
                     )}
 
@@ -73,7 +73,7 @@ const SqlBlock = ({ sql, onRun, onInsert, defaultExpanded = true, enChat = false
                             onClick={() => (enChat ? consulta.correr(sql) : onRun(sql))}
                             title={enChat ? 'Run it here, in the chat' : 'Run in editor'}
                         >
-                            <LuPlay size={11} /> Run
+                            <LuPlay size={12} /> Run
                         </button>
                     )}
                 </div>

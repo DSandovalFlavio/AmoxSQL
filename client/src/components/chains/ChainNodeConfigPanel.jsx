@@ -113,7 +113,7 @@ const ChainNodeConfigPanel = ({ node, onUpdate, onCreateSqlFile, onOpenFile, sql
                         type="text"
                         value={node.data.label || ''}
                         onChange={(e) => updateField('label', e.target.value)}
-                        placeholder="Node name..."
+                        placeholder="Node name…"
                         className="chain-config-input"
                     />
                 </div>
@@ -304,13 +304,13 @@ const ChainNodeConfigPanel = ({ node, onUpdate, onCreateSqlFile, onOpenFile, sql
 
 const SqlFileConfig = ({ config, onChange, sqlFiles, onCreateSqlFile, onOpenFile }) => (
     <div className="chain-config-section">
-        <label>SQL File</label>
+        <label>SQL file</label>
         <select
             value={config.filePath || ''}
             onChange={(e) => onChange('filePath', e.target.value)}
             className="chain-config-select"
         >
-            <option value="">Select a file...</option>
+            <option value="">Select a file…</option>
             {sqlFiles.map(f => (
                 <option key={f} value={f}>{f}</option>
             ))}
@@ -319,12 +319,12 @@ const SqlFileConfig = ({ config, onChange, sqlFiles, onCreateSqlFile, onOpenFile
             {config.filePath && (
                 <button className="chain-config-action-btn" onClick={() => onOpenFile(config.filePath)}>
                     <LuExternalLink size={12} />
-                    <span>Open in Editor</span>
+                    <span>Open in editor</span>
                 </button>
             )}
             <button className="chain-config-action-btn" onClick={onCreateSqlFile}>
                 <LuPlus size={12} />
-                <span>Create New SQL File</span>
+                <span>Create new SQL file</span>
             </button>
         </div>
     </div>
@@ -332,11 +332,11 @@ const SqlFileConfig = ({ config, onChange, sqlFiles, onCreateSqlFile, onOpenFile
 
 const SqlInlineConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
-        <label>SQL Query</label>
+        <label>SQL query</label>
         <textarea
             value={config.query || ''}
             onChange={(e) => onChange('query', e.target.value)}
-            placeholder="SELECT * FROM ..."
+            placeholder="SELECT * FROM …"
             className="chain-config-textarea chain-config-sql"
             rows={6}
         />
@@ -402,7 +402,7 @@ const ImportFileConfig = ({ config, onChange, onChangeMulti, fileOptions = [] })
 
     return (
         <div className="chain-config-section">
-            <label>Source File Path</label>
+            <label>Source file path</label>
             <div
                 className="chain-config-input-with-btn"
                 onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; e.currentTarget.classList.add('chain-config-drop-active'); }}
@@ -419,10 +419,10 @@ const ImportFileConfig = ({ config, onChange, onChangeMulti, fileOptions = [] })
                     onDragOver={(e) => { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }}
                 />
                 <button className="chain-config-browse-btn" onClick={handleBrowse} title="Browse files">
-                    <LuFolderOpen size={13} />
+                    <LuFolderOpen size={14} />
                 </button>
             </div>
-            <label>Target Table Name</label>
+            <label>Target table name</label>
             <input
                 type="text"
                 value={config.tableName || ''}
@@ -430,7 +430,7 @@ const ImportFileConfig = ({ config, onChange, onChangeMulti, fileOptions = [] })
                 placeholder="raw_sales"
                 className="chain-config-input"
             />
-            <label>File Type</label>
+            <label>File type</label>
             <select
                 value={config.fileType || 'csv'}
                 onChange={(e) => onChange('fileType', e.target.value)}
@@ -453,7 +453,7 @@ const ImportFileConfig = ({ config, onChange, onChangeMulti, fileOptions = [] })
                         className="chain-config-input chain-config-input-sm"
                         maxLength={3}
                     />
-                    <label>Skip Rows <span className="chain-config-optional">(optional)</span></label>
+                    <label>Skip rows <span className="chain-config-optional">(optional)</span></label>
                     <input
                         type="number"
                         value={config.skipRows || '0'}
@@ -466,7 +466,7 @@ const ImportFileConfig = ({ config, onChange, onChangeMulti, fileOptions = [] })
             )}
             {config.fileType === 'xlsx' && (
                 <>
-                    <label>Sheet Name <span className="chain-config-optional">(optional, default: first sheet)</span></label>
+                    <label>Sheet name <span className="chain-config-optional">(optional, default: first sheet)</span></label>
                     <input
                         type="text"
                         value={config.sheetName || ''}
@@ -523,7 +523,7 @@ const ImportFileConfig = ({ config, onChange, onChangeMulti, fileOptions = [] })
 
 const ImportFolderConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
-        <label>Folder Path</label>
+        <label>Folder path</label>
         <input
             type="text"
             value={config.folderPath || ''}
@@ -531,7 +531,7 @@ const ImportFolderConfig = ({ config, onChange }) => (
             placeholder="data/raw/"
             className="chain-config-input"
         />
-        <label>File Pattern</label>
+        <label>File pattern</label>
         <input
             type="text"
             value={config.filePattern || '*.csv'}
@@ -539,7 +539,7 @@ const ImportFolderConfig = ({ config, onChange }) => (
             placeholder="*.csv"
             className="chain-config-input"
         />
-        <label>Target Table Name</label>
+        <label>Target table name</label>
         <input
             type="text"
             value={config.tableName || ''}
@@ -570,7 +570,7 @@ const ExportFileConfig = ({ config, onChange }) => {
 
     return (
         <div className="chain-config-section">
-            <label>SQL Query <span className="chain-config-optional">(optional — auto-resolved from upstream)</span></label>
+            <label>SQL query <span className="chain-config-optional">(optional — auto-resolved from upstream)</span></label>
             <textarea
                 value={config.query || ''}
                 onChange={(e) => onChange('query', e.target.value)}
@@ -583,7 +583,7 @@ const ExportFileConfig = ({ config, onChange }) => {
                     <LuLightbulb size={12} />{' '}Leave empty to automatically export from the connected upstream node.
                 </p>
             )}
-            <label>Output Format</label>
+            <label>Output format</label>
             <select
                 value={config.format || 'csv'}
                 onChange={(e) => onChange('format', e.target.value)}
@@ -624,7 +624,7 @@ const ExportFileConfig = ({ config, onChange }) => {
                 </>
             )}
             <SelectorDeDestino valor={config.destino} onChange={(v) => onChange('destino', v)} />
-            <label>{config.destino ? 'File name' : 'Output File Path'}</label>
+            <label>{config.destino ? 'File name' : 'Output file path'}</label>
             <div className="chain-config-input-with-btn">
                 <input
                     type="text"
@@ -635,7 +635,7 @@ const ExportFileConfig = ({ config, onChange }) => {
                 />
                 {!config.destino && (
                     <button className="chain-config-browse-btn" onClick={handleBrowse} title="Choose output location">
-                        <LuFolderOpen size={13} />
+                        <LuFolderOpen size={14} />
                     </button>
                 )}
             </div>
@@ -649,7 +649,7 @@ const ExportFileConfig = ({ config, onChange }) => {
             )}
             {(config.format === 'parquet' || config.format === 'csv') && (
                 <>
-                    <label>Partition By <span className="chain-config-optional">(optional)</span></label>
+                    <label>Partition by <span className="chain-config-optional">(optional)</span></label>
                     <input
                         type="text"
                         value={Array.isArray(config.partitionBy) ? config.partitionBy.join(', ') : (config.partitionBy || '')}
@@ -673,7 +673,7 @@ const ExportFileConfig = ({ config, onChange }) => {
 // pipeline writes unattended looks like one a person would have picked.
 const ChartAxisFields = ({ config, onChange }) => (
     <>
-        <label>Chart Type</label>
+        <label>Chart type</label>
         <select
             value={config.chartType || 'bar'}
             onChange={(e) => onChange('chartType', e.target.value)}
@@ -692,7 +692,7 @@ const ChartAxisFields = ({ config, onChange }) => (
             <option value="funnel">Funnel</option>
             <option value="waterfall">Waterfall</option>
         </select>
-        <label>X Axis <span className="chain-config-optional">(optional — auto-picked)</span></label>
+        <label>X axis <span className="chain-config-optional">(optional — auto-picked)</span></label>
         <input
             type="text"
             value={config.xAxisKey || ''}
@@ -700,7 +700,7 @@ const ChartAxisFields = ({ config, onChange }) => (
             placeholder="column name"
             className="chain-config-input"
         />
-        <label>Y Axis <span className="chain-config-optional">(optional — auto-picked)</span></label>
+        <label>Y axis <span className="chain-config-optional">(optional — auto-picked)</span></label>
         <input
             type="text"
             value={config.yAxisKeys || ''}
@@ -708,7 +708,7 @@ const ChartAxisFields = ({ config, onChange }) => (
             placeholder="column name(s), comma-separated"
             className="chain-config-input"
         />
-        <label>Chart Title <span className="chain-config-optional">(optional)</span></label>
+        <label>Chart title <span className="chain-config-optional">(optional)</span></label>
         <input
             type="text"
             value={config.chartTitle || ''}
@@ -721,7 +721,7 @@ const ChartAxisFields = ({ config, onChange }) => (
 
 const ChartNodeConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
-        <label>SQL Query <span className="chain-config-optional">(optional — auto-resolved from upstream)</span></label>
+        <label>SQL query <span className="chain-config-optional">(optional — auto-resolved from upstream)</span></label>
         <textarea
             value={config.query || ''}
             onChange={(e) => onChange('query', e.target.value)}
@@ -750,7 +750,7 @@ const ReportNodeConfig = ({ config, onChange }) => {
     const outputType = config.outputType === 'deck' ? 'deck' : 'notebook';
     return (
         <div className="chain-config-section">
-            <label>SQL Query <span className="chain-config-optional">(optional — auto-resolved from upstream)</span></label>
+            <label>SQL query <span className="chain-config-optional">(optional — auto-resolved from upstream)</span></label>
             <textarea
                 value={config.query || ''}
                 onChange={(e) => onChange('query', e.target.value)}
@@ -763,7 +763,7 @@ const ReportNodeConfig = ({ config, onChange }) => {
                     <LuLightbulb size={12} />{' '}Leave empty to report on the connected upstream node's output.
                 </p>
             )}
-            <label>Output Type</label>
+            <label>Output type</label>
             <select
                 value={outputType}
                 onChange={(e) => onChange('outputType', e.target.value)}
@@ -777,7 +777,7 @@ const ReportNodeConfig = ({ config, onChange }) => {
                 type="text"
                 value={config.title || ''}
                 onChange={(e) => onChange('title', e.target.value)}
-                placeholder="Weekly Sales Report"
+                placeholder="Weekly sales report"
                 className="chain-config-input"
             />
             {outputType === 'deck' && <ChartAxisFields config={config} onChange={onChange} />}
@@ -800,7 +800,7 @@ const ReportNodeConfig = ({ config, onChange }) => {
 
 const CheckpointConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
-        <label>Resume Label</label>
+        <label>Resume label</label>
         <input
             type="text"
             value={config.resumeLabel || ''}
@@ -816,7 +816,7 @@ const CheckpointConfig = ({ config, onChange }) => (
 
 const TableRefConfig = ({ config, onChange, tableOptions = [] }) => (
     <div className="chain-config-section">
-        <label>Table / View Name</label>
+        <label>Table / View name</label>
         <Combobox
             value={config.tableName || ''}
             onChange={(v) => onChange('tableName', v)}
@@ -884,7 +884,7 @@ const PublicarConfig = ({ config, onChange }) => {
                         <input type="text" className="chain-config-input" value={config.carpeta || ''} spellCheck={false}
                             onChange={(e) => onChange('carpeta', e.target.value)} placeholder="C:\\Shared\\published or s3://bucket/published" />
                         {window.electronAPI?.selectFolder && (
-                            <button className="chain-config-browse-btn" onClick={elegirCarpeta} title="Choose a folder"><LuFolderOpen size={13} /></button>
+                            <button className="chain-config-browse-btn" onClick={elegirCarpeta} title="Choose a folder"><LuFolderOpen size={14} /></button>
                         )}
                     </div>
                 </>
@@ -923,7 +923,7 @@ const PublicarConfig = ({ config, onChange }) => {
 
 const MergeTablesConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
-        <label>Result Table Name</label>
+        <label>Result table name</label>
         <input
             type="text"
             value={config.tableName || 'merged_data'}
@@ -931,7 +931,7 @@ const MergeTablesConfig = ({ config, onChange }) => (
             placeholder="merged_data"
             className="chain-config-input"
         />
-        <label>Merge Mode</label>
+        <label>Merge mode</label>
         <select
             value={config.mergeMode || 'union_all'}
             onChange={(e) => onChange('mergeMode', e.target.value)}
@@ -948,14 +948,14 @@ const MergeTablesConfig = ({ config, onChange }) => (
 
 const AssertConfig = ({ config, onChange, columnOptions = [] }) => (
     <div className="chain-config-section">
-        <label>Assertion Type</label>
+        <label>Assertion type</label>
         <select
             value={config.assertType || 'not_empty'}
             onChange={(e) => onChange('assertType', e.target.value)}
             className="chain-config-select"
         >
             <option value="not_empty">Table is not empty</option>
-            <option value="row_count_gt">Row count greater than...</option>
+            <option value="row_count_gt">Row count greater than…</option>
             <option value="no_nulls">No NULL values in column</option>
             <option value="unique">Column values are unique</option>
             <option value="custom_query">Custom SQL query</option>
@@ -963,7 +963,7 @@ const AssertConfig = ({ config, onChange, columnOptions = [] }) => (
 
         {config.assertType !== 'custom_query' && (
             <>
-                <label>Table Name <span className="chain-config-optional">(optional if connected)</span></label>
+                <label>Table name <span className="chain-config-optional">(optional if connected)</span></label>
                 <input
                     type="text"
                     value={config.tableName || ''}
@@ -976,7 +976,7 @@ const AssertConfig = ({ config, onChange, columnOptions = [] }) => (
 
         {config.assertType === 'row_count_gt' && (
             <>
-                <label>Minimum Rows</label>
+                <label>Minimum rows</label>
                 <input
                     type="number"
                     value={config.threshold || '0'}
@@ -990,7 +990,7 @@ const AssertConfig = ({ config, onChange, columnOptions = [] }) => (
 
         {(config.assertType === 'no_nulls' || config.assertType === 'unique') && (
             <>
-                <label>Column Name</label>
+                <label>Column name</label>
                 <Combobox
                     value={config.column || ''}
                     onChange={(v) => onChange('column', v)}
@@ -1003,7 +1003,7 @@ const AssertConfig = ({ config, onChange, columnOptions = [] }) => (
 
         {config.assertType === 'custom_query' && (
             <>
-                <label>SQL Query</label>
+                <label>SQL query</label>
                 <textarea
                     value={config.query || ''}
                     onChange={(e) => onChange('query', e.target.value)}
@@ -1035,14 +1035,14 @@ const JoinTablesConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input
                 type="text"
                 value={config.tableName || 'joined_data'}
                 onChange={(e) => onChange('tableName', e.target.value)}
                 className="chain-config-input"
             />
-            <label>Join Type</label>
+            <label>Join type</label>
             <select
                 value={config.joinType || 'LEFT'}
                 onChange={(e) => onChange('joinType', e.target.value)}
@@ -1059,10 +1059,10 @@ const JoinTablesConfig = ({ config, onChange, columnOptions = [] }) => {
                     <Combobox value={k.left || ''} onChange={(v) => update(i, { left: v })} options={columnOptions} placeholder="left column" className="chain-config-input chain-config-input-sm" />
                     <span style={{ color: 'var(--text-muted)', fontSize: 13 }}>=</span>
                     <Combobox value={k.right || ''} onChange={(v) => update(i, { right: v })} options={[]} placeholder="right column" className="chain-config-input chain-config-input-sm" />
-                    <button className="chain-config-remove-btn" onClick={() => remove(i)}><LuMinus size={12} /></button>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => remove(i)}><LuMinus size={12} /></button>
                 </div>
             ))}
-            <button className="chain-config-add-btn" onClick={add}><LuPlus size={12} /> Add Key</button>
+            <button className="chain-config-add-btn" onClick={add}><LuPlus size={12} /> Add key</button>
             <p className="chain-config-hint chain-config-hint-info">
                 <LuLightbulb size={12} />{' '}Connect exactly 2 upstream nodes (1st = left, 2nd = right). Add multiple keys for a composite join. (The right-side column list isn't shown — the second table's schema isn't known here.)
             </p>
@@ -1088,7 +1088,7 @@ const FilterConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input
                 type="text"
                 value={config.tableName || 'filtered_data'}
@@ -1098,7 +1098,7 @@ const FilterConfig = ({ config, onChange, columnOptions = [] }) => {
 
             {conditions.length > 1 && (
                 <>
-                    <label>Combine Conditions With</label>
+                    <label>Combine conditions with</label>
                     <select
                         value={config.connector || 'AND'}
                         onChange={(e) => onChange('connector', e.target.value)}
@@ -1162,7 +1162,7 @@ const FilterConfig = ({ config, onChange, columnOptions = [] }) => {
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={addCondition}>
-                <LuPlus size={12} /> Add Condition
+                <LuPlus size={12} /> Add condition
             </button>
         </div>
     );
@@ -1201,7 +1201,7 @@ const GroupAggregateConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input
                 type="text"
                 value={config.tableName || 'aggregated_data'}
@@ -1209,14 +1209,14 @@ const GroupAggregateConfig = ({ config, onChange, columnOptions = [] }) => {
                 className="chain-config-input"
             />
 
-            <label>Group By Columns</label>
+            <label>Group by columns</label>
             {columnOptions.length > 0 ? (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 1, maxHeight: 180, overflowY: 'auto', border: '1px solid var(--border-default)', borderRadius: 6, padding: 4 }}>
                     {[...new Set([...columnOptions.map(o => o.value), ...groupColumns])].map(name => {
                         const hint = columnOptions.find(o => o.value === name)?.hint;
                         const checked = groupColumns.includes(name);
                         return (
-                            <label key={name} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '3px 6px', fontSize: 12, cursor: 'pointer', borderRadius: 4 }}>
+                            <label key={name} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 6px', fontSize: 12, cursor: 'pointer', borderRadius: 4 }}>
                                 <input
                                     type="checkbox"
                                     checked={checked}
@@ -1241,13 +1241,13 @@ const GroupAggregateConfig = ({ config, onChange, columnOptions = [] }) => {
                                 placeholder="column_name"
                                 className="chain-config-input chain-config-input-sm"
                             />
-                            <button className="chain-config-remove-btn" onClick={() => removeGroupColumn(i)}>
+                            <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeGroupColumn(i)}>
                                 <LuMinus size={12} />
                             </button>
                         </div>
                     ))}
                     <button className="chain-config-add-btn" onClick={addGroupColumn}>
-                        <LuPlus size={12} /> Add Group Column
+                        <LuPlus size={12} /> Add group column
                     </button>
                 </>
             )}
@@ -1289,7 +1289,7 @@ const GroupAggregateConfig = ({ config, onChange, columnOptions = [] }) => {
                         placeholder="alias"
                         className="chain-config-input chain-config-input-sm"
                     />
-                    <button className="chain-config-remove-btn" onClick={() => removeAggregation(i)}>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeAggregation(i)}>
                         <LuMinus size={12} />
                     </button>
                     {agg.func === 'PERCENTILE' && (
@@ -1313,7 +1313,7 @@ const GroupAggregateConfig = ({ config, onChange, columnOptions = [] }) => {
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={addAggregation}>
-                <LuPlus size={12} /> Add Aggregation
+                <LuPlus size={12} /> Add aggregation
             </button>
 
             <label style={{ marginTop: 8 }}>HAVING <span className="chain-config-optional">(optional)</span></label>
@@ -1346,7 +1346,7 @@ const SelectColumnsConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input
                 type="text"
                 value={config.tableName || 'selected_columns'}
@@ -1371,13 +1371,13 @@ const SelectColumnsConfig = ({ config, onChange, columnOptions = [] }) => {
                         placeholder="rename as (optional)"
                         className="chain-config-input chain-config-input-sm"
                     />
-                    <button className="chain-config-remove-btn" onClick={() => removeColumn(i)}>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeColumn(i)}>
                         <LuMinus size={12} />
                     </button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={addColumn}>
-                <LuPlus size={12} /> Add Column
+                <LuPlus size={12} /> Add column
             </button>
         </div>
     );
@@ -1402,7 +1402,7 @@ const DeduplicateConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input
                 type="text"
                 value={config.tableName || 'deduplicated'}
@@ -1420,7 +1420,7 @@ const DeduplicateConfig = ({ config, onChange, columnOptions = [] }) => {
                 <option value="last">Last occurrence</option>
             </select>
 
-            <label>Key Columns <span className="chain-config-optional">(empty = all columns)</span></label>
+            <label>Key columns <span className="chain-config-optional">(empty = all columns)</span></label>
             {keyColumns.map((col, i) => (
                 <div key={i} className="chain-config-inline-row">
                     <Combobox
@@ -1430,13 +1430,13 @@ const DeduplicateConfig = ({ config, onChange, columnOptions = [] }) => {
                         placeholder="column_name"
                         className="chain-config-input chain-config-input-sm"
                     />
-                    <button className="chain-config-remove-btn" onClick={() => removeKeyColumn(i)}>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeKeyColumn(i)}>
                         <LuMinus size={12} />
                     </button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={addKeyColumn}>
-                <LuPlus size={12} /> Add Key Column
+                <LuPlus size={12} /> Add key column
             </button>
             <p className="chain-config-hint">
                 If no key columns are specified, exact duplicate rows will be removed.
@@ -1483,7 +1483,7 @@ const AddColumnConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input
                 type="text"
                 value={config.tableName || 'with_column'}
@@ -1491,7 +1491,7 @@ const AddColumnConfig = ({ config, onChange, columnOptions = [] }) => {
                 className="chain-config-input"
             />
 
-            <label>New Columns</label>
+            <label>New columns</label>
             {newColumns.map((col, i) => (
                 <div key={i} className="chain-config-column-builder">
                     <div className="chain-config-column-def">
@@ -1509,7 +1509,7 @@ const AddColumnConfig = ({ config, onChange, columnOptions = [] }) => {
                             placeholder='e.g. price * quantity'
                             className="chain-config-input"
                         />
-                        <button className="chain-config-remove-btn" onClick={() => removeNewColumn(i)}>
+                        <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeNewColumn(i)}>
                             <LuMinus size={12} />
                         </button>
                     </div>
@@ -1540,7 +1540,7 @@ const AddColumnConfig = ({ config, onChange, columnOptions = [] }) => {
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={addNewColumn}>
-                <LuPlus size={12} /> Add Column
+                <LuPlus size={12} /> Add column
             </button>
             <p className="chain-config-hint">
                 Build expressions with the buttons, or type SQL directly: price * quantity, UPPER(name), YEAR(date), CONCAT(first, ' ', last)
@@ -1567,7 +1567,7 @@ const SortConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input
                 type="text"
                 value={config.tableName || 'sorted_data'}
@@ -1575,7 +1575,7 @@ const SortConfig = ({ config, onChange, columnOptions = [] }) => {
                 className="chain-config-input"
             />
 
-            <label>Sort By</label>
+            <label>Sort by</label>
             {sortColumns.map((col, i) => (
                 <div key={i} className="chain-config-inline-row">
                     <Combobox
@@ -1593,13 +1593,13 @@ const SortConfig = ({ config, onChange, columnOptions = [] }) => {
                         <option value="ASC">A → Z (ascending)</option>
                         <option value="DESC">Z → A (descending)</option>
                     </select>
-                    <button className="chain-config-remove-btn" onClick={() => removeSortColumn(i)}>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => removeSortColumn(i)}>
                         <LuMinus size={12} />
                     </button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={addSortColumn}>
-                <LuPlus size={12} /> Add Sort Column
+                <LuPlus size={12} /> Add sort column
             </button>
         </div>
     );
@@ -1607,14 +1607,14 @@ const SortConfig = ({ config, onChange, columnOptions = [] }) => {
 
 const SampleConfig = ({ config, onChange, columnOptions = [] }) => (
     <div className="chain-config-section">
-        <label>Result Table Name</label>
+        <label>Result table name</label>
         <input
             type="text"
             value={config.tableName || 'sample_data'}
             onChange={(e) => onChange('tableName', e.target.value)}
             className="chain-config-input"
         />
-        <label>Sample Type</label>
+        <label>Sample type</label>
         <select
             value={config.sampleType || 'rows'}
             onChange={(e) => onChange('sampleType', e.target.value)}
@@ -1626,7 +1626,7 @@ const SampleConfig = ({ config, onChange, columnOptions = [] }) => (
         </select>
         {config.sampleType === 'stratified' && (
             <>
-                <label>Group Column</label>
+                <label>Group column</label>
                 <Combobox
                     value={config.strataColumn || ''}
                     onChange={(v) => onChange('strataColumn', v)}
@@ -1636,7 +1636,7 @@ const SampleConfig = ({ config, onChange, columnOptions = [] }) => (
                 />
             </>
         )}
-        <label>{config.sampleType === 'percent' ? 'Percentage (%)' : config.sampleType === 'stratified' ? 'Rows per group' : 'Number of Rows'}</label>
+        <label>{config.sampleType === 'percent' ? 'Percentage (%)' : config.sampleType === 'stratified' ? 'Rows per group' : 'Number of rows'}</label>
         <input
             type="number"
             value={config.sampleValue || '100'}
@@ -1650,14 +1650,14 @@ const SampleConfig = ({ config, onChange, columnOptions = [] }) => (
 
 const PivotConfig = ({ config, onChange, columnOptions = [] }) => (
     <div className="chain-config-section">
-        <label>Result Table Name</label>
+        <label>Result table name</label>
         <input
             type="text"
             value={config.tableName || 'pivoted_data'}
             onChange={(e) => onChange('tableName', e.target.value)}
             className="chain-config-input"
         />
-        <label>Group Column (rows)</label>
+        <label>Group column (rows)</label>
         <Combobox
             value={config.groupColumn || ''}
             onChange={(v) => onChange('groupColumn', v)}
@@ -1673,7 +1673,7 @@ const PivotConfig = ({ config, onChange, columnOptions = [] }) => (
             placeholder="e.g. month"
             className="chain-config-input"
         />
-        <label>Value Column</label>
+        <label>Value column</label>
         <Combobox
             value={config.valueColumn || ''}
             onChange={(v) => onChange('valueColumn', v)}
@@ -1681,7 +1681,7 @@ const PivotConfig = ({ config, onChange, columnOptions = [] }) => (
             placeholder="e.g. sales_amount"
             className="chain-config-input"
         />
-        <label>Aggregation Function</label>
+        <label>Aggregation function</label>
         <select
             value={config.aggFunc || 'SUM'}
             onChange={(e) => onChange('aggFunc', e.target.value)}
@@ -1701,7 +1701,7 @@ const PivotConfig = ({ config, onChange, columnOptions = [] }) => (
 
 const RenameTableConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
-        <label>New Table Name</label>
+        <label>New table name</label>
         <input
             type="text"
             value={config.newName || ''}
@@ -1717,7 +1717,7 @@ const RenameTableConfig = ({ config, onChange }) => (
 
 const CreateTableConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
-        <label>Target Table Name</label>
+        <label>Target table name</label>
         <input
             type="text"
             value={config.tableName || ''}
@@ -1725,11 +1725,11 @@ const CreateTableConfig = ({ config, onChange }) => (
             placeholder="my_new_table"
             className="chain-config-input"
         />
-        <label>SQL Query <span className="chain-config-optional">(optional)</span></label>
+        <label>SQL query <span className="chain-config-optional">(optional)</span></label>
         <textarea
             value={config.query || ''}
             onChange={(e) => onChange('query', e.target.value)}
-            placeholder="SELECT * FROM ..."
+            placeholder="SELECT * FROM …"
             className="chain-config-textarea chain-config-sql"
             rows={4}
         />
@@ -1911,7 +1911,7 @@ const SqlPreview = ({ nodeType, config }) => {
             <div className="chain-config-sql-preview-header" onClick={() => setExpanded(!expanded)}>
                 {expanded ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                 <LuCode size={12} />
-                <span>SQL Preview</span>
+                <span>SQL preview</span>
             </div>
             {expanded && (
                 <div className="chain-config-sql-preview-empty">
@@ -1933,10 +1933,10 @@ const SqlPreview = ({ nodeType, config }) => {
             <div className="chain-config-sql-preview-header" onClick={() => setExpanded(!expanded)}>
                 {expanded ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                 <LuCode size={12} />
-                <span>SQL Preview</span>
+                <span>SQL preview</span>
                 {expanded && (
                     <button className="chain-config-sql-copy" onClick={handleCopy} title="Copy SQL">
-                        <LuCopy size={11} />
+                        <LuCopy size={12} />
                         <span>{copied ? 'Copied!' : 'Copy'}</span>
                     </button>
                 )}
@@ -1956,7 +1956,7 @@ const TypeCastConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input type="text" value={config.tableName || 'casted_data'} onChange={e => onChange('tableName', e.target.value)} className="chain-config-input" />
             <label>Casts</label>
             {casts.map((c, i) => (
@@ -1966,11 +1966,11 @@ const TypeCastConfig = ({ config, onChange, columnOptions = [] }) => {
                         {TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
                     <input type="text" value={c.alias || ''} onChange={e => { const u = [...casts]; u[i] = { ...u[i], alias: e.target.value }; onChange('casts', u); }} placeholder="alias (optional)" className="chain-config-input chain-config-input-sm" />
-                    <button className="chain-config-remove-btn" onClick={() => onChange('casts', casts.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('casts', casts.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={() => onChange('casts', [...casts, { column: '', targetType: 'VARCHAR', alias: '' }])}>
-                <LuPlus size={12} /> Add Cast
+                <LuPlus size={12} /> Add cast
             </button>
             <p className="chain-config-hint">Uses TRY_CAST — invalid values become NULL instead of failing.</p>
         </div>
@@ -1983,9 +1983,9 @@ const WindowFunctionsConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input type="text" value={config.tableName || 'with_window'} onChange={e => onChange('tableName', e.target.value)} className="chain-config-input" />
-            <label>Window Functions</label>
+            <label>Window functions</label>
             {windows.map((w, i) => (
                 <div key={i} className="chain-config-window-row">
                     <div className="chain-config-inline-row">
@@ -1994,14 +1994,14 @@ const WindowFunctionsConfig = ({ config, onChange, columnOptions = [] }) => {
                         </select>
                         <Combobox value={w.column || ''} onChange={v => { const u = [...windows]; u[i] = { ...u[i], column: v }; onChange('windows', u); }} options={[{ value: '*' }, ...columnOptions]} placeholder="column (or * for COUNT)" className="chain-config-input chain-config-input-sm" />
                         <input type="text" value={w.alias || ''} onChange={e => { const u = [...windows]; u[i] = { ...u[i], alias: e.target.value }; onChange('windows', u); }} placeholder="alias" className="chain-config-input chain-config-input-sm" />
-                        <button className="chain-config-remove-btn" onClick={() => onChange('windows', windows.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                        <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('windows', windows.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                     </div>
                     <input type="text" value={(w.partitionBy || []).join(', ')} onChange={e => { const u = [...windows]; u[i] = { ...u[i], partitionBy: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }; onChange('windows', u); }} placeholder="PARTITION BY: col1, col2" className="chain-config-input" />
                     <input type="text" value={(w.orderBy || []).join(', ')} onChange={e => { const u = [...windows]; u[i] = { ...u[i], orderBy: e.target.value.split(',').map(s => s.trim()).filter(Boolean) }; onChange('windows', u); }} placeholder="ORDER BY: col1, col2" className="chain-config-input" />
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={() => onChange('windows', [...windows, { func: 'ROW_NUMBER', column: '', alias: '', partitionBy: [], orderBy: [] }])}>
-                <LuPlus size={12} /> Add Window Function
+                <LuPlus size={12} /> Add window function
             </button>
         </div>
     );
@@ -2013,23 +2013,23 @@ const UnpivotConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input type="text" value={config.tableName || 'unpivoted_data'} onChange={e => onChange('tableName', e.target.value)} className="chain-config-input" />
             <label>Value Columns (become rows)</label>
             {valueColumns.map((col, i) => (
                 <div key={i} className="chain-config-inline-row">
                     <Combobox value={col} onChange={v => { const u = [...valueColumns]; u[i] = v; onChange('valueColumns', u); }} options={columnOptions} placeholder="column_name" className="chain-config-input chain-config-input-sm" />
-                    <button className="chain-config-remove-btn" onClick={() => onChange('valueColumns', valueColumns.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('valueColumns', valueColumns.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={() => onChange('valueColumns', [...valueColumns, ''])}>
-                <LuPlus size={12} /> Add Value Column
+                <LuPlus size={12} /> Add value column
             </button>
-            <label>Name Column</label>
+            <label>Name column</label>
             <input type="text" value={config.nameColumn || 'variable'} onChange={e => onChange('nameColumn', e.target.value)} placeholder="variable" className="chain-config-input" />
-            <label>Value Column</label>
+            <label>Value column</label>
             <input type="text" value={config.valueColumn || 'value'} onChange={e => onChange('valueColumn', e.target.value)} placeholder="value" className="chain-config-input" />
-            <p className="chain-config-hint">Turns wide data (many columns) into tall data (many rows). Each selected column becomes a row with the column name in "Name Column" and the value in "Value Column".</p>
+            <p className="chain-config-hint">Turns wide data (many columns) into tall data (many rows). Each selected column becomes a row with the column name in "Name column" and the value in "Value column".</p>
         </div>
     );
 };
@@ -2072,7 +2072,7 @@ const HttpFetchConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
         <label>URL</label>
         <input type="text" value={config.url || ''} onChange={e => onChange('url', e.target.value)} placeholder="https://example.com/data.csv" className="chain-config-input" />
-        <label>Table Name</label>
+        <label>Table name</label>
         <input type="text" value={config.tableName || 'fetched_data'} onChange={e => onChange('tableName', e.target.value)} placeholder="fetched_data" className="chain-config-input" />
         <label>Format</label>
         <select value={config.format || 'csv'} onChange={e => onChange('format', e.target.value)} className="chain-config-select">
@@ -2110,7 +2110,7 @@ const BucketReadConfig = ({ config, onChange }) => {
                 <option value="csv">CSV</option>
                 <option value="json">JSON</option>
             </select>
-            <label>Table Name</label>
+            <label>Table name</label>
             <input type="text" value={config.tableName || 'cloud_data'} onChange={e => onChange('tableName', e.target.value)} placeholder="cloud_data" className="chain-config-input" />
             <p className="chain-config-hint chain-config-hint-info">
                 <LuLightbulb size={12} />{' '}Reads directly from {provider === 'gcs' ? 'Google Cloud Storage' : 'S3-compatible storage'}. Configure credentials in Settings → Cloud. Glob patterns like <code>*.parquet</code> are supported.
@@ -2133,9 +2133,9 @@ const GSheetReadConfig = ({ config, onChange }) => (
             placeholder="1AbC… or full Google Sheets URL"
             className="chain-config-input"
         />
-        <label>Sheet / Tab Name <span className="chain-config-optional">(optional)</span></label>
+        <label>Sheet / Tab name <span className="chain-config-optional">(optional)</span></label>
         <input type="text" value={config.sheet || ''} onChange={e => onChange('sheet', e.target.value)} placeholder="Sheet1" className="chain-config-input" />
-        <label>Table Name</label>
+        <label>Table name</label>
         <input type="text" value={config.tableName || 'gsheet_data'} onChange={e => onChange('tableName', e.target.value)} placeholder="gsheet_data" className="chain-config-input" />
         <p className="chain-config-hint chain-config-hint-info">
             <LuLightbulb size={12} />{' '}Requires a Google service-account key configured in Settings. The account must have read access to the sheet.
@@ -2149,7 +2149,7 @@ const AiEnrichConfig = ({ config, onChange, columnOptions = [] }) => {
     const setOption = (key, value) => onChange('options', { ...options, [key]: value });
     return (
         <div className="chain-config-section">
-            <label>Input Column</label>
+            <label>Input column</label>
             <Combobox
                 value={config.inputColumn || ''}
                 onChange={v => onChange('inputColumn', v)}
@@ -2182,9 +2182,9 @@ const AiEnrichConfig = ({ config, onChange, columnOptions = [] }) => {
                     <textarea value={options.instruction || ''} onChange={e => setOption('instruction', e.target.value)} placeholder="Describe exactly what to return for each row…" className="chain-config-textarea" rows={3} />
                 </>
             )}
-            <label>Output Column</label>
+            <label>Output column</label>
             <input type="text" value={config.outputColumn || 'ai_result'} onChange={e => onChange('outputColumn', e.target.value)} placeholder="ai_result" className="chain-config-input" />
-            <label>Max Rows</label>
+            <label>Max rows</label>
             <input
                 type="number"
                 value={config.maxRows ?? 500}
@@ -2193,7 +2193,7 @@ const AiEnrichConfig = ({ config, onChange, columnOptions = [] }) => {
                 className="chain-config-input chain-config-input-sm"
             />
             <p className="chain-config-hint chain-config-hint-info">
-                <LuLightbulb size={12} />{' '}Runs the active AI model once per row using the configured provider. Keep Max Rows modest — large tables mean many calls.
+                <LuLightbulb size={12} />{' '}Runs the active AI model once per row using the configured provider. Keep Max rows modest — large tables mean many calls.
             </p>
         </div>
     );
@@ -2216,9 +2216,9 @@ const CleanConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input type="text" value={config.tableName || 'cleaned_data'} onChange={e => onChange('tableName', e.target.value)} className="chain-config-input" />
-            <label>Cleaning Operations</label>
+            <label>Cleaning operations</label>
             {operations.map((op, i) => (
                 <div key={i} className="chain-config-clean-row">
                     <div className="chain-config-inline-row">
@@ -2226,7 +2226,7 @@ const CleanConfig = ({ config, onChange, columnOptions = [] }) => {
                         <select value={op.type || 'trim'} onChange={e => { const u = [...operations]; u[i] = { ...u[i], type: e.target.value }; onChange('operations', u); }} className="chain-config-select chain-config-select-sm">
                             {CLEAN_TYPES.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
                         </select>
-                        <button className="chain-config-remove-btn" onClick={() => onChange('operations', operations.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                        <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('operations', operations.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                     </div>
                     {op.type === 'replace' && (
                         <div className="chain-config-inline-row">
@@ -2255,7 +2255,7 @@ const CleanConfig = ({ config, onChange, columnOptions = [] }) => {
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={() => onChange('operations', [...operations, { column: '', type: 'trim' }])}>
-                <LuPlus size={12} /> Add Operation
+                <LuPlus size={12} /> Add operation
             </button>
         </div>
     );
@@ -2281,10 +2281,10 @@ const DateOpsConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input type="text" value={config.tableName || 'dated_data'} onChange={e => onChange('tableName', e.target.value)} className="chain-config-input" />
 
-            <label>Date Operations</label>
+            <label>Date operations</label>
             {operations.map((o, i) => (
                 <div key={i} className="chain-config-clean-row">
                     <div className="chain-config-inline-row">
@@ -2292,7 +2292,7 @@ const DateOpsConfig = ({ config, onChange, columnOptions = [] }) => {
                         <select value={o.op || 'parse'} onChange={e => update(i, { op: e.target.value })} className="chain-config-select chain-config-select-sm">
                             {DATE_OPS.map(t => <option key={t.value} value={t.value}>{t.label}</option>)}
                         </select>
-                        <button className="chain-config-remove-btn" onClick={() => remove(i)}><LuMinus size={12} /></button>
+                        <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => remove(i)}><LuMinus size={12} /></button>
                     </div>
 
                     {(o.op === 'parse' || o.op === 'format') && (
@@ -2340,7 +2340,7 @@ const DateOpsConfig = ({ config, onChange, columnOptions = [] }) => {
                     />
                 </div>
             ))}
-            <button className="chain-config-add-btn" onClick={add}><LuPlus size={12} /> Add Operation</button>
+            <button className="chain-config-add-btn" onClick={add}><LuPlus size={12} /> Add operation</button>
             <p className="chain-config-hint">
                 Uses TRY_* — invalid values become NULL instead of failing. Set the output column equal
                 to the source column to replace it in place.
@@ -2355,18 +2355,18 @@ const FlattenConfig = ({ config, onChange, columnOptions = [] }) => {
     const updatePath = (i, patch) => onChange('paths', paths.map((p, j) => (j === i ? { ...p, ...patch } : p)));
     return (
         <div className="chain-config-section">
-            <label>Result Table Name</label>
+            <label>Result table name</label>
             <input type="text" value={config.tableName || 'flattened_data'} onChange={e => onChange('tableName', e.target.value)} className="chain-config-input" />
             <label>Mode</label>
             <select value={mode} onChange={e => onChange('mode', e.target.value)} className="chain-config-select">
                 <option value="fields">Extract JSON fields → columns</option>
                 <option value="explode">Explode array → rows</option>
             </select>
-            <label>Source Column</label>
+            <label>Source column</label>
             <Combobox value={config.column || ''} onChange={v => onChange('column', v)} options={columnOptions} placeholder="JSON / array column" className="chain-config-input" />
             {mode === 'explode' ? (
                 <>
-                    <label>Output Column</label>
+                    <label>Output column</label>
                     <input type="text" value={config.alias || ''} onChange={e => onChange('alias', e.target.value)} placeholder={`${config.column || 'col'}_item`} className="chain-config-input" />
                 </>
             ) : (
@@ -2376,10 +2376,10 @@ const FlattenConfig = ({ config, onChange, columnOptions = [] }) => {
                         <div key={i} className="chain-config-inline-row">
                             <input type="text" value={p.path || ''} onChange={e => updatePath(i, { path: e.target.value })} placeholder="$.user.id" className="chain-config-input chain-config-input-sm" />
                             <input type="text" value={p.alias || ''} onChange={e => updatePath(i, { alias: e.target.value })} placeholder="alias" className="chain-config-input chain-config-input-sm" />
-                            <button className="chain-config-remove-btn" onClick={() => onChange('paths', paths.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                            <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('paths', paths.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                         </div>
                     ))}
-                    <button className="chain-config-add-btn" onClick={() => onChange('paths', [...paths, { path: '', alias: '' }])}><LuPlus size={12} /> Add Field</button>
+                    <button className="chain-config-add-btn" onClick={() => onChange('paths', [...paths, { path: '', alias: '' }])}><LuPlus size={12} /> Add field</button>
                 </>
             )}
             <p className="chain-config-hint">
@@ -2395,18 +2395,18 @@ const SchemaValidationConfig = ({ config, onChange, columnOptions = [] }) => {
 
     return (
         <div className="chain-config-section">
-            <label>Expected Columns</label>
+            <label>Expected columns</label>
             {expectedColumns.map((col, i) => (
                 <div key={i} className="chain-config-inline-row">
                     <Combobox value={col.name || ''} onChange={v => { const u = [...expectedColumns]; u[i] = { ...u[i], name: v }; onChange('expectedColumns', u); }} options={columnOptions} placeholder="column_name" className="chain-config-input chain-config-input-sm" />
                     <select value={col.type || 'ANY'} onChange={e => { const u = [...expectedColumns]; u[i] = { ...u[i], type: e.target.value }; onChange('expectedColumns', u); }} className="chain-config-select chain-config-select-sm">
                         {TYPES.map(t => <option key={t} value={t}>{t}</option>)}
                     </select>
-                    <button className="chain-config-remove-btn" onClick={() => onChange('expectedColumns', expectedColumns.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
+                    <button aria-label="Remove" className="chain-config-remove-btn" onClick={() => onChange('expectedColumns', expectedColumns.filter((_, j) => j !== i))}><LuMinus size={12} /></button>
                 </div>
             ))}
             <button className="chain-config-add-btn" onClick={() => onChange('expectedColumns', [...expectedColumns, { name: '', type: 'ANY' }])}>
-                <LuPlus size={12} /> Add Expected Column
+                <LuPlus size={12} /> Add expected column
             </button>
             <label style={{ marginTop: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
                 <input type="checkbox" checked={config.strict || false} onChange={e => onChange('strict', e.target.checked)} />
@@ -2421,24 +2421,24 @@ const SchemaValidationConfig = ({ config, onChange, columnOptions = [] }) => {
 
 const NotificationConfig = ({ config, onChange }) => (
     <div className="chain-config-section">
-        <label>Notification Type</label>
+        <label>Notification type</label>
         <select value={config.notifType || 'toast'} onChange={e => onChange('notifType', e.target.value)} className="chain-config-select">
             <option value="toast">App Toast (show message in UI)</option>
-            <option value="log_file">Append to Log File</option>
-            <option value="webhook">HTTP Webhook</option>
+            <option value="log_file">Append to log file</option>
+            <option value="webhook">HTTP webhook</option>
         </select>
         <label>Message</label>
         <input type="text" value={config.message || ''} onChange={e => onChange('message', e.target.value)} placeholder="Step completed successfully" className="chain-config-input" />
         {config.notifType === 'log_file' && (
             <>
-                <label>Log File Path</label>
+                <label>Log file path</label>
                 <input type="text" value={config.logFilePath || ''} onChange={e => onChange('logFilePath', e.target.value)} placeholder="logs/chain.log" className="chain-config-input" />
             </>
         )}
         {config.notifType === 'webhook' && (
             <>
                 <label>Webhook URL</label>
-                <input type="text" value={config.webhookUrl || ''} onChange={e => onChange('webhookUrl', e.target.value)} placeholder="https://hooks.example.com/..." className="chain-config-input" />
+                <input type="text" value={config.webhookUrl || ''} onChange={e => onChange('webhookUrl', e.target.value)} placeholder="https://hooks.example.com/…" className="chain-config-input" />
                 <p className="chain-config-hint">Sends a POST request with JSON body: {"{ message, timestamp }"}. Webhook failures do NOT stop the chain.</p>
             </>
         )}

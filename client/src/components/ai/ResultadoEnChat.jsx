@@ -2,6 +2,8 @@ import { useCallback, useRef, useState } from 'react';
 import { LuLoader, LuX, LuExternalLink, LuTriangleAlert } from 'react-icons/lu';
 import { API_BASE } from '../../api.js';
 
+import { Celda, claseDeCelda } from '../base/Celda';
+import { tiposDeColumnas } from '../../utils/celda';
 /**
  * **«Run» corre en el chat** (plan del Assistant, E6/A7, decisión 3).
  *
@@ -32,7 +34,7 @@ export function useConsultaEnChat() {
             if (!r.ok || d.error) { setEstado({ error: d.error || `The query failed (${r.status}).` }); return; }
             const filas = Array.isArray(d.data) ? d.data : [];
             const columnas = d.types ? Object.keys(d.types) : (filas[0] ? Object.keys(filas[0]) : []);
-            setEstado({ filas, columnas, total: d.rowCount ?? filas.length, ms: Math.round(performance.now() - t0), recortado: !!d.truncated });
+            setEstado({ filas, columnas, tipos: d.types || null, total: d.rowCount ?? filas.length, ms: Math.round(performance.now() - t0), recortado: !!d.truncated });
         } catch (e) {
             if (!p.signal.aborted) setEstado({ error: e.message });
         }
@@ -41,24 +43,22 @@ export function useConsultaEnChat() {
     return { estado, correr, cerrar };
 }
 
-const celda = (v) => (v === null || v === undefined ? <span className="ai-null-value">NULL</span>
-    : typeof v === 'object' ? JSON.stringify(v) : String(v));
 
 /** El resultado debajo de la consulta. */
 export function ResultadoEnChat({ estado, onCerrar, onAbrirEnEditor }) {
     if (!estado) return null;
     if (estado.cargando) {
-        return <div className="ai-chat-resultado ai-chat-resultado--cargando"><LuLoader size={12} className="ai-tool-spinner" /> Running…</div>;
+        return <div className="ai-chat-resultado ai-chat-resultado--cargando"><LuLoader size={12} className="girando" /> Running…</div>;
     }
     const pie = (
         <span className="ai-chat-resultado-acciones">
             {onAbrirEnEditor && (
                 <button type="button" className="ai-code-action-btn" onClick={onAbrirEnEditor} title="Open the query in a new editor tab">
-                    <LuExternalLink size={11} /> Open in editor
+                    <LuExternalLink size={12} /> Open in editor
                 </button>
             )}
             <button type="button" className="ai-code-action-btn" onClick={onCerrar} title="Hide the result">
-                <LuX size={11} />
+                <LuX size={12} />
             </button>
         </span>
     );
@@ -70,6 +70,7 @@ export function ResultadoEnChat({ estado, onCerrar, onAbrirEnEditor }) {
         );
     }
     const { filas, columnas, total, ms, recortado } = estado;
+    const tipos = tiposDeColumnas(filas, columnas, estado.tipos);
     return (
         <div className="ai-chat-resultado">
             <div className="ai-chat-resultado-cab">
@@ -79,10 +80,10 @@ export function ResultadoEnChat({ estado, onCerrar, onAbrirEnEditor }) {
             {filas.length > 0 && (
                 <div className="ai-msg-table-wrap">
                     <table>
-                        <thead><tr>{columnas.map(c => <th key={c}>{c}</th>)}</tr></thead>
+                        <thead><tr>{columnas.map(c => <th key={c} className={claseDeCelda(tipos[c])}>{c}</th>)}</tr></thead>
                         <tbody>
                             {filas.slice(0, FILAS).map((f, i) => (
-                                <tr key={i}>{columnas.map(c => <td key={c}>{celda(f[c])}</td>)}</tr>
+                                <tr key={i}>{columnas.map(c => <td key={c} className={claseDeCelda(tipos[c])}><Celda valor={f[c]} tipo={tipos[c]} /></td>)}</tr>
                             ))}
                         </tbody>
                     </table>

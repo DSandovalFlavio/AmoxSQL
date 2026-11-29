@@ -37,7 +37,7 @@ const DataQualityModal    = lazy(() => import('./components/DataQualityModal'));
 const SchemaDiffModal     = lazy(() => import('./components/SchemaDiffModal'));
 const SettingsModal       = lazy(() => import('./components/SettingsModal'));
 const ChartGalleryModal   = lazy(() => import('./components/ChartGalleryModal'));
-import { LuBot, LuX, LuPlay, LuSave, LuActivity, LuSettings, LuFolder, LuDatabase, LuFilePlus, LuPuzzle, LuCode, LuHistory, LuPanelLeftClose, LuPanelLeftOpen, LuLink, LuContainer, LuFileText, LuSparkles, LuPackage, LuZap, LuLayoutGrid, LuGitBranch, LuSquareFunction, LuPencil, LuClipboardCopy, LuFolderOpen, LuArrowLeftRight, LuCopyPlus, LuUnlink, LuSearch, LuPin, LuLibraryBig, LuChevronRight, LuArrowLeft } from "react-icons/lu";
+import { LuBot, LuX, LuPlay, LuSave, LuActivity, LuSettings, LuFolder, LuDatabase, LuFilePlus, LuPuzzle, LuCode, LuHistory, LuPanelLeftClose, LuPanelLeftOpen, LuLink, LuContainer, LuFileText, LuSparkles, LuPackage, LuZap, LuLayoutGrid, LuGitBranch, LuSquareFunction, LuPencil, LuClipboardCopy, LuFolderOpen, LuArrowLeftRight, LuCopyPlus, LuUnlink, LuSearch, LuPin, LuLibraryBig } from "react-icons/lu";
 const AnalysisVault = lazy(() => import('./components/ai/AnalysisVault'));
 // Paneles del lateral y diálogos que no hacen falta al arrancar: cada uno en su trozo (6.0, M8).
 const ExtensionExplorer = lazy(() => import('./components/ExtensionExplorer'));
@@ -52,7 +52,7 @@ const WorkspaceWizard = lazy(() => import('./components/WorkspaceWizard'));
 const FichaEjecucion = lazy(() => import('./components/FichaEjecucion'));
 const ExportarProyecto = lazy(() => import('./components/paquete/ExportarProyecto'));
 const Ayuda = lazy(() => import('./components/ayuda/Ayuda'));
-const PanelCargando = <div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading...</div>;
+const PanelCargando = <Cargando />;
 // Lazy: pulls react-markdown (for the curated docs' GFM tables) into its own chunk.
 const FunctionReference   = lazy(() => import('./components/FunctionReference'));
 import OnboardingHost from './components/onboarding/OnboardingHost';
@@ -66,11 +66,14 @@ import { escribirAmoxvis } from './components/DataVisualizer/vega/figura';
 import { focoDe } from './utils/memoriaDePestana';
 import { emitir, escuchar } from './eventos.js';
 
+import { Cargando } from './components/base/Estados';
+import Menu from './components/base/Menu';
+import Tooltips from './components/base/Tooltips';
 /** Una entrada del menú de una pestaña: icono, texto y, si lo tiene, su atajo. */
 function EntradaMenuPestana({ icono: Icono, texto, atajo, onClick }) {
   return (
     <div className="column-context-menu-item" role="menuitem" onClick={onClick}>
-      <Icono size={13} /> <span className="menu-pestana-texto">{texto}</span>
+      <Icono size={14} /> <span className="menu-pestana-texto">{texto}</span>
       {atajo && <kbd className="menu-pestana-atajo">{atajo}</kbd>}
     </div>
   );
@@ -88,13 +91,12 @@ const isPopoutMode = new URLSearchParams(window.location.search).get('popout') =
 // 6.0 (M3): which strip entry each sidebar panel belongs to.
 const GRUPO_DE_PANEL = {
   files: 'files', search: 'search',
-  schema: 'data', extensions: 'data',
-  snippets: 'library', functions: 'library', history: 'library', vault: 'library',
+  schema: 'data', extensions: 'extensions', functions: 'functions',
+  snippets: 'library', history: 'library', vault: 'library',
   dbt: 'dbt', git: 'git', deepdive: 'deepdive',
 };
 const PESTANAS_BIBLIOTECA = [
   { id: 'snippets', label: 'Snippets', icon: LuCode, title: 'SQL snippets and project variables' },
-  { id: 'functions', label: 'Functions', icon: LuSquareFunction, title: 'DuckDB function reference' },
   { id: 'history', label: 'History', icon: LuHistory, title: 'What you ran' },
   { id: 'vault', label: 'Saved', icon: LuPackage, title: 'Saved analyses (Analysis Vault)' },
 ];
@@ -102,10 +104,11 @@ const PESTANAS_BIBLIOTECA = [
 // La ventana emergente de resultados pinta sólo eso (y aplica el tema por su
 // cuenta); la principal es el shell, dentro de su apariencia (6.0, M8).
 function App() {
-  if (isPopoutMode) return <PopoutResultsPage />;
+  if (isPopoutMode) return <><PopoutResultsPage /><Tooltips /></>;
   return (
     <AparienciaProvider>
       <Shell />
+      <Tooltips />
     </AparienciaProvider>
   );
 }
@@ -175,20 +178,16 @@ function Shell() {
   useEffect(() => {
     setVisitedSidebarTabs(prev => prev.has(activeSidebarTab) ? prev : new Set(prev).add(activeSidebarTab));
   }, [activeSidebarTab]);
-  // 6.0 (M3): the strip shows groups, the panels keep their ids. Library holds four
-  // panels in tabs (it reopens on the last one used); Data holds the schema and,
-  // folded at the bottom, Extensions.
+  // 6.0 (M3): the strip shows groups, the panels keep their ids. Library holds three
+  // panels in tabs (it reopens on the last one used). 6.0.2: Functions and Extensions
+  // went back to their own strip entries — folded inside Data and Library they were
+  // hard to find, and Functions is what helps write a query without leaving the app.
   const [ultimaBiblioteca, setUltimaBiblioteca] = useState('snippets');
   useEffect(() => { if (GRUPO_DE_PANEL[activeSidebarTab] === 'library') setUltimaBiblioteca(activeSidebarTab); }, [activeSidebarTab]);
-  const [extensionesAbiertas, setExtensionesAbiertas] = useState(false);
   // dbt only shows when the folder is a dbt project, Git only when it is a repository.
   const [proyectoTiene, setProyectoTiene] = useState({ dbt: false, git: false });
-  /**
-   * Open a panel by its id from anywhere (palette, shortcuts): unfolds the sidebar,
-   * and `extensions` is a section of Data, so it opens Data with that section unfolded.
-   */
+  /** Open a panel by its id from anywhere (palette, shortcuts): unfolds the sidebar. */
   const mostrarPanel = useCallback((id) => {
-    if (id === 'extensions') { setExtensionesAbiertas(true); id = 'schema'; }
     setSidebarCollapsed(false);
     setActiveSidebarTab(id);
   }, []);
@@ -389,7 +388,7 @@ function Shell() {
       // o sus sugerencias (Monaco no deja pasar esos).
       if (e.key === 'Escape') {
         if (appPhase === PHASE.IDE
-          && !document.querySelector('.modal-overlay, .ww-backdrop, .command-palette-overlay, .ob-overlay, [role="dialog"]:not(.monaco-editor *)')) {
+          && !document.querySelector('.dialogo-velo, .ww-backdrop, .command-palette-overlay, .ob-overlay, [role="dialog"]:not(.monaco-editor *)')) {
           layoutRef.current?.cancelarActiva();
         }
         return;
@@ -927,7 +926,7 @@ function Shell() {
 
   const handleNewFolder = useCallback(async (currentPath) => {
     const folderName = await dialog.promptAsync({
-      title: 'New Folder',
+      title: 'New folder',
       message: currentPath ? `Create inside /${currentPath}` : 'Create in project root',
       placeholder: 'folder name',
       confirmLabel: 'Create',
@@ -1357,15 +1356,17 @@ function Shell() {
           {/* Left Panel Card — Activity Bar + Sidebar unified */}
           <div className="left-panel-card">
             <div className={`activity-bar ${editorSettings.activityBarLabels ? 'activity-bar--nombres' : ''}`}>
-              {/* 6.0 (M3): seven entries instead of fifteen. Each one is a group of the
+              {/* 6.0 (M3): a handful of entries instead of fifteen (6.0.2: Functions and Extensions have their own again). Each one is a group of the
                   panels below (GRUPO_DE_PANEL); dbt and Git only when the folder is one.
                   Chart Gallery and New Data Flow are actions: the "+" of the tabs, a new
                   file's screen and Ctrl+K have them. */}
               {[
                 { grupo: 'files', icon: LuFolder, nombre: 'Files', title: 'Files (Ctrl+Shift+E)' },
                 { grupo: 'search', icon: LuSearch, nombre: 'Search', title: 'Search in project (Ctrl+Shift+F)' },
-                { grupo: 'data', icon: LuDatabase, nombre: 'Data', title: 'Data: tables, sources, destinations and extensions (Ctrl+Shift+D)' },
-                { grupo: 'library', icon: LuLibraryBig, nombre: 'Library', title: 'Library: snippets and variables, functions, history, saved analyses' },
+                { grupo: 'data', icon: LuDatabase, nombre: 'Data', title: 'Data: tables, sources and destinations (Ctrl+Shift+D)' },
+                { grupo: 'functions', icon: LuSquareFunction, nombre: 'Functions', title: 'Functions: the DuckDB function reference' },
+                { grupo: 'library', icon: LuLibraryBig, nombre: 'Library', title: 'Library: snippets and variables, history, saved analyses' },
+                { grupo: 'extensions', icon: LuPuzzle, nombre: 'Extensions', title: 'Extensions: install and load DuckDB extensions' },
                 (proyectoTiene.dbt || grupoActivo === 'dbt') && { grupo: 'dbt', icon: LuContainer, nombre: 'dbt', title: 'DBT Studio' },
                 (proyectoTiene.git || grupoActivo === 'git') && { grupo: 'git', icon: LuGitBranch, nombre: 'Git', title: 'Source Control' },
                 { grupo: 'deepdive', icon: LuSparkles, nombre: 'Deep Dive', title: 'Deep Dive: autonomous analyst conversations' },
@@ -1391,7 +1392,7 @@ function Shell() {
                 className="activity-bar-collapse-btn"
                 title={sidebarCollapsed ? 'Show Sidebar (Ctrl+B)' : 'Hide Sidebar (Ctrl+B)'}
               >
-                {sidebarCollapsed ? <LuPanelLeftOpen size={18} /> : <LuPanelLeftClose size={18} />}
+                {sidebarCollapsed ? <LuPanelLeftOpen size={16} /> : <LuPanelLeftClose size={16} />}
               </button>
               <button
                 onClick={() => setIsSettingsOpen(true)}
@@ -1454,40 +1455,25 @@ function Shell() {
               </div>
             )}
 
-            {/* Data (6.0, M3): the database explorer (tables, sources, destinations) with
-                Extensions folded at the bottom — they belong to the engine and are seldom looked at. */}
-            {(visitedSidebarTabs.has('schema') || visitedSidebarTabs.has('extensions')) && (
+            {/* Data (6.0, M3): the database explorer (tables, sources, destinations). */}
+            {visitedSidebarTabs.has('schema') && (
               <div className={grupoActivo === 'data' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: grupoActivo === 'data' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
-                {/* 6.0.1: abrir Extensions es para usarlas, así que toman el panel entero
-                    (el explorador sigue montado, oculto) y «Data» vuelve. */}
-                <div className={extensionesAbiertas ? 'sidebar-oculto' : 'sidebar-relleno'}>
-                  <DatabaseExplorer
-                    currentDb={currentDb}
-                    onRefresh={refreshDbTrigger}
-                    onTablesLoaded={setAvailableTables}
-                    onSelectQuery={handleCreateSqlTab}
-                    onQualityCheck={handleOpenQualityCheck}
-                    onOpenErDiagram={handleOpenErDiagram}
-                    onAbrirExtensiones={() => setExtensionesAbiertas(true)}
-                  />
-                </div>
-                <div className={`sidebar-seccion-plegable ${extensionesAbiertas ? 'sidebar-seccion-plegable--abierta' : ''}`}>
-                  <button
-                    className="sidebar-seccion-plegable__cabecera"
-                    onClick={() => setExtensionesAbiertas(v => !v)}
-                    aria-expanded={extensionesAbiertas}
-                    title={extensionesAbiertas ? 'Back to the tables' : 'DuckDB extensions: install and load'}
-                  >
-                    {extensionesAbiertas
-                      ? <><LuArrowLeft size={13} /> Data</>
-                      : <><LuChevronRight size={12} className="sidebar-seccion-plegable__flecha" /><LuPuzzle size={13} /> Extensions</>}
-                  </button>
-                  {extensionesAbiertas && (
-                    <div className="sidebar-seccion-plegable__cuerpo">
-                      <Suspense fallback={PanelCargando}><ExtensionExplorer /></Suspense>
-                    </div>
-                  )}
-                </div>
+                <DatabaseExplorer
+                  currentDb={currentDb}
+                  onRefresh={refreshDbTrigger}
+                  onTablesLoaded={setAvailableTables}
+                  onSelectQuery={handleCreateSqlTab}
+                  onQualityCheck={handleOpenQualityCheck}
+                  onOpenErDiagram={handleOpenErDiagram}
+                  onAbrirExtensiones={() => mostrarPanel('extensions')}
+                />
+              </div>
+            )}
+
+            {/* Extensions (6.0.2): its own strip entry again, the whole panel. */}
+            {visitedSidebarTabs.has('extensions') && (
+              <div className={activeSidebarTab === 'extensions' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: activeSidebarTab === 'extensions' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
+                <Suspense fallback={PanelCargando}><ExtensionExplorer /></Suspense>
               </div>
             )}
 
@@ -1505,8 +1491,8 @@ function Shell() {
 
             {visitedSidebarTabs.has('functions') && (
               <div className={activeSidebarTab === 'functions' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: activeSidebarTab === 'functions' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
-                <Suspense fallback={<div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading...</div>}>
-                  <FunctionReference />
+                <Suspense fallback={<Cargando />}>
+                  <FunctionReference onInsert={handleCreateSqlTab} />
                 </Suspense>
               </div>
             )}
@@ -1519,7 +1505,7 @@ function Shell() {
 
             {visitedSidebarTabs.has('vault') && (
               <div className={activeSidebarTab === 'vault' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: activeSidebarTab === 'vault' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
-                <Suspense fallback={<div style={{ padding: 20, color: 'var(--text-muted)' }}>Loading...</div>}>
+                <Suspense fallback={<Cargando />}>
                   <AnalysisVault
                     onOpenInEditor={handleCreateSqlTab}
                     onClose={handleVaultClose}
@@ -1609,11 +1595,11 @@ function Shell() {
                     <button
                       className={`tab-link-btn${titleBarTabs.resultsLinked ? ' active' : ''}`}
                       onClick={() => layoutRef.current?.toggleResultsLinked()}
-                      title={titleBarTabs.resultsLinked ? 'Alturas de resultados enlazadas — clic para independizar' : 'Enlazar la altura de resultados entre los dos paneles'}
+                      title={titleBarTabs.resultsLinked ? 'Results heights linked — click to unlink them' : 'Link the results height across both panes'}
                       aria-label={titleBarTabs.resultsLinked ? 'Unlink results panel heights' : 'Link results panel heights'}
                       aria-pressed={!!titleBarTabs.resultsLinked}
                     >
-                      {titleBarTabs.resultsLinked ? <LuLink size={11} /> : <LuUnlink size={11} />}
+                      {titleBarTabs.resultsLinked ? <LuLink size={12} /> : <LuUnlink size={12} />}
                     </button>
                     <div
                       className="tab-bar-card"
@@ -1652,11 +1638,7 @@ function Shell() {
               const hasSavedTabs = (paneTabs || []).some(t => t.path && !t.dirty && !t.fijada);
               const canReveal = !!(meta?.path && window.electronAPI?.showItemInFolder);
               return (
-                <div
-                  className="column-context-menu"
-                  style={{ position: 'fixed', top: tabContextMenu.y, left: tabContextMenu.x, zIndex: 99999 }}
-                  onClick={(e) => e.stopPropagation()}
-                >
+                <Menu x={tabContextMenu.x} y={tabContextMenu.y} onCerrar={() => setTabContextMenu(null)} className="column-context-menu">
                   {/* 6.0 (M11): en inglés, como el resto de la interfaz, y con
                       los atajos de utils/atajos.js al lado. */}
                   <EntradaMenuPestana icono={LuPencil} texto="Rename…" onClick={() => handleTabMenuAction('rename')} />
@@ -1676,7 +1658,7 @@ function Shell() {
                   {hasOtherTabs && <EntradaMenuPestana icono={LuX} texto="Close all" onClick={() => handleTabMenuAction('closeAll')} />}
                   <div className="column-context-menu-separator" />
                   <EntradaMenuPestana icono={LuHistory} texto="Reopen closed tab" atajo={teclasDe('reabrir')} onClick={() => handleTabMenuAction('reopen')} />
-                </div>
+                </Menu>
               );
             })()}
 

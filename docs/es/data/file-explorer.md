@@ -37,7 +37,7 @@ El **embudo** de la caja de búsqueda filtra por tipo (**Show only**): SQL, Note
 
 ### Lo que va arriba: Open Editors y Favorites
 - **Open Editors** lista las pestañas abiertas (las de cada panel por separado si la pantalla está dividida), con la activa marcada y un punto en las que tienen cambios sin guardar. Un clic la activa; la **X** (al pasar el ratón) o el clic central la cierra. Viene plegada; despliégala con su título.
-- **Favorites**: clic derecho en un archivo o carpeta → **Add to Favorites**. Cada proyecto tiene los suyos y siguen al archivo si lo renombras desde el explorador. Un favorito que es carpeta se despliega en el árbol (o se entra en ella en la vista de carpetas). La estrella de la fila lo quita. La sección sólo aparece cuando hay alguno.
+- **Favorites**: clic derecho en un archivo o carpeta → **Add to favorites**. Cada proyecto tiene los suyos y siguen al archivo si lo renombras desde el explorador. Un favorito que es carpeta se despliega en el árbol (o se entra en ella en la vista de carpetas). La estrella de la fila lo quita. La sección sólo aparece cuando hay alguno.
 
 ### Los gráficos van con su consulta
 Un gráfico guardado desde un `.sql` (**Save as chart…**) se ve **debajo de su consulta** cuando están en la misma carpeta: el `.sql` lleva una flecha que despliega sus gráficos. Si el gráfico está en otra carpeta, o no viene de un `.sql`, se ve suelto como cualquier archivo. Se puede apagar en **Ajustes → Behavior → File Explorer → Nest Related Files**.
@@ -65,7 +65,7 @@ Clic derecho (o el botón de tres puntos) abre el menú contextual:
 - **Cortar / Copiar / Pegar** (también `Ctrl+X` / `Ctrl+C` / `Ctrl+V`).
 - **Duplicar**, **Mover a…** (selector de carpeta), **Renombrar** (`F2`).
 - **Añadir a .gitignore**, **Eliminar** (borra en bloque si hay varios seleccionados).
-- **Add to Favorites**, **Revelar en el Explorador** (abre la carpeta en tu sistema), **Copy Path** (la ruta completa en el disco), **Copiar ruta relativa**, **Copiar nombre**.
+- **Add to favorites**, **Revelar en el Explorador** (abre la carpeta en tu sistema), **Copy Path** (la ruta completa en el disco), **Copiar ruta relativa**, **Copiar nombre**.
 
 Puedes **arrastrar** un archivo sobre una carpeta para moverlo. Selecciona varios con `Ctrl+clic` o `Shift+clic` para operar en bloque.
 

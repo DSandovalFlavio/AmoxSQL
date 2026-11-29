@@ -166,14 +166,14 @@ export const CHART_TYPES = [
     { key: 'bar-horizontal', label: 'Bar', category: 'compare', description: 'Horizontal bars' },
     // Trend — change over a continuum
     { key: 'line', label: 'Line', category: 'trend', description: 'Line series' },
-    { key: 'area', label: 'Stacked Area', category: 'trend', description: 'Filled area stacked' },
+    { key: 'area', label: 'Stacked area', category: 'trend', description: 'Filled area stacked' },
     { key: 'combo', label: 'Combo', category: 'trend', description: 'Bar + Line combined' },
     { key: 'bump', label: 'Bump', category: 'trend', description: 'How the ranking of each category changes over time' },
     // Composition — parts of a whole
-    { key: 'bar-stacked', label: 'Stacked Column', category: 'composition', description: 'Stacked vertically' },
-    { key: 'bar-100', label: '100% Stacked', category: 'composition', description: 'Proportional stacked' },
-    { key: 'bar-horizontal-stacked', label: 'Stacked Bar', category: 'composition', description: 'Horizontal stacked' },
-    { key: 'bar-horizontal-100', label: '100% Stacked Bar', category: 'composition', description: 'Horizontal proportional' },
+    { key: 'bar-stacked', label: 'Stacked column', category: 'composition', description: 'Stacked vertically' },
+    { key: 'bar-100', label: '100% stacked', category: 'composition', description: 'Proportional stacked' },
+    { key: 'bar-horizontal-stacked', label: 'Stacked bar', category: 'composition', description: 'Horizontal stacked' },
+    { key: 'bar-horizontal-100', label: '100% stacked bar', category: 'composition', description: 'Horizontal proportional' },
     { key: 'donut', label: 'Donut', category: 'composition', description: 'Donut ring chart' },
     { key: 'pie', label: 'Pie', category: 'composition', description: 'Full pie chart' },
     { key: 'treemap', label: 'Treemap', category: 'composition', description: 'Hierarchical rectangles' },
@@ -275,8 +275,8 @@ export const EXPORT_PRESETS = [
     { label: 'PowerPoint 16:9', width: 1920, height: 1080 },
     { label: 'PowerPoint 4:3', width: 1440, height: 1080 },
     { label: 'Square (1:1)', width: 1080, height: 1080 },
-    { label: 'Phone Story (9:16)', width: 1080, height: 1920 },
-    { label: 'Wide Banner', width: 1200, height: 628 },
+    { label: 'Phone story (9:16)', width: 1080, height: 1920 },
+    { label: 'Wide banner', width: 1200, height: 628 },
 ];
 
 // ─── Font Options ────────────────────────────────────────────
@@ -284,7 +284,7 @@ export const EXPORT_PRESETS = [
 // numerals, and a range of voices (neutral / humanist / technical / editorial).
 // All families below are loaded via the Google Fonts link in index.html.
 export const FONT_OPTIONS = [
-    { value: 'system', label: 'System Default', family: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
+    { value: 'system', label: 'System default', family: 'system-ui, -apple-system, "Segoe UI", sans-serif' },
     { value: 'inter', label: 'Inter — clean & neutral', family: '"Inter", sans-serif' },
     { value: 'lato', label: 'Lato — warm & humanist', family: '"Lato", sans-serif' },
     { value: 'ibm-plex', label: 'IBM Plex Sans — technical', family: '"IBM Plex Sans", sans-serif' },
@@ -306,7 +306,7 @@ export const BACKGROUND_TONES = [
 
 // ─── Number Format Options ───────────────────────────────────
 export const NUMBER_FORMAT_OPTIONS = [
-    { value: 'compact', label: 'Auto (Compact — 1.2k)' },
+    { value: 'compact', label: 'Auto (compact — 1.2k)' },
     { value: 'standard', label: 'Standard (1,234.56)' },
     { value: 'currency', label: 'Currency ($1,234)' },
     { value: 'thousands', label: 'Thousands (1.2k)' },

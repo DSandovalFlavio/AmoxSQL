@@ -3,6 +3,7 @@ import { LuX, LuCheck, LuTriangleAlert } from 'react-icons/lu';
 import { esSpecVega } from '../vega/figura';
 import { useEscape } from '../../../hooks/useEscape';
 
+import Dialogo from '../../base/Dialogo';
 /** Los campos que nombra un spec de Vega-Lite (encodings, capas, facetas). */
 function camposDe(spec, fuera = new Set()) {
     if (!spec || typeof spec !== 'object') return fuera;
@@ -119,29 +120,12 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
     };
 
     return (
-        <div
-            className="modal-overlay"
-            style={{
-                position: 'fixed', inset: 0, zIndex: 10000,
-                backgroundColor: 'var(--overlay-bg)',
-                display: 'flex', justifyContent: 'center', alignItems: 'center',
-            }}
-            onClick={onClose}
-        >
-            <div
-                className="modal-panel"
-                style={{
-                    backgroundColor: 'var(--surface-overlay)', border: '1px solid var(--border-default)',
-                    borderRadius: '12px', padding: '24px', width: '520px',
-                    boxShadow: 'var(--shadow-lg)', maxHeight: '85vh', overflowY: 'auto',
-                }}
-                onClick={(e) => e.stopPropagation()}
-            >
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera ancho="520px" altoMaximo="85vh">
                 {/* Header */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                    <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 600, color: 'var(--text-active)' }}>Paste a chart</h3>
-                    <button onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
-                        <LuX size={18} />
+                    <h3 style={{ margin: 0, fontSize: '14px', fontWeight: 600, color: 'var(--text-active)' }}>Paste a chart</h3>
+                    <button aria-label="Close" onClick={onClose} style={{ background: 'transparent', border: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>
+                        <LuX size={16} />
                     </button>
                 </div>
 
@@ -163,7 +147,7 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                             fontFamily: "'JetBrains Mono', monospace",
                             fontSize: 12,
                             lineHeight: 1.5,
-                            padding: '10px 12px',
+                            padding: '12px 12px',
                             background: 'var(--input-bg)',
                             border: `1px solid ${error ? 'color-mix(in srgb, var(--color-error) 50%, transparent)' : 'var(--border-color)'}`,
                             borderRadius: 6,
@@ -184,7 +168,7 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                     {warnings.length > 0 && (
                         <div style={{ padding: '8px 12px', background: 'var(--color-warning-bg)', border: '1px solid color-mix(in srgb, var(--color-warning) 30%, transparent)', borderRadius: 6, fontSize: 12, color: 'var(--color-warning)', lineHeight: 1.5 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 4, fontWeight: 600 }}>
-                                <LuTriangleAlert size={13} /> Check before applying
+                                <LuTriangleAlert size={14} /> Check before applying
                             </div>
                             {warnings.map((w, i) => <div key={i}>· {w}</div>)}
                             <div style={{ marginTop: 6, opacity: 0.8 }}>
@@ -195,11 +179,11 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                 </div>
 
                 {/* Footer */}
-                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 18 }}>
+                <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 16 }}>
                     <button
                         onClick={onClose}
                         style={{
-                            padding: '8px 14px', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 600,
+                            padding: '8px 16px', borderRadius: 6, cursor: 'pointer', fontSize: 13, fontWeight: 600,
                             background: 'var(--input-bg)', color: 'var(--text-active)', border: '1px solid var(--border-color)',
                         }}
                     >
@@ -208,17 +192,12 @@ const PasteJsonModal = ({ isOpen, onClose, onApply, columns = [] }) => {
                     <button
                         onClick={handleApply}
                         disabled={!json.trim()}
-                        style={{
-                            padding: '8px 14px', borderRadius: 6, cursor: json.trim() ? 'pointer' : 'not-allowed', fontSize: 13, fontWeight: 600,
-                            background: 'var(--accent-primary)', color: 'var(--button-text-color)', border: '1px solid var(--accent-primary)',
-                            display: 'flex', alignItems: 'center', gap: 6, opacity: json.trim() ? 1 : 0.6,
-                        }}
+                        className="btn-primario fila"
                     >
                         <LuCheck size={14} /> {revisado ? 'Apply anyway' : 'Apply'}
                     </button>
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

@@ -21,6 +21,8 @@ import { esPropuesta } from './propuestas';
 import { resumenDelTrabajo } from './trabajo.js';
 import StreamingMarkdown, { MarkdownChunk } from './StreamingMarkdown';
 
+import { Cargando, Fallo } from '../base/Estados';
+import { Celda, claseDeCelda } from '../base/Celda';
 /**
  * Markdown renderers for chat prose. Module-level factory so the object can be
  * memoized per message (stable identity keeps memoized markdown chunks alive).
@@ -144,14 +146,14 @@ export function QueryAuditModal({ queryId, onClose }) {
             <div className="query-audit-modal" onClick={e => e.stopPropagation()}>
                 <div className="query-audit-header">
                     <span className="query-audit-title">
-                        <LuSearch size={13} />
-                        Source Query
+                        <LuSearch size={14} />
+                        Source query
                     </span>
-                    <button className="query-audit-close" onClick={onClose}><LuX size={14} /></button>
+                    <button aria-label="Close" className="query-audit-close" onClick={onClose}><LuX size={14} /></button>
                 </div>
 
-                {loading && <div className="query-audit-loading">Loading…</div>}
-                {error   && <div className="query-audit-error">Error: {error}</div>}
+                {loading && <Cargando />}
+                {error   && <Fallo titulo="Couldn't read this query" detalle={error} />}
 
                 {data && (
                     <>
@@ -165,7 +167,7 @@ export function QueryAuditModal({ queryId, onClose }) {
                                     <thead>
                                         <tr>
                                             {data.columns.map(c => (
-                                                <th key={c.name}>{c.name}</th>
+                                                <th key={c.name} className={claseDeCelda(c.type)}>{c.name}</th>
                                             ))}
                                         </tr>
                                     </thead>
@@ -173,7 +175,7 @@ export function QueryAuditModal({ queryId, onClose }) {
                                         {data.data.slice(0, 20).map((row, ri) => (
                                             <tr key={ri}>
                                                 {data.columns.map(c => (
-                                                    <td key={c.name}>{String(row[c.name] ?? '')}</td>
+                                                    <td key={c.name} className={claseDeCelda(c.type)}><Celda valor={row[c.name]} tipo={c.type} /></td>
                                                 ))}
                                             </tr>
                                         ))}
@@ -233,7 +235,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                         color: 'var(--text-muted)', fontSize: '11px', padding: '2px 0', marginTop: '2px',
                     }}
                 >
-                    {detailsOpen ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />}
+                    {detailsOpen ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                     {detailsOpen ? 'Hide summary' : 'Show summary'}
                 </button>
             )}
@@ -243,7 +245,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
             {findings?.length > 0 && (
                 <div className="ai-narrative-section">
                     <div className="ai-narrative-section-label">
-                        <LuTrendingUp size={11} />
+                        <LuTrendingUp size={12} />
                         Findings
                     </div>
                     <ul className="ai-narrative-findings">
@@ -259,7 +261,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                                                 title="See the query behind this number"
                                                 onClick={() => openAudit(f.source_query_id)}
                                             >
-                                                <LuSearch size={10} />
+                                                <LuSearch size={12} />
                                             </button>
                                         )}
                                         {onAskAbout && (
@@ -274,7 +276,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                                                     key: `finding:${i}:${f.source_query_id || decodeSafely(f.point).slice(0, 20)}`,
                                                 })}
                                             >
-                                                <LuMessageSquareQuote size={10} />
+                                                <LuMessageSquareQuote size={12} />
                                             </button>
                                         )}
                                     </span>
@@ -291,9 +293,9 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
             {likely_cause && (
                 <div className="ai-narrative-section">
                     <button className="ai-narrative-cause-toggle" onClick={() => setCauseOpen(o => !o)}>
-                        <LuCircleHelp size={11} />
+                        <LuCircleHelp size={12} />
                         <span>Why?</span>
-                        {causeOpen ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />}
+                        {causeOpen ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                     </button>
                     {causeOpen && <p className="ai-narrative-cause">{decodeSafely(likely_cause)}</p>}
                 </div>
@@ -302,7 +304,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
             {suggested_actions?.length > 0 && (
                 <div className="ai-narrative-section">
                     <div className="ai-narrative-section-label">
-                        <LuArrowRight size={11} />
+                        <LuArrowRight size={12} />
                         Next steps
                     </div>
                     <ol className="ai-narrative-actions">
@@ -319,7 +321,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                 are trust-critical and must be visible even when the summary is hidden. */}
             {caveats?.length > 0 && (
                 <div className="ai-narrative-caveats">
-                    <LuTriangleAlert size={10} className="ai-narrative-caveats-icon" />
+                    <LuTriangleAlert size={12} className="ai-narrative-caveats-icon" />
                     <span>{decodeSafely(caveats.join(' '))}</span>
                 </div>
             )}
@@ -351,7 +353,7 @@ export function NarrativeCard({ result, onFollowUp, onAskAbout, onVerConsulta })
                             fontWeight: 600,
                         }}
                     >
-                        <LuNotebookPen size={13} /> Save as notebook
+                        <LuNotebookPen size={14} /> Save as notebook
                     </button>
                 </div>
             )}
@@ -454,7 +456,7 @@ const ThinkingBlock = ({ content, isStreaming, durationMs }) => {
                             {content}
                         </ReactMarkdown>
                     ) : (
-                        <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic' }}>Thinking...</span>
+                        <span style={{ fontSize: '12px', color: 'var(--text-muted)', fontStyle: 'italic' }}>Thinking…</span>
                     )}
                 </div>
             )}
@@ -665,8 +667,8 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                                                 onClick={() => toggleTable(i)}
                                             >
                                                 {expandedTables.has(i)
-                                                    ? <LuChevronDown size={10} />
-                                                    : <LuChevronRight size={10} />}
+                                                    ? <LuChevronDown size={12} />
+                                                    : <LuChevronRight size={12} />}
                                                 {expandedTables.has(i) ? 'Hide table' : 'View data'}
                                             </button>
                                         )}
@@ -687,10 +689,8 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                                                         {tc.result.data.slice(0, 50).map((row, ri) => (
                                                             <tr key={ri}>
                                                                 {cols.map((col, ci) => (
-                                                                    <td key={ci}>
-                                                                        {row[col.name] === null || row[col.name] === undefined
-                                                                            ? <span className="ai-null-value">NULL</span>
-                                                                            : String(row[col.name])}
+                                                                    <td key={ci} className={claseDeCelda(col.type)}>
+                                                                        <Celda valor={row[col.name]} tipo={col.type} />
                                                                     </td>
                                                                 ))}
                                                             </tr>
@@ -773,7 +773,7 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                 {!isDiving && (otherCalls.length > 0 || sqlCalls.length > 0) && (
                     <div className="ai-msg-trabajo">
                         <button type="button" className="ai-msg-trabajo-linea" onClick={() => setVerTrabajo(v => !v)} aria-expanded={verTrabajo}>
-                            {verTrabajo ? <LuChevronDown size={11} /> : <LuChevronRight size={11} />}
+                            {verTrabajo ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                             <span>{resumenDelTrabajo(toolCalls) || 'Work'}</span>
                         </button>
                         {verTrabajo && <>{bloqueOtros}{bloqueSql}</>}
@@ -786,13 +786,13 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                         marginTop: '6px', marginBottom: '6px',
                         display: 'flex', flexWrap: 'wrap', gap: '4px', alignItems: 'center',
                     }}>
-                        <LuDatabase size={10} style={{ color: 'var(--text-muted)', marginRight: '2px' }} />
+                        <LuDatabase size={12} style={{ color: 'var(--text-muted)', marginRight: '2px' }} />
                         {citations.map((table, i) => (
                             <span key={i} style={{
                                 fontSize: '11px', padding: '1px 6px',
                                 backgroundColor: 'var(--sidebar-item-active-bg)',
                                 border: '1px solid var(--border-color)',
-                                borderRadius: '3px', color: 'var(--accent-color-user)',
+                                borderRadius: '4px', color: 'var(--accent-color-user)',
                                 fontFamily: "'Cascadia Code', 'Consolas', monospace",
                             }}>
                                 {table}
@@ -817,14 +817,9 @@ const ChatMessage = ({ role, content, toolCalls, allMessages, isDiving, isStream
                                     Notebook created: <strong>{tc.result.fileName}</strong> ({tc.result.cellCount} cells)
                                 </span>
                                 {onOpenFile && (
-                                    <button
+                                    <button className="btn-primario"
                                         onClick={() => onOpenFile(tc.result.path)}
-                                        style={{
-                                            padding: '3px 10px', fontSize: '11px',
-                                            backgroundColor: 'var(--accent-color-user)',
-                                            color: 'var(--button-text-color)',
-                                            border: 'none', borderRadius: '4px', cursor: 'pointer',
-                                        }}
+                                       
                                     >
                                         Open
                                     </button>

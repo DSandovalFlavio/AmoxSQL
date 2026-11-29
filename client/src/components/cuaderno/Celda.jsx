@@ -105,7 +105,7 @@ function SinValor({ faltan, onDar }) {
     return (
         <form className="cdn-sinvalor" onSubmit={dar}>
             <div className="cdn-sinvalor-titulo">
-                <LuCircleAlert size={13} />
+                <LuCircleAlert size={14} />
                 {faltan.length === 1
                     ? <span><code>{`{{${faltan[0]}}}`}</code> has no value yet</span>
                     : <span>{faltan.length} parameters have no value yet</span>}
@@ -125,7 +125,7 @@ function SinValor({ faltan, onDar }) {
             {onDar && (
                 <div>
                     <button type="submit" className="btn-primario btn--peq" disabled={!listo}>
-                        <LuPlay size={11} /> Set and run
+                        <LuPlay size={12} /> Set and run
                     </button>
                 </div>
             )}
@@ -388,13 +388,13 @@ const Celda = ({
                 <span className="cdn-sp" />
                 {onPromover && (
                     <button type="button" className="cdn-promover" onClick={() => onPromover(celda)} title="Promote this cell to a dbt model">
-                        <LuArrowUpFromLine size={11} /> dbt
+                        <LuArrowUpFromLine size={12} /> dbt
                     </button>
                 )}
 
                 {celda.borrador && (
                     <span className="cdn-deja cdn-deja--borrador" title="Draft: it runs and leaves its view, but stays out of Word and the deck">
-                        <LuPencilLine size={11} />
+                        <LuPencilLine size={12} />
                         draft
                     </span>
                 )}
@@ -406,7 +406,7 @@ const Celda = ({
                     <span className="cdn-deja cdn-deja--vieja" title={frescura === 'cambiada'
                         ? 'Edited after it ran: what you see is from before'
                         : 'Something it depends on changed: what you see is from before'}>
-                        <LuHistory size={11} />
+                        <LuHistory size={12} />
                         {frescura === 'cambiada' ? 'edited' : 'stale'}
                     </span>
                 )}
@@ -414,7 +414,7 @@ const Celda = ({
                     puede prometer nada sobre estas dos celdas. Mejor decirlo. */}
                 {marcas && enCiclo && (
                     <span className="cdn-deja cdn-deja--escribe" title="This cell and another read each other: there is no correct order to run them in">
-                        <LuTriangleAlert size={11} />
+                        <LuTriangleAlert size={12} />
                         in a loop
                     </span>
                 )}
@@ -422,7 +422,7 @@ const Celda = ({
                     con dejar una vista en la sesión es justo la que importa. */}
                 {marcas && analisis?.escribe === 'disco' && (
                     <span className="cdn-deja cdn-deja--escribe" title="This cell changes stored data, not just the session">
-                        <LuTriangleAlert size={11} />
+                        <LuTriangleAlert size={12} />
                         writes
                     </span>
                 )}
@@ -437,7 +437,7 @@ const Celda = ({
                             ? `${celda.materializada ? 'Table' : 'View'} live in the session`
                             : 'Does not exist yet: run the cell'}
                     >
-                        {celda.materializada ? <LuDatabase size={11} /> : <LuLayers size={11} />}
+                        {celda.materializada ? <LuDatabase size={12} /> : <LuLayers size={12} />}
                         {celda.materializada ? 'table' : 'view'}
                     </span>
                 )}

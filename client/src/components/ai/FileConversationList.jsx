@@ -3,6 +3,7 @@ import { LuMessageSquarePlus, LuArrowLeft, LuMessageSquare, LuLoader, LuTrash2, 
 
 import { API_BASE as API } from '../../api.js';
 
+import { Cargando, Vacio } from '../base/Estados';
 /**
  * Groups conversations by relative date buckets.
  */
@@ -155,7 +156,7 @@ const FileConversationList = ({ filePath, activeConversationId, onSelect, onNew,
                 <button
                     className="ai-history-new-btn"
                     onClick={() => { onNew(); onBack(); }}
-                    title="New Chat"
+                    title="New chat"
                 >
                     <LuMessageSquarePlus size={14} />
                     <span>New</span>
@@ -165,16 +166,9 @@ const FileConversationList = ({ filePath, activeConversationId, onSelect, onNew,
             {/* List */}
             <div className="ai-history-list">
                 {loading ? (
-                    <div className="ai-history-empty">
-                        <LuLoader size={18} style={{ animation: 'spin 2s linear infinite' }} />
-                        <span>Loading conversations...</span>
-                    </div>
+                    <Cargando texto="Loading conversations…" />
                 ) : !hasConversations ? (
-                    <div className="ai-history-empty">
-                        <LuMessageSquare size={24} style={{ opacity: 0.4 }} />
-                        <span>No conversations yet</span>
-                        <p>Start a new chat to begin exploring your data.</p>
-                    </div>
+                    <Vacio icono={LuMessageSquare} titulo="No conversations yet" texto="Start a new chat to begin exploring your data." />
                 ) : (
                     groupOrder.map(groupKey => {
                         const items = groups[groupKey];

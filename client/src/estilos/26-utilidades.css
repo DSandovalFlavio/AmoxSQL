@@ -26,3 +26,52 @@
 
 .texto-secundario { color: var(--text-secondary); }
 .texto-tenue { color: var(--text-muted); }
+
+/* ── La etiqueta de sección (docs/dev/guia_arquitectura_visual.md §4) ──
+   UNA receta para «OPEN EDITORS», «FOLDERS», «.SQL», «SOURCES»…: había 46.
+   12 de aire arriba, 4 abajo; el texto en la línea de contenido (16) y el
+   contador a 16 del borde derecho. Si se pliega, la flecha cuelga en el
+   margen y el texto no se mueve. */
+.etiqueta-seccion {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1_5);
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--linea-contenido) var(--space-1);
+  margin: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-semibold);
+  line-height: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  text-align: left;
+  user-select: none;
+}
+button.etiqueta-seccion { cursor: pointer; }
+button.etiqueta-seccion:hover { color: var(--text-secondary); }
+.etiqueta-seccion-titulo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.etiqueta-seccion-n { margin-left: auto; font-weight: var(--weight-medium); letter-spacing: 0; }
+/* Una sección que se pliega: la flecha va en la línea de contenido, en la misma
+   columna que los iconos de las filas (antes colgaba en el margen y no alineaba). */
+.etiqueta-seccion > .fe-flecha:first-child { flex-shrink: 0; margin-right: var(--space-1); } /* 12 + 4 = el ancho de un icono de fila: el título cae sobre los nombres */
+
+/* ── El anillo de foco (sistema de diseño S7) ──
+   Sólo con el teclado (:focus-visible). Va al final de la cascada y con
+   !important porque 57 reglas ponían `outline: none` sin dejar otro.
+   Botones y enlaces: por fuera. Filas de una lista, un árbol o pestañas: por
+   dentro, para no salirse de la fila redondeada. Un elemento de menú ya se
+   ilumina al enfocarlo: sin anillo. Un campo de texto tiene su borde. */
+:is(button, a[href], [role="button"], summary):focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: 2px !important;
+}
+:is([role="treeitem"], [role="option"], [role="tab"], [role="row"]):focus-visible {
+  outline: 2px solid var(--accent-primary) !important;
+  outline-offset: -2px !important;
+}
+[role="menuitem"]:focus-visible { outline: none !important; }

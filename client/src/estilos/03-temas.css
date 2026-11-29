@@ -1043,3 +1043,10 @@ body {
   display: flex;
 }
 
+
+/* Lo que pinta el propio Chromium (la lista de un <select>, el calendario de
+   un <input type="date">, las barras de desplazamiento sin estilo) sigue al
+   tema solo si se declara `color-scheme`. Sin esto, en un tema oscuro la lista
+   de un desplegable salía blanca (sistema de diseño S6). */
+.mode-dark { color-scheme: dark; }
+.mode-light { color-scheme: light; }

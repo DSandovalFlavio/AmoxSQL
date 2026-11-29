@@ -189,7 +189,7 @@ ipcMain.handle('dialog:openFile', async (_event, opts = {}) => {
 // IPC Handler: Save file picker dialog
 ipcMain.handle('dialog:saveFile', async (_event, opts = {}) => {
     const result = await dialog.showSaveDialog({
-        title: opts.title || 'Save File',
+        title: opts.title || 'Save file',
         filters: opts.filters || [{ name: 'All Files', extensions: ['*'] }],
         defaultPath: opts.defaultPath,
     });

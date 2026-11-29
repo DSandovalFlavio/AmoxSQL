@@ -50,8 +50,8 @@ export const AiModesGuide = memo(() => (
             const Icon = m.icon;
             return (
                 <div key={m.key} style={{ display: 'flex', gap: '12px', padding: '12px 0', borderTop: i === 0 ? 'none' : '1px solid var(--border-color)' }}>
-                    <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '7px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
-                        <Icon size={15} />
+                    <div style={{ flexShrink: 0, width: '28px', height: '28px', borderRadius: '8px', background: 'var(--panel-section-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-active)' }}>
+                        <Icon size={16} />
                     </div>
                     <div>
                         <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>
@@ -65,9 +65,9 @@ export const AiModesGuide = memo(() => (
                         <div style={{ marginTop: '6px', fontSize: '12px' }}>
                             <span style={{ color: 'var(--text-active)', fontWeight: 600 }}>When: </span>{m.when}
                         </div>
-                        <div style={{ marginTop: '6px', display: 'flex', flexWrap: 'wrap', gap: '5px' }}>
+                        <div style={{ marginTop: '6px', display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                             {m.examples.map((ex, j) => (
-                                <span key={j} style={{ fontSize: '11px', color: 'var(--text-muted)', background: 'var(--panel-section-bg, var(--hover-bg))', border: '1px solid var(--border-color)', borderRadius: '20px', padding: '2px 9px' }}>{ex}</span>
+                                <span key={j} style={{ fontSize: '11px', color: 'var(--text-muted)', background: 'var(--panel-section-bg, var(--hover-bg))', border: '1px solid var(--border-color)', borderRadius: '20px', padding: '2px 8px' }}>{ex}</span>
                             ))}
                         </div>
                     </div>
@@ -75,8 +75,8 @@ export const AiModesGuide = memo(() => (
             );
         })}
 
-        <div style={{ display: 'flex', gap: '8px', marginTop: '14px', padding: '10px', background: 'var(--panel-section-bg, var(--hover-bg))', borderRadius: '8px' }}>
-            <LuLightbulb size={15} style={{ flexShrink: 0, color: 'var(--text-active)', marginTop: '1px' }} />
+        <div style={{ display: 'flex', gap: '8px', marginTop: '16px', padding: '12px', background: 'var(--panel-section-bg, var(--hover-bg))', borderRadius: '8px' }}>
+            <LuLightbulb size={16} style={{ flexShrink: 0, color: 'var(--text-active)', marginTop: '1px' }} />
             <div style={{ fontSize: '12px' }}>
                 <strong style={{ color: 'var(--text-active)' }}>Rule of thumb:</strong> Assist while you work; Deep Dive when you want work done.
                 You can promote an Assist chat to Deep Dive anytime with the ↗ button.

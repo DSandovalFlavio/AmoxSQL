@@ -98,7 +98,7 @@ export default function Retomar({ pestanas = [], onAbrirArchivo, onClose }) {
 
             {d.atencion?.length > 0 && (
                 <div className="rtm-bloque rtm-bloque--mal">
-                    <h3><LuCircleAlert size={13} /> Needs attention</h3>
+                    <h3><LuCircleAlert size={14} /> Needs attention</h3>
                     <ul>
                         {d.atencion.slice(0, 4).map(x => (
                             <li key={x.id}>
@@ -115,14 +115,14 @@ export default function Retomar({ pestanas = [], onAbrirArchivo, onClose }) {
             <div className="rtm-rejilla">
                 {pestanas.length > 0 && (
                     <div className="rtm-bloque">
-                        <h3><LuFiles size={13} /> Your tabs are back</h3>
+                        <h3><LuFiles size={14} /> Your tabs are back</h3>
                         <p className="rtm-lista">{pestanas.slice(0, 5).join(' · ')}{pestanas.length > 5 ? ` and ${pestanas.length - 5} more` : ''}</p>
                     </div>
                 )}
 
                 {d.procesos?.length > 0 && (
                     <div className="rtm-bloque">
-                        <h3><LuArrowRight size={13} /> Last runs{ultima ? ` · since last time: ${ultima.ejecuciones} run${ultima.ejecuciones === 1 ? '' : 's'}${ultima.fallidas ? `, ${ultima.fallidas} failed` : ''}` : ''}</h3>
+                        <h3><LuArrowRight size={14} /> Last runs{ultima ? ` · since last time: ${ultima.ejecuciones} run${ultima.ejecuciones === 1 ? '' : 's'}${ultima.fallidas ? `, ${ultima.fallidas} failed` : ''}` : ''}</h3>
                         <ul>
                             {d.procesos.map(x => (
                                 <li key={x.runId}>
@@ -139,7 +139,7 @@ export default function Retomar({ pestanas = [], onAbrirArchivo, onClose }) {
 
                 {git && (git.sinGuardar > 0 || git.commitsDesde > 0) && (
                     <div className="rtm-bloque">
-                        <h3><LuGitBranch size={13} /> {git.rama || 'Git'}</h3>
+                        <h3><LuGitBranch size={14} /> {git.rama || 'Git'}</h3>
                         <p className="rtm-lista">
                             {[git.commitsDesde ? `${git.commitsDesde} new commit${git.commitsDesde === 1 ? '' : 's'} since last time${git.autores?.length ? ` (${git.autores.join(', ')})` : ''}` : null,
                                 git.sinGuardar ? `${git.sinGuardar} file${git.sinGuardar === 1 ? '' : 's'} not committed` : null].filter(Boolean).join(' · ')}
@@ -149,7 +149,7 @@ export default function Retomar({ pestanas = [], onAbrirArchivo, onClose }) {
 
                 {d.fuentes?.length > 0 && (
                     <div className="rtm-bloque">
-                        <h3><LuInbox size={13} /> Sources</h3>
+                        <h3><LuInbox size={14} /> Sources</h3>
                         <ul>
                             {d.fuentes.slice(0, 4).map(f => <li key={f.nombre} className="rtm-lista"><strong>{f.nombre}</strong>: {f.problema}</li>)}
                         </ul>

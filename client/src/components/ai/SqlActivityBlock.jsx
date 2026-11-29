@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { LuCheck, LuChevronDown, LuChevronRight, LuDownload, LuMessageSquareQuote } from 'react-icons/lu';
 import SqlBlock from './SqlBlock';
 
+import { Celda, claseDeCelda } from '../base/Celda';
 const PREVIEW_ROWS = 50;
 
 /** Build and download a CSV from a query result. */
@@ -43,16 +44,16 @@ function SqlActivityBlock({ tc, onRunSql, onAskAbout, abierto = false }) {
 
             {result && !result.error && result.rowCount !== undefined && (
                 <div className="ai-msg-sql-result ai-msg-sql-result--success">
-                    <LuCheck size={11} className="ai-msg-sql-result__icon" />
+                    <LuCheck size={12} className="ai-msg-sql-result__icon" />
                     {result.rowCount} rows ({result.executionTime}ms)
                     {hasRows && (
                         <>
                             <button className="ai-msg-table-toggle" onClick={() => setShowTable(s => !s)}>
-                                {showTable ? <LuChevronDown size={10} /> : <LuChevronRight size={10} />}
+                                {showTable ? <LuChevronDown size={12} /> : <LuChevronRight size={12} />}
                                 {showTable ? 'Hide table' : 'View data'}
                             </button>
                             <button className="ai-msg-table-toggle" onClick={() => exportCsv(cols, result.data)} title="Download all rows as CSV">
-                                <LuDownload size={10} /> CSV
+                                <LuDownload size={12} /> CSV
                             </button>
                         </>
                     )}
@@ -68,7 +69,7 @@ function SqlActivityBlock({ tc, onRunSql, onAskAbout, abierto = false }) {
                             })}
                             title="Ask the agent about this query"
                         >
-                            <LuMessageSquareQuote size={10} /> Ask about this
+                            <LuMessageSquareQuote size={12} /> Ask about this
                         </button>
                     )}
                 </div>
@@ -89,10 +90,8 @@ function SqlActivityBlock({ tc, onRunSql, onAskAbout, abierto = false }) {
                                 {rows.map((row, ri) => (
                                     <tr key={ri}>
                                         {cols.map((col, ci) => (
-                                            <td key={ci}>
-                                                {row[col.name] === null || row[col.name] === undefined
-                                                    ? <span className="ai-null-value">NULL</span>
-                                                    : String(row[col.name])}
+                                            <td key={ci} className={claseDeCelda(col.type)}>
+                                                <Celda valor={row[col.name]} tipo={col.type} />
                                             </td>
                                         ))}
                                     </tr>

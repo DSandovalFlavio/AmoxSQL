@@ -3,6 +3,7 @@ import { LuLoader, LuHourglass, LuPin, LuX, LuPlus, LuCode, LuFilePlus, LuFileTe
 import { carpetasQueDistinguen } from '../utils/nombresDePestana';
 import { useEscape } from '../hooks/useEscape';
 
+import { useListaConTeclado } from '../hooks/useListaConTeclado';
 const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart, onReorder, onCreateNew, onTabContextMenu, onTabRename }) => {
     const [showNewMenu, setShowNewMenu] = useState(false);
     const menuRef = useRef(null);
@@ -13,6 +14,8 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
     // Las que no caben: la rueda desplaza la barra, la activa siempre se ve, y
     // un botón dice cuántas quedan fuera y las lista todas.
     const tiraRef = useRef(null);
+    // Sistema de diseño S7: las pestañas se recorren con ← → y Supr cierra la de encima.
+    useListaConTeclado(tiraRef, { items: '.tab-item', rol: 'tab', rolContenedor: 'tablist', etiqueta: 'Open files', horizontal: true, onBorrar: (el) => el.querySelector('.tab-close')?.click() });
     const [fuera, setFuera] = useState(0);
     const medirFuera = useCallback(() => {
         const tira = tiraRef.current;
@@ -100,27 +103,27 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                     <button
                         className="tab-bar-new-btn"
                         onClick={() => onCreateNew('sql')}
-                        title="New SQL File"
+                        title="New SQL file"
                     >
                         <LuPlus size={14} />
                     </button>
                     <button
                         className="tab-bar-new-chevron"
                         onClick={() => setShowNewMenu(v => !v)}
-                        title="New File Options"
+                        title="New file options"
                     >
-                        <LuChevronDown size={10} />
+                        <LuChevronDown size={12} />
                     </button>
                     {showNewMenu && (
                         <div className="tab-bar-new-menu">
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('sql'); setShowNewMenu(false); }}>
-                                <LuCode size={13} /> SQL Query
+                                <LuCode size={14} /> SQL query
                             </div>
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('notebook'); setShowNewMenu(false); }}>
-                                <LuFilePlus size={13} /> Notebook
+                                <LuFilePlus size={14} /> Notebook
                             </div>
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('md'); setShowNewMenu(false); }}>
-                                <LuFileText size={13} /> Markdown
+                                <LuFileText size={14} /> Markdown
                             </div>
                             {/* Los formatos que el menu se habia dejado atras. Los
                                 iconos son los MISMOS que usa el explorador de
@@ -128,19 +131,19 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                                 se reconozca igual se cree aqui o se vea alli. */}
                             <div className="tab-bar-new-menu-separator" />
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('sqlchain'); setShowNewMenu(false); }}>
-                                <LuGitBranch size={13} /> Data Flow
+                                <LuGitBranch size={14} /> Data Flow
                             </div>
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('amoxcanvas'); setShowNewMenu(false); }}>
-                                <LuLayoutDashboard size={13} /> Canvas
+                                <LuLayoutDashboard size={14} /> Canvas
                             </div>
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('amoxdiagram'); setShowNewMenu(false); }}>
-                                <LuShare2 size={13} /> Diagram
+                                <LuShare2 size={14} /> Diagram
                             </div>
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('amoxdeck'); setShowNewMenu(false); }}>
-                                <LuPresentation size={13} /> Report Flow
+                                <LuPresentation size={14} /> Report Flow
                             </div>
                             <div className="tab-bar-new-menu-item" onClick={() => { onCreateNew('amoxvis'); setShowNewMenu(false); }}>
-                                <LuChartBar size={13} /> Chart
+                                <LuChartBar size={14} /> Chart
                             </div>
                         </div>
                     )}
@@ -164,12 +167,13 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                                 e.stopPropagation();
                                 onTabContextMenu && onTabContextMenu(e, tab.id, paneId);
                             }}
+                            aria-selected={isActive}
                             className={`tab-item${isActive ? ' active' : ''}${tab.fijada ? ' tab-item--fijada' : ''}`}
                         >
                             {/* La chincheta va DELANTE del nombre: es lo que hace
                                 que se distinga de un vistazo cual no se va a
                                 cerrar, sin tener que llegar al final del rotulo. */}
-                            {tab.fijada && <LuPin size={10} className="tab-pin" />}
+                            {tab.fijada && <LuPin size={12} className="tab-pin" />}
                             <span
                                 className="tab-label"
                                 onDoubleClick={(e) => { e.stopPropagation(); onTabRename && onTabRename(tab.id, paneId); }}
@@ -181,8 +185,8 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                             {/* Deep Dive: el analista espera tu respuesta (una pregunta, o se
                                 quedó sin ciclos). Se ve aunque estés en otra pestaña. */}
                             {tab.espera && <span className="tab-aviso tab-aviso--espera" title="The analyst is waiting for your answer" aria-label="Waiting for your answer" />}
-                            {tab.ejecucion?.estado === 'corriendo' && <LuLoader size={11} className="spin tab-ejecucion" aria-label="Running" />}
-                            {tab.ejecucion?.estado === 'en_espera' && <LuHourglass size={11} className="tab-ejecucion" aria-label={`Waiting for ${tab.ejecucion.tras}`} />}
+                            {tab.ejecucion?.estado === 'corriendo' && <LuLoader size={12} className="girando tab-ejecucion" aria-label="Running" />}
+                            {tab.ejecucion?.estado === 'en_espera' && <LuHourglass size={12} className="tab-ejecucion" aria-label={`Waiting for ${tab.ejecucion.tras}`} />}
                             {!tab.ejecucion && tab.avisoEjecucion && (
                                 <span className={`tab-aviso tab-aviso--${tab.avisoEjecucion}`}
                                     title={tab.avisoEjecucion === 'error' ? 'The query failed' : 'The query finished'} />
@@ -209,7 +213,7 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                 <div className="tab-bar-lista" ref={listaRef}>
                     <button type="button" className="tab-bar-lista-btn" onClick={() => { setFiltro(''); setLista(v => !v); }}
                         title={`All open tabs (${tabs.length})`} aria-haspopup="menu" aria-expanded={lista}>
-                        <LuList size={13} /> <span>{fuera}</span>
+                        <LuList size={14} /> <span>{fuera}</span>
                     </button>
                     {lista && (
                         <div className="tab-bar-lista-menu" role="menu">
@@ -222,7 +226,7 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                                 <button key={t.id} type="button" role="menuitem"
                                     className={`tab-bar-lista-item${t.id === activeTabId ? ' tab-bar-lista-item--activa' : ''}`}
                                     onClick={() => { onTabClick(t.id); setLista(false); }} title={t.path || t.name}>
-                                    {t.fijada && <LuPin size={10} />}
+                                    {t.fijada && <LuPin size={12} />}
                                     <span className="tab-bar-lista-nombre">{t.name}</span>
                                     {carpetas.has(t.id) && <span className="tab-carpeta">{carpetas.get(t.id)}</span>}
                                     {t.dirty && <span className="tab-dirty">●</span>}

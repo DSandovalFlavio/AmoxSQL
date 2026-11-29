@@ -10,6 +10,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { LuLoaderCircle, LuTriangleAlert, LuRefreshCw, LuChartBar, LuFolder } from 'react-icons/lu';
 import { API_BASE } from '../../../api.js';
 
+import { Cargando } from '../../base/Estados';
 function splitPath(path) {
     const idx = path.lastIndexOf('/');
     return idx === -1 ? { dir: '', name: path } : { dir: path.slice(0, idx), name: path.slice(idx + 1) };
@@ -37,15 +38,12 @@ const ChartsPanel = ({ onInsertChart }) => {
             <div className="deck-panel-row">
                 <p className="deck-panel-hint">Click a chart to place it on the current slide (replaces its existing chart).</p>
                 <button type="button" className="deck-panel-refresh" onClick={load} title="Refresh list">
-                    <LuRefreshCw size={13} className={state.status === 'loading' ? 'spin' : ''} />
+                    <LuRefreshCw size={14} className={state.status === 'loading' ? 'girando' : ''} />
                 </button>
             </div>
 
             {state.status === 'loading' && (
-                <div className="deck-panel-status">
-                    <LuLoaderCircle size={16} className="spin" />
-                    <span>Loading charts…</span>
-                </div>
+                <Cargando texto="Loading charts…" />
             )}
 
             {state.status === 'error' && (
@@ -76,7 +74,7 @@ const ChartsPanel = ({ onInsertChart }) => {
                                     <span className="deck-chart-item-name">{name}</span>
                                     {dir && (
                                         <span className="deck-chart-item-dir">
-                                            <LuFolder size={10} /> {dir}
+                                            <LuFolder size={12} /> {dir}
                                         </span>
                                     )}
                                 </div>

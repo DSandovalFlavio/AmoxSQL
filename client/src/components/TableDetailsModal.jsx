@@ -3,6 +3,8 @@ import { useState, useEffect } from 'react';
 import { LuTable, LuX } from "react-icons/lu";
 import { useEscape } from '../hooks/useEscape';
 
+import { Cargando } from './base/Estados';
+import Dialogo from './base/Dialogo';
 const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
     useEscape(onClose, isOpen);
     const [activeTab, setActiveTab] = useState('schema'); // schema, details, preview, ddl
@@ -58,21 +60,21 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px' }}>
                     <thead style={{ position: 'sticky', top: 0, background: 'var(--header-bg)', zIndex: 1, borderBottom: '1px solid var(--border-color)' }}>
                         <tr>
-                            <th style={{ textAlign: 'left', padding: '10px' }}>Field name</th>
-                            <th style={{ textAlign: 'left', padding: '10px' }}>Type</th>
-                            <th style={{ textAlign: 'left', padding: '10px' }}>Null</th>
-                            <th style={{ textAlign: 'left', padding: '10px' }}>Key</th>
-                            <th style={{ textAlign: 'left', padding: '10px' }}>Default</th>
+                            <th style={{ textAlign: 'left', padding: '12px' }}>Field name</th>
+                            <th style={{ textAlign: 'left', padding: '12px' }}>Type</th>
+                            <th style={{ textAlign: 'left', padding: '12px' }}>Null</th>
+                            <th style={{ textAlign: 'left', padding: '12px' }}>Key</th>
+                            <th style={{ textAlign: 'left', padding: '12px' }}>Default</th>
                         </tr>
                     </thead>
                     <tbody>
                         {data.schema.map((col, idx) => (
                             <tr key={idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                <td style={{ padding: '10px', color: 'var(--text-active)' }}>{col.column_name}</td>
-                                <td style={{ padding: '10px', color: 'var(--accent-color-user)' }}>{col.column_type}</td>
-                                <td style={{ padding: '10px', color: 'var(--text-muted)' }}>{col.null}</td>
-                                <td style={{ padding: '10px', color: 'var(--text-muted)' }}>{col.key}</td>
-                                <td style={{ padding: '10px', color: 'var(--text-muted)' }}>{col.default}</td>
+                                <td style={{ padding: '12px', color: 'var(--text-active)' }}>{col.column_name}</td>
+                                <td style={{ padding: '12px', color: 'var(--accent-color-user)' }}>{col.column_type}</td>
+                                <td style={{ padding: '12px', color: 'var(--text-muted)' }}>{col.null}</td>
+                                <td style={{ padding: '12px', color: 'var(--text-muted)' }}>{col.key}</td>
+                                <td style={{ padding: '12px', color: 'var(--text-muted)' }}>{col.default}</td>
                             </tr>
                         ))}
                     </tbody>
@@ -85,17 +87,17 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
         if (!data) return null;
         return (
             <div style={{ padding: '20px', color: 'var(--text-color)' }}>
-                <h3 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '10px', marginBottom: '20px' }}>Table Metadata</h3>
+                <h3 style={{ borderBottom: '1px solid var(--border-color)', paddingBottom: '12px', marginBottom: '20px' }}>Table metadata</h3>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '15px', fontSize: '13px' }}>
-                    <div style={{ color: 'var(--text-muted)' }}>Table Name</div>
+                <div style={{ display: 'grid', gridTemplateColumns: '150px 1fr', gap: '16px', fontSize: '13px' }}>
+                    <div style={{ color: 'var(--text-muted)' }}>Table name</div>
                     <div>{data.tableName}</div>
 
-                    <div style={{ color: 'var(--text-muted)' }}>Row Count</div>
+                    <div style={{ color: 'var(--text-muted)' }}>Row count</div>
                     <div>{data.totalRows}</div>
 
                     <div style={{ color: 'var(--text-muted)' }}>Format</div>
-                    <div>DuckDB Table</div>
+                    <div>DuckDB table</div>
 
                     {/* We could add generic info time here if avail */}
                 </div>
@@ -142,8 +144,8 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                 </div>
                 {/* Pagination Controls */}
                 <div style={{
-                    padding: '10px', borderTop: '1px solid var(--border-color)',
-                    display: 'flex', justifyContent: 'flex-end', gap: '10px', alignItems: 'center',
+                    padding: '12px', borderTop: '1px solid var(--border-color)',
+                    display: 'flex', justifyContent: 'flex-end', gap: '8px', alignItems: 'center',
                     background: 'var(--panel-bg)'
                 }}>
                     <span style={{ fontSize: '12px', color: 'var(--text-muted)' }}>
@@ -152,12 +154,12 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                     <button
                         disabled={page === 1}
                         onClick={() => setPage(p => Math.max(1, p - 1))}
-                        style={{ padding: '4px 10px', cursor: page === 1 ? 'default' : 'pointer', opacity: page === 1 ? 0.5 : 1 }}
+                        style={{ padding: '4px 12px', cursor: page === 1 ? 'default' : 'pointer', opacity: page === 1 ? 0.5 : 1 }}
                     >Previous</button>
                     <button
                         disabled={startIdx + pageSize >= totalPreviewRows}
                         onClick={() => setPage(p => p + 1)}
-                        style={{ padding: '4px 10px', cursor: (startIdx + pageSize >= totalPreviewRows) ? 'default' : 'pointer', opacity: (startIdx + pageSize >= totalPreviewRows) ? 0.5 : 1 }}
+                        style={{ padding: '4px 12px', cursor: (startIdx + pageSize >= totalPreviewRows) ? 'default' : 'pointer', opacity: (startIdx + pageSize >= totalPreviewRows) ? 0.5 : 1 }}
                     >Next</button>
                 </div>
             </div>
@@ -174,12 +176,12 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                 <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '12px' }}>
                     <thead style={{ position: 'sticky', top: 0, background: 'var(--header-bg)', zIndex: 1, borderBottom: '1px solid var(--border-color)' }}>
                         <tr>
-                            <th style={{ textAlign: 'left', padding: '10px', color: 'var(--text-muted)' }}>Column</th>
-                            <th style={{ textAlign: 'left', padding: '10px', color: 'var(--text-muted)' }}>Type</th>
-                            <th style={{ textAlign: 'left', padding: '10px', color: 'var(--text-muted)' }}>Nulls %</th>
-                            <th style={{ textAlign: 'left', padding: '10px', color: 'var(--text-muted)' }}>Unique</th>
-                            <th style={{ textAlign: 'left', padding: '10px', color: 'var(--text-muted)' }}>Min</th>
-                            <th style={{ textAlign: 'left', padding: '10px', color: 'var(--text-muted)' }}>Max</th>
+                            <th style={{ textAlign: 'left', padding: '12px', color: 'var(--text-muted)' }}>Column</th>
+                            <th style={{ textAlign: 'left', padding: '12px', color: 'var(--text-muted)' }}>Type</th>
+                            <th style={{ textAlign: 'left', padding: '12px', color: 'var(--text-muted)' }}>Nulls %</th>
+                            <th style={{ textAlign: 'left', padding: '12px', color: 'var(--text-muted)' }}>Unique</th>
+                            <th style={{ textAlign: 'left', padding: '12px', color: 'var(--text-muted)' }}>Min</th>
+                            <th style={{ textAlign: 'left', padding: '12px', color: 'var(--text-muted)' }}>Max</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -190,22 +192,22 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
 
                             return (
                                 <tr key={idx} style={{ borderBottom: '1px solid var(--border-color)' }}>
-                                    <td style={{ padding: '8px 10px', color: 'var(--text-active)' }}>{col.column_name}</td>
-                                    <td style={{ padding: '8px 10px', color: 'var(--accent-color-user)' }}>{col.column_type}</td>
+                                    <td style={{ padding: '8px 12px', color: 'var(--text-active)' }}>{col.column_name}</td>
+                                    <td style={{ padding: '8px 12px', color: 'var(--accent-color-user)' }}>{col.column_type}</td>
 
                                     {/* Sparkline-ish Null Bar */}
-                                    <td style={{ padding: '8px 10px' }}>
+                                    <td style={{ padding: '8px 12px' }}>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                                            <div style={{ width: '60px', height: '4px', background: 'var(--border-color)', borderRadius: '2px', overflow: 'hidden' }}>
+                                            <div style={{ width: '60px', height: '4px', background: 'var(--border-color)', borderRadius: '4px', overflow: 'hidden' }}>
                                                 <div style={{ width: `${Math.min(nullPct, 100)}%`, height: '100%', background: nullPct > 0 ? 'var(--color-error)' : 'var(--border-color)' }}></div>
                                             </div>
                                             <span style={{ color: nullPct > 0 ? 'var(--color-error)' : 'var(--text-muted)' }}>{nullPct.toFixed(1)}%</span>
                                         </div>
                                     </td>
 
-                                    <td style={{ padding: '8px 10px', color: 'var(--text-color)' }}>{col.approx_unique}</td>
-                                    <td style={{ padding: '8px 10px', color: 'var(--text-muted)' }}>{col.min || '-'}</td>
-                                    <td style={{ padding: '8px 10px', color: 'var(--text-muted)' }}>{col.max || '-'}</td>
+                                    <td style={{ padding: '8px 12px', color: 'var(--text-color)' }}>{col.approx_unique}</td>
+                                    <td style={{ padding: '8px 12px', color: 'var(--text-muted)' }}>{col.min || '-'}</td>
+                                    <td style={{ padding: '8px 12px', color: 'var(--text-muted)' }}>{col.max || '-'}</td>
                                 </tr>
                             );
                         })}
@@ -225,7 +227,7 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                     style={{
                         width: '100%', height: '100%',
                         background: 'var(--input-bg)', color: 'var(--text-color)',
-                        border: '1px solid var(--border-color)', padding: '15px',
+                        border: '1px solid var(--border-color)', padding: '16px',
                         fontFamily: 'monospace', fontSize: '13px',
                         resize: 'none'
                     }}
@@ -236,20 +238,7 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
 
 
     return (
-        <div className="modal-overlay" style={{
-            position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-            backgroundColor: 'var(--overlay-bg)', zIndex: 2000,
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-        }}>
-            <div className="modal-panel" style={{
-                width: '90%', height: '90%',
-                backgroundColor: 'var(--surface-overlay)',
-                borderRadius: '12px',
-                display: 'flex', flexDirection: 'column',
-                overflow: 'hidden',
-                boxShadow: 'var(--shadow-lg)',
-                border: '1px solid var(--border-default)'
-            }}>
+        <Dialogo relleno={false} ancho="90%" alto="90%">
                 {/* Header */}
                 <div className="amox-modal-header">
                     <h2 className="amox-modal-title">
@@ -257,12 +246,12 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                         {tableName}
                     </h2>
                     <button className="amox-modal-close" onClick={onClose} title="Close">
-                        <LuX size={18} />
+                        <LuX size={16} />
                     </button>
                 </div>
 
                 {/* Tabs — segmented control */}
-                <div style={{ padding: '10px 16px' }}>
+                <div style={{ padding: '12px 16px' }}>
                     <div className="seg" style={{ display: 'inline-flex' }}>
                         {['Schema', 'Profile', 'Details', 'Preview', 'DDL'].map(tab => {
                             const key = tab.toLowerCase();
@@ -283,7 +272,7 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                 <div style={{ flex: 1, overflow: 'hidden', position: 'relative' }}>
                     {loading && (
                         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'color-mix(in srgb, var(--surface-base) 80%, transparent)', zIndex: 10 }}>
-                            Loading details...
+                            <Cargando texto="Loading details…" />
                         </div>
                     )}
                     {error && (
@@ -300,8 +289,7 @@ const TableDetailsModal = ({ isOpen, onClose, tableName, schema }) => {
                         </>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 };
 

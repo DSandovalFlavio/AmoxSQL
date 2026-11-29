@@ -250,7 +250,7 @@ const CommandPalette = ({
                                         onMouseEnter={() => setSelectedIndex(idx)}
                                     >
                                         <div className="cmd-icon">
-                                            {Icon && <Icon size={15} />}
+                                            {Icon && <Icon size={16} />}
                                         </div>
                                         <span className="cmd-label">{item.label}</span>
                                         {item.detail && (
@@ -314,51 +314,51 @@ export function buildDefaultActions({
     return [
         ...aiSkillActions,
         // Query Actions
-        { id: 'run', label: 'Run Query', category: 'Query', icon: LuPlay, shortcut: 'Ctrl+Enter', action: () => layoutRef.current?.handleTriggerRun() },
-        { id: 'run-f5', label: 'Run Query (F5)', category: 'Query', icon: LuPlay, shortcut: 'F5', action: () => layoutRef.current?.handleTriggerRun() },
-        { id: 'analyze', label: 'Analyze Query Plan', category: 'Query', icon: LuActivity, shortcut: 'Ctrl+Shift+A', action: () => layoutRef.current?.handleTriggerAnalyze() },
+        { id: 'run', label: 'Run query', category: 'Query', icon: LuPlay, shortcut: 'Ctrl+Enter', action: () => layoutRef.current?.handleTriggerRun() },
+        { id: 'run-f5', label: 'Run query (F5)', category: 'Query', icon: LuPlay, shortcut: 'F5', action: () => layoutRef.current?.handleTriggerRun() },
+        { id: 'analyze', label: 'Analyze query plan', category: 'Query', icon: LuActivity, shortcut: 'Ctrl+Shift+A', action: () => layoutRef.current?.handleTriggerAnalyze() },
 
         // File Actions
-        { id: 'save', label: 'Save File', category: 'File', icon: LuSave, shortcut: 'Ctrl+S', action: () => layoutRef.current?.handleTriggerSave() },
-        { id: 'save-as', label: 'Save As…', category: 'File', icon: LuSave, shortcut: 'Ctrl+Shift+S', action: () => layoutRef.current?.handleTriggerSaveAs() },
-        { id: 'new-sql', label: 'New SQL Query', category: 'File', icon: LuFilePlus, shortcut: 'Ctrl+N', action: () => layoutRef.current?.createNew('sql') },
-        { id: 'new-notebook', label: 'New Notebook', category: 'File', icon: LuBookOpen, shortcut: 'Ctrl+Shift+N', action: () => layoutRef.current?.createNew('notebook') },
+        { id: 'save', label: 'Save file', category: 'File', icon: LuSave, shortcut: 'Ctrl+S', action: () => layoutRef.current?.handleTriggerSave() },
+        { id: 'save-as', label: 'Save as…', category: 'File', icon: LuSave, shortcut: 'Ctrl+Shift+S', action: () => layoutRef.current?.handleTriggerSaveAs() },
+        { id: 'new-sql', label: 'New SQL query', category: 'File', icon: LuFilePlus, shortcut: 'Ctrl+N', action: () => layoutRef.current?.createNew('sql') },
+        { id: 'new-notebook', label: 'New notebook', category: 'File', icon: LuBookOpen, shortcut: 'Ctrl+Shift+N', action: () => layoutRef.current?.createNew('notebook') },
         { id: 'new-chain', label: 'New Data Flow', category: 'File', icon: LuGitBranch, action: () => layoutRef.current?.createNew('sqlchain') },
-        { id: 'new-deck', label: 'New Report Flow Deck', category: 'File', icon: LuPresentation, action: () => layoutRef.current?.createNew('amoxdeck') },
-        { id: 'new-diagram', label: 'New Diagram (AmoxDiagram)', category: 'File', icon: LuShare2, action: () => layoutRef.current?.createNew('amoxdiagram') },
+        { id: 'new-deck', label: 'New Report Flow deck', category: 'File', icon: LuPresentation, action: () => layoutRef.current?.createNew('amoxdeck') },
+        { id: 'new-diagram', label: 'New diagram (AmoxDiagram)', category: 'File', icon: LuShare2, action: () => layoutRef.current?.createNew('amoxdiagram') },
         { id: 'new-canvas', label: 'New Canvas', category: 'File', icon: LuLayoutDashboard, action: () => layoutRef.current?.createNew('amoxcanvas') },
-        { id: 'new-chart', label: 'New Chart', category: 'File', icon: LuChartBar, action: () => layoutRef.current?.createNew('amoxvis') },
-        { id: 'new-text', label: 'New Text File', category: 'File', icon: LuFile, action: () => layoutRef.current?.createNew('texto') },
-        { id: 'close-tab', label: 'Close Tab', category: 'File', icon: LuCommand, shortcut: 'Ctrl+W', action: () => layoutRef.current?.closeActiveTab() },
+        { id: 'new-chart', label: 'New chart', category: 'File', icon: LuChartBar, action: () => layoutRef.current?.createNew('amoxvis') },
+        { id: 'new-text', label: 'New text file', category: 'File', icon: LuFile, action: () => layoutRef.current?.createNew('texto') },
+        { id: 'close-tab', label: 'Close tab', category: 'File', icon: LuCommand, shortcut: 'Ctrl+W', action: () => layoutRef.current?.closeActiveTab() },
 
         // Navigation
-        { id: 'nav-files', label: 'Show File Explorer', category: 'Navigation', icon: LuFolder, shortcut: 'Ctrl+Shift+E', action: () => setActiveSidebarTab('files') },
-        { id: 'nav-schema', label: 'Show Database Schema', category: 'Navigation', icon: LuDatabase, shortcut: 'Ctrl+Shift+D', action: () => setActiveSidebarTab('schema') },
-        { id: 'nav-extensions', label: 'Show Extensions', category: 'Navigation', icon: LuPuzzle, action: () => setActiveSidebarTab('extensions') },
+        { id: 'nav-files', label: 'Show file explorer', category: 'Navigation', icon: LuFolder, shortcut: 'Ctrl+Shift+E', action: () => setActiveSidebarTab('files') },
+        { id: 'nav-schema', label: 'Show database schema', category: 'Navigation', icon: LuDatabase, shortcut: 'Ctrl+Shift+D', action: () => setActiveSidebarTab('schema') },
+        { id: 'nav-extensions', label: 'Show extensions', category: 'Navigation', icon: LuPuzzle, action: () => setActiveSidebarTab('extensions') },
         // 6.0 (M3): these panels live inside Library, Git and Deep Dive; the palette still reaches each one.
-        { id: 'nav-snippets', label: 'Show Snippets and Variables', category: 'Navigation', icon: LuCode, action: () => setActiveSidebarTab('snippets') },
-        { id: 'nav-functions', label: 'Show Function Reference', category: 'Navigation', icon: LuSquareFunction, action: () => setActiveSidebarTab('functions') },
-        { id: 'nav-history', label: 'Show Query History', category: 'Navigation', icon: LuHistory, action: () => setActiveSidebarTab('history') },
-        { id: 'nav-saved', label: 'Show Saved Analyses', category: 'Navigation', icon: LuPackage, action: () => setActiveSidebarTab('vault') },
+        { id: 'nav-snippets', label: 'Show snippets and variables', category: 'Navigation', icon: LuCode, action: () => setActiveSidebarTab('snippets') },
+        { id: 'nav-functions', label: 'Show function reference', category: 'Navigation', icon: LuSquareFunction, action: () => setActiveSidebarTab('functions') },
+        { id: 'nav-history', label: 'Show query history', category: 'Navigation', icon: LuHistory, action: () => setActiveSidebarTab('history') },
+        { id: 'nav-saved', label: 'Show saved analyses', category: 'Navigation', icon: LuPackage, action: () => setActiveSidebarTab('vault') },
         { id: 'nav-git', label: 'Show Source Control', category: 'Navigation', icon: LuGitBranch, action: () => setActiveSidebarTab('git') },
         { id: 'nav-deepdive', label: 'Show Deep Dive', category: 'Navigation', icon: LuSparkles, action: () => setActiveSidebarTab('deepdive') },
         ...(onOpenGallery ? [{ id: 'chart-gallery', label: 'Open Chart Gallery', category: 'File', icon: LuLayoutGrid, action: onOpenGallery }] : []),
         { id: 'toggle-ai', label: showAiSidebar ? 'Close Assist' : 'Open Assist', category: 'Navigation', icon: LuBot, shortcut: 'Ctrl+L', action: () => setShowAiSidebar(!showAiSidebar) },
-        { id: 'next-tab', label: 'Next Tab', category: 'Navigation', icon: LuCommand, shortcut: 'Ctrl+Tab', action: () => layoutRef.current?.navigateTab(1) },
-        { id: 'prev-tab', label: 'Previous Tab', category: 'Navigation', icon: LuCommand, shortcut: 'Ctrl+Shift+Tab', action: () => layoutRef.current?.navigateTab(-1) },
+        { id: 'next-tab', label: 'Next tab', category: 'Navigation', icon: LuCommand, shortcut: 'Ctrl+Tab', action: () => layoutRef.current?.navigateTab(1) },
+        { id: 'prev-tab', label: 'Previous tab', category: 'Navigation', icon: LuCommand, shortcut: 'Ctrl+Shift+Tab', action: () => layoutRef.current?.navigateTab(-1) },
 
         // Settings
-        { id: 'settings', label: 'Open Settings', category: 'Settings', icon: LuSettings, shortcut: 'Ctrl+,', action: () => setIsSettingsOpen(true) },
+        { id: 'settings', label: 'Open settings', category: 'Settings', icon: LuSettings, shortcut: 'Ctrl+,', action: () => setIsSettingsOpen(true) },
         // Any dark theme goes to the house light one and back (not only Obsidian: since 6.0 the default is Amox Dark).
-        { id: 'toggle-theme', label: isLightTheme(theme) ? 'Switch to Dark Theme' : 'Switch to Light Theme', category: 'Settings', icon: isLightTheme(theme) ? LuMoon : LuSun, action: () => setTheme(isLightTheme(theme) ? 'amoxdark' : 'amoxlight') },
-        { id: 'shortcuts', label: 'Show Keyboard Shortcuts', category: 'Help & Tours', icon: LuKeyboard, shortcut: 'Ctrl+Shift+/', action: () => emitir('amox_abrir_ayuda', 'shortcuts') },
+        { id: 'toggle-theme', label: isLightTheme(theme) ? 'Switch to dark theme' : 'Switch to light theme', category: 'Settings', icon: isLightTheme(theme) ? LuMoon : LuSun, action: () => setTheme(isLightTheme(theme) ? 'amoxdark' : 'amoxlight') },
+        { id: 'shortcuts', label: 'Show keyboard shortcuts', category: 'Help & Tours', icon: LuKeyboard, shortcut: 'Ctrl+Shift+/', action: () => emitir('amox_abrir_ayuda', 'shortcuts') },
 
         // View / Appearance
-        { id: 'zoom-in', label: 'Zoom In UI', category: 'View', icon: LuSearch, shortcut: 'Ctrl+=', action: () => setUiZoomLevel?.(prev => Math.min(prev + 0.1, 2.0)) },
-        { id: 'zoom-out', label: 'Zoom Out UI', category: 'View', icon: LuSearch, shortcut: 'Ctrl+-', action: () => setUiZoomLevel?.(prev => Math.max(prev - 0.1, 0.5)) },
-        { id: 'zoom-reset', label: 'Reset UI Zoom', category: 'View', icon: LuSearch, shortcut: 'Ctrl+0', action: () => setUiZoomLevel?.(1.0) },
-        { id: 'toggle-minimap', label: 'Toggle Editor Minimap', category: 'View', icon: LuCode, action: () => setEditorSettings?.(prev => ({...prev, minimap: !prev.minimap})) },
-        { id: 'toggle-wordwrap', label: 'Toggle Editor Word Wrap', category: 'View', icon: LuCode, action: () => setEditorSettings?.(prev => ({...prev, wordWrap: prev.wordWrap === 'on' ? 'off' : 'on'})) },
+        { id: 'zoom-in', label: 'Zoom in UI', category: 'View', icon: LuSearch, shortcut: 'Ctrl+=', action: () => setUiZoomLevel?.(prev => Math.min(prev + 0.1, 2.0)) },
+        { id: 'zoom-out', label: 'Zoom out UI', category: 'View', icon: LuSearch, shortcut: 'Ctrl+-', action: () => setUiZoomLevel?.(prev => Math.max(prev - 0.1, 0.5)) },
+        { id: 'zoom-reset', label: 'Reset UI zoom', category: 'View', icon: LuSearch, shortcut: 'Ctrl+0', action: () => setUiZoomLevel?.(1.0) },
+        { id: 'toggle-minimap', label: 'Toggle editor minimap', category: 'View', icon: LuCode, action: () => setEditorSettings?.(prev => ({...prev, minimap: !prev.minimap})) },
+        { id: 'toggle-wordwrap', label: 'Toggle editor word wrap', category: 'View', icon: LuCode, action: () => setEditorSettings?.(prev => ({...prev, wordWrap: prev.wordWrap === 'on' ? 'off' : 'on'})) },
 
         // DBT
         { id: 'dbt-panel', label: 'Show DBT Studio', category: 'DBT', icon: LuContainer, action: () => setActiveSidebarTab('dbt') },

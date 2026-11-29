@@ -10,6 +10,7 @@ import multiSourceMerge from './templates/multi-source-merge.json';
 import dataQualityCheck from './templates/data-quality-check.json';
 import { useEscape } from '../../hooks/useEscape';
 
+import Dialogo from '../base/Dialogo';
 const TEMPLATES = [
     {
         id: 'excel-to-parquet',
@@ -56,32 +57,7 @@ const TEMPLATES = [
 const ChainTemplateGallery = ({ onSelect, onClose }) => {
     useEscape(onClose);
     const modal = (
-        <div
-            className="modal-overlay"
-            style={{
-                position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                backgroundColor: 'var(--overlay-bg)',
-                zIndex: 2000,
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-
-            }}
-            onClick={onClose}
-        >
-            <div
-                className="modal-panel"
-                style={{
-                    width: 'min(92vw, 640px)',
-                    maxHeight: '80vh',
-                    backgroundColor: 'var(--surface-overlay)',
-                    borderRadius: '12px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    overflow: 'hidden',
-                    boxShadow: 'var(--shadow-lg)',
-                    border: '1px solid var(--border-default)',
-                }}
-                onClick={e => e.stopPropagation()}
-            >
+        <Dialogo onCerrar={onClose} cerrarAlPulsarFuera relleno={false} ancho="min(92vw, 640px)" altoMaximo="80vh">
                 {/* Header */}
                 <div style={{
                     padding: '16px 20px',
@@ -93,14 +69,14 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                     flexShrink: 0,
                 }}>
                     <div>
-                        <div style={{ fontSize: 15, fontWeight: 600, color: 'var(--text-active)', marginBottom: 2 }}>
-                            Start from Template
+                        <div style={{ fontSize: 16, fontWeight: 600, color: 'var(--text-active)', marginBottom: 2 }}>
+                            Start from template
                         </div>
                         <div style={{ fontSize: 12, color: 'var(--text-muted)' }}>
                             Choose a starter workflow or start blank
                         </div>
                     </div>
-                    <button
+                    <button aria-label="Close"
                         onClick={onClose}
                         style={{
                             background: 'none', border: 'none', cursor: 'pointer',
@@ -121,8 +97,8 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                                 key={tpl.id}
                                 onClick={() => onSelect(tpl.definition)}
                                 style={{
-                                    display: 'flex', alignItems: 'center', gap: 14,
-                                    padding: '12px 14px',
+                                    display: 'flex', alignItems: 'center', gap: 16,
+                                    padding: '12px 16px',
                                     background: 'var(--surface-raised)',
                                     border: '1px solid var(--border-default)',
                                     borderRadius: 8,
@@ -142,13 +118,13 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                                     <Icon size={20} />
                                 </div>
                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-active)', marginBottom: 3 }}>
+                                    <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text-active)', marginBottom: 4 }}>
                                         {tpl.name}
                                     </div>
                                     <div style={{ fontSize: 12, color: 'var(--text-secondary)', lineHeight: 1.4, marginBottom: 6 }}>
                                         {tpl.description}
                                     </div>
-                                    <div style={{ display: 'flex', gap: 5, flexWrap: 'wrap' }}>
+                                    <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
                                         <span style={{ fontSize: 11, color: 'var(--text-muted)', background: 'var(--hover-bg)', padding: '2px 6px', borderRadius: 8 }}>
                                             {tpl.nodeCount} nodes
                                         </span>
@@ -176,7 +152,7 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                     <button
                         onClick={() => onSelect(null)}
                         style={{
-                            padding: '6px 18px',
+                            padding: '6px 20px',
                             background: 'none',
                             border: '1px solid var(--border-default)',
                             borderRadius: 6,
@@ -188,8 +164,7 @@ const ChainTemplateGallery = ({ onSelect, onClose }) => {
                         Start with blank chain
                     </button>
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
 
     return createPortal(modal, document.body);

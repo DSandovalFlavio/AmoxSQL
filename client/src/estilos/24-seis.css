@@ -1,8 +1,8 @@
 /* 6.0 (Dec-98): SQL Snippets › Variables — las variables del proyecto. */
 .vp { border-bottom: 1px solid var(--border-subtle); padding-bottom: 6px; margin-bottom: 4px; }
 .vp-cabecera {
-  padding: 10px 14px 4px; display: flex; align-items: center; gap: 6px; cursor: pointer;
-  font-size: 11px; font-weight: 600; color: var(--text-disabled); text-transform: uppercase; letter-spacing: 0.5px;
+  padding: 12px 16px 4px; display: flex; align-items: center; gap: 6px; cursor: pointer;
+  font-size: var(--text-xs); font-weight: 600; color: var(--text-disabled); text-transform: uppercase; letter-spacing: 0.06em;
 }
 .vp-linea { flex: 1; height: 1px; background: var(--border-subtle); }
 .vp-cuenta { font-size: 11px; color: var(--text-disabled); }
@@ -11,27 +11,27 @@
   border: none; border-radius: 4px; background: transparent; color: var(--text-muted); cursor: pointer;
 }
 .vp-nueva:hover { background: var(--hover-bg); color: var(--accent-primary); }
-.vp-vacia { margin: 4px 14px 6px 28px; font-size: 11px; line-height: 1.5; color: var(--text-tertiary); }
+.vp-vacia { margin: 4px 16px 6px 24px; font-size: 11px; line-height: 1.5; color: var(--text-tertiary); }
 .vp-vacia code, .vp-item-nombre { font-family: 'JetBrains Mono', monospace; }
 .vp-vacia code { color: var(--accent-primary); }
-.vp-item { padding: 6px 14px 6px 28px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; font-size: 12px; }
+.vp-item { gap: 2px; } /* la fila es .snip-fila, como un snippet */
 .vp-item-fila { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .vp-item-nombre { font-weight: 500; color: var(--text-primary); }
 .vp-item-tipo {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; color: var(--text-tertiary);
-  border: 1px solid var(--border-subtle); border-radius: 3px; padding: 0 4px;
+  font-size: var(--text-xs); text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary);
+  border: 1px solid var(--border-subtle); border-radius: 4px; padding: 0 4px;
 }
 .vp-item-valor { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); font-size: 11px; }
 .vp-item-btns { display: inline-flex; gap: 2px; opacity: 0; }
 .vp-item:hover .vp-item-btns, .vp-item:focus-within .vp-item-btns { opacity: 1; }
 .vp-item-btns button {
   display: inline-flex; align-items: center; border: none; background: transparent; color: var(--text-muted);
-  padding: 2px; border-radius: 3px; cursor: pointer;
+  padding: 2px; border-radius: 4px; cursor: pointer;
 }
 .vp-item-btns button:hover { background: var(--hover-bg); color: var(--text-active); }
 .vp-item-btns .vp-borrar:hover { color: var(--color-error); }
-.vp-item-desc { font-size: 11px; color: var(--text-tertiary); padding-left: 18px; }
-.vp-form { margin: 4px 14px 8px 28px; display: flex; flex-direction: column; gap: 6px; }
+.vp-item-desc { font-size: 11px; color: var(--text-tertiary); margin-left: var(--space-3); padding-left: var(--space-1_5); }
+.vp-form { margin: 4px 16px 8px 24px; display: flex; flex-direction: column; gap: 6px; }
 .vp-fila { display: flex; align-items: center; gap: 6px; }
 .vp-dolar { font-family: 'JetBrains Mono', monospace; color: var(--accent-primary); }
 .vp-input {
@@ -44,7 +44,7 @@
 .vp-error { font-size: 11px; color: var(--color-error); }
 .vp-acciones { display: flex; justify-content: flex-end; gap: 6px; }
 .vp-btn {
-  padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 4px; cursor: pointer;
+  padding: 4px 12px; font-size: 11px; font-weight: 600; border-radius: 4px; cursor: pointer;
   border: 1px solid var(--border-color); background: transparent; color: var(--text-secondary);
 }
 .vp-btn:hover { background: var(--hover-bg); }
@@ -53,7 +53,7 @@
 
 /* 6.0 (O4): la base abierta está en el formato de la 5.x. */
 .fdb {
-  display: flex; align-items: center; gap: 8px; margin: 6px 10px; padding: 6px 8px;
+  display: flex; align-items: center; gap: 8px; margin: 6px 8px; padding: 6px 8px;
   border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-base);
   font-size: 11px; color: var(--text-secondary);
 }
@@ -70,7 +70,7 @@
 /* 6.0 (O5): un valor anidado (VARIANT, STRUCT, LIST) como árbol. */
 .rt-cell-peek-arbol { overflow: auto; }
 .aj { font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.6; color: var(--text-primary); }
-.aj-hijos { padding-left: 14px; border-left: 1px solid var(--border-subtle); margin-left: 4px; }
+.aj-hijos { padding-left: 16px; border-left: 1px solid var(--border-subtle); margin-left: 4px; }
 .aj-nodo > summary { cursor: pointer; list-style: revert; }
 .aj-clave { color: var(--text-secondary); }
 .aj-resumen { color: var(--text-tertiary); }
@@ -81,7 +81,7 @@
 
 /* 6.0 (M2): el tipo de gráfico elegido para este resultado, y cómo deshacerlo. */
 .sf-sugerido {
-  display: flex; align-items: center; gap: 8px; margin: -2px 0 10px; padding: 5px 8px;
+  display: flex; align-items: center; gap: 8px; margin: -2px 0 8px; padding: 6px 8px;
   border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-base);
   font-size: 11px; color: var(--text-secondary);
 }
@@ -101,7 +101,7 @@
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  padding: 10px 0;
+  padding: 12px 0;
   border-right: 1px solid var(--border-color);
   background-color: var(--panel-bg);
 }
@@ -125,3 +125,174 @@
 /* 6.0 (M5): the results' «Save / Share ▾» menu */
 .rt-menu-guardar { min-width: 230px; }
 .rt-menu-guardar .toolbar-dropdown-item { white-space: nowrap; }
+
+/* ══ Los tres estados (sistema de diseño S3; components/base/Estados.jsx) ══
+   Cargando, vacío, error: una sola forma de cada uno en toda la app. */
+.estado-cargando {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--linea-contenido);
+  font-size: var(--text-sm);
+  color: var(--text-tertiary);
+}
+.estado-cargando--en-linea {
+  display: inline-flex;
+  gap: var(--space-1_5);
+  padding: 0;
+}
+.estado-cargando > svg { flex-shrink: 0; color: var(--text-tertiary); }
+
+.estado-vacio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--linea-contenido);
+  text-align: center;
+}
+.estado-vacio--compacto { padding: var(--space-3) var(--linea-contenido); gap: var(--space-1); }
+.estado-vacio-icono { color: var(--text-tertiary); opacity: 0.7; }
+.estado-vacio-titulo { font-size: var(--text-base); font-weight: var(--weight-semibold); color: var(--text-secondary); }
+.estado-vacio-texto { font-size: var(--text-sm); color: var(--text-tertiary); max-width: 32ch; line-height: var(--leading-normal); }
+.estado-vacio-accion { display: flex; gap: var(--space-2); margin-top: var(--space-1); }
+
+.estado-fallo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1_5);
+  margin: var(--space-3) var(--linea-caja);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-error-bg);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.estado-fallo-cab { display: flex; align-items: flex-start; gap: var(--space-2); color: var(--color-error); }
+.estado-fallo-cab > svg { flex-shrink: 0; margin-top: 2px; }
+.estado-fallo-titulo { font-weight: var(--weight-semibold); }
+.estado-fallo-detalle { color: var(--text-secondary); overflow-wrap: anywhere; }
+.estado-fallo-mas summary { cursor: pointer; color: var(--text-tertiary); font-size: var(--text-xs); }
+.estado-fallo-mas pre {
+  margin: var(--space-1) 0 0;
+  max-height: 160px;
+  overflow: auto;
+  white-space: pre-wrap;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+.estado-fallo-acciones { display: flex; gap: var(--space-2); margin-top: var(--space-1); }
+
+/* ══ Componentes base (sistema de diseño S6; components/base/) ══════════════ */
+
+/* Diálogo (Dialogo.jsx). Los cvp-* (Data Flow, destinos, ejecuciones) lo
+   afinan con sus clases. */
+.dialogo-velo {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-dialogo);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-bg);
+  animation: modal-overlay-in 0.18s ease-out;
+}
+.dialogo-velo--encima { z-index: var(--z-dialogo-encima); }
+.dialogo-panel {
+  max-width: calc(100vw - 48px);
+  max-height: calc(100vh - 48px);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-secondary);
+  outline: none;
+  animation: modal-panel-in 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dialogo-panel--relleno {
+  width: 440px;
+  padding: var(--space-6);
+  overflow-y: auto;
+}
+.dialogo-panel--columna {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Menú (Menu.jsx). Un solo aspecto para todos: las clases de elemento que
+   había (context-menu-item, ctx-menu-item, column-context-menu-item,
+   chain-node-menu-item) se ven igual que .menu-item. */
+.menu {
+  position: fixed;
+  z-index: var(--z-menu);
+  min-width: 180px;
+  max-width: 320px;
+  padding: var(--space-1);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  animation: dropdown-in 0.12s ease-out;
+}
+.menu :is(.menu-item, .context-menu-item, .ctx-menu-item, .column-context-menu-item, .chain-node-menu-item) {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--alto-fila);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+.menu :is(.menu-item, .context-menu-item, .ctx-menu-item, .column-context-menu-item, .chain-node-menu-item):is(:hover, :focus-visible, :focus) {
+  background: var(--hover-bg);
+  color: var(--text-primary);
+}
+.menu :is(.menu-item, .context-menu-item, .ctx-menu-item, .column-context-menu-item, .chain-node-menu-item) > svg { flex-shrink: 0; }
+.menu :is(.menu-sep, .ctx-menu-separator, .column-context-menu-separator, .chain-node-menu-sep) {
+  height: 1px;
+  margin: var(--space-1) var(--space-1);
+  background: var(--border-subtle);
+}
+/* Un elemento de menú que es un <button> no lleva el aspecto de botón. */
+.menu button:is(.menu-item, .context-menu-item, .ctx-menu-item, .column-context-menu-item) {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  font-size: var(--text-sm);
+}
+
+/* Tooltip (Tooltips.jsx): el de la app, no el del sistema. */
+.tooltip {
+  position: fixed;
+  z-index: var(--z-tooltip);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 320px;
+  padding: var(--space-1) var(--space-2);
+  background: var(--surface-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  color: var(--text-primary);
+  font-size: var(--text-xs);
+  line-height: var(--leading-normal);
+  white-space: pre-line;
+  pointer-events: none;
+  animation: dropdown-in 0.1s ease-out;
+}
+.tooltip kbd {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--text-tertiary);
+}

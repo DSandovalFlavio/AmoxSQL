@@ -42,7 +42,7 @@ function OutlinePanel({
                 )}
                 {onPlegar && (
                     <button className="mde-rail-plegar" title="Hide the outline (Ctrl+Shift+O)" onClick={onPlegar}>
-                        <LuChevronLeft size={13} />
+                        <LuChevronLeft size={14} />
                     </button>
                 )}
             </div>
@@ -70,7 +70,7 @@ function OutlinePanel({
                         onDragLeave={() => setOver(o => (o === s.headingLine ? null : o))}
                         onDrop={(e) => { e.preventDefault(); onDrop(s.headingLine); }}
                     >
-                        <LuGripVertical size={11} className="mde-rail-grip" />
+                        <LuGripVertical size={12} className="mde-rail-grip" />
                         <span className="mde-rail-text">{s.text}</span>
 
                         {/* Arrastrar es cómodo con el ratón puesto; los botones son
@@ -81,14 +81,14 @@ function OutlinePanel({
                                 title="Move this section up"
                                 onClick={(e) => { e.stopPropagation(); onMoveBy?.(s.headingLine, 'up'); }}
                             >
-                                <LuChevronUp size={11} />
+                                <LuChevronUp size={12} />
                             </button>
                             <button
                                 className="mde-rail-move"
                                 title="Move this section down"
                                 onClick={(e) => { e.stopPropagation(); onMoveBy?.(s.headingLine, 'down'); }}
                             >
-                                <LuChevronDown size={11} />
+                                <LuChevronDown size={12} />
                             </button>
                         </span>
 

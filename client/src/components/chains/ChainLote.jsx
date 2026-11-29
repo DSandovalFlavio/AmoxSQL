@@ -11,6 +11,7 @@ import { LuCheck, LuLoader, LuPlay, LuRepeat, LuSquare, LuX } from 'react-icons/
 import { API_BASE } from '../../api.js';
 import { useEscape } from '../../hooks/useEscape';
 
+import Dialogo from '../base/Dialogo';
 const ident = (s) => `"${String(s).replace(/"/g, '""')}"`;
 
 const ChainLote = ({ chainDefinition, chainFile, onClose }) => {
@@ -119,11 +120,10 @@ const ChainLote = ({ chainDefinition, chainFile, onClose }) => {
     const def = defs.get(param);
 
     const modal = (
-        <div className="modal-overlay cvp-fondo" onClick={corriendo ? undefined : onClose}>
-            <div className="modal-panel cvp-panel" role="dialog" aria-labelledby="lote-titulo" onClick={e => e.stopPropagation()}>
+        <Dialogo onCerrar={corriendo ? undefined : onClose} cerrarAlPulsarFuera claseVelo="cvp-fondo" encima relleno={false} etiquetadoPor="lote-titulo" className="cvp-panel">
                 <div className="cvp-cabecera">
-                    <div className="cvp-titulo"><LuRepeat size={15} /><span id="lote-titulo">Run for each…</span></div>
-                    <button className="cvp-cerrar" onClick={onClose} disabled={corriendo} aria-label="Close"><LuX size={15} /></button>
+                    <div className="cvp-titulo"><LuRepeat size={16} /><span id="lote-titulo">Run for each…</span></div>
+                    <button className="cvp-cerrar" onClick={onClose} disabled={corriendo} aria-label="Close"><LuX size={16} /></button>
                 </div>
                 <div className="cvp-cuerpo">
                     {!nombres.length ? (
@@ -169,7 +169,7 @@ const ChainLote = ({ chainDefinition, chainFile, onClose }) => {
                             {error && <p className="chain-config-hint-error">{error}</p>}
                             <div className="lote-pie">
                                 <span className="cvp-nota">{valores.length ? `${valores.length} run${valores.length === 1 ? '' : 's'}` : 'No values yet'}</span>
-                                <button className="lote-correr" disabled={!valores.length || !param || valores.length > 500} onClick={correr}><LuPlay size={13} /> Run {valores.length || ''}</button>
+                                <button className="lote-correr" disabled={!valores.length || !param || valores.length > 500} onClick={correr}><LuPlay size={14} /> Run {valores.length || ''}</button>
                             </div>
                         </>
                     ) : (
@@ -178,7 +178,7 @@ const ChainLote = ({ chainDefinition, chainFile, onClose }) => {
                                 {runs.map((x, k) => (
                                     <li key={k} className={`lote-run lote-run--${x.estado}`}>
                                         <span className="lote-icono" aria-hidden="true">
-                                            {x.estado === 'ok' ? <LuCheck size={13} /> : x.estado === 'fallo' ? <LuX size={13} /> : x.estado === 'corre' ? <LuLoader size={13} className="lote-gira" /> : <span className="lote-punto" />}
+                                            {x.estado === 'ok' ? <LuCheck size={14} /> : x.estado === 'fallo' ? <LuX size={14} /> : x.estado === 'corre' ? <LuLoader size={14} className="girando" /> : <span className="lote-punto" />}
                                         </span>
                                         <code>{param} = {x.valor}</code>
                                         <span className="lote-estado">{x.estado === 'ok' ? 'finished' : x.estado === 'fallo' ? (x.error || 'failed') : x.estado === 'corre' ? 'running' : 'waiting'}</span>
@@ -197,8 +197,7 @@ const ChainLote = ({ chainDefinition, chainFile, onClose }) => {
                         </>
                     )}
                 </div>
-            </div>
-        </div>
+            </Dialogo>
     );
     return createPortal(modal, document.body);
 };

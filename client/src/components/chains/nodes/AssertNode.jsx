@@ -2,7 +2,7 @@ import BaseChainNode from './BaseChainNode';
 
 const ASSERT_LABELS = {
     not_empty: 'Not Empty',
-    row_count_gt: 'Row Count >',
+    row_count_gt: 'Row count >',
     no_nulls: 'No NULLs',
     unique: 'Unique Values',
     custom_query: 'Custom Query',

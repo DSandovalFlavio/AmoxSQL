@@ -31,7 +31,7 @@ export function RevisionDeCelda({ tc, acciones }) {
     const { aceptar, error } = useAceptar(tc, acciones);
     return (
         <div id={`amx-prop-${tc.toolCallId}`} className="cdn-propuesta" style={{ gridColumn: 2 }}>
-            <div className="cdn-propuesta-etq"><LuSparkles size={11} /> Assist proposes</div>
+            <div className="cdn-propuesta-etq"><LuSparkles size={12} /> Assist proposes</div>
             <EditProposalBlock
                 titulo={describirCelda(r)}
                 currentContent={r.original}
@@ -55,7 +55,7 @@ export function CeldaFantasma({ tc, acciones }) {
             <div className="cdn-fantasma">
                 <div className="cdn-fantasma-cab">
                 <span className="cdn-fantasma-etq">
-                    <LuSparkles size={11} /> Proposed · new {sql ? `SQL cell${r.objetivo?.nombre ? ` ${r.objetivo.nombre}` : ''}` : 'text cell'}
+                    <LuSparkles size={12} /> Proposed · new {sql ? `SQL cell${r.objetivo?.nombre ? ` ${r.objetivo.nombre}` : ''}` : 'text cell'}
                 </span>
                 <span className="cdn-fantasma-acciones">
                     <button type="button" className="ai-edit-proposal__btn ai-edit-proposal__btn--reject" onClick={() => acciones?.rechazar(tc)}>

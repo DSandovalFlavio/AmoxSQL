@@ -32,11 +32,11 @@ export default function ChartGalleryModal({ isOpen, onClose }) {
                 {/* Header */}
                 <div className="cgm-header">
                     <div className="cgm-header-title">
-                        <LuChartBarBig size={18} style={{ color: 'var(--accent-primary)' }} />
+                        <LuChartBarBig size={16} style={{ color: 'var(--accent-primary)' }} />
                         Chart Gallery
                     </div>
                     <button className="cgm-close-btn" onClick={onClose} title="Close (Esc)">
-                        <LuX size={18} />
+                        <LuX size={16} />
                     </button>
                 </div>
 

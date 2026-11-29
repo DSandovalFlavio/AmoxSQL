@@ -205,7 +205,9 @@
   /* ── Spacing Scale ── */
   --space-0:  0;
   --space-px: 1px;
+  --space-0_5: 0.125rem; /* 2px — sólo dentro de un control */
   --space-1:  0.25rem;   /* 4px */
+  --space-1_5: 0.375rem; /* 6px — icono ↔ texto en una fila; sólo dentro de un control */
   --space-2:  0.5rem;    /* 8px */
   --space-3:  0.75rem;   /* 12px */
   --space-4:  1rem;      /* 16px */
@@ -214,6 +216,33 @@
   --space-8:  2rem;      /* 32px */
   --space-10: 2.5rem;    /* 40px */
   --space-12: 3rem;      /* 48px */
+
+  /* ── La retícula (docs/dev/guia_arquitectura_visual.md) ──
+     Dos líneas verticales por panel: donde empieza un fondo (caja) y donde
+     empieza un icono o una letra (contenido). Y las alturas que se repiten. */
+  --linea-caja:      var(--space-2);   /*  8px */
+  --linea-contenido: var(--space-4);   /* 16px */
+  /* Buscadores y filtros bajo la cabecera: 4 más adentro que los fondos de las
+     filas, para que no rocen el borde ni la barra de desplazamiento. */
+  --linea-control:   var(--space-3);   /* 12px */
+  --alto-cabecera:   36px;             /* cabecera de panel = fila de pestañas */
+  --alto-control:    28px;             /* buscador, barra de dirección, select */
+  --alto-fila:       28px;             /* una fila de cualquier lista */
+
+  /* ── Las capas: qué va encima de qué (docs/dev/guia_sistema_de_diseno.md §1) ──
+     Por debajo de 100, cada componente ordena lo suyo (un asa, una cabecera
+     pegada); de 100 para arriba, sólo estas capas, por lo que el elemento HACE.
+     `probarCapas` no deja escribir un número de 100 o más. */
+  --z-flotante:       100;   /* paneles y avisos flotantes dentro de la app */
+  --z-arrastre:       500;   /* lo que se ve mientras se arrastra algo */
+  --z-dialogo:       1000;   /* diálogos y su velo */
+  --z-dialogo-encima: 1010;  /* un diálogo que se abre sobre otro: confirmar, la paleta */
+  --z-ventana:       1050;   /* la barra de título: siempre a mano, también con un diálogo */
+  --z-menu:          1100;   /* menús y desplegables, también dentro de un diálogo */
+  --z-tour:          1150;   /* los recorridos guiados */
+  --z-aviso:         1200;   /* avisos: nunca tapados */
+  --z-tooltip:       1300;   /* tooltips, encima de todo lo anterior */
+  --z-presentacion:  2000;   /* la presentación de Report Flow a pantalla completa */
 
   /* ── Border Radius Scale ── */
   --radius-sm:   4px;
@@ -478,7 +507,7 @@ svg[stroke="currentColor"][fill="none"][stroke-width="2"][width="17"] {
     scroll-behavior: auto !important;
   }
   /* Keep loaders legible: slow, non-jarring rotation instead of frozen */
-  .amox-spin,
+  .girando,
   [class*="spin"] {
     animation-duration: 1.4s !important;
     animation-iteration-count: infinite !important;
@@ -488,13 +517,16 @@ svg[stroke="currentColor"][fill="none"][stroke-width="2"][width="17"] {
 /* ═══════════════════════════════════════════════════════════════
    SHARED SPINNER — single keyframe + utility class
    Replaces the per-feature spin keyframes (ai-spin, ext-spin, …).
-   Usage: <LuLoader className="amox-spin" /> or compose the keyframe
+   Usage: <LuLoader className="girando" /> or compose the keyframe
    with `animation: spin <dur> linear infinite`.
    ═══════════════════════════════════════════════════════════════ */
 @keyframes spin {
   to { transform: rotate(360deg); }
 }
-.amox-spin {
+/* La ÚNICA clase de giro (sistema de diseño S3): un icono que gira mientras algo
+   pasa. Antes había doce (spin, dbt-spin, ext-spin, stg-spin…) con duraciones de
+   0.9 a 2 s. `probarEstados` no deja crear otra. */
+.girando {
   animation: spin 0.9s linear infinite;
 }
 
