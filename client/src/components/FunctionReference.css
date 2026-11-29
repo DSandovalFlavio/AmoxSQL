@@ -114,6 +114,10 @@
     text-align: left;
     color: var(--text-secondary);
 }
+/* Al buscar, la lista es plana (sin grupos que la sangren): el fondo de la fila
+   empieza en la línea de caja, como en el explorador, y no toca los bordes. */
+.fnref-list > .fnref-item { width: calc(100% - 2 * var(--linea-caja)); margin: 0 var(--linea-caja); }
+.fnref-list > .fnref-item + .fnref-item { margin-top: 1px; }
 .fnref-item:hover { background: var(--hover-bg); }
 /* La seleccionada se dice con un fondo del acento, como en el explorador; sin
    la raya a la izquierda (sobre una fila redonda dibujaba media «C»). */
