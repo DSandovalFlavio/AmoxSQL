@@ -357,15 +357,10 @@
 .fnd-llamada--copiada, .fnd-llamada--copiada:hover { border-color: var(--color-success); }
 .fnd-llamada--copiada .fnd-llamada-icono { color: var(--color-success); }
 
-.fnd-pestanas { display: flex; gap: var(--space-0_5); margin: var(--space-1) calc(-1 * var(--linea-contenido)) 0; padding: 0 var(--space-3); border-bottom: 1px solid var(--border-subtle); }
-.fnd-pestana {
-    display: flex; align-items: center; gap: var(--space-1_5); height: 32px; padding: 0 var(--space-2);
-    margin-bottom: -1px; border: none; border-bottom: 2px solid transparent; background: none;
-    color: var(--text-tertiary); font: inherit; font-size: var(--text-sm); cursor: pointer;
-}
-.fnd-pestana:hover { color: var(--text-primary); }
-.fnd-pestana--activa { color: var(--text-primary); border-bottom-color: var(--accent-primary); }
-.fnd-pestana-n { font-size: var(--text-xs); color: var(--text-tertiary); background: var(--hover-bg); padding: 0 var(--space-1_5); border-radius: var(--radius-full); font-variant-numeric: tabular-nums; }
+/* Las pestañas son el control segmentado de siempre (.seg, como Library y
+   Story Flow), nunca una raya del acento debajo. */
+.fnd-pestanas { margin-top: var(--space-1); }
+.fnd-pestana-n { font-size: var(--text-xs); color: inherit; opacity: 0.75; font-variant-numeric: tabular-nums; }
 
 .fnd-cuerpo { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-3) var(--linea-contenido) var(--space-4); }
 .fnd-seccion { display: flex; flex-direction: column; gap: var(--space-2); }

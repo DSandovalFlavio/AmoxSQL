@@ -1,5 +1,7 @@
 # Guía de arquitectura visual
 
+> **Viva y con ejemplos: `biblia_visual.html`** (carga el CSS real de la app).
+
 > Cómo se reparte el espacio en AmoxSQL: la retícula, los bordes que se alinean,
 > los niveles de texto y la anatomía de cada pieza (panel, sección, fila, barra,
 > diálogo). Complementa a `guia_estilos.md` (colores, temas, clases): aquella dice

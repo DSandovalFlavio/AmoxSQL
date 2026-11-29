@@ -1,5 +1,7 @@
 # Guía del sistema de diseño
 
+> **Viva y con ejemplos: `biblia_visual.html`** (carga el CSS real de la app).
+
 > Las reglas que hacen que AmoxSQL se sienta una sola aplicación y no muchas
 > pantallas hechas por separado. Un capítulo por regla, en el orden en que se
 > aplican (`plan_sistema_de_diseno.md`). Lo medido antes de cada una está en

@@ -230,10 +230,10 @@ export default function DetalleDeFuncion({ fn, todas, onCerrar, onElegir, onAbri
                     {copiado === 'llamada' ? <LuCheck size={14} className="fnd-llamada-icono" /> : <LuCopy size={14} className="fnd-llamada-icono" />}
                 </button>
                 {rica && (
-                    <div className="fnd-pestanas" role="tablist" aria-label={`${ficha.nombre} details`}>
+                    <div className="fnd-pestanas seg seg--fill" role="tablist" aria-label={`${ficha.nombre} details`}>
                         {pestanas.map(p => (
                             <button key={p.id} type="button" role="tab" aria-selected={activa === p.id}
-                                className={`fnd-pestana${activa === p.id ? ' fnd-pestana--activa' : ''}`} onClick={() => elegirPestana(p.id)}>
+                                className={`seg-item${activa === p.id ? ' seg-item--active' : ''}`} onClick={() => elegirPestana(p.id)}>
                                 {p.nombre}{p.n != null && <span className="fnd-pestana-n">{p.n}</span>}
                             </button>
                         ))}

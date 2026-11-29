@@ -81,6 +81,12 @@ for (const r of reglas) {
     if (/border-left(-color)?:\s*[^;]*var\(--accent/.test(r.cuerpo)) {
         malas.push(`${r.archivo}:${r.linea}  ${r.selector.replace(/\s+/g, ' ')}  (raya del acento en lo seleccionado)`);
     }
+    // Ni subrayada: las pestañas dentro de un panel son el control segmentado
+    // (.seg / .seg-item--active). La raya de abajo sólo la llevan las pestañas
+    // de documento del editor (.tab-item.active), que no pasan por aquí.
+    if (/border-bottom(-color)?:\s*[^;]*var\(--accent/.test(r.cuerpo)) {
+        malas.push(`${r.archivo}:${r.linea}  ${r.selector.replace(/\s+/g, ' ')}  (pestaña subrayada: usa .seg / .seg-item--active)`);
+    }
 }
 
 if (malas.length) {

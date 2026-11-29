@@ -197,6 +197,7 @@ The `postinstall` hook runs `electron-builder install-app-deps` to rebuild nativ
 - `/api/settings/*` — Config and Ollama model management
 
 ## Conventions
+- **The visual bible comes first: `docs/dev/biblia_visual.html`.** Before adding or changing anything in the UI, look the piece up there and use it as it is (it loads the app's real CSS, so it shows what the app has today: themes and accents, colour tokens, type scale, spacing grid, radii, layers, icons, every base component, anatomies, what never to do, the checklist). A new piece gets built from its tokens and added to that page. Tabs inside a panel or a detail are always the segmented control (`.seg` / `.seg-item--active`); only the editor's document tabs (`.tab-item`) are underlined — `probarIndicadorSinCurva` fails on an accent underline or left stripe on anything active
 - CSS Variables for theming (30+ tokens), dark/light themes
 - **CSS lives in `client/src/estilos/NN-<subject>.css`** (6.0, M8); `index.css` is only the list of `@import` and its order IS the cascade — add at the end of the subject's file or a new file at the end of the list, never reorder. Scripts that read the tokens use `scripts/lib/estilosDelCliente.cjs`
 - **No new inline styles**: use `fila`, `columna`, `hueco-0…6`, `texto-secundario`, `texto-tenue` (`estilos/26-utilidades.css`) or a class; `style` only for values computed at paint time. `scripts/probarEstilosEnLinea.mjs` fails if the count of `style={{` goes up (lower its `TECHO` when you remove some)
