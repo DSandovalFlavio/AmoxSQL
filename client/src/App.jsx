@@ -1492,7 +1492,7 @@ function Shell() {
             {visitedSidebarTabs.has('functions') && (
               <div className={activeSidebarTab === 'functions' ? 'sidebar-keepalive--show' : undefined} style={{ flex: 1, display: activeSidebarTab === 'functions' ? 'flex' : 'none', flexDirection: 'column', overflow: 'hidden' }}>
                 <Suspense fallback={<Cargando />}>
-                  <FunctionReference />
+                  <FunctionReference onInsert={handleCreateSqlTab} />
                 </Suspense>
               </div>
             )}

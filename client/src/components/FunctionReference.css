@@ -136,33 +136,7 @@
     letter-spacing: 0.06em;
 }
 
-/* Detail card — anchored to the bottom, scrolls internally */
-.fnref-detail {
-    flex-shrink: 0;
-    /* Casi tres cuartos del panel: con la mitad, la firma, los parámetros y los
-       ejemplos no cabían y había que desplazar dentro de una caja pequeña. */
-    max-height: 75%;
-    overflow-y: auto;
-    border-top: 1px solid var(--border-default);
-    background: var(--surface-base);
-    padding: var(--space-3) var(--linea-contenido);
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-.fnref-detail-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-.fnref-detail-name {
-    font-family: var(--font-mono);
-    font-size: var(--text-md);
-    font-weight: var(--weight-semibold);
-    color: var(--text-active);
-}
-.fnref-detail-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+/* Las etiquetas de tipo y categoría (la lista, el detalle y la leyenda). */
 .fnref-badge {
     font-size: var(--text-xs);
     padding: 2px 6px;
@@ -175,167 +149,6 @@
 }
 .fnref-badge--cat { color: var(--accent-primary); border-color: var(--accent-primary); }
 .fnref-badge--undoc { opacity: 0.7; }
-.fnref-detail-close {
-    margin-left: auto;
-    background: transparent;
-    border: none;
-    color: var(--text-tertiary);
-    cursor: pointer;
-    display: inline-flex;
-}
-.fnref-detail-close:hover { color: var(--text-primary); }
-
-.fnref-sig-row {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-}
-.fnref-sig {
-    flex: 1;
-    display: block;
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
-    color: var(--text-primary);
-    background: var(--surface-inset);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 8px 12px;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
-.fnref-copy {
-    flex-shrink: 0;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 30px;
-    height: 30px;
-    background: var(--surface-raised, var(--surface-inset));
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius-sm);
-    /* Was --text-tertiary: too dim against the inset background, the glyph read
-       as an empty box. Secondary keeps it legible in both themes. */
-    color: var(--text-secondary);
-    cursor: pointer;
-}
-.fnref-copy svg { display: block; flex-shrink: 0; }
-.fnref-copy:hover {
-    color: var(--accent-primary);
-    border-color: var(--accent-primary);
-    background: var(--accent-subtle, var(--surface-hover));
-}
-
-.fnref-ret {
-    font-size: var(--text-xs);
-    color: var(--text-tertiary);
-}
-.fnref-ret span { text-transform: uppercase; letter-spacing: 0.06em; margin-right: 6px; }
-.fnref-ret code {
-    font-family: var(--font-mono);
-    color: var(--text-secondary);
-}
-
-/* Parameters — one row per argument, so a 40-arg table function stays readable */
-.fnref-params { display: flex; flex-direction: column; gap: 6px; }
-.fnref-params-list {
-    display: flex;
-    flex-direction: column;
-    max-height: 280px;
-    overflow-y: auto;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    background: var(--surface-inset);
-}
-.fnref-param {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px;
-    padding: 4px 8px;
-    border-bottom: 1px solid var(--border-subtle);
-}
-.fnref-param:last-child { border-bottom: none; }
-.fnref-param-name {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-primary);
-    word-break: break-word;
-}
-.fnref-param-type {
-    flex-shrink: 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent-primary);
-    opacity: 0.85;
-}
-
-.fnref-section-title {
-    font-size: var(--text-xs);
-    color: var(--text-tertiary);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-}
-
-/* Description — rendered markdown (the curated docs use GFM tables) */
-.fnref-desc {
-    font-size: var(--text-sm);
-    line-height: var(--leading-relaxed);
-    color: var(--text-secondary);
-    overflow-x: auto;
-}
-.fnref-desc > :first-child { margin-top: 0; }
-.fnref-desc > :last-child { margin-bottom: 0; }
-.fnref-desc p { margin: 0 0 8px; }
-.fnref-desc strong { color: var(--text-primary); font-weight: var(--weight-semibold); }
-.fnref-desc code {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    background: var(--surface-inset);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 1px 4px;
-    color: var(--text-primary);
-}
-.fnref-desc ul, .fnref-desc ol { margin: 0 0 8px; padding-left: 20px; }
-.fnref-desc li { margin: 2px 0; }
-.fnref-desc table {
-    border-collapse: collapse;
-    width: 100%;
-    margin: 4px 0 8px;
-    font-size: 12px;
-}
-.fnref-desc th, .fnref-desc td {
-    border: 1px solid var(--border-subtle);
-    padding: 4px 6px;
-    text-align: left;
-    vertical-align: top;
-}
-.fnref-desc th {
-    background: var(--surface-inset);
-    color: var(--text-primary);
-    font-weight: var(--weight-semibold);
-    white-space: nowrap;
-}
-.fnref-desc td code { border: none; background: transparent; padding: 0; }
-
-.fnref-examples { display: flex; flex-direction: column; gap: 6px; }
-.fnref-example {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-}
-.fnref-example code {
-    flex: 1;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--text-primary);
-    background: var(--surface-inset);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    padding: 6px 8px;
-    white-space: pre-wrap;
-    word-break: break-word;
-}
 
 .fnref-empty {
     padding: 20px 12px;
@@ -483,3 +296,128 @@
 .fnref-group:has(.fnref-group-items) { margin-bottom: 4px; }
 
 .fnref-group-desc { margin: 0 8px 8px 32px; }
+
+/* ══ El detalle de una función (6.0.2) ═════════════════════════════════════
+   Su forma depende de cuánto trae (funciones/fichaDeFuncion.js): las ricas en
+   pestañas y con alto fijo; el resto apilado, midiendo lo que trae. El alto es
+   una fracción del panel que se arrastra desde el asa y se recuerda. */
+.fnref-body--max > .fnref-list { display: none; }
+.fnd {
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    border-top: 1px solid var(--border-default);
+    background: var(--surface-base);
+}
+.fnd--apilada { max-height: var(--fnd-alto, 75%); }
+.fnd--apilada.fnd--fijo,
+.fnd--rica { height: var(--fnd-alto, 75%); }
+.fnd--max { height: 100%; max-height: none; border-top: none; }
+.fnd-asa { position: absolute; top: -4px; left: 0; right: 0; height: 8px; cursor: row-resize; z-index: 2; }
+.fnd-asa::after {
+    content: ""; position: absolute; left: 50%; top: 3px; width: 32px; height: 2px; margin-left: -16px;
+    border-radius: var(--radius-full); background: var(--border-strong); opacity: 0; transition: opacity var(--transition-fast);
+}
+.fnd:hover > .fnd-asa::after, .fnd-asa:hover::after { opacity: 1; }
+
+.fnd-cab { flex-shrink: 0; display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3) var(--linea-contenido) 0; }
+.fnd--apilada .fnd-cab { padding-bottom: var(--space-1); }
+.fnd-fila1 { display: flex; align-items: center; gap: var(--space-2); min-width: 0; }
+.fnd-nombre { font-family: var(--font-mono); font-size: var(--text-md); font-weight: var(--weight-semibold); color: var(--text-active); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.fnd-fila1 .fnref-badge { white-space: nowrap; flex-shrink: 0; }
+.fnd-acciones { margin-left: auto; display: flex; gap: var(--space-0_5); flex-shrink: 0; }
+.fnd-icono {
+    display: grid; place-items: center; width: 24px; height: 24px; padding: 0;
+    border: none; border-radius: var(--radius-sm); background: none; color: var(--text-tertiary); cursor: pointer;
+}
+.fnd-icono:hover { color: var(--text-primary); background: var(--hover-bg); }
+.fnd-resumen { font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--text-secondary); }
+.fnd-resumen p { margin: 0; }
+.fnd-resumen code, .fnd-texto code, .fnd-defecto code {
+    font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-primary);
+    background: var(--surface-inset); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 0 var(--space-1);
+}
+
+/* La llamada ES el botón de copiar. */
+.fnd-llamada {
+    display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: var(--alto-control);
+    padding: var(--space-1_5) var(--space-2) var(--space-1_5) var(--space-3);
+    background: var(--surface-inset); border: 1px solid var(--border-default); border-radius: var(--radius-md);
+    font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-primary); text-align: left; cursor: pointer;
+    transition: border-color var(--transition-fast);
+}
+.fnd-llamada:hover { border-color: var(--accent-primary); }
+.fnd-llamada-firma { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.fnd-llamada-args { color: var(--text-secondary); }
+.fnd-llamada-devuelve { flex-shrink: 0; font-size: var(--text-xs); color: var(--text-tertiary); white-space: nowrap; }
+.fnd-llamada-icono { flex-shrink: 0; color: var(--text-tertiary); }
+.fnd-llamada:hover .fnd-llamada-icono { color: var(--accent-primary); }
+.fnd-llamada--copiada, .fnd-llamada--copiada:hover { border-color: var(--color-success); }
+.fnd-llamada--copiada .fnd-llamada-icono { color: var(--color-success); }
+
+.fnd-pestanas { display: flex; gap: var(--space-0_5); margin: var(--space-1) calc(-1 * var(--linea-contenido)) 0; padding: 0 var(--space-3); border-bottom: 1px solid var(--border-subtle); }
+.fnd-pestana {
+    display: flex; align-items: center; gap: var(--space-1_5); height: 32px; padding: 0 var(--space-2);
+    margin-bottom: -1px; border: none; border-bottom: 2px solid transparent; background: none;
+    color: var(--text-tertiary); font: inherit; font-size: var(--text-sm); cursor: pointer;
+}
+.fnd-pestana:hover { color: var(--text-primary); }
+.fnd-pestana--activa { color: var(--text-primary); border-bottom-color: var(--accent-primary); }
+.fnd-pestana-n { font-size: var(--text-xs); color: var(--text-tertiary); background: var(--hover-bg); padding: 0 var(--space-1_5); border-radius: var(--radius-full); font-variant-numeric: tabular-nums; }
+
+.fnd-cuerpo { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-3) var(--linea-contenido) var(--space-4); }
+.fnd-seccion { display: flex; flex-direction: column; gap: var(--space-2); }
+.fnd-etiqueta { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--text-xs); color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 0.06em; }
+.fnd-nota { font-size: var(--text-xs); color: var(--text-tertiary); text-transform: none; letter-spacing: 0; }
+
+.fnd-filtro {
+    display: flex; align-items: center; gap: var(--space-1_5); height: var(--alto-control); padding: 0 var(--space-2);
+    background: var(--surface-inset); border: 1px solid var(--border-default); border-radius: var(--radius-md); color: var(--text-disabled);
+}
+.fnd-filtro:focus-within { border-color: var(--accent-primary); }
+.fnd-filtro input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: var(--text-primary); font: inherit; font-size: var(--text-sm); }
+
+.fnd-tabla { width: 100%; border-collapse: collapse; }
+.fnd-tabla td { padding: var(--space-2) var(--space-2) var(--space-2) 0; vertical-align: top; border-top: 1px solid var(--border-subtle); line-height: 1.45; background: transparent; font-family: var(--font-sans); }
+.fnd-tabla tr:first-child td { border-top: none; }
+.fnd-tabla td:last-child { padding-right: 0; }
+.fnd-param { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-primary); white-space: nowrap; }
+.fnd-tipo { display: block; margin-top: var(--space-0_5); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--accent-primary); opacity: 0.85; }
+.fnd-desc { font-size: var(--text-sm); color: var(--text-secondary); }
+.fnd-defecto { display: block; margin-top: var(--space-0_5); font-size: var(--text-xs); color: var(--text-tertiary); }
+.fnd-lista { display: flex; flex-direction: column; }
+.fnd-fila { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 26px; border-top: 1px solid var(--border-subtle); }
+.fnd-fila:first-child { border-top: none; }
+.fnd-tipo-fila { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-tertiary); text-align: right; }
+
+.fnd-fichas { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+.fnd-ficha {
+    font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-primary);
+    background: var(--surface-inset); border: 1px solid var(--border-subtle); border-radius: var(--radius-full); padding: var(--space-0_5) var(--space-2);
+}
+.fnd-ficha--boton { cursor: pointer; }
+.fnd-ficha--boton:hover { border-color: var(--accent-primary); color: var(--accent-primary); }
+
+.fnd-ejemplo { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); background: var(--surface-inset); overflow: hidden; }
+.fnd-ejemplo-cab { display: flex; align-items: center; gap: var(--space-1); min-height: 28px; padding: var(--space-1) var(--space-1) 0 var(--space-3); font-size: var(--text-xs); color: var(--text-tertiary); }
+.fnd-ejemplo-titulo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Sin título, los botones van en la esquina del código y no gastan una línea. */
+.fnd-ejemplo--sin-titulo { display: flex; align-items: flex-start; }
+.fnd-ejemplo--sin-titulo .fnd-ejemplo-cab { order: 2; flex-shrink: 0; padding: var(--space-1); min-height: 0; }
+.fnd-ejemplo--sin-titulo .fnd-sql { flex: 1; min-width: 0; padding: var(--space-2) 0 var(--space-2) var(--space-3); }
+.fnd-sql { margin: 0; padding: var(--space-1) var(--space-3) var(--space-3); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.55; color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fnd-sql-k { color: var(--syntax-keyword, var(--accent-primary)); }
+.fnd-sql-s { color: var(--syntax-string, var(--text-primary)); }
+.fnd-sql-n { color: var(--syntax-number, var(--text-primary)); }
+.fnd-sql-f { color: var(--syntax-function, var(--text-primary)); }
+.fnd-sql-c { color: var(--text-tertiary); font-style: italic; }
+
+.fnd-texto { font-size: var(--text-sm); line-height: var(--leading-relaxed); color: var(--text-secondary); overflow-x: auto; }
+.fnd-texto > :first-child { margin-top: 0; }
+.fnd-texto > :last-child { margin-bottom: 0; }
+.fnd-texto p { margin: 0 0 var(--space-2); }
+.fnd-texto table { border-collapse: collapse; width: 100%; font-size: var(--text-xs); }
+.fnd-texto :is(th, td) { border: 1px solid var(--border-subtle); padding: var(--space-1) var(--space-1_5); text-align: left; vertical-align: top; }
+
