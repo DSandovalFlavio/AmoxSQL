@@ -22,8 +22,10 @@ Seven entries that swap the side panel's content (since 6.0; before, fifteen sep
 |---|---|
 | **Files** | The project [file explorer](../data/file-explorer.md). **+ New** creates any kind of file or a folder; **…** sorts the list |
 | **Search** | Search across the project |
-| **Data** | The [database explorer](../data/database-explorer.md): sources, destinations, schemas and tables. The [DuckDB extensions](../data/duckdb-extensions.md) open with the puzzle piece in its header or with "Extensions" at the bottom, and take the whole panel; "← Data" goes back to the tables |
-| **Library** | Four tabs: **Snippets** ([SQL snippets](../editor/snippets.md) and project variables), **Functions** (function reference), **History** ([history](../editor/history-and-bookmarks.md)) and **Saved** ([saved analyses](../ai/analysis-vault.md)). It reopens on the last one you used |
+| **Data** | The [database explorer](../data/database-explorer.md): sources, destinations, schemas and tables. The puzzle piece in its header opens the extensions |
+| **Functions** | The function reference: every DuckDB function, grouped by what it is for, with its parameters and examples |
+| **Library** | Three tabs: **Snippets** ([SQL snippets](../editor/snippets.md) and project variables), **History** ([history](../editor/history-and-bookmarks.md)) and **Saved** ([saved analyses](../ai/analysis-vault.md)). It reopens on the last one you used |
+| **Extensions** | The [DuckDB extensions](../data/duckdb-extensions.md): install, load and install from a file |
 | **dbt** | [DBT Studio](../dbt/dbt-studio.md). Only shown when the folder has a `dbt_project.yml` |
 | **Git** | The project's Git status. Only shown when the folder is a repository |
 | **Deep Dive** | [Deep agentic analysis](../ai/deep-dive.md) |
