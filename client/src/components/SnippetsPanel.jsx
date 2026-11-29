@@ -252,30 +252,29 @@ const SnippetsPanel = ({ onInsert }) => {
                             {isExpanded && cat.snippets.map((snip, idx) => (
                                 <div
                                     key={`${cat.category}-${idx}`}
-                                    className="file-item"
-                                    style={{
-                                        padding: '8px 16px 8px 32px', display: 'flex', flexDirection: 'column', gap: '4px',
-                                        cursor: 'pointer', fontSize: '12px',
-                                    }}
+                                    className="snip-fila"
+                                    role="button"
+                                    tabIndex={0}
                                     onClick={() => handleInsert(snip.sql)}
+                                    onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleInsert(snip.sql); } }}
                                     title="Click to insert into editor"
                                 >
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                                    <div className="snip-fila-cabeza">
                                         <LuCode size={12} color="var(--accent-primary)" />
-                                        <span style={{ fontWeight: 500, color: 'var(--text-primary)' }}>{snip.name}</span>
-                                        <div style={{ marginLeft: 'auto', display: 'flex', gap: '4px' }}>
+                                        <span className="snip-fila-nombre">{snip.name}</span>
+                                        <div className="snip-fila-acciones">
                                             <span
+                                                className="snip-fila-accion"
                                                 onClick={e => { e.stopPropagation(); handleCopy(snip.sql); }}
                                                 title="Copy SQL"
-                                                style={{ opacity: 0.5, display: 'flex', alignItems: 'center', color: 'var(--text-muted)' }}
                                             >
                                                 <LuClipboardCopy size={12} />
                                             </span>
                                             {(cat.nivel === 'proyecto' || cat.nivel === 'workspace') && (
                                                 <span
+                                                    className="snip-fila-accion snip-fila-accion--borrar"
                                                     onClick={e => { e.stopPropagation(); if (cat.nivel === 'workspace') borrarDelWorkspace(idx); else handleDeleteCustom(idx); }}
                                                     title="Delete"
-                                                    style={{ opacity: 0.5, display: 'flex', alignItems: 'center', color: 'var(--color-error)' }}
                                                 >
                                                     <LuTrash2 size={12} />
                                                 </span>
@@ -283,7 +282,7 @@ const SnippetsPanel = ({ onInsert }) => {
                                         </div>
                                     </div>
                                     {snip.description && (
-                                        <span style={{ fontSize: '11px', color: 'var(--text-tertiary)', paddingLeft: '20px' }}>{snip.description}</span>
+                                        <span className="snip-fila-desc">{snip.description}</span>
                                     )}
                                 </div>
                             ))}

@@ -88,8 +88,10 @@ Todo panel tiene **dos líneas** a las que se alinea cada cosa:
 ```
 
 - **Línea de caja = 8 px** desde el borde del panel: el borde izquierdo de todo lo
-  que tiene fondo o borde (buscador, barra de dirección, fondo de la fila
-  seleccionada, tarjetas, avisos).
+  que tiene fondo o borde (fondo de la fila seleccionada, tarjetas, avisos).
+- **Línea de control = 12 px** (`--linea-control`, 6.0.2): buscadores, barra de
+  dirección y filtros bajo la cabecera. A 8 rozaban el borde y la barra de
+  desplazamiento; 4 más adentro que los fondos de las filas se leen como controles.
 - **Línea de contenido = 16 px** (caja + 8 de relleno): el primer icono o la
   primera letra de todo lo demás (título del panel, etiquetas de sección, icono de
   cada fila, la lupa del buscador).
@@ -97,8 +99,11 @@ Todo panel tiene **dos líneas** a las que se alinea cada cosa:
   a 16 px.
 - El sangrado de un árbol es de **16 px por nivel**. En una fila de árbol la
   flecha de plegar es lo primero en la línea de contenido y el icono va detrás;
-  en una **etiqueta de sección** plegable la flecha cuelga en el margen (2–14 px)
-  y el texto se queda en 16.
+  en una **etiqueta de sección** plegable (Open Editors, Favorites) la flecha va
+  en la línea de contenido, como los iconos de las filas, y el título detrás, sobre
+  los nombres (6.0.2: antes colgaba en el margen y no alineaba con nada).
+- Dentro de **Library** las pestañas son la cabecera de 36; el título de cada
+  panel es una fila de 28, 4 bajo las pestañas, y su buscador va 8 debajo.
 
 Si algo no cae en una de las dos líneas, está mal colocado.
 
@@ -186,7 +191,7 @@ fuera − relleno). Y nunca una franja de color a la izquierda de algo redondead
 │ [icono 14] Files              + New ⟳ ⋯ │  a 8 px del borde derecho (24×24)
 ├──────────────────────────────────────────┤  única línea del panel
 │ 12                                        │
-│ [buscador 28, caja 8→8]                   │
+│ [buscador 28, control 12→12]              │
 │ 8                                         │
 │ [barra de dirección / filtros 28]         │
 │ 12                                        │

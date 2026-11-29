@@ -195,6 +195,36 @@
   flex-shrink: 0;
 }
 .sidebar-pestanas ~ * :is(.sidebar-header, .vault-header, .fnref-title, .db-header, .git-panel-header) { border-bottom: none; }
+/* Sin su línea, una cabecera de 36 dejaba el título flotando lejos de su
+   buscador. Dentro de Library el título es una fila de 28, 4 bajo las pestañas,
+   y el buscador va 8 debajo (no 12). */
+.sidebar-pestanas ~ * :is(.sidebar-header, .vault-header, .fnref-title, .db-header, .git-panel-header) {
+  height: var(--alto-control);
+  margin-top: var(--space-1);
+}
+.sidebar-pestanas ~ * :is(.fe-nav-section, .vault-search, .ai-conv-search, .seg-wrap) { padding-top: var(--space-2); }
+.sidebar-pestanas ~ * .fnref-header { gap: var(--space-2); }
+
+/* Un snippet: nombre arriba, descripción debajo, todo a la izquierda. */
+.snip-fila {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0 var(--linea-caja);
+  padding: var(--space-1_5) var(--space-2);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+.snip-fila:hover { background-color: var(--hover-bg); }
+.snip-fila-cabeza { display: flex; align-items: center; gap: var(--space-1_5); min-width: 0; }
+.snip-fila-nombre { font-weight: var(--weight-medium); color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.snip-fila-acciones { margin-left: auto; display: flex; gap: var(--space-1); flex-shrink: 0; }
+.snip-fila-accion { display: flex; align-items: center; opacity: 0.5; color: var(--text-tertiary); }
+.snip-fila-accion:hover { opacity: 1; }
+.snip-fila-accion--borrar { color: var(--color-error); }
+.snip-fila-desc { margin-left: var(--space-3); padding-left: var(--space-1_5); /* bajo el nombre: icono 12 + hueco 6 */ font-size: var(--text-xs); color: var(--text-tertiary); }
 .sidebar-pestana {
   display: inline-flex;
   align-items: center;
@@ -612,7 +642,7 @@
 /* Buscador y barra de dirección: 12 bajo la cabecera, 8 entre ellos, en la
    línea de caja. */
 .fe-nav-section {
-  padding: var(--space-3) var(--linea-caja) 0;
+  padding: var(--space-3) var(--linea-control) 0;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
@@ -737,7 +767,7 @@
    full-round pills (those are reserved for badges/counters/avatars).
    ═══════════════════════════════════════════════════════════════ */
 .seg-wrap {
-  padding: var(--space-3) var(--linea-caja) 0;
+  padding: var(--space-3) var(--linea-control) 0;
   flex-shrink: 0;
 }
 .seg {

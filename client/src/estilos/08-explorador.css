@@ -57,7 +57,7 @@
 
 /* Search — matches fe-search pattern */
 .vault-search {
-  padding: var(--space-3) var(--linea-caja) 0;
+  padding: var(--space-3) var(--linea-control) 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -699,7 +699,7 @@
 }
 
 .db-search-wrap {
-  padding: var(--space-3) var(--linea-caja) 0;
+  padding: var(--space-3) var(--linea-control) 0;
 }
 
 .db-search-container {

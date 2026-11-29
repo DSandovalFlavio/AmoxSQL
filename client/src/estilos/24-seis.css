@@ -14,7 +14,7 @@
 .vp-vacia { margin: 4px 16px 6px 24px; font-size: 11px; line-height: 1.5; color: var(--text-tertiary); }
 .vp-vacia code, .vp-item-nombre { font-family: 'JetBrains Mono', monospace; }
 .vp-vacia code { color: var(--accent-primary); }
-.vp-item { padding: 6px 16px 6px 32px; display: flex; flex-direction: column; gap: 2px; cursor: pointer; font-size: 12px; }
+.vp-item { gap: 2px; } /* la fila es .snip-fila, como un snippet */
 .vp-item-fila { display: flex; align-items: center; gap: 6px; min-width: 0; }
 .vp-item-nombre { font-weight: 500; color: var(--text-primary); }
 .vp-item-tipo {
@@ -30,7 +30,7 @@
 }
 .vp-item-btns button:hover { background: var(--hover-bg); color: var(--text-active); }
 .vp-item-btns .vp-borrar:hover { color: var(--color-error); }
-.vp-item-desc { font-size: 11px; color: var(--text-tertiary); padding-left: 20px; }
+.vp-item-desc { font-size: 11px; color: var(--text-tertiary); margin-left: var(--space-3); padding-left: var(--space-1_5); }
 .vp-form { margin: 4px 16px 8px 24px; display: flex; flex-direction: column; gap: 6px; }
 .vp-fila { display: flex; align-items: center; gap: 6px; }
 .vp-dolar { font-family: 'JetBrains Mono', monospace; color: var(--accent-primary); }

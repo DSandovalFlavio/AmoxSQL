@@ -41,7 +41,7 @@
     gap: 6px;
     box-sizing: border-box;
     height: var(--alto-control);
-    margin: 0 var(--linea-caja);
+    margin: 0 var(--linea-control);
     padding: 0 8px;
     background: var(--surface-inset);
     border: 1px solid var(--border-default);
@@ -76,7 +76,8 @@
     color: var(--text-secondary);
     font-size: var(--text-xs);
     font-family: var(--font-sans);
-    padding: 6px 8px;
+    padding: 0 8px;
+    height: var(--alto-control);
     cursor: pointer;
 }
 
@@ -93,7 +94,7 @@
     padding: 4px 0;
 }
 .fnref-count {
-    padding: 4px 12px;
+    padding: var(--space-1) var(--linea-contenido);
     font-size: var(--text-xs);
     color: var(--text-tertiary);
 }
@@ -102,20 +103,23 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+    box-sizing: border-box;
     width: 100%;
-    padding: 6px 12px;
+    min-height: var(--alto-fila);
+    padding: 0 var(--space-2);
     background: transparent;
     border: none;
-    border-left: 2px solid transparent;
+    border-radius: var(--radius-md);
     cursor: pointer;
     text-align: left;
     color: var(--text-secondary);
 }
-.fnref-item:hover { background: var(--surface-hover); }
-.fnref-item--active {
-    background: var(--surface-selected, var(--surface-hover));
-    border-left-color: var(--accent-primary);
-}
+.fnref-item:hover { background: var(--hover-bg); }
+/* La seleccionada se dice con un fondo del acento, como en el explorador; sin
+   la raya a la izquierda (sobre una fila redonda dibujaba media «C»). */
+.fnref-item--active { background: color-mix(in oklch, var(--accent-primary) 14%, transparent); }
+.fnref-item--active:hover { background: color-mix(in oklch, var(--accent-primary) 20%, transparent); }
+.fnref-item--active .fnref-item-name { color: var(--text-active); }
 .fnref-item-name {
     font-family: var(--font-mono);
     font-size: var(--text-sm);
@@ -135,11 +139,13 @@
 /* Detail card — anchored to the bottom, scrolls internally */
 .fnref-detail {
     flex-shrink: 0;
-    max-height: 55%;
+    /* Casi tres cuartos del panel: con la mitad, la firma, los parámetros y los
+       ejemplos no cabían y había que desplazar dentro de una caja pequeña. */
+    max-height: 75%;
     overflow-y: auto;
     border-top: 1px solid var(--border-default);
     background: var(--surface-base);
-    padding: 12px;
+    padding: var(--space-3) var(--linea-contenido);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -234,7 +240,7 @@
 .fnref-params-list {
     display: flex;
     flex-direction: column;
-    max-height: 220px;
+    max-height: 280px;
     overflow-y: auto;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-sm);
@@ -349,11 +355,13 @@
    Hasta 20 funciones en cuatro grupos. Las dos primeras salen de tu historial
    real de queries; las otras dos no dependen de él, para que un proyecto nuevo
    no arranque con la sección vacía. */
-.fnref-controls { display: flex; align-items: center; gap: 6px; }
+/* Los filtros, en la misma línea que el buscador (antes pegados al borde). */
+.fnref-controls { display: flex; align-items: center; gap: var(--space-2); margin: 0 var(--linea-control); }
+.fnref-controls .fnref-cat { flex: 1; min-width: 0; }
 
 .fnref-typesbtn {
     display: grid; place-items: center;
-    width: 26px; height: 26px; padding: 0; flex: none;
+    width: var(--alto-control); height: var(--alto-control); padding: 0; flex: none;
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     background: transparent;
@@ -365,18 +373,33 @@
 
 .fnref-types {
     flex: none;
-    padding: 12px 12px;
-    display: flex; flex-direction: column; gap: 8px;
-    border-bottom: 1px solid var(--border-subtle);
+    margin: 0 var(--linea-control) var(--space-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
     background: var(--surface-inset);
+    overflow: hidden;
 }
-.fnref-type-row { display: flex; align-items: flex-start; gap: 8px; }
+/* Una tabla de dos columnas: el tipo y lo que hace. Líneas apenas visibles,
+   lo justo para que cada tipo se lea como una fila. */
+.fnref-types-tabla { width: 100%; border-collapse: collapse; font-family: var(--font-sans); }
+/* Las tablas de datos de la app traen fuente mono, fondo en th y bordes en td:
+   aquí no aplican. */
+.fnref-types-tabla :is(th, td) { border: none; background: transparent; font-family: var(--font-sans); vertical-align: top; }
+.fnref-types-tabla tr + tr > * { border-top: 1px solid var(--border-subtle); }
+.fnref-types-tabla th {
+    width: 1%;
+    padding: var(--space-2);
+    text-align: left;
+    font-weight: normal;
+}
+.fnref-types-tabla th .fnref-badge { display: inline-block; letter-spacing: 0.04em; }
+.fnref-types-tabla td { padding: var(--space-2) var(--space-2) var(--space-2) 0; }
 .fnref-type-txt { font-size: var(--text-xs); color: var(--text-tertiary); line-height: 1.5; }
 .fnref-type-txt b { color: var(--text-secondary); font-weight: var(--weight-medium); }
 
 .fnref-top {
     display: flex; flex-direction: column; gap: 8px;
-    padding: 12px 12px 12px;
+    padding: var(--space-3) var(--linea-contenido);
     border-bottom: 1px solid var(--border-subtle);
 }
 .fnref-top-head {
@@ -414,10 +437,13 @@
 
 .fnref-group-head {
     display: flex; align-items: center; gap: 6px;
-    width: 100%;
-    padding: 8px 12px;
-    margin-top: 2px;
+    box-sizing: border-box;
+    width: calc(100% - 2 * var(--linea-caja));
+    min-height: var(--alto-fila);
+    padding: 0 var(--space-2);
+    margin: 2px var(--linea-caja) 0;
     border: none;
+    border-radius: var(--radius-md);
     background: transparent;
     color: var(--text-secondary);
     font-size: var(--text-sm);

@@ -30,7 +30,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    margin: var(--space-3) var(--linea-caja) var(--space-2);
+    margin: var(--space-3) var(--linea-control) var(--space-2);
     min-height: var(--alto-control);
     box-sizing: border-box;
     padding: 0 8px;

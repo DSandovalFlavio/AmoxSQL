@@ -349,12 +349,16 @@ export default function FunctionReference() {
                 queria decir SCALAR, MACRO o PRAGMA. */}
             {showTypes && (
                 <div className="fnref-types">
-                    {Object.entries(TYPES).map(([id, t]) => (
-                        <div key={id} className="fnref-type-row">
-                            <span className="fnref-badge">{t.label}</span>
-                            <span className="fnref-type-txt"><b>{t.short}</b> {t.long}</span>
-                        </div>
-                    ))}
+                    <table className="fnref-types-tabla">
+                        <tbody>
+                            {Object.entries(TYPES).map(([id, t]) => (
+                                <tr key={id}>
+                                    <th scope="row"><span className="fnref-badge">{t.label}</span></th>
+                                    <td className="fnref-type-txt"><b>{t.short}</b> {t.long}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
                 </div>
             )}
 

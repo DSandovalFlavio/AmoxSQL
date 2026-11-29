@@ -222,6 +222,9 @@
      empieza un icono o una letra (contenido). Y las alturas que se repiten. */
   --linea-caja:      var(--space-2);   /*  8px */
   --linea-contenido: var(--space-4);   /* 16px */
+  /* Buscadores y filtros bajo la cabecera: 4 más adentro que los fondos de las
+     filas, para que no rocen el borde ni la barra de desplazamiento. */
+  --linea-control:   var(--space-3);   /* 12px */
   --alto-cabecera:   36px;             /* cabecera de panel = fila de pestañas */
   --alto-control:    28px;             /* buscador, barra de dirección, select */
   --alto-fila:       28px;             /* una fila de cualquier lista */

@@ -73,6 +73,16 @@ for (const r of reglas) {
     }
 }
 
+// Lo seleccionado marcado con una raya del acento a la izquierda: aunque la
+// regla no declare radio, un <button> lo trae de la hoja global y la raya sale
+// curva (la función abierta en Library › Functions, 6.0.2).
+for (const r of reglas) {
+    if (!/--(activ|activa|active|selected|seleccion)/.test(r.selector)) continue;
+    if (/border-left(-color)?:\s*[^;]*var\(--accent/.test(r.cuerpo)) {
+        malas.push(`${r.archivo}:${r.linea}  ${r.selector.replace(/\s+/g, ' ')}  (raya del acento en lo seleccionado)`);
+    }
+}
+
 if (malas.length) {
     console.error('Franja de color a la izquierda de algo redondeado (se ve como una «C»):');
     for (const m of malas) console.error('  ' + m);

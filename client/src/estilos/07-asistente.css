@@ -952,7 +952,7 @@
 }
 
 .ai-conv-search {
-  padding: var(--space-3) var(--linea-caja) 0;
+  padding: var(--space-3) var(--linea-control) 0;
   flex-shrink: 0;
 }
 

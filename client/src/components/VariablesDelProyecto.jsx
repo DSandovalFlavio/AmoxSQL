@@ -103,7 +103,8 @@ export default function VariablesDelProyecto({ busqueda = '', onInsert }) {
                     {visibles.map(({ v, i }) => editando === i ? (
                         <Formulario key={v.nombre} inicial={v} onGuardar={(x) => alGuardar(x, i)} onCancelar={() => { setEditando(null); setError(null); }} error={error} />
                     ) : (
-                        <div key={v.nombre} className="file-item vp-item" onClick={() => onInsert?.(`$${v.nombre}`)}
+                        <div key={v.nombre} className="snip-fila vp-item" role="button" tabIndex={0} onClick={() => onInsert?.(`$${v.nombre}`)}
+                            onKeyDown={e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onInsert?.(`$${v.nombre}`); } }}
                             title={`Click to insert $${v.nombre}`}>
                             <div className="vp-item-fila">
                                 <LuVariable size={12} color="var(--accent-primary)" />

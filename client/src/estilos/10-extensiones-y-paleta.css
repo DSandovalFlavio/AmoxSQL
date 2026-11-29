@@ -14,7 +14,7 @@
 /* Legacy — replaced by ext-search-section */
 
 .ext-search-section {
-  padding: var(--space-3) var(--linea-caja) var(--space-2);
+  padding: var(--space-3) var(--linea-control) var(--space-2);
   display: flex;
   flex-direction: column;
   gap: 6px;
