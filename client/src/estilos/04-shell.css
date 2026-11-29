@@ -163,22 +163,24 @@
 }
 
 /* 6.0 (M3): names under the icons (Appearance › Show names in the activity bar) */
+/* Con nombres: 80 de ancho y botones de 72, para que el nombre más largo
+   («Extensions», 11 px, que es el mínimo de la app) no toque los bordes. */
 .activity-bar--nombres {
-  width: 66px;
-  min-width: 66px;
+  width: 80px;
+  min-width: 80px;
 }
 .activity-bar--nombres .activity-bar-btn:not(.activity-bar-btn--bottom) {
-  width: 58px;
+  width: 72px;
   height: 50px;
   flex-direction: column;
   gap: 4px;
 }
 .activity-bar-nombre {
   font-size: var(--text-xs);
-  font-weight: var(--weight-semibold);
+  font-weight: var(--weight-medium);
   line-height: 1;
   white-space: nowrap;
-  letter-spacing: 0.01em;
+  letter-spacing: 0;
 }
 
 /* Library's tabs, above its panel */
@@ -1253,3 +1255,77 @@
 .fe-git-punto { width: 6px; height: 6px; border-radius: 50%; background: var(--color-warning); flex-shrink: 0; margin-left: 6px; }
 /* El menú del filtro va por encima de la lista que tiene debajo. */
 .fe-search { z-index: 20; }
+
+/* ── La barra del explorador (6.0.2): ruta y buscador en una ──
+   Muestra la ruta con la lupa y el filtro al final; la lupa la vuelve buscador
+   (Esc o la ✕ devuelven la ruta). El menú del filtro cuelga de ella, por eso la
+   ruta desplaza en su propio contenedor y la barra no recorta. */
+.fe-barra {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  height: var(--alto-control);
+  padding: 0 var(--space-1) 0 var(--space-2);
+  background: var(--surface-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast);
+}
+.fe-barra--buscando:focus-within { border-color: var(--accent-primary); }
+.fe-barra-ruta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.fe-barra-ruta::-webkit-scrollbar { display: none; }
+.fe-barra .fe-breadcrumb-up { margin-right: 0; flex-shrink: 0; }
+.fe-barra-lupa { flex-shrink: 0; color: var(--text-disabled); }
+.fe-barra-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+}
+.fe-barra-input::placeholder { color: var(--text-disabled); }
+.fe-barra-boton {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text-tertiary);
+  cursor: pointer;
+}
+.fe-barra-boton:hover { color: var(--text-primary); background: var(--hover-bg); }
+.fe-barra .fe-filtro { position: relative; right: auto; top: auto; transform: none; flex-shrink: 0; }
+.fe-barra .fe-filtro-boton { height: 22px; padding: 0 var(--space-1_5); }
+
+/* Una etiqueta de sección que se pliega (Open Editors, Favorites): el fondo del
+   hover va en la línea de caja y redondeado, como una fila; antes iba de borde
+   a borde y tapaba los lados del panel. La flecha sigue en la de contenido. */
+button.etiqueta-seccion {
+  width: calc(100% - 2 * var(--linea-caja));
+  height: var(--alto-fila);
+  margin: var(--space-2) var(--linea-caja) var(--space-0_5);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+}
+button.etiqueta-seccion:hover { background-color: var(--hover-bg); }
+

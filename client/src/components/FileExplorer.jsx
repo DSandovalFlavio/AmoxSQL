@@ -9,7 +9,7 @@ import {
     LuFileCode2, LuPackage, LuBot,
     LuFolderInput, LuEyeOff, LuExternalLink, LuScissors, LuCheck, LuSquare, LuSquareCheck, LuFiles, LuSparkles,
     LuPresentation, LuPlus, LuEllipsis, LuLink,
-    LuChevronsDownUp, LuChevronRight, LuStar, LuFilter, LuColumns2,
+    LuChevronsDownUp, LuChevronRight, LuStar, LuFilter, LuColumns2, LuX,
 } from "react-icons/lu";
 import DeleteConfirmModal from './DeleteConfirmModal';
 import AlertDialog from './AlertDialog';
@@ -123,6 +123,10 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [searchQuery, setSearchQuery] = useState('');
+    // 6.0.2: una sola barra. Muestra la ruta; la lupa la vuelve buscador.
+    const [modoBusqueda, setModoBusqueda] = useState(false);
+    const busquedaRef = useRef(null);
+    useEffect(() => { if (modoBusqueda) busquedaRef.current?.focus(); }, [modoBusqueda]);
     const deferredSearchQuery = useDeferredValue(searchQuery);
     // 6.0 (M11): con texto o con un tipo marcado se busca en TODO el proyecto
     // (el índice de /api/files/index), no sólo en la carpeta en pantalla.
@@ -1125,78 +1129,106 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
 
             {/* Breadcrumb + Search */}
             <div className="fe-nav-section">
-                {/* Search — always directly under the header */}
-                <div className="fe-search">
-                    <LuSearch size={12} className="fe-search-icon" />
-                    <input
-                        type="text"
-                        placeholder="Search files…"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        className="fe-search-input"
-                    />
-                    <div className="fe-filtro" ref={menuFiltroRef}>
-                        <button
-                            type="button"
-                            className={`fe-filtro-boton${tiposFiltro.size ? ' fe-filtro-boton--activo' : ''}`}
-                            title="Filter by type"
-                            aria-expanded={menuFiltro}
-                            onClick={() => setMenuFiltro(v => !v)}
-                        >
-                            <LuFilter size={12} />
-                            {tiposFiltro.size > 0 && <span>{tiposFiltro.size}</span>}
-                        </button>
-                        {menuFiltro && (
-                            <div className="fe-filtro-menu" role="menu">
-                                <div className="fe-filtro-titulo">Show only</div>
-                                {TIPOS_DE_FILTRO.map(t => (
-                                    <button key={t.id} type="button" role="menuitemcheckbox" aria-checked={tiposFiltro.has(t.id)} className="fe-filtro-opcion" onClick={() => alternarTipo(t.id)}>
-                                        {tiposFiltro.has(t.id) ? <LuCheck size={14} /> : <span className="fe-hueco-icono" />} {t.etiqueta}
+                {/* 6.0.2: la ruta y el buscador son UNA barra. Con texto o con un tipo
+                    marcado la lista es de todo el proyecto, así que la barra sigue
+                    buscando; en la vista de árbol no hay ruta y siempre busca. */}
+                {(() => {
+                    const buscando = vistaArbol || modoBusqueda || !!searchQuery || tiposFiltro.size > 0;
+                    const cerrarBusqueda = () => { setSearchQuery(''); setModoBusqueda(false); };
+                    return (
+                        <div className={`fe-barra${buscando ? ' fe-barra--buscando' : ''}`}>
+                            {buscando ? (
+                                <>
+                                    <LuSearch size={12} className="fe-barra-lupa" />
+                                    <input
+                                        ref={busquedaRef}
+                                        type="text"
+                                        placeholder={vistaArbol ? 'Search files…' : 'Search in the project…'}
+                                        value={searchQuery}
+                                        onChange={(e) => setSearchQuery(e.target.value)}
+                                        onKeyDown={(e) => { if (e.key === 'Escape' && !vistaArbol) { e.preventDefault(); cerrarBusqueda(); } }}
+                                        onBlur={(e) => {
+                                            if (e.currentTarget.closest('.fe-barra')?.contains(e.relatedTarget)) return;
+                                            if (!searchQuery) setModoBusqueda(false);
+                                        }}
+                                        className="fe-barra-input"
+                                        aria-label="Search files"
+                                    />
+                                    {!vistaArbol && (
+                                        <button type="button" className="fe-barra-boton" onClick={cerrarBusqueda} title="Back to the path (Esc)" aria-label="Back to the path">
+                                            <LuX size={12} />
+                                        </button>
+                                    )}
+                                </>
+                            ) : (
+                                <>
+                                    {currentPath && (
+                                        <button onClick={handleUp} className="fe-breadcrumb-up" title="Go up">
+                                            <LuArrowUp size={12} />
+                                        </button>
+                                    )}
+                                    <div className="fe-barra-ruta">
+                                        {(() => {
+                                            const parts = currentPath ? currentPath.split('/').filter(Boolean) : [];
+                                            const crumbs = [{ label: '/', path: '' }, ...parts.map((seg, idx) => ({
+                                                label: seg, path: parts.slice(0, idx + 1).join('/'),
+                                            }))];
+                                            const total = crumbs.length;
+                                            return crumbs.map((c, i) => {
+                                                const isLast = i === total - 1;
+                                                const pct = total > 1 ? Math.round((i / (total - 1)) * 100) : 100;
+                                                const color = `color-mix(in oklch, var(--text-primary) ${pct}%, var(--text-tertiary))`;
+                                                return (
+                                                    <span key={c.path || 'root'} className="fe-breadcrumb-part">
+                                                        {i > 0 && <span className="fe-breadcrumb-sep">/</span>}
+                                                        <span
+                                                            onClick={() => { if (!isLast) setCurrentPath(c.path); }}
+                                                            className={`fe-breadcrumb-segment${isLast ? ' active' : ''}`}
+                                                            style={{ color, fontWeight: isLast ? 600 : 400 }}
+                                                            title={c.label}
+                                                        >
+                                                            {c.label}
+                                                        </span>
+                                                    </span>
+                                                );
+                                            });
+                                        })()}
+                                    </div>
+                                    <button type="button" className="fe-barra-boton" onClick={() => setModoBusqueda(true)} title="Search files" aria-label="Search files">
+                                        <LuSearch size={12} />
                                     </button>
-                                ))}
-                                {tiposFiltro.size > 0 && (
-                                    <button type="button" className="fe-filtro-opcion fe-filtro-opcion--limpiar" onClick={() => { limpiarTipos(); setMenuFiltro(false); }}>
-                                        <span className="fe-hueco-icono" /> Show all types
-                                    </button>
+                                </>
+                            )}
+                            <div className="fe-filtro" ref={menuFiltroRef}>
+                                <button
+                                    type="button"
+                                    className={`fe-filtro-boton${tiposFiltro.size ? ' fe-filtro-boton--activo' : ''}`}
+                                    title="Filter by type"
+                                    aria-expanded={menuFiltro}
+                                    onClick={() => setMenuFiltro(v => !v)}
+                                >
+                                    <LuFilter size={12} />
+                                    {tiposFiltro.size > 0 && <span>{tiposFiltro.size}</span>}
+                                </button>
+                                {menuFiltro && (
+                                    <div className="fe-filtro-menu" role="menu">
+                                        <div className="fe-filtro-titulo">Show only</div>
+                                        {TIPOS_DE_FILTRO.map(t => (
+                                            <button key={t.id} type="button" role="menuitemcheckbox" aria-checked={tiposFiltro.has(t.id)} className="fe-filtro-opcion" onClick={() => alternarTipo(t.id)}>
+                                                {tiposFiltro.has(t.id) ? <LuCheck size={14} /> : <span className="fe-hueco-icono" />} {t.etiqueta}
+                                            </button>
+                                        ))}
+                                        {tiposFiltro.size > 0 && (
+                                            <button type="button" className="fe-filtro-opcion fe-filtro-opcion--limpiar" onClick={() => { limpiarTipos(); setMenuFiltro(false); }}>
+                                                <span className="fe-hueco-icono" /> Show all types
+                                            </button>
+                                        )}
+                                    </div>
                                 )}
                             </div>
-                        )}
-                    </div>
-                </div>
-
-                {/* Breadcrumbs / path — depth shown by a color gradient (dim root → bright current) */}
-                {!vistaArbol && !buscandoEnProyecto && <div className="fe-breadcrumb">
-                    {currentPath && (
-                        <button onClick={handleUp} className="fe-breadcrumb-up" title="Go up">
-                            <LuArrowUp size={12} />
-                        </button>
-                    )}
-                    {(() => {
-                        const parts = currentPath ? currentPath.split('/').filter(Boolean) : [];
-                        const crumbs = [{ label: '/', path: '' }, ...parts.map((seg, idx) => ({
-                            label: seg, path: parts.slice(0, idx + 1).join('/'),
-                        }))];
-                        const total = crumbs.length;
-                        return crumbs.map((c, i) => {
-                            const isLast = i === total - 1;
-                            const pct = total > 1 ? Math.round((i / (total - 1)) * 100) : 100;
-                            const color = `color-mix(in oklch, var(--text-primary) ${pct}%, var(--text-tertiary))`;
-                            return (
-                                <span key={c.path || 'root'} className="fe-breadcrumb-part">
-                                    {i > 0 && <span className="fe-breadcrumb-sep">/</span>}
-                                    <span
-                                        onClick={() => { if (!isLast) setCurrentPath(c.path); }}
-                                        className={`fe-breadcrumb-segment${isLast ? ' active' : ''}`}
-                                        style={{ color, fontWeight: isLast ? 600 : 400 }}
-                                        title={c.label}
-                                    >
-                                        {c.label}
-                                    </span>
-                                </span>
-                            );
-                        });
-                    })()}
-                </div>}
+                        </div>
+                    );
+                })()}
             </div>
             <div className="fe-secciones">
                 <EditoresAbiertos
