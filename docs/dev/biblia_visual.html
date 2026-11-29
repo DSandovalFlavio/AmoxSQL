@@ -511,6 +511,7 @@ body.bv {
         <div class="bv-pie">Modo búsqueda: el borde toma el acento con el foco</div>
       </div>
     </div>
+    <p><strong>Un campo dentro de una caja no lleva caja propia.</strong> La regla global de <code>input[type="text"]</code> (y su <code>:focus</code>) le pone borde, fondo, radio y anillo, y pesa más que una sola clase: el campo de dentro se escribe con su contenedor delante (<code>.fe-barra .fe-barra-input</code>) y anula borde, fondo, radio, <code>outline</code> y <code>box-shadow</code> también en <code>:focus</code>. El foco lo enseña la caja con <code>:focus-within</code>.</p>
 
     <h3 id="c-secciones">Secciones y filas</h3>
     <div class="bv-lienzo bv-rejilla" style="padding:12px 0">
@@ -654,6 +655,7 @@ body.bv {
       <tr><td>Icono de 13, 15, 18 px o con otro trazo; emojis</td><td>12 · 14 · 16 · 20</td><td class="bv-mono">probarIconos</td></tr>
       <tr><td><code>&lt;div onClick&gt;</code> sin teclado; botón de icono sin nombre</td><td><code>&lt;button&gt;</code>, <code>useListaConTeclado</code>, <code>title</code></td><td class="bv-mono">probarTeclado</td></tr>
       <tr><td>Title Case, «...», «!», español en la interfaz</td><td>Sentence case, «…»</td><td class="bv-mono">probarTextos · probarTextosEnIngles</td></tr>
+      <tr><td>Un campo con su propio borde o anillo dentro de una barra que ya tiene borde</td><td><code>.contenedor .campo</code> que anula borde, fondo y sombra; foco con <code>:focus-within</code> en la barra</td><td class="bv-mono">—</td></tr>
       <tr><td><code>fitView</code> al abrir un lienzo</td><td><code>useEncuadreInicial</code></td><td class="bv-mono">—</td></tr>
       <tr><td>Virtualizar una lista o tabla</td><td>Paginar</td><td class="bv-mono">—</td></tr>
       <tr><td>Nombrar tecnologías o productos ajenos</td><td>Sólo lo que AmoxSQL usa o integra</td><td class="bv-mono">—</td></tr>

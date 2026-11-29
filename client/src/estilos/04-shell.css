@@ -1287,14 +1287,21 @@
 .fe-barra-ruta::-webkit-scrollbar { display: none; }
 .fe-barra .fe-breadcrumb-up { margin-right: 0; flex-shrink: 0; }
 .fe-barra-lupa { flex-shrink: 0; color: var(--text-disabled); }
-.fe-barra-input {
+/* Con `.fe-barra` delante: la regla global de `input[type="text"]` (y su :focus)
+   pesa más que una sola clase y le ponía su propio borde, fondo y anillo dentro
+   de la barra. El borde y el foco son de la barra (:focus-within), no del campo. */
+.fe-barra .fe-barra-input,
+.fe-barra .fe-barra-input:focus,
+.fe-barra .fe-barra-input:focus-visible {
   flex: 1;
   min-width: 0;
   height: 100%;
   padding: 0;
   background: transparent;
   border: none;
+  border-radius: 0;
   outline: none;
+  box-shadow: none;
   color: var(--text-primary);
   font-size: var(--text-sm);
 }
