@@ -56,7 +56,9 @@ button.etiqueta-seccion { cursor: pointer; }
 button.etiqueta-seccion:hover { color: var(--text-secondary); }
 .etiqueta-seccion-titulo { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .etiqueta-seccion-n { margin-left: auto; font-weight: var(--weight-medium); letter-spacing: 0; }
-.etiqueta-seccion > .fe-flecha:first-child { margin-left: -12px; margin-right: -6px; }
+/* Una sección que se pliega: la flecha va en la línea de contenido, en la misma
+   columna que los iconos de las filas (antes colgaba en el margen y no alineaba). */
+.etiqueta-seccion > .fe-flecha:first-child { flex-shrink: 0; margin-right: var(--space-1); } /* 12 + 4 = el ancho de un icono de fila: el título cae sobre los nombres */
 
 /* ── El anillo de foco (sistema de diseño S7) ──
    Sólo con el teclado (:focus-visible). Va al final de la cascada y con
