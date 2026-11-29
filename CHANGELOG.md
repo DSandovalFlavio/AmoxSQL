@@ -5,6 +5,36 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ---
 
+## [6.1.0] — 2026-11-28 — Una sola aplicación
+
+Una versión de diseño: la interfaz tiene ahora una retícula y un sistema de reglas, y cada pantalla las sigue. Sin cambios de formato ni del motor (sigue DuckDB 2.0.1).
+
+### Nuevo
+- **Functions y Extensions vuelven a tener su propio botón** en la barra lateral. Escondidas dentro de Library y al pie de Data no se encontraban. Library se queda con Snippets, History y Saved.
+- **El detalle de una función toma la forma de lo que trae.** La llamada es el botón de copiar (con lo que devuelve). Las funciones con mucha documentación (read_csv, read_json…) van en pestañas Examples · Parameters · Details: los parámetros importantes primero con su valor por defecto, un filtro, maximizar y «Open in a new query». Las que traen poco se apilan y miden lo que traen; sin ejemplo, una plantilla de uso según su tipo, rotulada como tal. Los valores válidos («Valid parts: year, month…») salen como fichas. El alto se cambia arrastrando el borde y se recuerda; Esc cierra.
+- **Una sola barra para la ruta y la búsqueda** en el explorador: la ruta ocupa la barra y lleva al final la lupa y el filtro; la lupa la vuelve buscador y Esc o la X devuelven la ruta.
+- **Todo se usa con el teclado**: el explorador, Open Editors y Favorites, el árbol de Data, Source Control, las conversaciones y las pestañas se recorren con flechas, se saltan con una letra, se abren con Enter y → ←, y tienen su menú con Shift+F10, F2 y Supr. Los botones de sólo icono tienen nombre y el anillo de foco ya no se pierde.
+- **Tooltips con el aspecto de la app**, también al llegar con el teclado, y con el atajo como tecla.
+
+### Cambiado
+- **La retícula**: una escala de 4 px, la cabecera de cada panel a la misma altura que las pestañas del editor (36), filas y controles de 28, y todo alineado en tres líneas (fondos a 8, buscadores a 12, texto e iconos a 16). Siete tamaños de letra y cinco radios en toda la app; nada de texto por debajo de 11 px.
+- **Una sola etiqueta de sección** («OPEN EDITORS», «FOLDERS», «SOURCES»…) en lugar de 46 estilos distintos.
+- **Lo seleccionado se marca con el fondo del acento**, sin la franja de color a la izquierda que sobre una fila redondeada se veía como una «C» (explorador, Assistant, extensiones, Settings, Functions…).
+- **Las pestañas dentro de un panel son el control segmentado**, como Library y Story Flow.
+- **Los números de toda tabla de datos** (resultados, vistas previas, Data Flow, Canvas, chat, comparar) se alinean a la derecha con cifras de ancho fijo, con el formato de su tipo, y NULL se ve igual en todas partes.
+- **Diálogos y menús**: un solo diálogo que retiene el foco, lo devuelve al cerrar y cierra con Escape; un solo menú contextual que no se sale de la ventana y se recorre con flechas. Las listas de los `<select>` y los calendarios siguen al tema (salían blancos en los oscuros).
+- **Cargando, vacío y error** se ven igual en toda la app, con «Retry» donde se puede reintentar.
+- **Textos**: mayúscula sólo al inicio y en nombres propios («Add column», «Open in editor»), «…» y sin «!»; lo que quedaba en español en la interfaz, en inglés.
+- **Iconos** en una escala (12 · 14 · 16 · 20) y con el trazo de serie.
+- **La barra de actividad** es un poco más ancha y su texto ya no toca los bordes.
+
+### Arreglado
+- **Los avisos quedaban debajo de once diálogos.** Ahora cada cosa flota en su capa: un aviso nunca queda tapado y un menú siempre sale encima del diálogo que lo abre.
+- **En resultados, el número de fila fijado se volvía transparente** al pasar el ratón con desplazamiento horizontal.
+- **Las tarjetas de tema de Settings** salían de alturas distintas y con una columna vacía.
+- **El icono de cada archivo** quedaba unos píxeles por encima del nombre.
+- **La tabla de parámetros de read_csv y compañía** salía como un borde vacío en Functions.
+
 ## [6.0.2] — 2026-11-25 — DuckDB 2.0.1
 
 ### Cambiado
