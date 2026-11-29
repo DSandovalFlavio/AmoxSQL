@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detalle de funciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --panel-bg: #151b22; --surface-base: #0f141a; --surface-inset: #0c1014; --surface-overlay: #1c242d;
+  --border-subtle: rgba(190,214,232,.06); --border-default: rgba(190,214,232,.10); --border-strong: rgba(190,214,232,.18);
+  --text-primary: #e6edf3; --text-secondary: #9ba9b8; --text-tertiary: #6a7a8b; --text-disabled: #46525f;
+  --accent: #22d3ee; --accent-subtle: color-mix(in oklch, #22d3ee 10%, transparent); --hover-bg: rgba(190,214,232,.05);
+  --kw: #7dd3fc; --str: #7ee0c0; --fn: #c4b5fd; --num: #f0a868; --ok: #4ade80;
+  --sans: 'Manrope', system-ui, sans-serif; --mono: 'JetBrains Mono', Consolas, monospace;
+  --page: #0a0e12;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text-secondary); font-family: var(--sans); font-size: 13px; }
+.pagina { max-width: 1240px; margin: 0 auto; padding-block: 32px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1 { color: var(--text-primary); font-size: 24px; margin: 0 0 6px; text-wrap: balance; }
+.sub { margin: 0 0 28px; max-width: 70ch; line-height: 1.6; }
+h2 { color: var(--text-primary); font-size: 16px; margin: 40px 0 12px; }
+.columnas { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; align-items: start; }
+.col-titulo { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-tertiary); margin: 0 0 8px; display: flex; gap: 8px; align-items: center; }
+.col-titulo b { color: var(--accent); font-weight: 600; }
+.col-titulo .mal { color: #f87171; }
+
+/* ── el panel lateral, a escala real ── */
+.panel { width: 100%; max-width: 340px; height: 760px; background: var(--panel-bg); border: 1px solid var(--border-subtle); border-radius: 10px; display: flex; flex-direction: column; overflow: hidden; }
+.p-cab { height: 36px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 16px; border-bottom: 1px solid var(--border-subtle); color: var(--text-primary); font-weight: 600; }
+.p-busca { margin: 12px 12px 8px; height: 28px; border: 1px solid var(--border-default); background: var(--surface-inset); border-radius: 6px; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: var(--text-disabled); font-size: 12px; }
+.p-lista { flex: 1; min-height: 0; overflow: auto; padding: 2px 0; }
+.p-fila { height: 28px; margin: 0 8px 0 40px; padding: 0 8px; border-radius: 6px; display: flex; align-items: center; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--text-primary); }
+.p-fila span { font-family: var(--sans); font-size: 11px; color: var(--text-tertiary); letter-spacing: .06em; }
+.p-fila.sel { background: color-mix(in oklch, var(--accent) 14%, transparent); }
+
+/* ── HOY ── */
+.hoy { flex: none; max-height: 75%; overflow: auto; border-top: 1px solid var(--border-default); background: var(--surface-base); padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.hoy .nom { font-family: var(--mono); font-weight: 600; color: var(--text-primary); font-size: 14px; display: flex; gap: 8px; align-items: center; }
+.badge { white-space: nowrap; font-family: var(--sans); font-size: 11px; padding: 1px 6px; border: 1px solid var(--border-subtle); border-radius: 4px; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: .06em; font-weight: 500; }
+.badge.cat { color: var(--accent); border-color: var(--accent); }
+.hoy .sig { display: flex; gap: 6px; }
+.hoy .sig code { flex: 1; font-family: var(--mono); font-size: 12px; color: var(--text-primary); background: var(--surface-inset); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 8px 10px; }
+.cpy { width: 30px; height: 30px; flex: none; border: 1px solid var(--border-default); border-radius: 4px; display: grid; place-items: center; color: var(--text-secondary); }
+.st { font-size: 11px; color: var(--text-tertiary); letter-spacing: .06em; text-transform: uppercase; }
+.hoy .params { height: 150px; overflow-y: auto; overflow-x: hidden; border: 1px solid var(--border-subtle); border-radius: 4px; background: var(--surface-inset); flex: none; }
+.hoy .params div { display: flex; justify-content: space-between; padding: 4px 8px; border-bottom: 1px solid var(--border-subtle); font-family: var(--mono); font-size: 12px; color: var(--text-primary); }
+.hoy .params i { font-style: normal; color: var(--accent); font-size: 11px; }
+.hoy .roto { height: 10px; border: 1px solid var(--border-subtle); border-top: 0; }
+.nota-mal { position: relative; outline: 1px dashed #f87171; outline-offset: 2px; border-radius: 4px; }
+.n { position: absolute; right: -6px; top: -8px; width: 18px; height: 18px; border-radius: 50%; background: #f87171; color: #111; font-size: 11px; font-weight: 700; display: grid; place-items: center; font-family: var(--sans); }
+
+/* ── PROPUESTA ── */
+.det { flex: none; height: 75%; display: flex; flex-direction: column; border-top: 1px solid var(--border-default); background: var(--surface-base); min-height: 0; position: relative; }
+.det.max { height: 100%; }
+/* Lo que trae poco mide lo que trae: sin pestañas y sin estirar. */
+.det.auto { height: auto; max-height: 75%; }
+.det.auto .d-cuerpo { padding-top: 4px; }
+.seccion { display: flex; flex-direction: column; gap: 6px; }
+.plantilla { font-size: 11px; color: var(--text-tertiary); }
+.plantilla b { color: var(--text-secondary); font-weight: 500; }
+.sin-desc { color: var(--text-tertiary); font-style: italic; margin: 0; }
+.densidad { width: 100%; max-width: 900px; border-collapse: collapse; font-size: 13px; }
+.densidad th, .densidad td { text-align: left; padding: 10px 12px; border-top: 1px solid var(--border-subtle); vertical-align: top; line-height: 1.5; }
+.densidad th { color: var(--text-tertiary); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; border-top: 0; }
+.densidad td:first-child { color: var(--text-primary); font-weight: 600; white-space: nowrap; }
+.densidad .num { font-variant-numeric: tabular-nums; text-align: right; color: var(--text-primary); white-space: nowrap; }
+.barra-p { height: 6px; border-radius: 3px; background: var(--accent); opacity: .7; margin-top: 6px; }
+.tabla-scroll { overflow-x: auto; }
+.asa { position: absolute; top: -4px; left: 0; right: 0; height: 8px; cursor: row-resize; }
+.asa::after { content: ""; position: absolute; left: 50%; top: 3px; width: 32px; height: 2px; margin-left: -16px; border-radius: 2px; background: var(--border-strong); }
+.d-cab { flex: none; padding: 12px 16px 0; display: flex; flex-direction: column; gap: 8px; }
+.d-fila1 { display: flex; align-items: center; gap: 8px; }
+.d-nom { font-family: var(--mono); font-weight: 600; color: var(--text-primary); font-size: 15px; }
+.d-acc { margin-left: auto; display: flex; gap: 2px; }
+.ib { width: 24px; height: 24px; border-radius: 4px; display: grid; place-items: center; color: var(--text-tertiary); border: 0; background: none; cursor: pointer; }
+.ib:hover { background: var(--hover-bg); color: var(--text-primary); }
+.d-resumen { color: var(--text-secondary); line-height: 1.5; font-size: 13px; margin: 0; }
+.llamada { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; font-family: var(--mono); font-size: 12.5px; color: var(--text-primary); background: var(--surface-inset); border: 1px solid var(--border-default); border-radius: 6px; padding: 7px 8px 7px 10px; cursor: pointer; }
+.llamada:hover { border-color: var(--accent); }
+.llamada .f { color: var(--fn); }
+.llamada .a { color: var(--text-secondary); }
+.llamada > span:first-child { flex: 1; min-width: 0; }
+.llamada .ret { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; }
+.llamada .ic { color: var(--text-tertiary); flex: none; }
+.llamada:hover .ic { color: var(--accent); }
+.llamada.ok { border-color: var(--ok); }
+.llamada.ok .ic { color: var(--ok); }
+.pestanas { display: flex; gap: 2px; margin: 4px -16px 0; padding: 0 12px; border-bottom: 1px solid var(--border-subtle); }
+.pest { height: 32px; padding: 0 10px; border: 0; background: none; color: var(--text-tertiary); font: inherit; font-size: 12.5px; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; display: flex; align-items: center; gap: 6px; }
+.pest:hover { color: var(--text-primary); }
+.pest.on { color: var(--text-primary); border-bottom-color: var(--accent); }
+.pest .c { font-size: 11px; color: var(--text-tertiary); background: var(--hover-bg); padding: 0 5px; border-radius: 8px; font-variant-numeric: tabular-nums; }
+.d-cuerpo { flex: 1; min-height: 0; overflow: auto; padding: 12px 16px 16px; }
+.vista { display: none; flex-direction: column; gap: 12px; }
+.vista.on { display: flex; }
+.prosa { margin: 0; line-height: 1.6; color: var(--text-secondary); }
+.prosa code, td code { font-family: var(--mono); font-size: 11.5px; color: var(--text-primary); background: var(--surface-inset); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 0 4px; }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; }
+.chip { font-family: var(--mono); font-size: 11.5px; color: var(--text-primary); background: var(--surface-inset); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 2px 8px; }
+.tabla { width: 100%; border-collapse: collapse; }
+.tabla td { padding: 7px 6px 7px 0; vertical-align: top; border-top: 1px solid var(--border-subtle); line-height: 1.45; }
+.tabla tr:first-child td { border-top: 0; }
+.pn { font-family: var(--mono); font-size: 12px; color: var(--text-primary); white-space: nowrap; }
+.pt { display: block; font-size: 11px; color: var(--accent); opacity: .85; font-family: var(--mono); margin-top: 2px; }
+.pd { color: var(--text-secondary); font-size: 12px; }
+.pdef { color: var(--text-tertiary); font-size: 11px; display: block; margin-top: 2px; }
+.pdef code { font-size: 11px; }
+.filtro { height: 28px; border: 1px solid var(--border-default); background: var(--surface-inset); border-radius: 6px; display: flex; align-items: center; gap: 6px; padding: 0 8px; }
+.filtro input { flex: 1; min-width: 0; background: none; border: 0; outline: 0; color: var(--text-primary); font: inherit; font-size: 12px; }
+.filtro input::placeholder { color: var(--text-disabled); }
+.grupo-t { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--text-tertiary); display: flex; justify-content: space-between; margin-top: 4px; }
+.prow { display: flex; justify-content: space-between; gap: 8px; height: 26px; align-items: center; border-top: 1px solid var(--border-subtle); }
+.prow:first-of-type { border-top: 0; }
+.prow b { font-weight: 400; font-family: var(--mono); font-size: 12px; color: var(--text-primary); }
+.prow i { font-style: normal; font-family: var(--mono); font-size: 11px; color: var(--text-tertiary); }
+.ej { border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--surface-inset); overflow: hidden; }
+.ej-t { display: flex; align-items: center; gap: 6px; padding: 6px 6px 0 10px; font-size: 11.5px; color: var(--text-tertiary); }
+.ej-t .ib { width: 22px; height: 22px; }
+.ej-t .ib:first-of-type { margin-left: auto; }
+.ej pre { margin: 0; padding: 6px 10px 10px; font-family: var(--mono); font-size: 12px; line-height: 1.55; color: var(--text-primary); white-space: pre-wrap; word-break: break-word; }
+.k { color: var(--kw); } .s { color: var(--str); } .fn { color: var(--fn); } .nu { color: var(--num); }
+.vacio { color: var(--text-tertiary); font-size: 12px; line-height: 1.5; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--surface-overlay); border: 1px solid var(--border-default); color: var(--text-primary); padding: 8px 14px; border-radius: 8px; font-size: 12px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+
+/* ── notas ── */
+.notas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+.nota { background: var(--panel-bg); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 16px; line-height: 1.6; }
+.nota h3 { margin: 0 0 6px; color: var(--text-primary); font-size: 14px; }
+.nota p, .nota ul { margin: 0; }
+.nota ul { padding-left: 18px; }
+.nota li + li { margin-top: 4px; }
+.nota code { font-family: var(--mono); font-size: 12px; color: var(--text-primary); }
+.problemas { counter-reset: p; list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; max-width: 80ch; }
+.problemas li { counter-increment: p; display: flex; gap: 10px; line-height: 1.55; }
+.problemas li::before { content: counter(p); flex: none; width: 20px; height: 20px; border-radius: 50%; background: #f87171; color: #111; font-weight: 700; font-size: 11px; display: grid; place-items: center; margin-top: 1px; }
+.problemas b { color: var(--text-primary); }
+svg { display: block; }
+</style>
+</head>
+<body>
+<div class="pagina">
+  <h1>Detalle de una función: propuesta</h1>
+  <p class="sub">Functions, a la escala real del panel (340 px). Arriba, lo de hoy con sus problemas numerados junto a la forma rica; abajo, cómo se ve según cuánto trae cada función. Se puede usar: pestañas, copiar, filtrar parámetros y maximizar.</p>
+
+  <div class="columnas">
+    <!-- ═══ HOY ═══ -->
+    <div>
+      <p class="col-titulo"><span class="mal">Hoy</span> read_csv</p>
+      <div class="panel">
+        <div class="p-cab">ƒ Functions</div>
+        <div class="p-busca">Search functions…</div>
+        <div class="p-lista">
+          <div class="p-fila">read_blob <span>TABLE</span></div>
+          <div class="p-fila sel">read_csv <span>TABLE</span></div>
+          <div class="p-fila">read_csv_auto <span>TABLE</span></div>
+        </div>
+        <div class="hoy">
+          <div class="nom">read_csv <span class="badge">Table</span><span class="badge cat">I/O</span><span style="margin-left:auto;color:var(--text-tertiary)">×</span></div>
+          <div class="sig nota-mal"><code>read_csv(col0, filename, skip, comment, … +42)</code><span class="cpy">⧉</span><span class="n">1</span></div>
+          <div class="st">Parameters (46)</div>
+          <div class="params nota-mal"><span class="n">2</span>
+            <div>sep <i>VARCHAR</i></div><div>delim <i>VARCHAR</i></div><div>new_line <i>VARCHAR</i></div><div>normalize_names <i>BOOLEAN</i></div><div>escape <i>VARCHAR</i></div><div>encoding <i>VARCHAR</i></div><div>nullstr <i>ANY</i></div><div>parallel <i>BOOLEAN</i></div>
+          </div>
+          <div class="nota-mal" style="display:flex;flex-direction:column;gap:6px"><span class="n">3</span>
+            <div><b style="color:var(--text-primary);font-family:var(--mono)">read_csv</b>(path, …options)</div>
+            <div>Read a CSV file into a table.</div>
+            <div style="color:var(--text-primary);font-weight:600">Key Parameters:</div>
+            <div class="roto"></div>
+          </div>
+          <div class="st">Examples</div>
+          <div class="sig nota-mal"><code>SELECT * FROM read_csv('data.csv')</code><span class="cpy">⧉</span><span class="n">4</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PROPUESTA: read_csv ═══ -->
+    <div>
+      <p class="col-titulo"><b>Nivel 4</b> read_csv · rica, 46 parámetros</p>
+      <div class="panel" id="p1">
+        <div class="p-cab">ƒ Functions</div>
+        <div class="p-busca">Search functions…</div>
+        <div class="p-lista">
+          <div class="p-fila">read_blob <span>TABLE</span></div>
+          <div class="p-fila sel">read_csv <span>TABLE</span></div>
+          <div class="p-fila">read_csv_auto <span>TABLE</span></div>
+        </div>
+        <div class="det">
+          <div class="asa" title="Drag to resize"></div>
+          <div class="d-cab">
+            <div class="d-fila1">
+              <span class="d-nom">read_csv</span><span class="badge">Table</span><span class="badge cat">I/O</span>
+              <div class="d-acc">
+                <button class="ib js-max" title="Maximize (the list hides)" aria-label="Maximize"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>
+                <button class="ib" title="Close (Esc)" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+              </div>
+            </div>
+            <p class="d-resumen">Read a CSV file into a table.</p>
+            <button class="llamada js-copiar" data-texto="read_csv('')" title="Copy the call">
+              <span><span class="f">read_csv</span>(<span class="a">path, …options</span>)</span>
+              <span class="ret">→ table</span>
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+            <div class="pestanas" role="tablist">
+              <button class="pest on" data-v="ej">Examples <span class="c">3</span></button>
+              <button class="pest" data-v="par">Parameters <span class="c">46</span></button>
+              <button class="pest" data-v="det">Details</button>
+            </div>
+          </div>
+          <div class="d-cuerpo">
+            <div class="vista on" data-v="ej">
+              <div class="ej"><div class="ej-t">One file
+                <button class="ib js-copiar" data-texto="SELECT * FROM read_csv('data.csv')" title="Copy" aria-label="Copy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button class="ib js-abrir" title="Open in a new query" aria-label="Open in a new query"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+                <pre><span class="k">SELECT</span> * <span class="k">FROM</span> <span class="fn">read_csv</span>(<span class="s">'data.csv'</span>)</pre></div>
+              <div class="ej"><div class="ej-t">Tab-separated, with header
+                <button class="ib js-copiar" data-texto="SELECT * FROM read_csv('data.tsv', delim = '\t', header = true)" title="Copy" aria-label="Copy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button class="ib js-abrir" title="Open in a new query" aria-label="Open in a new query"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+                <pre><span class="k">SELECT</span> * <span class="k">FROM</span> <span class="fn">read_csv</span>(<span class="s">'data.tsv'</span>,
+    delim = <span class="s">'\t'</span>, header = <span class="k">true</span>)</pre></div>
+              <div class="ej"><div class="ej-t">Many files, one table
+                <button class="ib js-copiar" data-texto="SELECT * FROM read_csv('data/*.csv', union_by_name = true, filename = true)" title="Copy" aria-label="Copy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                <button class="ib js-abrir" title="Open in a new query" aria-label="Open in a new query"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+                <pre><span class="k">SELECT</span> * <span class="k">FROM</span> <span class="fn">read_csv</span>(<span class="s">'data/*.csv'</span>,
+    union_by_name = <span class="k">true</span>,
+    filename = <span class="k">true</span>)</pre></div>
+            </div>
+
+            <div class="vista" data-v="par">
+              <label class="filtro"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#46525f" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><input class="js-filtro" placeholder="Filter 46 parameters…"></label>
+              <div class="grupo-t"><span>The ones you will use</span><span>15</span></div>
+              <table class="tabla js-clave"><tbody></tbody></table>
+              <div class="grupo-t"><span>All the others</span><span class="js-n-otros">31</span></div>
+              <div class="js-otros"></div>
+            </div>
+
+            <div class="vista" data-v="det">
+              <p class="prosa">Read a CSV file into a table. The delimiter, header and column types are detected from a sample of the file; any of them can be given by hand.</p>
+              <div class="grupo-t"><span>Returns</span></div>
+              <p class="prosa">A table — use it in <code>FROM</code>, not in <code>SELECT</code>.</p>
+              <div class="grupo-t"><span>Similar</span></div>
+              <div class="chips"><span class="chip">read_csv_auto</span><span class="chip">read_parquet</span><span class="chip">read_json</span><span class="chip">read_xlsx</span></div>
+              <div class="grupo-t"><span>Category</span></div>
+              <p class="prosa">I/O · Load data</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>Según cuánto trae cada función</h2>
+  <p class="sub">Medido sobre el catálogo real (1 173 funciones, una por nombre). Casi ninguna trae lo que trae <code style="font-family:var(--mono)">read_csv</code>: unas pestañas fijas saldrían vacías en el 99 % de los casos. El detalle elige su forma por lo que hay.</p>
+  <div class="tabla-scroll"><table class="densidad">
+    <thead><tr><th>Nivel</th><th>Qué trae</th><th style="text-align:right">Funciones</th><th>Cómo se ve</th></tr></thead>
+    <tbody>
+      <tr><td>1 · Sólo la firma</td><td>Nombre, tipos de entrada y salida. Sin descripción ni ejemplo. <span class="plantilla">p. ej. import_database, array_value</span></td><td class="num">641 · 55 %<div class="barra-p" style="width:100%"></div></td><td>Ficha corta: la llamada-botón, los parámetros en dos líneas y <b>una plantilla de uso</b> generada por su tipo. Mide lo que trae.</td></tr>
+      <tr><td>2 · Corta</td><td>Una frase del motor y 1–4 parámetros. <span class="plantilla">p. ej. upper, list_aggregate</span></td><td class="num">448 · 38 %<div class="barra-p" style="width:70%"></div></td><td>Igual que la 1, con la frase arriba.</td></tr>
+      <tr><td>3 · Documentada</td><td>Texto propio, a veces valores válidos y algún ejemplo. <span class="plantilla">p. ej. date_trunc, sum</span></td><td class="num">78 · 7 %<div class="barra-p" style="width:12%"></div></td><td>Secciones apiladas en un solo scroll (parámetros, ejemplos, parecidas). Sin pestañas: cabe.</td></tr>
+      <tr><td>4 · Rica</td><td>Más de 10 parámetros, tabla de opciones y varios ejemplos. <span class="plantilla">read_csv, read_parquet, read_json…</span></td><td class="num">5 · 0,4 %<div class="barra-p" style="width:2%"></div></td><td>Pestañas Examples · Parameters · Details, 75 % del panel, filtro de parámetros.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:12px">La regla, en código: pestañas sólo si hay más de 10 parámetros o el texto y los ejemplos no caben en ~400 px; si no, apilado. Y el detalle mide lo que trae (hasta el 75 %, con asa), así una función de nivel 1 deja la lista casi entera a la vista.</p>
+
+  <div class="columnas">
+    <!-- ═══ NIVEL 1: import_database ═══ -->
+    <div>
+      <p class="col-titulo"><b>Nivel 1</b> import_database · sólo la firma</p>
+      <div class="panel" id="p3">
+        <div class="p-cab">ƒ Functions</div>
+        <div class="p-busca">Search functions…</div>
+        <div class="p-lista">
+          <div class="p-fila">glob <span>TABLE</span></div>
+          <div class="p-fila">iceberg_scan <span>TABLE</span></div>
+          <div class="p-fila sel">import_database <span>PRAGMA</span></div>
+          <div class="p-fila">parquet_scan <span>TABLE</span></div>
+          <div class="p-fila">read_avro <span>TABLE</span></div>
+          <div class="p-fila">read_blob <span>TABLE</span></div>
+          <div class="p-fila">read_csv <span>TABLE</span></div>
+          <div class="p-fila">read_csv_auto <span>TABLE</span></div>
+          <div class="p-fila">read_duckdb <span>TABLE</span></div>
+          <div class="p-fila">read_json <span>TABLE</span></div>
+          <div class="p-fila">read_json_auto <span>TABLE</span></div>
+          <div class="p-fila">read_ndjson <span>TABLE</span></div>
+        </div>
+        <div class="det auto">
+          <div class="asa"></div>
+          <div class="d-cab">
+            <div class="d-fila1"><span class="d-nom">import_database</span><span class="badge">Pragma</span><span class="badge cat">Load data</span><div class="d-acc"><button class="ib" title="Close (Esc)" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+            <button class="llamada js-copiar" data-texto="PRAGMA import_database('')" title="Copy the call">
+              <span><span class="f">import_database</span>(<span class="a">path</span>)</span>
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="d-cuerpo">
+            <div class="vista on">
+              <table class="tabla"><tbody>
+                <tr><td><span class="pn">path</span></td><td class="pd" style="text-align:right"><span class="pt" style="margin:0">VARCHAR</span></td></tr>
+              </tbody></table>
+              <div class="seccion">
+                <div class="grupo-t"><span>How to use it</span><span class="plantilla">template from its type</span></div>
+                <div class="ej"><div class="ej-t">Run it on its own
+                  <button class="ib js-copiar" data-texto="PRAGMA import_database('folder/')" title="Copy" aria-label="Copy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                  <button class="ib js-abrir" title="Open in a new query" aria-label="Open in a new query"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+                  <pre><span class="k">PRAGMA</span> <span class="fn">import_database</span>(<span class="s">'folder/'</span>)</pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ NIVEL 2: upper ═══ -->
+    <div>
+      <p class="col-titulo"><b>Nivel 2</b> list_aggregate · una frase</p>
+      <div class="panel" id="p4">
+        <div class="p-cab">ƒ Functions</div>
+        <div class="p-busca">Search functions…</div>
+        <div class="p-lista">
+          <div class="p-fila">array_value <span>SCALAR</span></div>
+          <div class="p-fila">flatten <span>SCALAR</span></div>
+          <div class="p-fila sel">list_aggregate <span>SCALAR</span></div>
+          <div class="p-fila">list_distinct <span>SCALAR</span></div>
+          <div class="p-fila">list_filter <span>SCALAR</span></div>
+          <div class="p-fila">list_sort <span>SCALAR</span></div>
+          <div class="p-fila">list_transform <span>SCALAR</span></div>
+          <div class="p-fila">unnest <span>TABLE</span></div>
+        </div>
+        <div class="det auto">
+          <div class="asa"></div>
+          <div class="d-cab">
+            <div class="d-fila1"><span class="d-nom">list_aggregate</span><span class="badge">Scalar</span><span class="badge cat">List</span><div class="d-acc"><button class="ib" title="Close (Esc)" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+            <p class="d-resumen">Executes the aggregate function <code style="font-family:var(--mono);font-size:12px;color:var(--text-primary)">function_name</code> on the elements of <code style="font-family:var(--mono);font-size:12px;color:var(--text-primary)">list</code>.</p>
+            <button class="llamada js-copiar" data-texto="list_aggregate(list, 'sum')" title="Copy the call">
+              <span><span class="f">list_aggregate</span>(<span class="a">list, function_name</span>)</span>
+              <span class="ret">→ any</span>
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="d-cuerpo">
+            <div class="vista on">
+              <table class="tabla"><tbody>
+                <tr><td><span class="pn">list</span></td><td style="text-align:right"><span class="pt" style="margin:0">ANY[]</span></td></tr>
+                <tr><td><span class="pn">function_name</span></td><td style="text-align:right"><span class="pt" style="margin:0">VARCHAR</span></td></tr>
+              </tbody></table>
+              <div class="seccion">
+                <div class="grupo-t"><span>How to use it</span><span class="plantilla">template from its type</span></div>
+                <div class="ej"><div class="ej-t">In a SELECT
+                  <button class="ib js-copiar" data-texto="SELECT list_aggregate(list, function_name) FROM my_table" title="Copy" aria-label="Copy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                  <button class="ib js-abrir" title="Open in a new query" aria-label="Open in a new query"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+                  <pre><span class="k">SELECT</span> <span class="fn">list_aggregate</span>(list, function_name)
+<span class="k">FROM</span> my_table</pre></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ NIVEL 3: date_trunc ═══ -->
+    <div>
+      <p class="col-titulo"><b>Nivel 3</b> date_trunc · documentada</p>
+      <div class="panel" id="p2">
+        <div class="p-cab">ƒ Functions</div>
+        <div class="p-busca">Search functions…</div>
+        <div class="p-lista">
+          <div class="p-fila">date_diff <span>SCALAR</span></div>
+          <div class="p-fila">date_part <span>SCALAR</span></div>
+          <div class="p-fila sel">date_trunc <span>SCALAR</span></div>
+          <div class="p-fila">datediff <span>SCALAR</span></div>
+        </div>
+        <div class="det auto">
+          <div class="asa"></div>
+          <div class="d-cab">
+            <div class="d-fila1"><span class="d-nom">date_trunc</span><span class="badge">Scalar</span><span class="badge cat">Date</span><div class="d-acc"><button class="ib" title="Close (Esc)" aria-label="Close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
+            <p class="d-resumen">Truncate a date or timestamp to a precision.</p>
+            <button class="llamada js-copiar" data-texto="date_trunc('month', fecha)" title="Copy the call">
+              <span><span class="f">date_trunc</span>(<span class="a">part, timestamp</span>)</span>
+              <span class="ret">→ timestamp</span>
+              <svg class="ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            </button>
+          </div>
+          <div class="d-cuerpo">
+            <div class="vista on">
+              <table class="tabla"><tbody>
+                <tr><td><span class="pn">part</span><span class="pt">VARCHAR</span></td><td class="pd">The precision to cut to.<div class="chips" style="margin-top:6px"><span class="chip">year</span><span class="chip">quarter</span><span class="chip">month</span><span class="chip">week</span><span class="chip">day</span><span class="chip">hour</span><span class="chip">minute</span><span class="chip">second</span></div></td></tr>
+                <tr><td><span class="pn">timestamp</span><span class="pt">DATE · TIMESTAMP</span></td><td class="pd">The value to truncate.</td></tr>
+              </tbody></table>
+              <div class="seccion">
+                <div class="grupo-t"><span>Example</span></div>
+                <div class="ej"><div class="ej-t">Month by month
+                  <button class="ib js-copiar" data-texto="SELECT date_trunc('month', fecha) AS mes, sum(importe) FROM ventas GROUP BY ALL" title="Copy" aria-label="Copy"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>
+                  <button class="ib js-abrir" title="Open in a new query" aria-label="Open in a new query"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3h7v7M10 14 21 3M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg></button></div>
+                  <pre><span class="k">SELECT</span> <span class="fn">date_trunc</span>(<span class="s">'month'</span>, fecha) <span class="k">AS</span> mes,
+       <span class="fn">sum</span>(importe)
+<span class="k">FROM</span> ventas <span class="k">GROUP BY ALL</span></pre></div>
+              </div>
+              <div class="seccion">
+                <div class="grupo-t"><span>Similar</span></div>
+                <div class="chips"><span class="chip">date_part</span><span class="chip">time_bucket</span><span class="chip">strftime</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2>Qué falla hoy</h2>
+  <ol class="problemas">
+    <li><span><b>La firma no sirve para escribir.</b> <code>read_csv(col0, filename, skip, comment, … +42)</code> sale del motor: los cuatro primeros parámetros del catálogo, no los que usarías. La documentada (<code>read_csv(path, …options)</code>) aparece más abajo, repetida.</span></li>
+    <li><span><b>Un scroll dentro de otro.</b> Los 46 parámetros viven en una caja de 280 px con su propia barra, dentro del detalle que ya tiene la suya. Sólo traen nombre y tipo, y el orden es el del motor.</span></li>
+    <li><span><b>Lo mejor sale roto.</b> La documentación trae una tabla de los 15 parámetros que importan (tipo, valor por defecto, para qué sirve), pero el Markdown no deja línea en blanco antes de la tabla y se pinta como un borde vacío.</span></li>
+    <li><span><b>Los ejemplos, al fondo.</b> Es lo que más se copia y queda debajo de todo, sin título, aplastado.</span></li>
+  </ol>
+
+  <h2>La propuesta</h2>
+  <div class="notas">
+    <div class="nota"><h3>Cabecera fija: qué es y cómo se llama</h3>
+      <ul><li>Nombre, tipo y categoría; una línea de qué hace.</li>
+      <li><b>La llamada es el botón de copiar</b>: la firma documentada si existe (<code>read_csv(path, …options)</code>), si no la del motor con sus parámetros reales, y lo que devuelve. Un clic copia una llamada lista para rellenar; el borde se pone verde un momento.</li>
+      <li>Siempre visible: las pestañas cambian lo de abajo, no esto.</li></ul></div>
+    <div class="nota"><h3>La forma depende de cuánto trae</h3>
+      <ul><li>Niveles 1–3 (el 99,6 %): una sola columna que <b>mide lo que trae</b>. Una función como <code>import_database</code> ocupa 180 px y la lista sigue a la vista.</li>
+      <li>Las que no traen ejemplo reciben <b>una plantilla de uso</b> según su tipo: escalar → <code>SELECT f(…) FROM my_table</code>; agregada → con <code>GROUP BY</code>; de tabla → <code>SELECT * FROM f(…)</code>; pragma → <code>PRAGMA f(…)</code>. Rotulada «template», para no hacerla pasar por un ejemplo real.</li>
+      <li>Sin descripción no se dice «no description»: simplemente no hay línea.</li></ul></div>
+    <div class="nota"><h3>Pestañas sólo en las ricas (nivel 4)</h3>
+      <ul><li><b>Examples</b> (por defecto, porque es lo que se copia): cada uno con título, color de sintaxis, <i>Copy</i> y <i>Open in a new query</i>.</li>
+      <li><b>Parameters</b>: primero «The ones you will use», con tipo, valor por defecto y para qué sirve (de la tabla documentada); debajo «All the others» compactos. Con más de 8, un filtro. Un solo scroll.</li>
+      <li><b>Details</b>: la descripción larga, qué devuelve y funciones parecidas (clic = abrirla).</li>
+      <li>Las pestañas vacías no se muestran; recuerda la última que usaste.</li></ul></div>
+    <div class="nota"><h3>El espacio</h3>
+      <ul><li>75 % del panel por defecto, con un asa para arrastrar el borde (se recuerda).</li>
+      <li><b>Maximizar</b> esconde la lista y deja el detalle a panel completo; Esc o ✕ vuelven.</li>
+      <li>En los niveles 1–3 no hay maximizar: no hace falta.</li></ul></div>
+    <div class="nota"><h3>Lo que hay que tocar</h3>
+      <ul><li><code>FunctionReference.jsx</code> / <code>.css</code>: el detalle en tres pestañas y la llamada-botón.</li>
+      <li>Leer la tabla «Key Parameters» del <code>doc</code> y cruzarla con los del motor (arregla también la línea en blanco que falta).</li>
+      <li><code>App.jsx</code> le pasa <code>onInsert</code> para «Open in a new query».</li>
+      <li>«Similar»: misma categoría y prefijo; sin datos nuevos.</li>
+      <li>La plantilla por tipo, una función pura (<code>plantillaDeUso(fn)</code>) con su prueba.</li></ul></div>
+  </div>
+</div>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+const CLAVE = [
+  ['header','BOOL','true','First row contains column names'],
+  ['delim','VARCHAR',"','",'Column delimiter'],
+  ['quote','VARCHAR','\'"\'','Quote character'],
+  ['escape','VARCHAR','\'"\'','Escape character'],
+  ['columns','STRUCT','auto','Explicit column name → type mapping'],
+  ['auto_detect','BOOL','true','Detect types and delimiter'],
+  ['skip','INTEGER','0','Header rows to skip'],
+  ['nullstr','VARCHAR','(empty)','String that means NULL'],
+  ['sample_size','INTEGER','20480','Rows sampled for detection'],
+  ['all_varchar','BOOL','false','Read every column as VARCHAR'],
+  ['dateformat','VARCHAR','auto','Date parsing format'],
+  ['timestampformat','VARCHAR','auto','Timestamp parsing format'],
+  ['compression','VARCHAR','auto','none, gzip, zstd'],
+  ['filename','BOOL','false','Add the source file name as a column'],
+  ['union_by_name','BOOL','false','Merge schemas of several files'],
+];
+const OTROS = [['sep','VARCHAR'],['new_line','VARCHAR'],['normalize_names','BOOLEAN'],['encoding','VARCHAR'],['parallel','BOOLEAN'],['maximum_line_size','VARCHAR'],['comment','VARCHAR'],['hive_partitioning','BOOLEAN'],['hive_types','ANY'],['hive_types_autocast','BOOLEAN'],['ignore_errors','BOOLEAN'],['max_line_size','VARCHAR'],['names','VARCHAR[]'],['types','ANY'],['dtypes','ANY'],['column_names','VARCHAR[]'],['column_types','ANY'],['decimal_separator','VARCHAR'],['force_not_null','VARCHAR[]'],['null_padding','BOOLEAN'],['rejects_limit','BIGINT'],['rejects_scan','VARCHAR'],['rejects_table','VARCHAR'],['store_rejects','BOOLEAN'],['strict_mode','BOOLEAN'],['buffer_size','UBIGINT'],['allow_quoted_nulls','BOOLEAN'],['thousands','VARCHAR'],['files_to_sniff','BIGINT'],['schema','ANY'],['file_row_number','BOOLEAN']];
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const clave = document.querySelector('.js-clave tbody'), otros = document.querySelector('.js-otros');
+function pintar(f = '') {
+  f = f.toLowerCase();
+  const c = CLAVE.filter(p => p[0].includes(f) || p[3].toLowerCase().includes(f));
+  clave.innerHTML = c.map(([n,t,d,x]) => `<tr><td><span class="pn">${n}</span><span class="pt">${t}</span></td><td class="pd">${esc(x)}<span class="pdef">default <code>${esc(d)}</code></span></td></tr>`).join('') || '<tr><td class="vacio">None match.</td></tr>';
+  const o = OTROS.filter(p => p[0].includes(f));
+  otros.innerHTML = o.map(([n,t]) => `<div class="prow"><b>${n}</b><i>${t}</i></div>`).join('') || '<div class="vacio">None match.</div>';
+  document.querySelector('.js-n-otros').textContent = o.length;
+}
+pintar();
+document.querySelector('.js-filtro').addEventListener('input', e => pintar(e.target.value));
+
+for (const panel of document.querySelectorAll('#p1')) {
+  panel.querySelectorAll('.pest').forEach(b => b.addEventListener('click', () => {
+    panel.querySelectorAll('.pest').forEach(x => x.classList.toggle('on', x === b));
+    panel.querySelectorAll('.vista').forEach(v => v.classList.toggle('on', v.dataset.v === b.dataset.v));
+  }));
+  panel.querySelector('.js-max').addEventListener('click', () => {
+    const d = panel.querySelector('.det'); d.classList.toggle('max');
+    panel.querySelector('.p-lista').hidden = d.classList.contains('max');
+    panel.querySelector('.p-busca').hidden = d.classList.contains('max');
+  });
+}
+const toast = document.getElementById('toast');
+function avisar(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(avisar.t); avisar.t = setTimeout(() => toast.classList.remove('on'), 1200); }
+document.querySelectorAll('.js-copiar').forEach(b => b.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(b.dataset.texto); } catch { /* la maqueta sigue */ }
+  if (b.classList.contains('llamada')) { b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1000); }
+  avisar('Copied');
+}));
+document.querySelectorAll('.js-abrir').forEach(b => b.addEventListener('click', () => avisar('Opens a new query with this example')));
+</script>
+</body>
+</html>
