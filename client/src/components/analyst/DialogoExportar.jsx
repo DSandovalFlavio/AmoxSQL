@@ -10,6 +10,7 @@ import { guardarExportados, prepararExportacion, verRespuesta } from './api';
 import { aDeck, aNotebook, aSql, aWord, FILAS_DE_INFORME } from './exportar.js';
 import { FILAS_DE_GRAFICO, graficoDe } from './grafico.js';
 import { FORMATOS } from './formatos';
+import { paraExportar } from './inmersion.js';
 import { nombreDeOrigen } from './modelo';
 
 const enBase64 = (blob) => new Promise((ok, mal) => {
@@ -52,12 +53,13 @@ export default function Exportar({ sesion, planas, datos, formato: inicial, onCe
     const listo = p.clave === clave && !p.error;
 
     /** Las del servidor, con lo que es de la ventana: de dónde salen y su gráfico, si se puede dibujar. */
+    const dichos = useMemo(() => (listo ? paraExportar(sesion, p.respuestas.filter(x => !x.falta).map(x => x.id), datos) : {}), [listo, p, sesion, datos]);
     const completas = useMemo(() => (listo ? p.respuestas.filter(x => !x.falta).map((x) => {
         const r = respuestas.find(y => y.id === x.id);
         const d = datos[x.id];
         const g = r.vista === 'chart' && d?.columnas ? graficoDe(r.grafico, d) : null;
-        return { ...x, origen: planas[x.id].origen, grafico: g && !g.falta ? g.config : null };
-    }) : []), [listo, p, respuestas, planas, datos]);
+        return { ...x, ...dichos[x.id], origen: planas[x.id].origen, grafico: g && !g.falta ? g.config : null };
+    }) : []), [listo, p, respuestas, planas, datos, dichos]);
 
     const { ext } = FORMATOS.find(f => f.id === formato);
     const destino = !listo ? '' : formato === 'sql' && completas.length > 1 ? `${p.base}/` : `${p.base}${ext}`;

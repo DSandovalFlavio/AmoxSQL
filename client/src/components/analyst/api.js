@@ -28,6 +28,7 @@ export const prepararArchivo = (origen, refrescar = false) => pedir('POST', 'pre
 export const leerIA = () => pedir('GET', 'ia');
 export const guardarIA = (cambios) => pedir('PUT', 'ia', cambios);
 export const preguntarIA = (cuerpo, signal) => pedir('POST', 'preguntar', cuerpo, signal);
+export const explicarIA = (cuerpo, signal) => pedir('POST', 'explicar', cuerpo, signal);
 /** Los modelos de un proveedor. `listo`: hay con qué preguntarle (una clave, o Ollama con algún modelo). */
 export async function modelosDe(proveedor) {
     if (proveedor === 'ollama') {

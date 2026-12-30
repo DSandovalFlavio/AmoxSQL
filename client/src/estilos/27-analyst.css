@@ -181,6 +181,26 @@ input.an-titulo:hover, input.an-titulo:focus { box-shadow: 0 1px 0 var(--border-
 .an-icono--cab { width: 28px; height: 28px; }
 .an-icono--cab[aria-pressed="true"] { background: var(--hover-bg); color: var(--accent-primary); }
 
+/* Deep Dive en la sesión: la contestación es `ddr-respuesta`; lo que encuentra, respuestas como las demás */
+.an-plan { display: flex; flex-direction: column; gap: 4px; margin: 0; padding-left: 20px; font-size: var(--text-sm); line-height: 1.5; color: var(--text-primary); }
+.an-plan .an-icono { margin-left: 4px; vertical-align: middle; }
+.an-raiz .an-plan-ve { align-self: flex-start; padding-left: 0; text-align: left; white-space: normal; line-height: 1.5; }
+.an-plan-ve > i { flex: none; }
+.an-pedir-plan { flex: none; }
+.an-profundo, .an-profundo .ai-composer-model-text, .an-profundo svg { color: var(--accent-primary); }
+.an-profundo { border-color: color-mix(in oklch, var(--accent-primary) 40%, transparent); }
+.an-inm-texto { margin: 0; font-size: var(--text-base); line-height: 1.6; color: var(--text-primary); overflow-wrap: anywhere; }
+.an-inm-falta { margin: 0; font-size: var(--text-sm); line-height: 1.5; color: var(--text-secondary); }
+.an-inm-envio { margin: 0; font-size: var(--text-xs); line-height: 1.5; color: var(--text-tertiary); }
+.an-inm .ddr-corte { align-items: center; }
+.an-inm .ddr-corte > svg { margin-top: 0; }
+.an-inm .ddr-corte > button { flex: none; margin-left: auto; }
+.an-inm-fuera { display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: var(--text-xs); line-height: 1.5; color: var(--text-tertiary); }
+.an-inm-fuera b { font-weight: var(--weight-medium); color: var(--text-secondary); }
+.an-ind-inm { padding-bottom: 0; }
+.an-ind-hallazgo { margin-left: 12px; }
+.an-viejo { font-style: normal; color: var(--feedback-warning-text); }
+
 /* La conversación */
 .an-charla { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
 .an-charla li { display: flex; flex-direction: column; gap: 8px; }

@@ -24,8 +24,9 @@ export default function Charla({ charla, respuestas, onVer, onCerrar }) {
                                 <div className="an-ella">
                                     {m.titulo && <b>{m.titulo}</b>}
                                     <p>{m.nota || m.texto || m.motivo || (m.archivos ? `It asked for ${m.archivos.join(', ')}` : '')}</p>
-                                    <small>{[ESTADOS[m.estado], loQueSeEnvio(m.enviado)].filter(Boolean).join(' · ')}</small>
-                                    {m.tipo === 'pasos' && m.estado !== 'pendiente' && respuestas.some(r => r.id === m.sobre) && <button type="button" className="ddr-enlace an-ella-ver" onClick={() => onVer(m)}>See this proposal again</button>}
+                                    {m.puntos && <ol className="an-plan">{m.puntos.map(p => <li key={p}>{p}</li>)}</ol>}
+                                    <small>{[m.tipo === 'plan' && m.estado === 'aplicada' ? 'Started' : ESTADOS[m.estado], loQueSeEnvio(m.enviado)].filter(Boolean).join(' · ')}</small>
+                                    {['pasos', 'plan'].includes(m.tipo) && !['pendiente', 'dicha'].includes(m.estado) && respuestas.some(r => r.id === m.sobre) && <button type="button" className="ddr-enlace an-ella-ver" onClick={() => onVer(m)}>{m.tipo === 'plan' ? 'See this plan again' : 'See this proposal again'}</button>}
                                 </div>
                             </li>
                         ))}

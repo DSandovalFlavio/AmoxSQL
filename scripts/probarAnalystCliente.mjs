@@ -201,6 +201,37 @@ igual('los nombres de los .sql', e.aSql({ base: 'B', respuestas: [RX, { ...RX }]
     igual('o se suelta, con todos los pasos', cual([filtro, suma, orden]), ['archivo', [filtro, suma, orden]]);
     igual('una propuesta de una respuesta borrada se guarda aparte', ia.conPropuesta({ ...base, respuestas: [], activa: null }, { ...P(), id: 'z', sobre: 'a' }).respuestas.map(x => x.id), ['z']);
 
+    // ── Deep Dive (F6) ──
+    const im = await import('../client/src/components/analyst/inmersion.js');
+    const d0 = im.nuevaInmersion({ pregunta: '¿por qué?', texto: 't', puntos: ['u', 'd', 't'], lee: false, base: { origen: a.origen, pasos: [], titulo: 'A' } });
+    const con0 = { ...m.conRespuesta(base, { ...a, id: 'z' }), activa: 'a', inmersiones: [d0] };
+    igual('sin hallazgos, el Deep Dive se ve al final', im.enBloques(con0).map(b => b.tipo), ['respuesta', 'respuesta', 'inmersion']);
+    let h1 = im.conHallazgo(con0, d0.id, 0, P({ titulo: 'H1' }));
+    h1 = m.conRespuesta(h1, { ...a, id: 'mia' });
+    h1 = im.conHallazgo(im.conPunto(h1, d0.id, 1, { estado: 'sin_respuesta', motivo: 'no' }), d0.id, 2, P({ titulo: 'H3' }));
+    igual('sus hallazgos van juntos y no tocan ni mueven a las demás', im.enBloques(h1).map(b => b.r?.titulo || b.d.id), [a.titulo, a.titulo, d0.id, 'H1', 'H3', a.titulo]);
+    igual('la abierta sigue siendo la misma, y las de antes', [h1.activa, h1.respuestas[0] === con0.respuestas[0]], ['mia', true]);
+    const dd = im.buscar(h1, d0.id);
+    igual('el estado de cada punto', dd.puntos.map(p => p.estado), ['hecho', 'sin_respuesta', 'hecho']);
+    const [i1, i3] = im.hallazgosDe(h1, dd).map(x => x.id);
+    const inf = im.conInforme(h1, d0.id, { texto: 'R', falta: '', sinComprobar: [], enviado: E, hallazgos: [{ id: i1, texto: 'F1', huella: 'x' }, { id: i3, texto: '', huella: 'y' }] });
+    const di = im.buscar(inf, d0.id);
+    igual('explicarlo pone cada frase en su hallazgo', [di.estado, inf.respuestas.find(r => r.id === i1).hallazgo, inf.respuestas.find(r => r.id === i3).hallazgo], ['hecha', { texto: 'F1', huella: 'x' }, undefined]);
+    igual('si el resultado cambia, se dice', [im.informeAlDia(inf, di, { [i1]: { huella: 'x' } }), im.informeAlDia(inf, di, { [i1]: { huella: 'otra' } }), im.informeAlDia(inf, di, {})], [true, false, true]);
+    const ex = im.paraExportar(inf, ['a', i1, i3], { [i1]: { huella: 'x' } });
+    igual('al exportar, la contestación va con el primero de los suyos', [ex.a.inmersion, ex[i1].dicho, ex[i1].inmersion.texto, ex[i3].inmersion], [undefined, 'F1', 'R', undefined]);
+    igual('y lo que ya no vale no sale', im.paraExportar(inf, [i1], { [i1]: { huella: 'otra' } }), { [i1]: { dicho: '' } });
+    const menosUno = m.sinRespuesta(inf, i1);
+    igual('quitar uno a mano se nota', [im.deshecha(menosUno, di), im.informeAlDia(menosUno, di, {})], [true, false]);
+    const nada = im.sinInmersion(inf, d0.id);
+    igual('quitarlo se lleva los suyos, y deja de verse', [nada.respuestas.map(r => r.id), im.enBloques(nada).length], [['a', 'z', 'mia'], 3]);
+    igual('quitar uno que no encontró nada también', im.enBloques(im.sinInmersion(con0, d0.id)).map(b => b.tipo), ['respuesta', 'respuesta']);
+    const pl = ia.anotarRespuesta(base, { sobre: 'a', pregunta: 'p', r: { tipo: 'plan', texto: 't', puntos: ['u'], archivos: [], enviado: E } });
+    igual('un plan se ve sin ser una propuesta de pasos', [ia.alaVista(pl)?.tipo, ia.alaVista(pl)?.puntos, ia.propuestaEn(pl)], ['plan', ['u'], null]);
+    const cerrado = ia.conEstado(pl, pl.charla[0].id, 'cerrada');
+    igual('cerrado, se puede volver a ver', [ia.alaVista(cerrado), ia.alaVista(ia.verDeNuevo(cerrado, cerrado.charla[0]))?.tipo, ia.propuestaEn(ia.verDeNuevo(cerrado, cerrado.charla[0]))], [null, 'plan', null]);
+    igual('las llamadas que gasta', [im.llamadas(3, false), im.llamadas(3, true)], [3, 4]);
+
     const c = ia.cambios([filtro, suma], [suma, suma, orden]);
     igual('qué es nuevo y qué se va', [[...c.nuevos], c.quitados], [[1, 2], [filtro]]);
     igual('qué puede leer: sin repetir, con lo de Combinar y lo añadido', ia.origenesDe({ ...base, respuestas: [{ ...a, pasos: [{ tipo: 'join', config: { source: { tipo: 'archivo', ruta: 'metas.csv' } } }] }, a, b], vistos: [O, { tipo: 'archivo', ruta: 'x.csv' }] }).map(x => [x.origen.ruta, x.anadido]), [[O.ruta, false], ['metas.csv', false], ['x.csv', true]]);
@@ -208,6 +239,20 @@ igual('los nombres de los .sql', e.aSql({ base: 'B', respuestas: [RX, { ...RX }]
     igual('lo que se envía se dice en cada nivel', [/No rows/.test(dice('esquema')), /5 rows .*Not the results/.test(dice('muestras')), /50 of the result/.test(dice('filas')), /nothing is sent/.test(dice('filas', true))], [true, true, true, true]);
     igual('preguntas que estos datos contestan', ia.ideas([{ nombre: 'fecha', tipo: 'DATE' }, { nombre: 'zona', tipo: 'VARCHAR' }, { nombre: 'importe', tipo: 'DOUBLE' }]).length, 3);
     igual('sin números ni texto no se inventan', [ia.ideas([{ nombre: 'zona', tipo: 'VARCHAR' }]), ia.ideas([])], [['How many rows are there for each zona?'], []]);
+}
+
+// En Windows, `./Cosa` puede resolverse a `cosa.js`: dos módulos que sólo se distinguen en mayúsculas rompen la pantalla.
+{
+    const { readdirSync } = await import('node:fs');
+    const vistos = new Map(), chocan = [];
+    for (const d of readdirSync(new URL('../client/src/', import.meta.url), { recursive: true, withFileTypes: true })) {
+        const f = d.isFile() && /^(.+)\.jsx?$/.exec(d.name);
+        if (!f) continue;
+        const clave = `${d.parentPath}/${f[1]}`.toLowerCase();
+        if (vistos.has(clave) && vistos.get(clave) !== f[1]) chocan.push(d.name);
+        vistos.set(clave, f[1]);
+    }
+    igual('no hay dos módulos que sólo se distingan en mayúsculas', chocan, []);
 }
 
 console.log(`\n${bien} bien, ${mal} mal`);

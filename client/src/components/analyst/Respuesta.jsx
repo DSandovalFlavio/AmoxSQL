@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import {
     LuArrowDown, LuArrowUp, LuCalendar, LuChartColumn, LuChevronDown, LuChevronLeft, LuChevronRight, LuCopy, LuCornerDownRight, LuDivide, LuEye, LuEyeOff, LuFileSearch, LuFileSpreadsheet,
-    LuFilter, LuFilterX, LuHash, LuInbox, LuPencil, LuRedo2, LuRefreshCw, LuSigma, LuSparkles, LuTable, LuTriangleAlert, LuType, LuUndo2,
+    LuFilter, LuFilterX, LuHash, LuInbox, LuLightbulb, LuPencil, LuRedo2, LuRefreshCw, LuSigma, LuSparkles, LuTable, LuTriangleAlert, LuType, LuUndo2,
 } from 'react-icons/lu';
 import { Celda, claseDeCelda } from '../base/Celda';
 import { Cargando, Fallo, Vacio } from '../base/Estados';
@@ -12,6 +12,7 @@ import Grafico from './VistaGrafico';
 import { FILAS_DE_GRAFICO, graficoDe } from './grafico.js';
 import { EN_LA_BARRA, ICONO_DE_PASO, pasosQueHay } from './barra';
 import { columnasDe, menuDeCelda, menuDeColumna, nuevoPaso, PASOS } from './clics';
+import { alDia } from './inmersion.js';
 import { filas as contarFilas, nombreDeOrigen, textoDePagina, tipoEnPalabras } from './modelo';
 
 const POR_PAGINA = 50;
@@ -175,11 +176,17 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, propues
         </div>
     );
 
+    const { hallazgo } = respuesta;
+    const dicho = hallazgo?.texto && verHasta === null && !propuesta ? (
+        <p className="ddr-concl"><LuLightbulb size={14} /><span>{hallazgo.texto}{!alDia(respuesta, datos) && <em className="an-viejo"> The result changed after this was written.</em>}</span></p>
+    ) : null;
+
     if (!activa) {
         return (
             <article className="ddr-ep an-ep--otra" id={`r-${respuesta.id}`} onClick={() => onActivar(respuesta.id)}>
                 <h2 className="ddr-pregunta"><button type="button" className="an-abrir" onClick={() => onActivar(respuesta.id)}>{respuesta.titulo}</button></h2>
                 {tarjeta}
+                {dicho}
             </article>
         );
     }
@@ -202,6 +209,7 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, propues
                 )}
             </div>
             {tarjeta}
+            {dicho}
         </article>
     );
 }

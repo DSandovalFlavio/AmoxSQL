@@ -3,7 +3,7 @@
  * se envía. Lo prueba `scripts/probarAnalystCliente.mjs`; el servidor es `server/analyst/ia.js`.
  *
  * `sesion.charla`: [{ id, cuando, sobre, pregunta, tipo, estado, enviado, … }]
- *   sobre: la respuesta en la que se preguntó · tipo: 'pasos' | 'respuesta' | 'no' | 'faltan'
+ *   sobre: la respuesta en la que se preguntó · tipo: 'pasos' | 'respuesta' | 'no' | 'faltan' | 'plan' (de un Deep Dive: `inmersion.js`)
  *   estado: 'pendiente' (una propuesta sin decidir) · 'dicha' (un texto a la vista) · 'aplicada' ·
  *           'descartada' · 'sustituida' (se siguió preguntando sobre ella) · 'cerrada'
  * `sesion.vistos`: otros archivos que la persona dejó ver a la IA.
@@ -30,16 +30,16 @@ export const propuestaEn = (s, id = s.activa) => (s.charla || []).findLast(m => 
 /** Una propuesta de antes, otra vez delante. Si ya es una respuesta, se abre esa. */
 export function verDeNuevo(s, m) {
     if (s.respuestas.some(r => r.id === m.id)) return { ...s, activa: m.id };
-    const de = (x) => (x.id === m.id ? 'pendiente' : x.sobre !== m.sobre ? x.estado : { pendiente: 'sustituida', dicha: 'cerrada' }[x.estado] || x.estado);
+    const de = (x) => (x.id === m.id ? (m.tipo === 'pasos' ? 'pendiente' : 'dicha') : x.sobre !== m.sobre ? x.estado : { pendiente: 'sustituida', dicha: 'cerrada' }[x.estado] || x.estado);
     return { ...s, activa: m.sobre, charla: s.charla.map(x => ({ ...x, estado: de(x) })) };
 }
 
 /** Lo que contestó el servidor, anotado. Seguir preguntando sobre una propuesta la sustituye, y sigue siendo aparte si lo era. */
 export function anotarRespuesta(s, { sobre, pregunta, r, previa = null }) {
-    const { tipo, titulo, nota, destino, vista, origen, pasos, texto, motivo, archivos, enviado } = r;
+    const { tipo, titulo, nota, destino, vista, origen, pasos, texto, motivo, archivos, puntos, enviado } = r;
     const m = {
         id: nuevoId(), cuando: new Date().toISOString(), sobre, pregunta, tipo, enviado, estado: tipo === 'pasos' ? 'pendiente' : 'dicha',
-        ...(tipo === 'pasos' ? { titulo, nota, destino: previa?.destino === 'nueva' ? 'nueva' : destino, vista, origen, pasos } : tipo === 'respuesta' ? { texto } : { motivo, ...(archivos ? { archivos } : {}) }),
+        ...(tipo === 'pasos' ? { titulo, nota, destino: previa?.destino === 'nueva' ? 'nueva' : destino, vista, origen, pasos } : tipo === 'respuesta' ? { texto } : tipo === 'plan' ? { texto, puntos, archivos } : { motivo, ...(archivos ? { archivos } : {}) }),
     };
     // Una sola cosa a la vista por respuesta: un texto no se lleva la propuesta, que sigue por decidir.
     const fuera = (x) => x.sobre === sobre && (x.estado === 'dicha' || (x.estado === 'pendiente' && tipo === 'pasos'));
@@ -47,7 +47,7 @@ export function anotarRespuesta(s, { sobre, pregunta, r, previa = null }) {
 }
 
 /** De la última a la primera pregunta útil, lo que se le recuerda al modelo. */
-export const recuerdo = (s) => (s.charla || []).slice(-6).map(m => ({ pregunta: m.pregunta, titulo: m.titulo, texto: m.texto || m.nota || m.motivo }));
+export const recuerdo = (s) => (s.charla || []).slice(-6).map(m => ({ pregunta: m.pregunta, titulo: m.titulo || (m.puntos && `Deep Dive: ${m.puntos.join('; ')}`), texto: m.texto || m.nota || m.motivo }));
 
 /** Los archivos y tablas de la sesión que la IA puede leer, sin repetir: los de las respuestas y los añadidos. */
 export function origenesDe(s) {
@@ -97,9 +97,9 @@ export function loQueSeEnvia(ia) {
     if (ia.local) return 'The AI runs on this computer: nothing is sent.';
     const quien = PROVEEDORES[ia.proveedor] || ia.proveedor;
     const base = `${quien} receives your question, your steps and the names of files and columns`;
-    return { esquema: `${base}. No rows.`, muestras: `${base}, with 5 rows of each file above. Not the results.`, filas: `${base}, with 5 rows of each file above and up to 50 of the result.` }[ia.nivel];
+    return { esquema: `${base}. No rows.`, muestras: `${base}, with 5 rows of each file above. Not the results.`, filas: `${base}, with 5 rows of each file above and up to 50 of the results.` }[ia.nivel];
 }
-export const loQueSeEnvio = (e) => (!e ? '' : e.proveedor === 'ollama' ? 'Answered on this computer' : `Sent to ${PROVEEDORES[e.proveedor] || e.proveedor}: ${{ esquema: 'names only', muestras: 'names and 5 rows', filas: 'names, 5 rows and the result' }[e.nivel]} of ${e.archivos.join(', ')}`);
+export const loQueSeEnvio = (e, que = null) => (!e ? '' : e.proveedor === 'ollama' ? 'Answered on this computer' : `Sent to ${PROVEEDORES[e.proveedor] || e.proveedor}: ${que || { esquema: 'names only', muestras: 'names and 5 rows', filas: 'names, 5 rows and the result' }[e.nivel]} of ${e.archivos.join(', ')}`);
 export const ESTADOS = { pendiente: 'Waiting for you', aplicada: 'Applied', descartada: 'Discarded', sustituida: 'Replaced by the next one' };
 
 /** Tres preguntas que estos datos pueden contestar, sin gastar una llamada en pensarlas. */

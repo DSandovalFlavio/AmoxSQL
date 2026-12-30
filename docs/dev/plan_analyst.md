@@ -207,6 +207,23 @@ Necesita claves del autor y tiene un coste de uso.
 
 **F6 · Deep Dive dentro de la sesión.** Se ofrece, nunca arranca solo; sus hallazgos entran como respuestas.
 
+*Hecha el 2026-12-30.* Lo que se decidió al hacerla:
+
+- **Dec-123 · Corre sobre los pasos de Analyst, no sobre el Deep Dive de Studio.** Aquél lee los resultados y escribe SQL
+  libre: rompería lo que la nube ve de serie (Dec-121) y dejaría respuestas que no se pueden tocar con clics. De él se
+  toma el aspecto. Cada punto del plan es una pregunta más, y lo que encuentra, una respuesta corriente.
+- **Dec-124 · Se ofrece con un plan.** La IA contesta un plan a un «por qué» o a una pregunta amplia, o la persona lo pide
+  con el botón **Deep Dive** de la caja. Se quitan puntos, dice qué archivos más leerá y cuántas llamadas gasta, y no
+  arranca hasta pulsar **Start Deep Dive**. Son 5 puntos como mucho. Las respuestas que ya había no cambian; Ctrl+Z lo
+  quita entero; parar o cerrar la app guarda lo hecho y **Continue** sigue por donde iba.
+- **Dec-125 · Ver los resultados es un permiso aparte, por Deep Dive.** De serie corre sin que la IA vea un número: deja
+  las respuestas, sin conclusión. Se le puede dejar en el plan o al final (**Explain them**, hasta 50 filas de cada
+  una); lo elegido para las demás preguntas no cambia, y la política del workspace manda.
+- **Dec-126 · Las cifras que escribe se comprueban** contra las tablas (`server/analyst/cifras.js`). Si una no está, se le
+  devuelve una vez; si insiste, se avisa. Si el resultado cambia después de escribirse la frase, también se dice, y no se
+  exporta.
+- **Falta:** probarlo con un modelo de verdad (se ha hecho con uno de mentira, para no gastar el plan del autor).
+
 **F7 · Cerrar.** Procesos como formulario, guía, docs ES/EN, README (hoy dice que «hasta la IA» vive en tu máquina)
 y versión.
 
@@ -253,3 +270,4 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | 2026-12-30 | F2 | Los clics: menú de columna y de celda, barra (Filter, Summarize, Sort, Calculate, Combine, More), un panel por paso, filas y avisos de cada uno en el índice, ver el resultado tras un paso, deshacer y rehacer, continuar en otra respuesta. Paso nuevo `convert` (texto a número o fecha, con las que no se entendieron contadas), que hereda de la F1. Combinar dice cuántas filas quedan sin pareja y si alguna se repite. Las tareas 1 y 2 del §6 pasan en Electron sin escribir SQL; resumir un Parquet de un millón de filas por mes tardó 54 ms del clic a la pantalla. La frase calculada (Dec-107) no está: sigue por decidir. Los menús de celda sólo se abren con el ratón; con el teclado, el filtro de la columna hace lo mismo. Dec-110 a 113 |
 | 2026-12-30 | F3 | Gráfico en cada respuesta (Table / Chart), **Export session** en notebook, `.sql`, Report Flow y Word, y «Open in Analyst» / «Open in Studio». `probarAnalystExportar.mjs` corre el notebook exportado por las rutas del notebook y compara cada celda con la pantalla: siete respuestas, con continuaciones, un orden heredado, un pivote y un cruce, dan los mismos números (también sin las de en medio y desordenadas). De paso: un nombre largo en el explorador ya no pierde un espacio. Sin resolver: «las primeras N» con empates en el orden puede elegir otras filas empatadas |
 | 2026-12-30 | F5 | La caja de preguntar, Before / Proposal, la conversación y la configuración de la primera vez. `probarAnalystIa.mjs` (modelo de mentira), la fase `analyst` de `probarInteraccion.mjs` contra un servidor con el protocolo de Anthropic, y cuatro preguntas reales con el modelo más ligero, las cuatro bien a la primera. Al probarla salió que los pasos propuestos enseñaban un instante el texto de los de antes: cada resultado lleva ahora de qué pasos salió |
+| 2026-12-30 | F6 | Deep Dive en la sesión: el plan, los puntos uno a uno, parar y seguir, explicar con permiso, y la contestación y sus frases en el notebook, Report Flow y Word. `probarCifras.mjs`, y más casos en `probarAnalystIa.mjs`, `probarAnalystCliente.mjs` y la fase `analyst` de `probarInteraccion.mjs`. Una prueba impide ya que dos módulos se distingan sólo en mayúsculas: volvió a pasar y dejaba la ventana en blanco |

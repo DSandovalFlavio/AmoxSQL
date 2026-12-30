@@ -127,18 +127,21 @@ if (!await esAmoxSQL(VITE)) {
     if (!await esAmoxSQL(VITE)) { console.log(`  MAL  AmoxSQL no responde en ${VITE}`); acabar(1); await dormir(5000); }
 }
 const PUERTO = 9345;
-// Un modelo de mentira con el protocolo de verdad: contesta siempre la misma propuesta y guarda lo que le llega.
+// Un modelo de mentira con el protocolo de verdad: contesta siempre los mismos pasos (o el plan y el cierre de un Deep Dive) y guarda lo que le llega.
 const IA = { pedidos: [] };
 const servidorIA = http.createServer((q, r) => {
     let cuerpo = '';
     q.on('data', (x) => { cuerpo += x; }).on('end', () => {
         if (q.method === 'POST') IA.pedidos.push(cuerpo);
         const source = /Table \\"([^"\\]+)\\"/.exec(cuerpo)?.[1];
-        const text = JSON.stringify({ kind: 'steps', title: 'Share by zone', note: 'Each zone against the whole.', target: 'this', view: 'table', source, steps: [
+        const explicar = /You explain results/.test(cuerpo), punto = /one part of a Deep Dive/.test(cuerpo);
+        const text = JSON.stringify(explicar ? { kind: 'report', answer: 'One zone leads.', findings: ['First.', 'Second.'], missing: '' }
+            : /Question: why/.test(cuerpo) ? { kind: 'plan', text: 'It takes several tables.', questions: ['Part A', 'Part B', 'Part C'], files: [] }
+            : { kind: 'steps', title: 'Share by zone', note: 'Each zone against the whole.', target: 'this', view: 'table', source, steps: [
             { type: 'group_aggregate', config: { groupColumns: ['zona'], aggregations: [{ func: 'SUM', column: 'importe', alias: 'total' }] } },
             { type: 'share_of_total', config: { column: 'total', groupColumns: [], name: 'share_pct' } }] });
         r.setHeader('content-type', 'application/json');
-        r.end(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: 'm', content: [{ type: 'text', text }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } }));
+        setTimeout(() => r.end(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: 'm', content: [{ type: 'text', text }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } })), punto ? 700 : 0);
     });
 });
 await new Promise(r => servidorIA.listen(0, '127.0.0.1', r));
@@ -386,6 +389,27 @@ async function analyst(app) {
     e = { n: e, i: await app.js(`${A} await t.dormir(900); return indice();`) };
     bien('se aplica, y Ctrl+Z la quita', e.n === 2 && !e.i.some(x => /as % of the whole/.test(x)), e);
     bien('el modelo recibió nombres y 5 filas, no el resultado', IA.pedidos.length === 1 && /zona/.test(IA.pedidos[0]) && !/clave-de-prueba/.test(IA.pedidos[0]), IA.pedidos[0]?.slice(0, 1500));
+
+    console.log('— Analyst: Deep Dive');
+    const nDe = IA.pedidos.length;
+    const hallados = `const hallados = () => document.querySelectorAll('.an-ind-hallazgo').length;`;
+    e = await app.js(`${A} ${caja} ${hallados} await preguntar('why did it change?'); await hasta(() => visible('.an-plan')); await t.dormir(400); const quieto = hallados(); await clic('.an-plan button', ''); await t.dormir(200);
+      return { quieto, puntos: visible('.an-plan').querySelectorAll('li').length, texto: visible('.an-prop').innerText };`);
+    bien('un porqué enseña un plan y no arranca solo', e.quieto === 0 && e.puntos === 2 && /about 2 calls/.test(e.texto) && IA.pedidos.length === nDe + 1, e);
+    await foto(app, 'analyst-plan');
+    e = await app.js(`${A} ${caja} ${hallados} await clic('.an-prop button', 'Start Deep Dive'); await hasta(() => hallados() === 1); await t.dormir(200); visible('.ai-composer-send.cancel').click(); await t.dormir(1200);
+      return { n: hallados(), dice: visible('.an-inm').innerText, abierta: visible('.an-ep--act .an-titulo').value };`);
+    bien('al pararlo queda lo encontrado, y la abierta no cambia', e.n === 1 && /Stopped here/.test(e.dice) && e.abierta === 'tienda', e);
+    e = await app.js(`${A} ${caja} ${hallados} await clic('.an-inm button', 'Continue'); await hasta(() => hallados() === 2 && /findings are ready/.test(visible('.an-inm').innerText)); return { n: hallados(), dice: visible('.an-inm').innerText };`);
+    bien('seguir hace sólo lo que faltaba, sin que la IA vea un resultado', e.n === 2 && /has not seen their numbers/.test(e.dice) && IA.pedidos.slice(nDe).every(x => !/Earlier findings:[^]*rows\)/.test(x)), e);
+    e = await app.js(`${A} ${caja} await clic('.an-inm button', 'Explain them'); await hasta(() => visible('.an-inm .ddr-respuesta')); await t.dormir(500); return { dice: visible('.an-inm').innerText, frases: [...document.querySelectorAll('.an-raiz .ddr-concl')].filter(x => x.offsetParent).map(x => x.innerText) };`);
+    bien('y sólo al pedirlo los lee y los explica', /One zone leads/.test(e.dice) && /2 of 2/.test(e.dice) && e.frases.join() === 'First.,Second.' && /Finding 2/.test(IA.pedidos.at(-1)), e);
+    await foto(app, 'analyst-inmersion');
+    const con = fs.readFileSync(path.join(PROYECTO, await exportar('Save as notebook')), 'utf8');
+    bien('el notebook lleva lo que contestó y cada frase', /why did it change/.test(con) && /One zone leads/.test(con) && /First\./.test(con) && /Second\./.test(con), con.slice(0, 1500));
+    await app.js(`document.activeElement?.blur();`); await app.tecla('ctrl+z');
+    e = await app.js(`${A} ${hallados} await t.dormir(900); return { n: hallados(), inm: [...document.querySelectorAll('.an-inm')].filter(x => x.offsetParent).length };`);
+    bien('Ctrl+Z lo quita entero', e.n === 0 && e.inm === 0, e);
     await app.js(`${ver} v[0].click(); await t.dormir(600);`);     // las fases que siguen son de Studio
 }
 

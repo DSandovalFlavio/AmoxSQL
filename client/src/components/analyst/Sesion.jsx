@@ -1,16 +1,20 @@
 import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LuChartColumn, LuCircleAlert, LuCircleCheck, LuCircleDashed, LuCopy, LuCornerDownRight, LuCircleMinus, LuCirclePlus, LuFileSpreadsheet, LuMessagesSquare, LuPencil, LuPlus, LuShare2, LuSparkles, LuTable, LuX, LuCode } from 'react-icons/lu';
+import { LuChartColumn, LuCircleAlert, LuCircleCheck, LuCircle, LuCircleDashed, LuCopy, LuCornerDownRight, LuCircleMinus, LuCirclePlus, LuFileSpreadsheet, LuLoaderCircle, LuMessagesSquare, LuPencil, LuPlus, LuShare2, LuSparkles, LuTable, LuX, LuCode } from 'react-icons/lu';
 import { Cargando, Vacio } from '../base/Estados';
 import Menu from '../base/Menu';
 import { useToast } from '../ToastProvider';
+import { useDialog } from '../dialogs/DialogProvider';
 import { resaltarSql } from '../funciones/fichaDeFuncion';
 import Respuesta, { MenuDeClics } from './Respuesta';
 import { pasosQueHay } from './barra';
 import Paso from './Paso';
 import Preguntar from './Preguntar';
 import Charla from './Charla';
+import CabezaInmersion from './CabezaInmersion';
+import useInmersion from './useInmersion';
+import { buscar, enBloques, ESTADO_DE_PUNTO, informeAlDia, nuevaInmersion, sinInmersion } from './inmersion.js';
 import { abrirArchivo, preguntarIA } from './api';
-import { alaVista, anotarRespuesta, aplicar, cambios, conEstado, conPropuesta, ideas, origenesDe, propuestaEn, recuerdo, verDeNuevo } from './ia.js';
+import { alaVista, anotarRespuesta, aplicar, cambios, conEstado, conPropuesta, ideas, loQueSeEnvia, origenesDe, propuestaEn, recuerdo, verDeNuevo } from './ia.js';
 import { FORMATOS } from './formatos';
 import { sinPasos } from './exportar.js';
 import { emitir } from '../../eventos.js';
@@ -19,6 +23,30 @@ import { aplanar, conCambio, conRespuesta, continuacion, filas, nombreDeOrigen }
 
 // El editor de láminas, Word y el gráfico pesan: se cargan al exportar.
 const Exportar = lazy(() => import('./DialogoExportar'));
+
+const plano = (s, r) => { const { origen, pasos } = aplanar(s, r); return { origen, pasos }; };
+
+/** Un Deep Dive en el índice: su pregunta y lo que no llegó a ser una respuesta. Lo encontrado va debajo, como todas. */
+function IndiceDeInmersion({ d, marcha, fijo, onIr, onQuitar }) {
+    const faltan = d.puntos.map((p, i) => ({ ...p, i })).filter(p => p.estado !== 'hecho');
+    return (
+        <div className="ddr-ind-ep an-ind-otra an-ind-inm" id={`ind-${d.id}`}>
+            <div className="ddr-ind-paso">
+                <button type="button" className="ddr-ind-preg" onClick={onIr} title={d.pregunta}><LuSparkles size={12} /><span>{d.pregunta}</span></button>
+                {!fijo && !marcha && <button type="button" className="an-icono an-icono--fila" onClick={onQuitar} title="Remove this Deep Dive and its findings"><LuX size={12} /></button>}
+            </div>
+            {faltan.length > 0 && (
+                <ol className="ddr-ind-pasos">
+                    {faltan.map((p) => {
+                        const vivo = marcha?.punto === p.i;
+                        const [Icono, clase] = vivo ? [LuLoaderCircle, 'vivo'] : p.estado === 'pendiente' ? [LuCircle, 'gris'] : p.estado === 'fallo' ? [LuCircleAlert, 'aviso'] : [LuCircleMinus, 'gris'];
+                        return <li key={p.i} className={`ddr-ind-paso ddr-ind-paso--${clase}`} title={p.motivo}><span className="ddr-ind-item an-fijo"><Icono size={14} className={vivo ? 'girando' : undefined} /><span className="an-paso-txt"><span className="ddr-ind-txt">{p.texto}</span><small>{vivo ? 'Working on it…' : ESTADO_DE_PUNTO[p.estado]}</small></span></span></li>;
+                    })}
+                </ol>
+            )}
+        </div>
+    );
+}
 
 /**
  * Una sesión, compuesta como Deep Dive (Dec-106): el índice con las respuestas y los pasos de la
@@ -30,6 +58,7 @@ const Exportar = lazy(() => import('./DialogoExportar'));
  */
 function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambiarLa, historia, archivos, tablas, onDeshacer, onOrigen, onOtroArchivo, onBuscarArchivo, onBorrarRespuesta, onAbrirEnStudio }) {
     const toast = useToast();
+    const dialogo = useDialog();
     const { id: idSesion } = guardada;
     // La propuesta de la respuesta abierta, y si se está mirando lo de antes.
     const propuesta = propuestaEn(guardada);
@@ -55,6 +84,7 @@ function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambia
     const activa = sesion.respuestas.find(r => r.id === sesion.activa) || null;
 
     const { respuestas } = sesion;
+    const bloques = useMemo(() => enBloques(sesion), [sesion]);
     const planas = useMemo(() => Object.fromEntries(respuestas.map(r => [r.id, aplanar({ respuestas }, r)])), [respuestas]);
     const total = activa?.pasos.length ?? 0;
     const editando = !propuesta && foco.de === sesion.activa && foco.paso !== null && foco.paso < total ? foco.paso : null;
@@ -93,7 +123,7 @@ function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambia
     const parar = useCallback(() => { enCurso.current?.abort(); enCurso.current = null; setPregunta(null); }, []);
     const vistos = useMemo(() => origenesDe(guardada), [guardada]);
     /** Contesta si llegó algo: la caja sólo se vacía entonces. `s`: la sesión, si acaba de cambiar. */
-    const preguntar = async (texto, s = guardada) => {
+    const preguntar = async (texto, { profundo = false, s = guardada } = {}) => {
         const previa = propuestaEn(s);
         const r = s.respuestas.find(x => x.id === s.activa);
         if (!r) return false;
@@ -101,15 +131,15 @@ function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambia
         parar();
         const corte = new AbortController();
         enCurso.current = corte;
-        setPregunta({ pensando: true, pregunta: texto });
+        setPregunta({ pensando: true, pregunta: texto, profundo });
         cerrarPaso();
         try {
-            const d = await preguntarIA({ pregunta: texto, origen: de.origen, pasos: de.pasos, titulo: de.titulo, origenes: origenesDe(s).map(x => x.origen), charla: recuerdo(s) }, corte.signal);
+            const d = await preguntarIA({ pregunta: texto, origen: de.origen, pasos: de.pasos, titulo: de.titulo, origenes: origenesDe(s).map(x => x.origen), charla: recuerdo(s), profundo }, corte.signal);
             cambiar(x => anotarRespuesta(x, { sobre: r.id, pregunta: texto, r: d, previa }));
             setPregunta(null);
             return true;
         } catch (error) {
-            if (!corte.signal.aborted) setPregunta({ pregunta: texto, error });
+            if (!corte.signal.aborted) setPregunta({ pregunta: texto, error, profundo });
             return false;
         } finally { if (enCurso.current === corte) enCurso.current = null; }
     };
@@ -122,6 +152,39 @@ function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambia
         } catch (e) { toast.error(e.message); return null; }
     };
     const contestado = alaVista(guardada);
+
+    // ── Deep Dive: corre a petición, y lo que encuentra son respuestas nuevas ──
+    const { marcha, error: falloDe, correr, parar: pararInmersion } = useInmersion(guardada, cambiar);
+    const irA = useCallback((ancla) => informe.current?.querySelector(`#${CSS.escape(ancla)}`)?.scrollIntoView({ block: 'start' }), []);
+    const [seguida, setSeguida] = useState(null);
+    // Al empezar y con lo primero que aparece debajo: antes no hay sitio para que suba.
+    const conAlgo = !!seguida && guardada.respuestas.some(r => r.inmersion === seguida.id);
+    useEffect(() => {
+        if (!seguida) return;
+        irA(`inm-${seguida.id}`);
+        document.getElementById(`ind-${seguida.id}`)?.scrollIntoView({ block: 'nearest' });
+    }, [seguida, conAlgo, irA]);
+    const empezar = (id, opciones) => { setSeguida({ id }); correr(id, opciones); };
+    const empezarPlan = async ({ puntos, lee }) => {
+        const m = contestado;
+        const r = guardada.respuestas.find(x => x.id === m.sobre);
+        if (m.archivos.length && !await dejarVer(m.archivos)) return;
+        const d = nuevaInmersion({ pregunta: m.pregunta, texto: m.texto, puntos, lee, base: { ...plano(guardada, r), titulo: r.titulo } });
+        // Una propuesta que esperaba detrás del plan deja de estar delante; en la conversación se puede volver a ver.
+        cambiar(s => ({ ...s, inmersiones: [...(s.inmersiones || []), d], charla: s.charla.map(x => (x.id === m.id ? { ...x, estado: 'aplicada' } : x.sobre === m.sobre && x.estado === 'pendiente' ? { ...x, estado: 'sustituida' } : x)) }));
+        cerrarPaso();
+        empezar(d.id);
+    };
+    const quitarInmersion = async (d) => {
+        const n = guardada.respuestas.filter(r => r.inmersion === d.id).length;
+        if (n && !await dialogo.confirmAsync({ title: 'Remove this Deep Dive?', message: `“${d.pregunta}” and the ${n === 1 ? 'answer' : `${n} answers`} it found are removed from this session.`, confirmLabel: 'Remove', destructive: true })) return;
+        cambiar(s => sinInmersion(s, d.id));
+    };
+    const buceando = marcha && {
+        pensando: true, haciendo: marcha.explicando ? 'Deep Dive: reading the results…' : 'Deep Dive in progress…',
+        // Este Deep Dive puede ver más de lo que dice la línea de siempre.
+        envio: marcha.explicando || buscar(guardada, marcha.id)?.lee ? loQueSeEnvia({ ...ia, nivel: 'filas' }) : null,
+    };
     const decidir = (donde) => { cambiar(s => aplicar(s, contestado, donde)); setAntesDe(null); };
 
     // La abierta, a la vista: al elegirla y cuando llega su tabla (antes no tiene alto).
@@ -163,7 +226,9 @@ function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambia
             <div className={`ddr-zonas${(verSql || verCharla || editando !== null) && activa ? ' ddr-zonas--panel' : ''}`}>
                 <nav className="ddr-indice" aria-label="Answers and steps">
                     <div className="ddr-ind-scroll">
-                        {sesion.respuestas.map((r) => {
+                        {bloques.map((b) => {
+                            if (b.tipo === 'inmersion') return <IndiceDeInmersion key={b.d.id} d={b.d} marcha={marcha?.id === b.d.id ? marcha : null} fijo={!!propuesta} onIr={() => irA(`inm-${b.d.id}`)} onQuitar={() => quitarInmersion(b.d)} />;
+                            const { r } = b;
                             const abierta = r.id === sesion.activa;
                             const d = datos[r.id];
                             const { previos, de } = planas[r.id];
@@ -171,7 +236,7 @@ function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambia
                             const mirando = abierta && propuesta ? cambios(suyosAntes(r.id), r.pasos) : null;
                             const partida = previos ? cuentas?.pasos[previos - 1]?.filas : cuentas?.origen;
                             return (
-                                <div key={r.id} className={`ddr-ind-ep ${abierta ? 'an-ind-act' : 'an-ind-otra'}`}>
+                                <div key={r.id} className={`ddr-ind-ep ${abierta ? 'an-ind-act' : 'an-ind-otra'}${r.inmersion ? ' an-ind-hallazgo' : ''}`}>
                                     <div className="ddr-ind-paso">
                                         <button type="button" className="ddr-ind-preg" onClick={() => { if (r.id === guardada.activa) { if (propuesta) setAntesDe(propuesta.id); } else activar(r.id); }} aria-current={abierta || undefined} title={r.titulo}>{propuestaEn(guardada, r.id) || r.id === propuesta?.id ? <LuSparkles size={12} /> : r.vista === 'chart' ? <LuChartColumn size={12} /> : <LuTable size={12} />}<span>{r.titulo}</span></button>
                                         {!propuesta && <button type="button" className="an-icono an-icono--fila" onClick={() => onBorrarRespuesta(idSesion, r)} title="Remove this answer"><LuX size={12} /></button>}
@@ -230,18 +295,21 @@ function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambia
                     <div className="ai-diving-messages ddr-scroll">
                         <div className="ddr-hoja">
                             {!sesion.respuestas.length && <Vacio icono={LuFileSpreadsheet} titulo="No answers in this session" texto="Open a file to start one." />}
-                            {sesion.respuestas.map(r => (
+                            {bloques.map(({ tipo, r, d }) => (tipo === 'inmersion' ? (
+                                <CabezaInmersion key={d.id} d={d} ia={ia} marcha={marcha?.id === d.id ? marcha : null} error={falloDe?.id === d.id ? falloDe.error : null} alDia={informeAlDia(sesion, d, datos)}
+                                    onSeguir={() => empezar(d.id)} onExplicar={() => empezar(d.id, { soloExplicar: true })} />
+                            ) : (
                                 <Respuesta key={r.id} respuesta={r} plana={planas[r.id]} activa={r.id === sesion.activa} visible={visible} hasta={r.id === sesion.activa ? hasta : null} historia={r.id === sesion.activa ? historia : null} propuesta={r.id === sesion.activa ? mirarPropuesta : null}
                                     onActivar={activar} onCambiar={cambiarRespuesta} onAnadir={anadir} onHasta={ponerHasta} onContinuar={continuar} onDeshacer={deshacer}
                                     onVerSql={mostrarSql} onBuscarArchivo={buscarArchivo} onStoryFlow={enStoryFlow} onDatos={alLlegar} />
-                            ))}
+                            )))}
                         </div>
                     </div>
                     {activa && (
-                        <Preguntar ia={ia} visible={visible} m={contestado} estado={pregunta} ideas={activa.pasos.length || !suyos?.columnas ? [] : ideas(columnasDe(suyos))} vistos={vistos} archivos={archivos} tablas={tablas}
-                            onPreguntar={preguntar} onParar={parar} onConfigurar={onConfigurarIA} onAplicar={decidir}
+                        <Preguntar ia={ia} visible={visible} m={contestado} estado={buceando || pregunta} ideas={activa.pasos.length || !suyos?.columnas ? [] : ideas(columnasDe(suyos))} vistos={vistos} archivos={archivos} tablas={tablas}
+                            onPreguntar={preguntar} onParar={buceando ? pararInmersion : parar} onEmpezar={empezarPlan} onConfigurar={onConfigurarIA} onAplicar={decidir}
                             onDescartar={() => cambiar(s => conEstado(s, contestado.id, 'descartada'))} onCerrar={() => cambiar(s => conEstado(s, contestado.id, 'cerrada'))}
-                            onDejarVer={async () => { const s = await dejarVer(contestado.archivos); if (s) preguntar(contestado.pregunta, s); }}
+                            onDejarVer={async () => { const s = await dejarVer(contestado.archivos); if (s) preguntar(contestado.pregunta, { s }); }}
                             onAnadirArchivo={({ ruta, tabla }) => dejarVer([ruta], tabla)} onQuitarArchivo={(o) => cambiar(s => ({ ...s, vistos: (s.vistos || []).filter(x => JSON.stringify(x) !== JSON.stringify(o)) }))} />
                     )}
                 </section>

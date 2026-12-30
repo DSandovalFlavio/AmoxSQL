@@ -21,12 +21,17 @@ export const enMarkdown = (t) => String(t ?? '').replace(/\s+/g, ' ').trim().rep
 export const sinPasos = (sql) => String(sql).split('\n/* amoxsql:analyst')[0].trim();
 const lista = (xs) => xs.map((x, i) => `${i + 1}. ${enMarkdown(x)}`).join('\n');
 
+/** La contestación de un Deep Dive, con quién la escribió y las cifras que no se encontraron. */
+const deInmersion = (i, nivel) => [`${nivel} ${enMarkdown(i.pregunta)}`, enMarkdown(i.texto), i.falta && enMarkdown(i.falta),
+    `*Written by the AI from the results that follow.${i.sinComprobar.length ? ` Not found in them: ${i.sinComprobar.map(enMarkdown).join(', ')}.` : ''}*`].filter(Boolean).join('\n\n');
+
 /** De dónde sale una respuesta, en una línea. `madre`: el título de la que continúa, si también va. */
 const deDonde = (x, madre) => (madre ? `Starts from “${enMarkdown(madre)}”.` : `From ${enMarkdown(nombreDeOrigen(x.origen))}.`);
 
 /**
  * El notebook: por respuesta, su título y sus pasos en palabras, y una celda que se llama como ella.
  * `respuestas`: las del servidor con su `origen` y, si se ve como gráfico, `grafico` (claves de Story Flow).
+ * `dicho` e `inmersion`, si vienen: lo que un Deep Dive dijo de ella (`inmersion.paraExportar`).
  * Devuelve `{ texto, estado }`; `estado` es el `.sqlnb.state.json` (null si no hay ningún gráfico).
  */
 export function aNotebook({ titulo, respuestas }) {
@@ -34,7 +39,8 @@ export function aNotebook({ titulo, respuestas }) {
     const celdas = [{ tipo: 'texto', contenido: `# ${enMarkdown(titulo)}` }];
     const estado = {};
     for (const x of respuestas) {
-        celdas.push({ tipo: 'texto', contenido: [`## ${enMarkdown(x.titulo)}`, deDonde(x, x.lee && porCelda.get(x.lee)), lista(x.frases)].filter(Boolean).join('\n\n') });
+        if (x.inmersion) celdas.push({ tipo: 'texto', contenido: deInmersion(x.inmersion, '##') });
+        celdas.push({ tipo: 'texto', contenido: [`## ${enMarkdown(x.titulo)}`, x.dicho && enMarkdown(x.dicho), deDonde(x, x.lee && porCelda.get(x.lee)), lista(x.frases)].filter(Boolean).join('\n\n') });
         celdas.push({ tipo: 'sql', nombre: x.nombre, materializada: x.materializada, contenido: x.celda });
         if (x.grafico) estado[`n:${x.nombre}`] = { vista: 'chart', grafico: x.grafico };
     }
@@ -70,7 +76,8 @@ export function aDeck({ titulo, respuestas, graficos, escribirGrafico, fecha = n
     const laminas = [{ raw: buildSlideRaw({ layout: 'cover', prose: `# ${enMarkdown(titulo)}\n\n## ${origenes} · ${fecha.toLocaleDateString('en-US', { dateStyle: 'long' })}` }) }];
     for (const x of respuestas) {
         const notes = [`From ${nombreDeOrigen(x.origen)}.`, ...x.todas.map((f, i) => `${i + 1}. ${f}`)].join('\n');
-        const cabeza = `## ${enMarkdown(x.titulo)}`;
+        if (x.inmersion) laminas.push({ raw: buildSlideRaw({ layout: 'content', prose: deInmersion(x.inmersion, '##'), notes: 'The next slides show the results it is based on.' }) });
+        const cabeza = [`## ${enMarkdown(x.titulo)}`, x.dicho && enMarkdown(x.dicho)].filter(Boolean).join('\n\n');
         if (x.grafico) {
             const ruta = `${graficos}_${archivos.length + 1}.amoxvis`;
             archivos.push({ ruta, texto: escribirGrafico({ ...x.grafico, query: x.consulta }) });
@@ -88,7 +95,8 @@ export function aWord({ respuestas }) {
     const celdas = [];
     const resultados = {};
     for (const x of respuestas) {
-        celdas.push({ id: `${x.id}-t`, type: 'markdown', content: `## ${enMarkdown(x.titulo)}` });
+        if (x.inmersion) celdas.push({ id: `${x.id}-i`, type: 'markdown', content: deInmersion(x.inmersion, '##') });
+        celdas.push({ id: `${x.id}-t`, type: 'markdown', content: [`## ${enMarkdown(x.titulo)}`, x.dicho && enMarkdown(x.dicho)].filter(Boolean).join('\n\n') });
         const { datos } = x;
         celdas.push(datos.filas.length ? { id: x.id, type: 'code', content: '' } : { id: x.id, type: 'markdown', content: '*No rows.*' });
         resultados[x.id] = {

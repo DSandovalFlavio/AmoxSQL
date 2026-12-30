@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { LuArrowUp, LuCircleAlert, LuCloud, LuCpu, LuFileSpreadsheet, LuPlus, LuShieldCheck, LuSparkles, LuSquare, LuX } from 'react-icons/lu';
+import { LuArrowUp, LuCircleAlert, LuCloud, LuCpu, LuFileSpreadsheet, LuPlus, LuSearch, LuShieldCheck, LuSparkles, LuSquare, LuX } from 'react-icons/lu';
 import { Cargando } from '../base/Estados';
 import Menu from '../base/Menu';
 import { esDeDatos, nombreDeArchivo, nombreDeOrigen } from './modelo';
-import { loQueSeEnvia, NIVELES } from './ia.js';
+import { loQueSeEnvia, NIVELES, PROVEEDORES } from './ia.js';
+import { llamadas } from './inmersion.js';
 
 const VISIBLE = 40;
 
@@ -30,12 +31,45 @@ function Contestado({ m, onAplicar, onDescartar, onCerrar, onDejarVer }) {
     );
 }
 
+/** Un plan de Deep Dive: se quitan los puntos que no interesan, se decide si ve los resultados, y sólo entonces corre. */
+function Plan({ m, ia, onEmpezar, onCerrar }) {
+    const [puntos, setPuntos] = useState(m.puntos);
+    const yaVe = ia.nivel === 'filas';
+    const [lee, setLee] = useState(yaVe);
+    const quien = PROVEEDORES[ia.proveedor] || ia.proveedor;
+    const n = llamadas(puntos.length, lee);
+    return (
+        <div className="dda an-prop" role="region" aria-label="A plan for Deep Dive">
+            <span className="dda-et"><LuSparkles size={14} />A plan for Deep Dive</span>
+            {m.texto && <p className="an-prop-texto">{m.texto}</p>}
+            <ol className="an-plan">
+                {puntos.map(p => <li key={p}><span>{p}</span>{puntos.length > 1 && <button type="button" className="an-icono" title={`Leave out “${p}”`} onClick={() => setPuntos(x => x.filter(y => y !== p))}><LuX size={12} /></button>}</li>)}
+            </ol>
+            {!yaVe && ia.tope === 'filas' && (
+                <button type="button" className={`ddr-interruptor an-plan-ve${lee ? ' ddr-interruptor--on' : ''}`} role="switch" aria-checked={lee} onClick={() => setLee(!lee)}>
+                    <i /><span>{`Let it see the results of this Deep Dive, to explain them (up to 50 rows of each, sent to ${quien})`}</span>
+                </button>
+            )}
+            <p className="dda-porque">
+                {m.archivos.length > 0 && `It will also see ${m.archivos.map(nombreDeArchivo).join(' and ')}, as it sees the others. `}
+                {`Each part becomes a new answer; the ones you have do not change. ${ia.local ? '' : `It uses about ${n} ${n === 1 ? 'call' : 'calls'} to ${quien}.`}`}
+                {!lee && ia.tope !== 'filas' && ` The AI policy of ${ia.workspace || 'this workspace'} does not let it see the results, so it will not explain them.`}
+            </p>
+            <div className="dda-opciones">
+                <button type="button" className="dda-opcion dda-opcion--prim" onClick={() => onEmpezar({ puntos, lee })}>Start Deep Dive</button>
+                <button type="button" className="dda-opcion dda-opcion--fant" onClick={onCerrar}>Close</button>
+            </div>
+        </div>
+    );
+}
+
 /**
  * La caja de preguntar (F5). Lo que se escribe no se pierde si algo falla, y debajo dice siempre
  * qué se envía y a quién.
  */
-export default function Preguntar({ ia, visible, m, estado, ideas, vistos, archivos, tablas, onPreguntar, onParar, onConfigurar, onAplicar, onDescartar, onCerrar, onDejarVer, onAnadirArchivo, onQuitarArchivo }) {
+export default function Preguntar({ ia, visible, m, estado, ideas, vistos, archivos, tablas, onPreguntar, onParar, onConfigurar, onAplicar, onDescartar, onCerrar, onDejarVer, onAnadirArchivo, onQuitarArchivo, onEmpezar }) {
     const [texto, setTexto] = useState('');
+    const [profundo, setProfundo] = useState(false);
     const [menu, setMenu] = useState(null);
     const caja = useRef(null);
     useEffect(() => { const c = caja.current; if (c && visible) { c.style.height = 'auto'; c.style.height = `${Math.min(160, c.scrollHeight)}px`; } }, [texto, visible, ia?.estado]);
@@ -54,7 +88,7 @@ export default function Preguntar({ ia, visible, m, estado, ideas, vistos, archi
         const t = texto.trim();
         if (!t || pensando) return;
         // Se vacía al llegar la contestación, si nadie siguió escribiendo.
-        if (await onPreguntar(t)) setTexto(x => (x.trim() === t ? '' : x));
+        if (await onPreguntar(t, { profundo })) { setTexto(x => (x.trim() === t ? '' : x)); setProfundo(false); }
     };
     const suyos = new Set(vistos.map(v => nombreDeOrigen(v.origen).toLowerCase()));
     const otros = [
@@ -68,13 +102,14 @@ export default function Preguntar({ ia, visible, m, estado, ideas, vistos, archi
                     <span className="dda-et"><LuCircleAlert size={14} />The AI could not answer</span>
                     <p className="an-prop-texto">{estado.error.message}</p>
                     <div className="dda-opciones">
-                        <button type="button" className="dda-opcion dda-opcion--prim" onClick={() => onPreguntar(estado.pregunta).then((ok) => { if (ok) setTexto(x => (x.trim() === estado.pregunta ? '' : x)); })}>Try again</button>
+                        <button type="button" className="dda-opcion dda-opcion--prim" onClick={() => onPreguntar(estado.pregunta, { profundo: estado.profundo }).then((ok) => { if (ok) setTexto(x => (x.trim() === estado.pregunta ? '' : x)); })}>Try again</button>
                         {['sin_ia', 'proveedor'].includes(estado.error.codigo) && <button type="button" className="dda-opcion" onClick={onConfigurar}>Change the model…</button>}
                         <button type="button" className="dda-opcion dda-opcion--fant" onClick={onParar}>Close</button>
                     </div>
                 </div>
             )}
-            {!estado?.error && !pensando && m && <Contestado m={m} onAplicar={onAplicar} onDescartar={onDescartar} onCerrar={onCerrar} onDejarVer={onDejarVer} />}
+            {!estado?.error && !pensando && m?.tipo === 'plan' && <Plan key={m.id} m={m} ia={ia} onEmpezar={onEmpezar} onCerrar={onCerrar} />}
+            {!estado?.error && !pensando && m && m.tipo !== 'plan' && <Contestado m={m} onAplicar={onAplicar} onDescartar={onDescartar} onCerrar={onCerrar} onDejarVer={onDejarVer} />}
             {!m && !estado && !texto && ideas.length > 0 && (
                 <div className="an-ideas" role="group" aria-label="Suggested questions">
                     {ideas.map(t => <button key={t} type="button" className="ddr-consultas" onClick={() => { setTexto(t); caja.current?.focus(); }}>{t}</button>)}
@@ -97,14 +132,15 @@ export default function Preguntar({ ia, visible, m, estado, ideas, vistos, archi
                         <div className="ai-composer-toolbar-left">
                             <button type="button" className="ai-composer-model" onClick={onConfigurar} title="Change the model">{ia.local ? <LuCpu size={12} /> : <LuCloud size={12} />}<span className="ai-composer-model-text">{ia.modelo}</span></button>
                             {!ia.local && <button type="button" className="ai-composer-model" onClick={onConfigurar} title="Change what the AI can see"><LuShieldCheck size={12} /><span className="ai-composer-model-text">{NIVELES.find(n => n.id === ia.nivel)?.corto}</span></button>}
+                            {!pensando && <button type="button" className={`ai-composer-model an-pedir-plan${profundo ? ' an-profundo' : ''}`} aria-pressed={profundo} onClick={() => setProfundo(!profundo)} title="Look into it in several parts: it shows you a plan first"><LuSearch size={12} /><span className="ai-composer-model-text">Deep Dive</span></button>}
                         </div>
                         <div className="ai-composer-toolbar-right">
-                            {pensando ? <><Cargando enLinea texto="Thinking…" /><button type="button" className="ai-composer-send cancel" title="Stop" onClick={onParar}><LuSquare size={14} /></button></>
+                            {pensando ? <><Cargando enLinea texto={estado.haciendo || 'Thinking…'} /><button type="button" className="ai-composer-send cancel" title={estado.haciendo ? 'Stop the Deep Dive' : 'Stop'} onClick={onParar}><LuSquare size={14} /></button></>
                                 : <><span className="ai-composer-hint">Enter ↵</span><button type="submit" className={`ai-composer-send ${texto.trim() ? 'ready' : 'idle'}`} disabled={!texto.trim()} title="Ask"><LuArrowUp size={16} /></button></>}
                         </div>
                     </div>
                 </div>
-                <p className="an-envio">{loQueSeEnvia(ia)}</p>
+                <p className="an-envio">{estado?.envio || loQueSeEnvia(ia)}</p>
             </form>
             {menu && (
                 <Menu x={menu.x} y={menu.y} onCerrar={() => setMenu(null)} etiqueta="Files the AI can read" className="an-menu">

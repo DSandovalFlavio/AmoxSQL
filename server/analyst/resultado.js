@@ -194,9 +194,9 @@ async function culpable(q, fuente, pasos, n) {
  * de una suma, que baila de una vez a otra. Si no: las columnas y el total. `null`: aún no se sabe.
  */
 function huellaDe({ columnas, filas, total }) {
-    if (total === null || total === undefined) return null;
+    if (total === null || total === undefined || (total <= POR_PAGINA && filas.length !== total)) return null;
     const fijo = (v) => (typeof v === 'number' ? Number(v.toPrecision(9)) : typeof v === 'bigint' ? String(v) : v);
-    const cuerpo = total <= POR_PAGINA && filas.length === total ? filas.map(f => JSON.stringify(columnas.map(c => fijo(f[c])))).sort() : [];
+    const cuerpo = total <= POR_PAGINA ? filas.map(f => JSON.stringify(columnas.map(c => fijo(f[c])))).sort() : [];
     return crypto.createHash('sha1').update(JSON.stringify([columnas, total, cuerpo])).digest('hex').slice(0, 16);
 }
 
