@@ -203,7 +203,7 @@ async function abrir(filtro) {
 }
 const AYUDAS = `window.t = {
   dormir: (ms) => new Promise(r => setTimeout(r, ms)),
-  boton: (x) => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === x),
+  boton: (x) => [...document.querySelectorAll('button')].filter(b => b.getClientRects().length).find(b => b.textContent.trim() === x),
   item: (n) => [...document.querySelectorAll('.tab-item')].find(e => e.querySelector('.tab-label')?.textContent.trim() === n),
   pulsar: (el) => { for (const k of ['pointerdown','mousedown','pointerup','mouseup','click']) el.dispatchEvent(new MouseEvent(k, { bubbles: true })); },
   fila: (x) => [...document.querySelectorAll('li,[role="listitem"]')].find(e => e.textContent.trim().startsWith(x)),
@@ -434,6 +434,7 @@ async function analyst(app) {
     e = await app.js(`${A} await clic('.cf-boton', 'Look at it here'); const suyas = () => [...document.querySelectorAll('.an-ep--act tbody tr')].filter(x => x.offsetParent).map(x => [...x.children].map(y => y.innerText).join(':')).join(' '); await hasta(suyas); await t.dormir(300); return suyas();`);
     bien('y lo que dejó se abre ahí mismo', /Sur:20/.test(e) && !/Norte/.test(e), e);
     e = await app.js(`${A} ${caja} window.dispatchEvent(new CustomEvent('amox_abrir_ayuda', { detail: 'analyst' })); const r = (await hasta(() => document.querySelector('.ayuda-pasos'))).innerText; return r;`);
+    await dormir(500);
     await foto(app, 'analyst-guia');
     await app.tecla('escape');
     {   // lo cambian en Studio: el formulario abierto se entera, y se puede ir a él
@@ -637,7 +638,7 @@ async function fase2(app) {
         if (!ok) vacias.push(n);
       }
       return { abierto: true, nombres, vacias };`);
-    bien('Ctrl+Shift+/ abre Help y cada sección pinta', e.abierto && e.nombres.length === 3 && !e.vacias.length, e);
+    bien('Ctrl+Shift+/ abre Help y cada sección pinta', e.abierto && e.nombres.length === 4 && !e.vacias.length, e);
     await app.tecla('escape'); await dormir(300);
     bien('Escape cierra Help', !(await app.js(`return !!document.querySelector('[aria-label="Help"]');`)));
 
