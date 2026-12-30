@@ -14,6 +14,7 @@
  * Bloq Mayús real, las distribuciones y las regiones de arrastre se miran a mano.
  */
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -126,9 +127,25 @@ if (!await esAmoxSQL(VITE)) {
     if (!await esAmoxSQL(VITE)) { console.log(`  MAL  AmoxSQL no responde en ${VITE}`); acabar(1); await dormir(5000); }
 }
 const PUERTO = 9345;
+// Un modelo de mentira con el protocolo de verdad: contesta siempre la misma propuesta y guarda lo que le llega.
+const IA = { pedidos: [] };
+const servidorIA = http.createServer((q, r) => {
+    let cuerpo = '';
+    q.on('data', (x) => { cuerpo += x; }).on('end', () => {
+        if (q.method === 'POST') IA.pedidos.push(cuerpo);
+        const source = /Table \\"([^"\\]+)\\"/.exec(cuerpo)?.[1];
+        const text = JSON.stringify({ kind: 'steps', title: 'Share by zone', note: 'Each zone against the whole.', target: 'this', view: 'table', source, steps: [
+            { type: 'group_aggregate', config: { groupColumns: ['zona'], aggregations: [{ func: 'SUM', column: 'importe', alias: 'total' }] } },
+            { type: 'share_of_total', config: { column: 'total', groupColumns: [], name: 'share_pct' } }] });
+        r.setHeader('content-type', 'application/json');
+        r.end(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: 'm', content: [{ type: 'text', text }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } }));
+    });
+});
+await new Promise(r => servidorIA.listen(0, '127.0.0.1', r));
+const IA_DE_MENTIRA = `http://127.0.0.1:${servidorIA.address().port}`;
 const electron = spawn(path.join(RAIZ, 'node_modules', '.bin', shell ? 'electron.cmd' : 'electron'), ['.', `--remote-debugging-port=${PUERTO}`], {
     cwd: RAIZ, shell, stdio: 'ignore',
-    env: { ...process.env, AMOXSQL_HOME: path.join(CASA, 'home'), AMOXSQL_LLAVERO_DE_PRUEBA: '1', AMOX_DEV_URL: VITE },
+    env: { ...process.env, AMOXSQL_HOME: path.join(CASA, 'home'), AMOXSQL_LLAVERO_DE_PRUEBA: '1', AMOX_DEV_URL: VITE, ANTHROPIC_BASE_URL: `${IA_DE_MENTIRA}/v1` },
 });
 hijos.push(electron);
 
@@ -350,6 +367,25 @@ async function analyst(app) {
     e = await app.js(`${A} const n = document.querySelectorAll('.an-raiz .tab-item').length; const f = await hasta(() => t.fila('uno.sql')); f.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 200, clientY: 300 }));
       (await hasta(() => [...document.querySelectorAll('.context-menu-item')].find(x => /Open in Analyst/.test(x.textContent)))).click(); await hasta(() => filas().startsWith('0:0 1:2')); return { n, m: document.querySelectorAll('.an-raiz .tab-item').length, titulo: [...document.querySelectorAll('.an-ep--act .an-titulo')].find(x => x.offsetParent)?.value };`);
     bien('«Open in Analyst» sobre un .sql empieza otra sesión con esa consulta', e.m === e.n + 1 && e.titulo === 'uno', e);
+
+    console.log('— Analyst: preguntar');
+    await app.js(`${A} await clic('.tab-item', 'ventas'); await clic('.ddr-ind-preg', 'tienda'); await hasta(() => filas() || document.querySelector('.an-ep--act .an-figura')); await clic('.an-sinia button', 'Set up AI');
+      await hasta(() => document.querySelector('.an-ia option[value^="claude"]')); `);
+    await foto(app, 'analyst-ia');
+    const caja = `const visible = (q) => [...document.querySelectorAll(q)].find(x => x.offsetParent);
+      const preguntar = async (txt) => { const c = visible('.ai-textarea'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(c, txt); c.dispatchEvent(new Event('input', { bubbles: true })); await t.dormir(200); visible('.ai-composer-send').click(); };`;
+    e = await app.js(`${A} ${caja} const elegido = [...document.querySelectorAll('.an-ia .wsx-opcion--on b')].map(x => x.innerText); document.querySelector('.an-ia .btn-primario').click(); const envio = (await hasta(() => visible('.an-envio'))).innerText;
+      const base = (await import('/src/api.js')).API_BASE; const r = await fetch(base + '/api/settings/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ anthropicApiKey: 'clave-de-prueba' }) }); return { elegido, envio, ok: r.ok };`);
+    bien('la primera vez se elige dónde corre y qué ve, con la nube y 5 filas de partida', e.ok && e.elegido.join() === 'Cloud model,Names and 5 sample rows' && /5 rows of each file/.test(e.envio), e);
+    e = await app.js(`${A} ${caja} await clic('.ddr-ind-preg', 'tienda'); const antes = indice(); await preguntar('share of each zone'); await hasta(() => visible('.an-prop')); await hasta(() => indice().some(x => /new$/.test(x))); const primera = indice(); await hasta(() => indice().some(x => /as % of the whole/.test(x)));
+      const r = { antes, primera, prop: indice(), nota: visible('.an-prop').innerText, barra: !!visible('.an-ep--act .an-acciones') }; await clic('.an-antes button', 'Before'); await t.dormir(500); r.atras = indice(); await clic('.an-antes button', 'Proposal'); await t.dormir(300); return r;`);
+    bien('una pregunta llega como propuesta: se compara con lo de antes y no cambia nada', /Nothing|PROPOSAL|Proposal/i.test(e.nota) && !e.barra && !e.primera.some(x => /2025.*new$/.test(x)) && e.prop.some(x => /as % of the whole/.test(x)) && e.atras.length === e.antes.length && !e.atras.some(x => /new$/.test(x)), e);
+    await foto(app, 'analyst-propuesta');
+    e = await app.js(`${A} ${caja} await clic('.an-prop button', 'Apply'); await hasta(() => !visible('.an-prop') && indice().some(x => /as % of the whole/.test(x)) && !indice().some(x => /new$/.test(x))); return indice().length;`);
+    await app.js(`document.activeElement?.blur();`); await app.tecla('ctrl+z');
+    e = { n: e, i: await app.js(`${A} await t.dormir(900); return indice();`) };
+    bien('se aplica, y Ctrl+Z la quita', e.n === 2 && !e.i.some(x => /as % of the whole/.test(x)), e);
+    bien('el modelo recibió nombres y 5 filas, no el resultado', IA.pedidos.length === 1 && /zona/.test(IA.pedidos[0]) && !/clave-de-prueba/.test(IA.pedidos[0]), IA.pedidos[0]?.slice(0, 1500));
     await app.js(`${ver} v[0].click(); await t.dormir(600);`);     // las fases que siguen son de Studio
 }
 

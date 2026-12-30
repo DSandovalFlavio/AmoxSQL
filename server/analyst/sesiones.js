@@ -4,7 +4,8 @@
  * Así vale con una base de sólo lectura, con un lago o sin base, y viaja con el proyecto.
  *
  *   { formato: 'amoxanalyst', version: 1, id, titulo, creada, actualizada, activa,
- *     respuestas: [{ id, titulo, origen, pasos, vista, grafico }] }
+ *     respuestas: [{ id, titulo, origen, pasos, vista, grafico }],
+ *     charla: [lo que se preguntó a la IA y qué fue de ello], vistos: [otros archivos que puede leer] }
  *
  * `origen` y `pasos` son los de `flujos/listaDePasos.js`; un paso a medias también se guarda
  * (en un `.sql` no cabría). `vista`: 'table' o 'chart'; `grafico`: lo elegido, con las claves de Story Flow. Las rutas de los archivos van relativas al proyecto.
@@ -16,6 +17,7 @@ const path = require('path');
 
 const FORMATO = 'amoxanalyst';
 const VERSION = 1;
+const MAX_CHARLA = 200;
 const ID = /^[a-z0-9][a-z0-9-]{5,63}$/i;
 
 class ErrorDeSesion extends Error {
@@ -48,6 +50,8 @@ function normalizar(x, id) {
         actualizada: new Date().toISOString(),
         activa: respuestas.some(r => r.id === x?.activa) ? x.activa : respuestas[0]?.id ?? null,
         respuestas,
+        ...(Array.isArray(x?.charla) && x.charla.length ? { charla: x.charla.filter(m => objeto(m) && m.id).slice(-MAX_CHARLA) } : {}),
+        ...(Array.isArray(x?.vistos) && x.vistos.length ? { vistos: x.vistos.filter(objeto).slice(0, 20) } : {}),
     };
 }
 

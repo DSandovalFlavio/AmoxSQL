@@ -166,5 +166,49 @@ igual('el gráfico, con su consulta', [dk.graficos[0].ruta, JSON.parse(dk.grafic
 igual('la tabla dice cuánto falta y no se rompe con una barra', [dk.texto.includes('*Showing 4 of 40 rows.*'), dk.texto.includes('a\\|b')], [true, true]);
 igual('los nombres de los .sql', e.aSql({ base: 'B', respuestas: [RX, { ...RX }] }).map(x => x.ruta), ['B/¿Qué vendió más.sql', 'B/¿Qué vendió más 2.sql']);
 
+// ── La IA: lo hablado, la propuesta y cómo se dice ──
+{
+    const ia = await import('../client/src/components/analyst/ia.js');
+    const suma = { tipo: 'group_aggregate', config: { groupColumns: ['zona'], aggregations: [{ func: 'SUM', column: 'importe', alias: 'total' }] } };
+    const filtro = { tipo: 'filter', config: { condition: 'x' } }, orden = { tipo: 'sort', config: { sortColumns: [{ column: 'total', direction: 'DESC' }] } };
+    const a = { ...m.nuevaRespuesta(O), id: 'a' };
+    const base = { ...m.nuevaSesion(a), charla: [] };
+    const E = { proveedor: 'anthropic', nivel: 'muestras', archivos: ['ventas 2025.xlsx'] };
+    const P = (mas = {}) => ({ tipo: 'pasos', titulo: 'Por zona', nota: 'n', destino: 'esta', vista: 'table', origen: O, pasos: [suma], enviado: E, ...mas });
+    let s1 = ia.anotarRespuesta(base, { sobre: 'a', pregunta: '¿?', r: P() });
+    const p1 = ia.propuestaEn(s1);
+    igual('una propuesta no cambia las respuestas', [s1.respuestas === base.respuestas, p1.estado], [true, 'pendiente']);
+    let v1 = ia.conPropuesta(s1, p1);
+    igual('se ve puesta, con su título si no tenía otro', [v1.respuestas.length, v1.respuestas[0].pasos, v1.respuestas[0].titulo], [1, [suma], 'Por zona']);
+    igual('un título escrito por la persona se queda', ia.conPropuesta({ ...s1, respuestas: [{ ...a, titulo: 'Mío' }] }, p1).respuestas[0].titulo, 'Mío');
+    const dos = ia.aplicar(s1, p1);
+    igual('al aplicarla queda igual que se vio y ya no espera', [dos.respuestas, ia.propuestaEn(dos)], [v1.respuestas, null]);
+    const aparte = ia.aplicar(s1, p1, 'nueva');
+    igual('o aparte: la de antes no se toca', [aparte.respuestas[0] === a, aparte.respuestas[1].pasos, aparte.activa === aparte.respuestas[1].id], [true, [suma], true]);
+    igual('verla de nuevo abre la que ya se guardó', ia.verDeNuevo({ ...aparte, activa: 'a' }, p1).activa, p1.id);
+    s1 = ia.anotarRespuesta(ia.anotarRespuesta(base, { sobre: 'a', pregunta: '1', r: P({ destino: 'nueva' }) }), { sobre: 'a', pregunta: '2', r: P({ pasos: [suma, orden] }), previa: { destino: 'nueva' } });
+    igual('seguir preguntando la sustituye, y sigue aparte', s1.charla.map(x => [x.estado, x.destino]), [['sustituida', 'nueva'], ['pendiente', 'nueva']]);
+    s1 = ia.anotarRespuesta(s1, { sobre: 'a', pregunta: '3', r: { tipo: 'respuesta', texto: 't', enviado: E } });
+    igual('un texto no se lleva la propuesta', [ia.propuestaEn(s1)?.pregunta, ia.alaVista(s1).tipo], ['2', 'respuesta']);
+    igual('y al cerrarlo vuelve a verse ella', ia.alaVista(ia.conEstado(s1, ia.alaVista(s1).id, 'cerrada')).pregunta, '2');
+    igual('ver de nuevo la primera deja sólo una pendiente', ia.verDeNuevo(s1, s1.charla[0]).charla.map(x => x.estado), ['pendiente', 'sustituida', 'cerrada']);
+
+    // Una respuesta que parte de otra: el vínculo sigue si no se toca lo que viene de ella.
+    const b = { id: 'b', titulo: 'B', origen: { tipo: 'respuesta', id: 'a' }, pasos: [], vista: 'table' };
+    const s2 = { ...base, activa: 'b', respuestas: [{ ...a, pasos: [suma] }, b] };
+    const cual = (pasos) => { const x = ia.conPropuesta(s2, { ...P({ pasos }), id: 'q', sobre: 'b' }).respuestas[1]; return [x.origen.tipo, x.pasos]; };
+    igual('el vínculo sigue', cual([suma, orden]), ['respuesta', [orden]]);
+    igual('o se suelta, con todos los pasos', cual([filtro, suma, orden]), ['archivo', [filtro, suma, orden]]);
+    igual('una propuesta de una respuesta borrada se guarda aparte', ia.conPropuesta({ ...base, respuestas: [], activa: null }, { ...P(), id: 'z', sobre: 'a' }).respuestas.map(x => x.id), ['z']);
+
+    const c = ia.cambios([filtro, suma], [suma, suma, orden]);
+    igual('qué es nuevo y qué se va', [[...c.nuevos], c.quitados], [[1, 2], [filtro]]);
+    igual('qué puede leer: sin repetir, con lo de Combinar y lo añadido', ia.origenesDe({ ...base, respuestas: [{ ...a, pasos: [{ tipo: 'join', config: { source: { tipo: 'archivo', ruta: 'metas.csv' } } }] }, a, b], vistos: [O, { tipo: 'archivo', ruta: 'x.csv' }] }).map(x => [x.origen.ruta, x.anadido]), [[O.ruta, false], ['metas.csv', false], ['x.csv', true]]);
+    const dice = (nivel, local = false) => ia.loQueSeEnvia({ proveedor: 'anthropic', nivel, local });
+    igual('lo que se envía se dice en cada nivel', [/No rows/.test(dice('esquema')), /5 rows .*Not the results/.test(dice('muestras')), /50 of the result/.test(dice('filas')), /nothing is sent/.test(dice('filas', true))], [true, true, true, true]);
+    igual('preguntas que estos datos contestan', ia.ideas([{ nombre: 'fecha', tipo: 'DATE' }, { nombre: 'zona', tipo: 'VARCHAR' }, { nombre: 'importe', tipo: 'DOUBLE' }]).length, 3);
+    igual('sin números ni texto no se inventan', [ia.ideas([{ nombre: 'zona', tipo: 'VARCHAR' }]), ia.ideas([])], [['How many rows are there for each zona?'], []]);
+}
+
 console.log(`\n${bien} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

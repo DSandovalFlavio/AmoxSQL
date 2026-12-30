@@ -44,7 +44,7 @@ export const EVENTOS = {
     amox_activate_skill: { detalle: '{ skillId }', emite: 'App', escucha: 'AiAssistantPanel' },
     amox_foco: { detalle: '{ tabId, seleccion?, … } dónde está el usuario en el archivo', emite: 'utils/memoriaDePestana (fijarFoco)', escucha: 'AiAssistantPanel, onboarding/OnboardingHost (retira la pista de un tour al cambiar de pestaña)' },
     amox_revisar_propuesta: { detalle: '{ toolCallId, … } una propuesta del Assistant para revisar en su editor', emite: 'ai/propuestasEnEditor', escucha: 'RevisionEnMonaco y los editores (gráfico, Data Flow, cuaderno, deck, diagrama, Canvas)' },
-    amox_settings_updated: { detalle: '—', emite: 'SettingsModal, useAiChat', escucha: 'useAiChat' },
+    amox_settings_updated: { detalle: '—', emite: 'SettingsModal, useAiChat', escucha: 'useAiChat, analyst/Analyst, analyst/DialogoIA' },
     amox_conversation_created: { detalle: '{ id }', emite: 'useAiChat, AiDivingPanel, ConversationList', escucha: 'AiDivingPanel, ConversationList' },
     amox_deep_dive_espera: { detalle: '{ conversationId, espera }', emite: 'AiDivingPanel', escucha: 'ConversationList' },
     amox_artifacts_changed: { detalle: '— (nadie lo escucha hoy)', emite: 'AiDivingPanel', escucha: '—' },

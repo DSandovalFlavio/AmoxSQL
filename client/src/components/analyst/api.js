@@ -24,6 +24,23 @@ export const prepararExportacion = (cuerpo) => pedir('POST', 'exportar', cuerpo)
 export const guardarExportados = (archivos) => pedir('POST', 'exportar/guardar', { archivos });
 export const prepararArchivo = (origen, refrescar = false) => pedir('POST', 'preparar', { origen, refrescar });
 
+// ── La IA ──
+export const leerIA = () => pedir('GET', 'ia');
+export const guardarIA = (cambios) => pedir('PUT', 'ia', cambios);
+export const preguntarIA = (cuerpo, signal) => pedir('POST', 'preguntar', cuerpo, signal);
+/** Los modelos de un proveedor. `listo`: hay con qué preguntarle (una clave, o Ollama con algún modelo). */
+export async function modelosDe(proveedor) {
+    if (proveedor === 'ollama') {
+        const d = await (await fetch(`${API_BASE}/api/settings/ollama/models`)).json();
+        const modelos = (d.models || []).map(m => ({ id: m.name, label: m.name }));
+        return { modelos, listo: modelos.length > 0 };
+    }
+    const [d, c] = await Promise.all([`models/${proveedor}`, 'config'].map(q => fetch(`${API_BASE}/api/settings/${q}`).then(r => r.json())));
+    // Sin clave la lista es de relleno. Gemini también vale con la cuenta de Google Cloud de este equipo.
+    const conClave = !!c[`${proveedor}ApiKey`] || (proveedor === 'gemini' && !!c.gcpProject);
+    return { modelos: d.models || [], listo: conClave || !['fallback', 'error'].includes(d.source) };
+}
+
 /** Las tablas de la base abierta: `[{ esquema, tabla }]`. */
 export async function listarTablas() {
     const r = await fetch(`${API_BASE}/api/db/schemas`);

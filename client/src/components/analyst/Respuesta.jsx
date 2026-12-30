@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import {
     LuArrowDown, LuArrowUp, LuCalendar, LuChartColumn, LuChevronDown, LuChevronLeft, LuChevronRight, LuCopy, LuCornerDownRight, LuDivide, LuEye, LuEyeOff, LuFileSearch, LuFileSpreadsheet,
-    LuFilter, LuFilterX, LuHash, LuInbox, LuPencil, LuRedo2, LuRefreshCw, LuSigma, LuTable, LuTriangleAlert, LuType, LuUndo2,
+    LuFilter, LuFilterX, LuHash, LuInbox, LuPencil, LuRedo2, LuRefreshCw, LuSigma, LuSparkles, LuTable, LuTriangleAlert, LuType, LuUndo2,
 } from 'react-icons/lu';
 import { Celda, claseDeCelda } from '../base/Celda';
 import { Cargando, Fallo, Vacio } from '../base/Estados';
@@ -40,9 +40,11 @@ const conIcono = (items) => items.map(x => (x === '-' ? x : { ...x, Icono: ICONO
  * Una respuesta de la sesión: su pregunta, de dónde sale y su tabla. En la abierta, cada clic
  * —la barra, una columna, una celda— añade un paso; las demás enseñan unas filas.
  * `plana`: la respuesta entera, con los pasos de la que parte (`modelo.aplanar`).
+ * `propuesta`: `{ antes, onAntes }` mientras hay una de la IA por decidir: se mira, no se toca.
  */
-function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActivar, onCambiar, onAnadir, onHasta, onContinuar, onDeshacer, onVerSql, onBuscarArchivo, onStoryFlow, onDatos }) {
+function Respuesta({ respuesta, plana, activa, visible, hasta, historia, propuesta = null, onActivar, onCambiar, onAnadir, onHasta, onContinuar, onDeshacer, onVerSql, onBuscarArchivo, onStoryFlow, onDatos }) {
     const { previos, de } = plana;
+    const viva = activa && !propuesta;
     const verHasta = activa && hasta !== null ? previos + hasta : null;
     const enGrafico = respuesta.vista === 'chart';
     const { datos, error, pagina, esperando, preparando, refrescando, refrescar, irA, reintentar, revision } = useResultado({ ...plana, titulo: respuesta.titulo }, { activa, visible, cuantas: enGrafico ? FILAS_DE_GRAFICO : POR_PAGINA, hasta: verHasta });
@@ -93,14 +95,14 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
                     <span className="ai-chart-subtitle">{ultima ? nombre : de ? 'All its rows' : 'All rows'}</span>
                 </div>
                 {esperando && datos && <span className="an-esperando"><Cargando enLinea texto="Updating…" /></span>}
-                {activa && datos && (
+                {viva && datos && (
                     <div className="seg an-vistas" role="tablist" aria-label="See it as">
                         {[['table', LuTable, 'Table'], ['chart', LuChartColumn, 'Chart']].map(([id, I, t]) => <button key={id} type="button" role="tab" aria-selected={enGrafico === (id === 'chart')} className={`seg-item${enGrafico === (id === 'chart') ? ' seg-item--active' : ''}`} onClick={() => ver(id)}><I size={12} /> {t}</button>)}
                     </div>
                 )}
             </div>
 
-            {activa && datos && (
+            {viva && datos && (
                 <div className="an-acciones" role="toolbar" aria-label="Add a step">
                     {EN_LA_BARRA.map((t) => { const I = ICONO_DE_PASO[t]; return <button key={t} type="button" className="btn-texto btn--peq" onClick={() => poner(nuevoPaso(t, cols))}><I size={12} /> {PASOS[t]}</button>; })}
                     <button type="button" className="btn-texto btn--peq" aria-haspopup="menu" onClick={(e) => setMenu({ ...debajoDe(e.currentTarget), etiqueta: 'More steps', items: pasosQueHay(cols, false) })}>More <LuChevronDown size={12} /></button>
@@ -111,6 +113,15 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
                 </div>
             )}
 
+            {activa && propuesta && (
+                <div className="an-aviso" role="status">
+                    <LuSparkles size={12} />
+                    <span>{propuesta.antes ? 'This is what you have now.' : 'Nothing has changed yet.'}</span>
+                    <div className="seg an-antes" role="tablist" aria-label="Before or proposal">
+                        {[[true, 'Before'], [false, 'Proposal']].map(([v, t]) => <button key={t} type="button" role="tab" aria-selected={propuesta.antes === v} className={`seg-item${propuesta.antes === v ? ' seg-item--active' : ''}`} onClick={() => propuesta.onAntes(v)}>{t}</button>)}
+                    </div>
+                </div>
+            )}
             {activa && datos?.cambio && (
                 <div className="an-aviso" role="status">
                     <LuRefreshCw size={12} />
@@ -137,8 +148,8 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
                     accion={deArchivo && onBuscarArchivo ? <button type="button" className="btn-secundario btn--peq" onClick={(e) => { e.stopPropagation(); onBuscarArchivo(respuesta.id); }}><LuFileSearch size={12} /> Find the file…</button> : null} />
             ) : !datos ? <Cargando texto={`Reading ${nombre}…`} /> : (
                 <>
-                    {!enGrafico ? <Tabla datos={datos} cuantas={activa ? POR_PAGINA : DE_MUESTRA} viva={activa} onPulsar={activa ? alPulsar : undefined} />
-                        : g ? <Grafico g={g} datos={datos} activa={activa} onElegir={(grafico) => onCambiar(respuesta.id, { grafico })} onPaso={poner} /> : <Cargando texto="Drawing…" />}
+                    {!enGrafico ? <Tabla datos={datos} cuantas={activa ? POR_PAGINA : DE_MUESTRA} viva={viva} onPulsar={viva ? alPulsar : undefined} />
+                        : g ? <Grafico g={g} datos={datos} activa={viva} onElegir={(grafico) => onCambiar(respuesta.id, { grafico })} onPaso={poner} /> : <Cargando texto="Drawing…" />}
                     <div className="ai-chart-footer">
                         <span className="ai-chart-meta an-pagina" aria-live="polite">
                             {enGrafico ? (g && !g.falta ? `Based on ${contarFilas(datos.filas.length)}${g.repite ? `, adding up those with the same ${g.config.xAxisKey}` : ''}` : '') : activa ? textoDePagina({ desde: datos.desde, cuantas: datos.filas.length, total: datos.total, hayMas: datos.hayMas })
@@ -151,7 +162,7 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
                             )}
                             {preparando && <Cargando enLinea texto="Reading the whole file…" />}
                         </span>
-                        {activa && pasos.length > 0 && (
+                        {viva && pasos.length > 0 && (
                             <div className="ai-chart-footer-actions">
                                 {enGrafico && g && !g.falta && datos.sql && verHasta === null && <button type="button" className="ai-chart-btn" onClick={() => onStoryFlow(respuesta, g.config, datos.sql)} title="Make a chart file from it, to change anything else about it"><LuPencil size={12} /> Edit in Story Flow</button>}
                                 <button type="button" className="ai-chart-btn" onClick={() => onContinuar(respuesta.id)} title="Keep this one and start another from its result"><LuCornerDownRight size={12} /> Continue in a new answer</button>
@@ -174,14 +185,15 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
     }
     return (
         <article className="ddr-ep an-ep--act" id={`r-${respuesta.id}`}>
-            <Titulo key={respuesta.titulo} valor={respuesta.titulo} onCambiar={(titulo) => onCambiar(respuesta.id, { titulo })} />
+            {propuesta ? <h2 className="ddr-pregunta">{respuesta.titulo}</h2> : <Titulo key={respuesta.titulo} valor={respuesta.titulo} onCambiar={(titulo) => onCambiar(respuesta.id, { titulo })} />}
             <div className="an-origen">
                 <button type="button" className="ddr-consultas" onClick={onVerSql}>
                     <Icono size={12} />
                     <span>{`${de ? `From “${nombre}”` : nombre}${pasos.length ? ` · ${pasos.length} ${pasos.length === 1 ? 'step' : 'steps'}` : ''}`}</span>
                     <span className="ddr-consultas-ver">See the SQL</span>
                 </button>
-                {datos?.hojas?.length > 1 && hoja && (
+                {propuesta && !propuesta.antes && <span className="ddr-chip ddr-chip--vivo"><LuSparkles size={12} /> Preview</span>}
+                {viva && datos?.hojas?.length > 1 && hoja && (
                     <label className="an-hoja-libro">Sheet
                         <select value={hoja} onChange={(e) => onCambiar(respuesta.id, { origen: { ...respuesta.origen, excel: { hoja: e.target.value } } })}>
                             {datos.hojas.map(h => <option key={h} value={h}>{h}</option>)}

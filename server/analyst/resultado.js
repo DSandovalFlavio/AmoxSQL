@@ -246,14 +246,17 @@ async function encima(db, raiz, doc) {
     return { con: conBloques(partes), fin: finDe(partes), x };
 }
 
-/** Las columnas que recibe el paso que viene detrás de `doc.pasos`: `[{ nombre, tipo }]`. */
-async function columnas(db, raiz, doc, opciones = {}) {
+/**
+ * Las columnas que recibe el paso que viene detrás de `doc.pasos`: `[{ nombre, tipo }]`.
+ * `crudo`: si no se puede, el motivo del motor y no «arregla el de antes» (lo lee la IA).
+ */
+async function columnas(db, raiz, doc, { crudo = false, ...opciones } = {}) {
     const { con, fin, x } = await encima(db, raiz, doc);
     try {
         const r = await db.queryWithMetadata(`${con}\nSELECT * FROM ${fin} AS _fin LIMIT 0`, { lane: CARRIL, ...opciones });
         return { columnas: Object.entries(r.types).map(([nombre, tipo]) => ({ nombre, tipo })), hojas: hojasDe(x.origen) };
     } catch (e) {
-        if (doc.pasos?.length && !/Interrupted/i.test(e.message)) throw new ErrorDeAnalyst('antes', 'A step before this one cannot be calculated. Fix it first.');
+        if (!crudo && doc.pasos?.length && !/Interrupted/i.test(e.message)) throw new ErrorDeAnalyst('antes', 'A step before this one cannot be calculated. Fix it first.');
         throw explicar(e, x.origen);
     }
 }

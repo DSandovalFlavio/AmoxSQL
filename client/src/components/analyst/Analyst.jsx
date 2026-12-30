@@ -7,8 +7,9 @@ import { vigilar } from '../../state/vigilante';
 import { rutaDeArchivoSoltado } from '../../utils/archivoSoltado';
 import Inicio from './Inicio';
 import Sesion from './Sesion';
+import DialogoIA from './DialogoIA';
 import { Archivos, Sesiones } from './Lateral';
-import { abrirArchivo, abrirSql, borrarSesion, guardarSesion, leerSesion, listarArchivos, listarSesiones, listarTablas } from './api';
+import { abrirArchivo, abrirSql, borrarSesion, guardarSesion, leerIA, leerSesion, listarArchivos, listarSesiones, listarTablas } from './api';
 import { coincide, teclasDe } from '../../utils/atajos';
 import { anotar, conCambio, conRespuesta, crearColaDeGuardado, esDeDatos, guardarPestanas, leerPestanas, nuevaRespuesta, nuevaSesion, HISTORIA, sinPestana, sinRespuesta, volver } from './modelo';
 
@@ -133,6 +134,18 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
         });
         return () => { clearTimeout(espera); quitar(); };
     }, [visible, cargarArchivos]);
+
+    // ── La IA: dónde corre y qué ve. Al volver, puede haber cambiado el workspace o Settings ──
+    const [ia, setIa] = useState(null);
+    const [configurando, setConfigurando] = useState(false);
+    const configurarIA = useCallback(() => setConfigurando(true), []);
+    useEffect(() => {
+        if (!visible) return undefined;
+        const leer = () => leerIA().then(setIa, () => { /* sin ella, la caja no sale */ });
+        leer();
+        window.addEventListener('amox_settings_updated', leer);
+        return () => window.removeEventListener('amox_settings_updated', leer);
+    }, [visible]);
 
     // ── Empezar una respuesta ──
     const empezarSesion = useCallback((r) => {
@@ -307,13 +320,14 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
                     {/* Las abiertas siguen montadas: al volver a una está en la misma página. */}
                     {abiertas.filter(id => sesiones[id]).map(id => (
                         <div key={id} className={id === activa ? 'an-sesion' : 'an-oculto'}>
-                            <Sesion sesion={sesiones[id]} visible={visible && id === activa} cambiar={cambiar} historia={historias[id]} archivos={archivos} tablas={tablas} onDeshacer={deshacer} onOrigen={empezar} onOtroArchivo={enElectron ? examinar : () => { setPanel('files'); setPlegado(false); }}
+                            <Sesion sesion={sesiones[id]} visible={visible && id === activa} cambiar={cambiar} historia={historias[id]} archivos={archivos} tablas={tablas} ia={ia} onConfigurarIA={configurarIA} onDeshacer={deshacer} onOrigen={empezar} onOtroArchivo={enElectron ? examinar : () => { setPanel('files'); setPlegado(false); }}
                                 onBuscarArchivo={enElectron ? buscarArchivo : null} onBorrarRespuesta={borrarRespuesta} onAbrirEnStudio={alAbrirExportado} />
                         </div>
                     ))}
                     {soltando && <div className="an-suelta"><LuUpload size={20} /><span>{activa ? 'Drop it to start a new answer' : 'Drop it to start a session'}</span></div>}
                 </div>
             </div>
+            {configurando && ia && <DialogoIA ia={ia} onCerrar={() => setConfigurando(false)} onListo={(x) => { setIa(x); setConfigurando(false); }} />}
         </div>
     );
 }

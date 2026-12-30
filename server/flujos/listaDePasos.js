@@ -141,7 +141,7 @@ const TIPOS = {
     },
     share_of_total: {
         paso: PASOS_DE_LISTA.share_of_total,
-        frase: (c) => `Add ${c.name} = % of the total ${c.column}${(c.groupColumns || []).length ? ` of each ${y(c.groupColumns)}` : ''}`,
+        frase: (c) => `Add ${c.name}: ${c.column} as % of ${(c.groupColumns || []).length ? `each ${y(c.groupColumns)}` : 'the whole'}`,
         orden: (c, antes) => antes,
     },
     top_per_group: {

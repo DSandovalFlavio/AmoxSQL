@@ -6,10 +6,13 @@ const crypto = require('crypto');
 const express = require('express');
 const dbManager = require('../DatabaseManager');
 const registrador = require('../registrador');
+const { leerLimite } = require('../ai/errores');
 const sesiones = require('../analyst/sesiones');
 const archivos = require('../analyst/archivos');
 const resultado = require('../analyst/resultado');
 const exportacion = require('../analyst/exportar');
+const ia = require('../analyst/ia');
+const aiManager = require('../AiManager');
 const ctx = require('./compartido');
 
 const rutas = express.Router();
@@ -57,13 +60,15 @@ const consulta = (fn) => conProyecto(async (req, res) => {
     if (deTabla && dbManager.prestada) throw new resultado.ErrorDeAnalyst('ocupada', 'dbt is using this database. It will be back as soon as dbt finishes.');
     const trackId = crypto.randomUUID();
     let cancelada = false;
+    const corte = new AbortController();
     res.on('close', () => {
         if (res.writableFinished) return;
         cancelada = true;
+        corte.abort();
         // Sólo si es la que corre: un aviso sin dueño se lo lleva la consulta siguiente.
         if (dbManager.isRunning(resultado.CARRIL, trackId)) dbManager.interruptQuery(resultado.CARRIL);
     });
-    return fn({ origen, pasos, titulo }, req.body, { trackId, cancelada: () => cancelada });
+    return fn({ origen, pasos, titulo }, req.body, { trackId, cancelada: () => cancelada }, corte.signal);
 });
 
 /** Una página de una respuesta. */
@@ -73,6 +78,37 @@ rutas.post('/api/analyst/revisar', consulta((doc, _, o) => resultado.revisar(dbM
 /** Para editar un paso: las columnas que recibe (`pasos`: los de antes) y los valores de una. */
 rutas.post('/api/analyst/columnas', consulta((doc, _, o) => resultado.columnas(dbManager, ctx.ROOT_DIR, doc, o)));
 rutas.post('/api/analyst/valores', consulta((doc, { columna, anios, busca }, o) => resultado.valores(dbManager, ctx.ROOT_DIR, doc, { columna, anios, busca }, o)));
+
+// ── La IA (F5) ──────────────────────────────────────────────────────────────
+
+/** Dónde corre y qué ve. Es de Analyst: cambiarlo aquí no cambia el asistente de Studio. */
+rutas.get('/api/analyst/ia', conProyecto(() => ia.comoEsta(aiManager.getConfig())));
+rutas.put('/api/analyst/ia', conProyecto((req) => {
+    const config = ia.cambiar(aiManager.getConfig(), req.body || {});
+    aiManager.saveConfig(config);
+    return ia.comoEsta(config);
+}));
+/** Una pregunta: contesta una propuesta o un texto; no cambia nada. Si la ventana deja de esperar, se corta. */
+rutas.post('/api/analyst/preguntar', consulta(async (_, cuerpo, o, signal) => {
+    const { estado, proveedor, modelo, ve } = ia.ajustes(aiManager.getConfig());
+    if (estado !== 'si') throw new resultado.ErrorDeAnalyst('sin_ia', 'Set up AI first.');
+    let llm;
+    try { llm = aiManager.getModel(proveedor, modelo); } catch (e) { throw new resultado.ErrorDeAnalyst('sin_ia', e.message); }
+    const { generateText } = require('ai');
+    const generar = async (pedido) => {
+        try {
+            const r = await generateText({ model: llm, system: pedido.system, prompt: pedido.prompt, abortSignal: pedido.signal, maxRetries: 1 });
+            if (proveedor === 'gemini') aiManager.trackUsage(modelo, r.usage);
+            return r;
+        } catch (e) {
+            if (signal.aborted) throw new Error('Interrupted');
+            registrador.aviso('[analyst] el proveedor de IA falló:', String(e?.message || e).split('\n')[0]);
+            const l = leerLimite(e);
+            throw new resultado.ErrorDeAnalyst('proveedor', l.esLimite ? `${modelo} has no quota left right now${l.segundos && !l.diaria ? `. Try again in ${l.segundos} seconds` : ''}.` : `${modelo || proveedor} did not answer: ${String(e?.message || e).split('\n')[0].slice(0, 300)}`);
+        }
+    };
+    return ia.preguntar(dbManager, ctx.ROOT_DIR, cuerpo, { proveedor, ve, generar, signal, ...o });
+}));
 
 /** La copia de trabajo de un archivo (`refrescar`: de nuevo, porque cambió). Contesta cuando está. */
 rutas.post('/api/analyst/preparar', conProyecto((req) => resultado.preparar(dbManager, ctx.ROOT_DIR, req.body?.origen, { refrescar: req.body?.refrescar === true })));

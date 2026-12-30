@@ -9,7 +9,8 @@ const alRefrescar = new Set();
 /**
  * Lo que se ve de una respuesta: su página, el total y si el archivo cambió.
  *
- * - Mientras llega una página nueva se sigue viendo la de antes (`esperando`).
+ * - Mientras llega una página nueva se sigue viendo la de antes (`esperando`). `datos.de`: los pasos
+ *   de los que salió, que pueden no ser ya los de ahora.
  * - Un archivo grande enseña sus primeras filas al momento. La copia y el total llegan
  *   después, y sólo si la respuesta está abierta (`activa`): las demás no copian nada.
  * - `hasta`: el resultado tras ese paso, en vez del final. `revision`: las filas que deja cada
@@ -40,7 +41,7 @@ export default function useResultado(respuesta, { activa, visible, cuantas, hast
         setEsperando(true);
         const sabido = antes && antes.vuelta === vuelta ? antes.total : null;
         verRespuesta({ origen, pasos, titulo, hasta, desde: pagina * cuantas, cuantas, contar: sabido === null }, corte.signal)
-            .then((d) => { hecho.current = peticion; setR({ clave, error: null, datos: { ...d, total: d.total ?? sabido, vuelta } }); setEsperando(false); })
+            .then((d) => { hecho.current = peticion; setR({ clave, error: null, datos: { ...d, de: pasos, total: d.total ?? sabido, vuelta } }); setEsperando(false); })
             .catch((e) => { if (corte.signal.aborted) return; hecho.current = peticion; setR({ clave, datos: null, error: e }); setEsperando(false); });
         return () => corte.abort();
         // eslint-disable-next-line react-hooks/exhaustive-deps

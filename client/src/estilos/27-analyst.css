@@ -161,6 +161,46 @@ input.an-titulo:hover, input.an-titulo:focus { box-shadow: 0 1px 0 var(--border-
   .an-hoja .ddr-zonas--panel .ddr-indice { display: none; }
 }
 
+/* Preguntar: la caja es la de Deep Dive (`ai-composer`, `dda`). Aquí, lo que la IA contesta y lo que se envía */
+.an-raiz .an-prop { border-color: color-mix(in oklch, var(--accent-primary) 40%, transparent); background: linear-gradient(180deg, color-mix(in oklch, var(--accent-primary) 10%, transparent), transparent); }
+.an-raiz .an-prop .dda-et { color: var(--accent-primary); }
+.an-raiz .an-prop--mal { border-color: var(--feedback-error-border, var(--border-strong)); background: linear-gradient(180deg, color-mix(in oklch, var(--feedback-error-text) 10%, transparent), transparent); }
+.an-raiz .an-prop--mal .dda-et { color: var(--feedback-error-text); }
+.an-prop-texto { margin: 0; max-height: 120px; overflow-y: auto; font-size: var(--text-sm); line-height: 1.5; color: var(--text-primary); overflow-wrap: anywhere; }
+.an-ideas { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 768px; }
+.an-sinia { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; width: 100%; max-width: 768px; font-size: var(--text-sm); color: var(--text-secondary); }
+.an-sinia > svg { flex: none; color: var(--accent-primary); }
+.an-raiz .ai-diving-composer .ai-composer { margin: 0; }
+.an-raiz .ai-diving-composer .ai-composer-chip { max-width: 220px; }
+.an-raiz .ai-composer-model { white-space: nowrap; overflow: hidden; }
+.an-raiz .ai-composer-model-text { overflow: hidden; text-overflow: ellipsis; }
+.an-envio { margin: 8px 0 0; padding: 0 12px; font-size: var(--text-xs); line-height: 1.5; color: var(--text-tertiary); }
+.an-aviso > .seg { margin-left: auto; flex: none; }
+.an-antes .seg-item { padding: 2px 8px; }
+.an-paso-fuera .ddr-ind-txt { text-decoration: line-through; }
+.an-icono--cab { width: 28px; height: 28px; }
+.an-icono--cab[aria-pressed="true"] { background: var(--hover-bg); color: var(--accent-primary); }
+
+/* La conversación */
+.an-charla { display: flex; flex-direction: column; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.an-charla li { display: flex; flex-direction: column; gap: 8px; }
+.an-yo { align-self: flex-end; max-width: 90%; margin: 0; padding: 8px 12px; border-radius: var(--radius-lg); background: var(--surface-overlay); font-size: var(--text-sm); line-height: 1.5; color: var(--text-primary); overflow-wrap: anywhere; }
+.an-ella { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-sm); line-height: 1.5; color: var(--text-secondary); overflow-wrap: anywhere; }
+.an-ella p { margin: 0; }
+.an-ella b { font-weight: var(--weight-medium); color: var(--text-primary); }
+.an-ella-ver { align-self: flex-start; padding: 0; }
+.an-ella small { font-size: var(--text-xs); color: var(--text-tertiary); }
+
+/* Dónde corre la IA y qué ve */
+.an-ia .ww-header { padding: 0 0 16px; border: none; background: none; }
+.an-ia .wsx-opciones { padding: 0; }
+.an-ia .wsx-opcion { font: inherit; }
+.an-ia .wsx-opcion:disabled { opacity: .55; cursor: default; }
+.an-ia-modelo { padding: 16px 0; }
+.an-ia .an-ia-etiqueta { padding: 0 0 8px; }
+.an-ia-clave svg { color: var(--feedback-warning-text); }
+.an-ia-pie { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
 /* Sesión nueva */
 .an-soltar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 24px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); color: var(--text-secondary); font-size: var(--text-sm); }
 .an-idea { flex-direction: row; align-items: center; gap: 12px; }
