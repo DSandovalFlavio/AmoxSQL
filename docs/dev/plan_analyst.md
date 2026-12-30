@@ -1,6 +1,6 @@
 # Plan · Analyst: analizar con clics y preguntas
 
-> Escrito el 2026-12-30 leyendo `main` en `a39fb3f` (6.1.0). Estado: **propuesta, sin código**.
+> Escrito el 2026-12-30 leyendo `main` en `a39fb3f` (6.1.0). Estado: **F0 hecha** (sin pantalla todavía); el resto, propuesta.
 > Mockup que se puede usar: [`mockup_analyst.html`](mockup_analyst.html) (IA simulada, datos inventados).
 
 ## 1. Qué es y para quién
@@ -80,6 +80,9 @@ cuando la IA contesta algo distinto de lo que se está viendo.
   conversación. La regla general queda en [`biblia_visual.html`](biblia_visual.html) § Composición.
 - **Dec-107 · Una frase calculada bajo cada resultado** («Centro is the highest…: 34 % of the total»). La escribe
   AmoxSQL con reglas fijas, sin IA, y calla cuando no aplica (varios grupos, tras un filtro del resultado…).
+- **Dec-108 · Se copia lo que es lento de leer** (matiza la Dec-100, con los tiempos de la F0). Excel, CSV y JSON se
+  copian a una tabla temporal, por detrás de la primera vista; Parquet y las tablas se leen donde están: ahí la copia
+  ahorra poco y 50 millones de filas ocupan 3,3 GB de memoria.
 
 ## 5. Las fases
 
@@ -87,7 +90,24 @@ cuando la IA contesta algo distinto de lo que se está viendo.
 
 **F0 · Los pasos.** Módulo puro: lista de pasos → SQL y vuelta (Dec-98), con `pasos.js` como única fuente del SQL.
 Arreglos de `pasos.js` del §3. Medir un clic con 1, 10 y 50 millones de filas, y un Excel grande.
-*Cierra cuando:* ida y vuelta idéntica, un bloque editado a mano sobrevive, y hay tiempos medidos.
+*Cierra cuando:* ida y vuelta idéntica, un bloque editado a mano sobrevive, y hay tiempos medidos. **Hecha**
+(`server/flujos/listaDePasos.js`).
+
+| Mediana por clic, leyendo la copia (leyendo el archivo) | 1 M CSV | 10 M CSV | 50 M Parquet | Excel 200 mil | Excel 1 M |
+|---|---|---|---|---|---|
+| Copiarlo entero, una vez | 0,2 s | 1,5 s | 4,9 s | 1,4 s | 6,1 s |
+| Filtrar (las primeras 1.000 filas) | 7 ms (83 ms) | 9 ms (111 ms) | 13 ms (50 ms) | 7 ms (51 ms) | 8 ms |
+| Resumir por región | 13 ms (149 ms) | 94 ms (850 ms) | 0,7 s (0,6 s) | 9 ms (1,3 s) | 14 ms |
+| Ordenar todo | 95 ms (290 ms) | 1,1 s (2,4 s) | 11,4 s (15,3 s) | 34 ms (1,3 s) | 94 ms |
+| Cinco pasos | 17 ms (205 ms) | 69 ms (1,0 s) | 0,3 s (1,3 s) | 14 ms (1,3 s) | 16 ms |
+
+En un i3-8100 con 16 GB (`scripts/medirAnalyst.mjs`). No incluye contar el total de filas ni pintar la tabla: eso se
+mide en la F1. La primera vista del archivo sale en 0,1 s o menos en todos los casos.
+
+**Lo que hereda cada fase:** los pasos a medias no caben en el `.sql` (`componer` dice cuál es), así que la sesión los
+guarda aparte (F1); las rutas se escriben como llegan, y para que el archivo viaje tendrán que ser relativas al proyecto
+(F1); quien edite un paso con comentario propio debe decidir si el comentario sigue valiendo (F2); y el motor no deja
+hacer una vista con un paso de pivotar, que es lo que hace una celda del notebook (F3).
 
 **F1 · La pantalla.** Analyst junto al IDE, el interruptor de la barra de título, archivos, sesiones (Dec-99),
 la tabla paginada y la sesión nueva.
@@ -155,3 +175,4 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 |---|---|---|
 | 2026-12-30 | — | Plan y mockup. El SQL que enseña el mockup se corrió en DuckDB en cinco casos (filtrar, resumir, comparar, combinar y calcular) y da lo mismo que la pantalla |
 | 2026-12-30 | — | El autor aprueba las opciones y rechaza el aspecto del primer mockup: usaba los tokens, pero no la composición de la app. Rehecho sobre el armazón real y Deep Dive (Dec-106); la biblia visual gana la sección Composición. La lógica de los pasos no cambió y vuelve a dar lo mismo que DuckDB en los cinco casos |
+| 2026-12-30 | F0 | `listaDePasos.js` (lista ⇄ `.sql`), `lexicoSql.js` y seis pasos propios en `pasos.js` (calcular, primeras filas, ocultar, renombrar, combinar, comparar). Una huella por bloque, para que mejorar el SQL de un paso en otra versión no dé por «tocados» los archivos de antes. En Data Flow: «00123» deja de ser un número, las comillas en los nombres de columna ya no rompen el paso y `having` admite condiciones (falta su pantalla); 1.340 configuraciones de antes dan el mismo SQL, letra por letra. Dec-108 |
