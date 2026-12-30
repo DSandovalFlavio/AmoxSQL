@@ -165,6 +165,18 @@ un paso, combinar con otro archivo (avisa si faltan parejas o si se duplican fil
 construir encima: uno de nube por proveedor y dos locales. Mide si los pasos aciertan más que el SQL libre.
 Necesita claves del autor y tiene un coste de uso.
 
+*Estado (2026-12-30): el banco y el medidor están hechos; falta la medición completa.*
+- **Dec-118 · 20 preguntas, no 40** (el autor pidió gastar menos). Cada una mide algo distinto; dos no tienen
+  respuesta en los datos (acertar es decirlo) y dos siguen a una respuesta anterior. `scripts/lib/bancoAnalyst.mjs`.
+- La respuesta correcta se calcula en JavaScript, aparte del motor y de los pasos. `probarBancoAnalyst.mjs` lo
+  comprueba sin IA, y que una respuesta mala no pase por buena.
+- `server/analyst/preguntar.js` es lo que se le dice al modelo y cómo se lee lo que contesta: la F5 parte de ahí.
+  Ve columnas, tipos y 5 filas (Dec-103).
+- `medirPreguntasAnalyst.mjs` compara pasos con SQL libre. Acepta los proveedores de AmoxSQL o un conector de fuera.
+  Sólo se le da otra oportunidad si algo no corrió, con el error que vería la app.
+- Primera prueba: Haiku 5.5, 3 preguntas con pasos, 3 bien a la primera; unos 2.500 tokens de entrada y 400 de
+  salida por pregunta. Es sólo una muestra para saber cuánto gasta.
+
 **F5 · La IA en la lista.** La caja, la propuesta, la conversación, la configuración de la primera vez (Dec-103).
 *Cierra cuando:* el banco pasa el listón que se fije con los datos de F4.
 
