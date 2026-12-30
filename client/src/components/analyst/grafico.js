@@ -61,13 +61,10 @@ export function graficoDe(elegido, datos) {
     if (!opciones.x.includes(x)) opciones.x.unshift(x);
     const esFecha = claseDe(cols.find(c => c.nombre === x).tipo) === 'fecha';
     const grupos = new Set(datos.filas.map(f => String(f[x])));
-    const letras = [...grupos].reduce((n, g) => n + (esFecha ? 8 : g.length) + 2, 0);
     const config = {
         chartType: tipo, xAxisKey: x, yAxisKeys: y, splitByKey: partir, sortMode: esFecha ? 'x-asc' : 'natural',
         ...(tipo === 'scatter' ? { showXAxisTitle: true, showYAxisTitle: true } : {}),
         ...(tipo === 'area' ? { zeroBaseline: 'on' } : {}),     // un área cortada por abajo exagera
-        // Texto y no número: para `deStoryFlow` un 0 es «sin decir», y salen en vertical aunque quepan.
-        ...(tipo !== 'bar-horizontal' && tipo !== 'scatter' && letras <= 120 ? { xAxisLabelAngle: '0' } : {}),
     };
     if (POR_GRUPO.has(tipo) && grupos.size > MAX_GRUPOS) return { falta: 'muchos', n: grupos.size, x, config, opciones };
     // La figura suma las filas de un mismo grupo: si las hay, se dice.

@@ -256,7 +256,7 @@ export function leerPaneles(codigo, previo, { base }) {
         c.showYAxisTitle = !!b.tituloY;
         if (typeof b.tituloY === 'string') c.customAxisTitles = { ...(c.customAxisTitles || {}), y: b.tituloY === (c.yAxisKeys || []).join(', ') ? '' : b.tituloY };
     }
-    if (cambio('angulo')) c.xAxisLabelAngle = b.angulo ? -Number(b.angulo) : 0;
+    if (cambio('angulo')) c.xAxisLabelAngle = b.angulo === 0 ? 'horizontal' : b.angulo ? -Number(b.angulo) : 0;
     if (cambio('gridX') || cambio('gridY')) {
         const horizontal = String(c.chartType).startsWith('bar-horizontal');
         const h = horizontal ? b.gridX : b.gridY, v = horizontal ? b.gridY : b.gridX;

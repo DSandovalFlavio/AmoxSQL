@@ -338,6 +338,46 @@ console.log('El código manda');
     bien('un Vega-Lite de fuera: los paneles leen tipo y columnas, y se dibuja tal cual', deFuera.chartType === 'bar' && deFuera.xAxisKey === 'categoria' && igualJ(especFinal(deFuera, op), fuera));
 }
 
+console.log('Etiquetas de las categorías');
+{
+    // Los textos que el eje X dibuja de verdad: su ángulo y si se enciman.
+    const etiquetas = async (config, filas, ancho = 700) => {
+        const spec = deStoryFlow({ xAxisKey: 'k', yAxisKeys: ['v'], ...config }, { filas, colores });
+        const avisos = [];
+        const vista = new vega.View(vega.parse(compilarFigura(spec, { tema: temaVega(null, { colores }), ancho, alto: 400, avisos })), { renderer: 'none' });
+        vista.data('dataset', prepararFilas(filas));
+        await vista.runAsync();
+        const textos = [];
+        (function rec(n) { if (n.role === 'axis-label') textos.push(...n.items.filter(i => i.opacity !== 0)); (n.items || []).forEach(rec); })(vista.scenegraph().root);
+        const abajo = textos.filter(t => filas.some(f => String(f.k) === String(t.datum.value)) || t.datum.value instanceof Date || typeof t.datum.value === 'number' && t.datum.value > 1e11);
+        vista.finalize();
+        const xs = abajo.map(t => [t.bounds.x1, t.bounds.x2]).sort((a, b) => a[0] - b[0]);
+        return { n: abajo.length, centradas: abajo.every(t => Math.abs((t.bounds.x1 + t.bounds.x2) / 2 - t.x) < 1.5), alturas: abajo.every(t => t.bounds.y1 >= t.y - 3), angulo: [...new Set(abajo.map(t => ((t.angle || 0) + 360) % 360))].join(), encima: xs.some((x, i) => i && x[0] < xs[i - 1][1] - 0.5), avisos };
+    };
+    const filas = (n, nombre) => Array.from({ length: n }, (_, i) => ({ k: nombre(i), v: i + 1 }));
+    const pocas = filas(4, i => ['Norte', 'Centro', 'Sur', 'Occidente'][i]), muchas = filas(30, i => `Categoria larga ${i}`);
+    for (const chartType of ['bar', 'line', 'area', 'waterfall']) {
+        const p = await etiquetas({ chartType }, pocas), m = await etiquetas({ chartType }, muchas);
+        bien(`${chartType}: pocas en horizontal, muchas en vertical`, p.n === 4 && p.angulo === '0' && !p.encima && p.centradas && p.alturas && m.centradas && m.alturas && m.n === 30 && m.angulo === '270' && !m.avisos.length, JSON.stringify({ p, m }));
+    }
+    bien('las mismas, en una figura estrecha, en vertical', (await etiquetas({ chartType: 'bar' }, pocas, 180)).angulo === '270');
+    const forzada = await etiquetas({ chartType: 'bar', xAxisLabelAngle: 'horizontal' }, muchas);
+    bien('0° a propósito: horizontal, y sin encimarse', forzada.angulo === '0' && !forzada.encima && forzada.n > 1 && forzada.n < 30, JSON.stringify(forzada));
+    bien('45° sigue igual', (await etiquetas({ chartType: 'bar', xAxisLabelAngle: 45 }, pocas)).angulo === '315');
+    const meses = filas(6, i => `2025-0${i + 1}-15`);
+    const deMes = await etiquetas({ chartType: 'bar', dateAggregation: 'month' }, meses);
+    bien('fechas agrupadas: se mide lo que se lee', deMes.n === 6 && deMes.angulo === '0' && !deMes.encima, JSON.stringify(deMes));
+    const doble = await etiquetas({ chartType: 'bar', yAxisKeys: ['v', 'w'], rightYAxisKey: 'w', xAxisLabelAngle: 45 }, pocas.map(f => ({ ...f, w: 1 })));
+    bien('con varias capas manda el ángulo elegido', doble.angulo === '315' && !doble.avisos.length, JSON.stringify(doble));
+    const op = { filas: pocas, colores }, est = { chartType: 'bar', xAxisKey: 'k', yAxisKeys: ['v'] };
+    const auto = especBase(est, op);
+    bien('el automático no se escribe en el código', !JSON.stringify(auto).includes('labelAngle'));
+    const h = asimilarCodigo(especBase({ ...est, xAxisLabelAngle: 'horizontal' }, op), est, op);
+    bien('y el 0° escrito en el código vuelve al panel', h.xAxisLabelAngle === 'horizontal' && !h.extras, JSON.stringify(h.extras));
+    const facetas = deStoryFlow({ ...est, facetKey: 'f' }, { filas: pocas.map(f => ({ ...f, f: 'a' })), colores });
+    bien('pequeños múltiplos siguen compilando', (await dibujar(facetas, pocas.map(f => ({ ...f, f: 'a' })))).avisos.length === 0);
+}
+
 console.log('La galería');
 for (const g of GALLERY_CHARTS) {
     try {

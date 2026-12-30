@@ -216,7 +216,8 @@ export function deStoryFlow(config, { filas = [], colores = ['#00c4c6'] } = {}) 
         title: tituloX,
         grid: horizontal ? gridH : gridV,
         domain: !!c.showAxisLines,
-        ...(c.xAxisLabelAngle ? { labelAngle: -Number(c.xAxisLabelAngle) } : {}),
+        // 0 es «automático»: sin ángulo en el spec, lo decide `motor.js` al dibujar, que sabe el ancho.
+        ...(c.xAxisLabelAngle === 'horizontal' ? { labelAngle: 0 } : c.xAxisLabelAngle ? { labelAngle: -Number(c.xAxisLabelAngle) } : {}),
         ...(c.axisLabelMaxChars > 0 ? { labelLimit: Math.round(c.axisLabelMaxChars * 6.5) } : {}),
     };
     const continuo = tipo === 'line' || tipo === 'area' || tipo === 'scatter';

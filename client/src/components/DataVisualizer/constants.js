@@ -398,7 +398,7 @@ export const DEFAULT_CONFIG = {
     showXAxisTitle: false,
     showYAxisTitle: false,
     customAxisTitles: { x: '', y: '' },
-    xAxisLabelAngle: 0,
+    xAxisLabelAngle: 0,                        // 0 automático (horizontal si caben) | 'horizontal' | 45 | 90
 
     // Line specific
     lineType: 'monotone',
