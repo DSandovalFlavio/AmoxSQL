@@ -266,6 +266,7 @@ const PASOS = {
 
 const operando = (o) => (o && o.column != null ? col(o.column) : String(o?.value).trim());
 const hayOperando = (o) => !!o && ((o.column != null && o.column !== '') || ES_NUMERO.test(String(o.value ?? '').trim()));
+const por = (columnas) => ((columnas || []).length ? `PARTITION BY ${columnas.map(col).join(', ')}` : '');
 const ANIO = (v) => Number.isInteger(Number(v)) && Number(v) > 0;
 
 /** Con qué coinciden dos archivos. `texto`: las dos columnas son de tipos distintos y se comparan como se leen. */
@@ -342,6 +343,29 @@ const PASOS_DE_LISTA = {
             const por = (c.groupColumns || []).map(col);
             return `SELECT ${[...por, `${a} AS ${col(`${c.column}_${c.first}`)}`, `${b} AS ${col(`${c.column}_${c.second}`)}`,
                 `round(100.0 * (${b} - ${a}) / nullif(${a}, 0), 1) AS "change_pct"`].join(', ')} FROM ${desde} AS _src${por.length ? ` GROUP BY ${por.join(', ')}` : ''}`;
+        },
+    },
+
+    // Los tres de la F5: antes pedían un paso SQL (lo midió el banco de la F4).
+    share_of_total: {
+        falta: (c) => (!c.column ? 'Choose the number to share out' : !String(c.name || '').trim() ? 'Give the new column a name' : null),
+        select: (c, desde) => `SELECT *, round(100.0 * ${col(c.column)} / nullif(sum(${col(c.column)}) OVER (${por(c.groupColumns)}), 0), 1) AS ${col(c.name)} FROM ${desde} AS _src`,
+    },
+
+    top_per_group: {
+        falta: (c) => (!(c.groupColumns || []).length ? 'Choose what to group by' : !c.column ? 'Choose the number that decides'
+            : Number.isInteger(Number(c.count)) && Number(c.count) > 0 ? null : 'Say how many rows to keep for each one'),
+        // Un empate deja a los dos: elegir uno sería al azar.
+        select: (c, desde) => `SELECT * FROM ${desde} AS _src QUALIFY rank() OVER (${por(c.groupColumns)} ORDER BY ${col(c.column)} ${c.direction === 'ASC' ? 'ASC' : 'DESC'} NULLS LAST) <= ${Number(c.count)}`,
+    },
+
+    change_from_previous: {
+        falta: (c) => (!c.column ? 'Choose the number to compare' : !c.orderColumn ? 'Choose what puts the rows in order'
+            : !['amount', 'percent', undefined].includes(c.as) ? 'Choose how to show the change' : !String(c.name || '').trim() ? 'Give the new column a name' : null),
+        select: (c, desde) => {
+            const k = col(c.column);
+            const antes = `lag(${k}) OVER (${[por(c.groupColumns), `ORDER BY ${col(c.orderColumn)}`].filter(Boolean).join(' ')})`;
+            return `SELECT *, ${c.as === 'percent' ? `round(100.0 * (${k} - ${antes}) / nullif(${antes}, 0), 1)` : `${k} - ${antes}`} AS ${col(c.name)} FROM ${desde} AS _src`;
         },
     },
 };

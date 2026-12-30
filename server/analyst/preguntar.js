@@ -29,10 +29,13 @@ Steps ({"type":...,"config":...}):
 - lookup (bring columns from another table): {"source":"<table>","keys":[{"left":"column here","right":"column there"}],"columns":["col"],"onlyMatches":true|false}. Summarize before it when the other table has one row per group.
 - pivot: {"groupColumn","pivotColumn","valueColumn","aggFunc":"SUM"} (one column for each value of pivotColumn)
 - compare_periods: {"column","dateColumn","groupColumns":[],"first":2024,"second":2025,"func":"SUM"} (leaves column_2024, column_2025 and change_pct)
+- share_of_total: {"column":"total","groupColumns":[],"name":"share_pct"} (adds the % each row is of the total; with groupColumns, of the total of its group). Summarize before it.
+- top_per_group: {"groupColumns":["region"],"column":"total","direction":"DESC"|"ASC","count":1} (the largest or smallest rows inside each group). Summarize before it.
+- change_from_previous: {"column":"total","orderColumn":"month","groupColumns":[],"as":"amount"|"percent","name":"change"} (adds the change from the row before; the first one is empty). Summarize before it. For the biggest drop, sort by it ASC afterwards.
 - convert: {"column","to":"number"|"date"|"text","format":"iso"|"dmy"|"mdy"} (text such as "1,234.50" to a number; what cannot be read is left empty)
 - deduplicate: {"keyColumns":[]} (empty: whole repeated rows)
 - drop_columns: {"columns":[]} · rename_columns: {"renames":[{"from","to"}]}
-- sql: {"sql":"SELECT ... FROM ${ENTRADA_SQL}"} in DuckDB. Only when the other steps cannot do it, such as a ranking inside each group, a share of the total or the previous row. It can read only ${ENTRADA_SQL}.
+- sql: {"sql":"SELECT ... FROM ${ENTRADA_SQL}"} in DuckDB. Only when the other steps cannot do it. It can read only ${ENTRADA_SQL}.
 
 If there are current steps, the question may continue them: reply with the complete new list, keeping what still applies.`;
 

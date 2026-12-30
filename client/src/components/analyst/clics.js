@@ -12,7 +12,8 @@ export const ENTRADA_SQL = 'previous_step';
 export const PASOS = {
     filter: 'Filter', group_aggregate: 'Summarize', sort: 'Sort', calculate: 'Calculate', lookup: 'Combine', first_rows: 'First rows',
     drop_columns: 'Hide columns', rename_columns: 'Rename a column', convert: 'Change the type', deduplicate: 'Remove repeated rows',
-    pivot: 'One column per value', compare_periods: 'Compare two years', sql: 'Custom SQL',
+    pivot: 'One column per value', compare_periods: 'Compare two years', share_of_total: 'Share of the total', top_per_group: 'Top of each group',
+    change_from_previous: 'Change from the row before', sql: 'Custom SQL',
 };
 
 // ── Las columnas ────────────────────────────────────────────────────────────
@@ -98,6 +99,13 @@ export function nuevoPaso(tipo, cols) {
         case 'pivot': {
             const textos = de(cols, 'texto').map(c => c.nombre);
             return paso(tipo, { groupColumn: textos[0] || '', pivotColumn: textos[1] || '', valueColumn: medida?.nombre || '', aggFunc: 'SUM' });
+        }
+        case 'share_of_total': return paso(tipo, { column: medida?.nombre || '', groupColumns: [], name: nombreLibre('share_pct', nombres) });
+        case 'top_per_group': { const g = mejorGrupo(cols.filter(c => c !== medida)); return paso(tipo, { groupColumns: g ? [g.nombre] : [], column: medida?.nombre || '', direction: 'DESC', count: 1 }); }
+        case 'change_from_previous': {
+            // Tras resumir por mes, el mes es un texto: por él van las filas.
+            const o = de(cols, 'fecha')[0] || cols.find(c => /^(year|quarter|month|week|day)( \d+)?$/.test(c.nombre)) || cols.find(c => c !== medida);
+            return paso(tipo, { column: medida?.nombre || '', orderColumn: o?.nombre || '', as: 'amount', name: nombreLibre('change', nombres) });
         }
         case 'compare_periods': {
             const g = de(cols, 'texto').find(c => papelDe({ nombre: c.nombre }) === 'dimension');

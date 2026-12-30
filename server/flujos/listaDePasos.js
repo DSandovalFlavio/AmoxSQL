@@ -139,6 +139,22 @@ const TIPOS = {
         falta: (c) => (Object.hasOwn(FUNCIONES, c.func || 'SUM') && c.func !== 'COUNT_DISTINCT' ? null : 'Choose what to calculate'),
         orden: (c) => (c.groupColumns || []).map(column => ({ column, direction: 'ASC' })),
     },
+    share_of_total: {
+        paso: PASOS_DE_LISTA.share_of_total,
+        frase: (c) => `Add ${c.name} = % of the total ${c.column}${(c.groupColumns || []).length ? ` of each ${y(c.groupColumns)}` : ''}`,
+        orden: (c, antes) => antes,
+    },
+    top_per_group: {
+        paso: PASOS_DE_LISTA.top_per_group,
+        frase: (c) => `Keep the ${Number(c.count) === 1 ? '' : `${c.count} `}${c.direction === 'ASC' ? 'smallest' : 'largest'} ${c.column} for each ${y(c.groupColumns)}`,
+        falta: (c) => (['ASC', 'DESC', undefined].includes(c.direction) ? null : 'Choose which ones to keep'),
+        orden: (c) => [...c.groupColumns.map(column => ({ column, direction: 'ASC' })), { column: c.column, direction: c.direction || 'DESC' }],
+    },
+    change_from_previous: {
+        paso: PASOS_DE_LISTA.change_from_previous,
+        frase: (c) => `Add ${c.name} = ${c.as === 'percent' ? '% change' : 'change'} in ${c.column} from the ${c.orderColumn} before${(c.groupColumns || []).length ? `, for each ${y(c.groupColumns)}` : ''}`,
+        orden: (c, antes) => (antes.length ? antes : [...(c.groupColumns || []), c.orderColumn].map(column => ({ column, direction: 'ASC' }))),
+    },
     sql: { frase: () => 'Custom SQL', falta: (c) => faltaSql(c.sql) },
 };
 TIPOS.filter.orden = (c, antes) => antes;
@@ -185,6 +201,8 @@ function columnasQueUsa(paso) {
         case 'deduplicate': return c.keyColumns || [];
         case 'pivot': return [c.groupColumn, c.pivotColumn, c.valueColumn];
         case 'lookup': return (c.keys || []).map(k => k.left);
+        case 'share_of_total': case 'top_per_group': return [c.column, ...(c.groupColumns || [])];
+        case 'change_from_previous': return [c.column, c.orderColumn, ...(c.groupColumns || [])];
         case 'compare_periods': return [c.column, c.dateColumn, ...(c.groupColumns || [])];
         default: return [];
     }

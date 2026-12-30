@@ -356,6 +356,54 @@ function Comparar({ config, cols, consulta, onCambiar }) {
     );
 }
 
+/** Las columnas por las que se separa, como fichas. `fuera`: las que no tiene sentido ofrecer. */
+function PorCada({ nombre, vacio, config, cols, fuera = [], onCambiar }) {
+    const grupos = config.groupColumns || [];
+    return (
+        <Grupo nombre={nombre}>
+            <Fichas textos={grupos} onQuitar={(i) => onCambiar({ ...config, groupColumns: grupos.filter((_, k) => k !== i) })} />
+            <Elegir etiqueta={nombre} valor="" vacio={vacio} opciones={cols.filter(x => claseDe(x.tipo) !== 'otro' && !fuera.includes(x.nombre) && !grupos.includes(x.nombre)).map(x => x.nombre)} onCambiar={(v) => onCambiar({ ...config, groupColumns: [...grupos, v] })} />
+        </Grupo>
+    );
+}
+const NombreNuevo = ({ config, cols, onCambiar }) => <Campo nombre="Name of the new column"><Escribir valor={config.name} onCambiar={(n) => onCambiar({ ...config, name: n.trim() ? nombreLibre(n.trim(), nombres(cols)) : '' }, 'nombre')} /></Campo>;
+
+function Parte({ config, cols, onCambiar }) {
+    return (
+        <>
+            <Campo nombre="Number"><Elegir valor={config.column} opciones={numericas(cols)} onCambiar={(column) => onCambiar({ ...config, column })} /></Campo>
+            <PorCada nombre="Out of the total of each" vacio="The whole table" config={config} cols={cols} fuera={[config.column]} onCambiar={onCambiar} />
+            <NombreNuevo config={config} cols={cols} onCambiar={onCambiar} />
+            <p className="ddp-vacio">Each row shows its part of the total, in percent. To see it by group, summarize first.</p>
+        </>
+    );
+}
+
+function MejoresDeCada({ config, cols, onCambiar }) {
+    return (
+        <>
+            <PorCada nombre="For each" vacio="Add a column…" config={config} cols={cols} fuera={[config.column]} onCambiar={onCambiar} />
+            <Campo nombre="Keep the rows with the"><Elegir valor={config.direction || 'DESC'} opciones={[['DESC', 'largest'], ['ASC', 'smallest']]} onCambiar={(direction) => onCambiar({ ...config, direction })} /></Campo>
+            <Campo nombre="Number"><Elegir valor={config.column} opciones={numericas(cols)} onCambiar={(column) => onCambiar({ ...config, column })} /></Campo>
+            <Campo nombre="How many of each"><Escribir valor={config.count} inputMode="numeric" onCambiar={(count) => onCambiar({ ...config, count: count.trim() }, 'filas')} /></Campo>
+            <p className="ddp-vacio">If two rows tie, both stay.</p>
+        </>
+    );
+}
+
+function Cambio({ config, cols, onCambiar }) {
+    return (
+        <>
+            <Campo nombre="Number"><Elegir valor={config.column} opciones={numericas(cols)} onCambiar={(column) => onCambiar({ ...config, column })} /></Campo>
+            <Campo nombre="Compared with the row before, in order of"><Elegir valor={config.orderColumn} opciones={cols.filter(c => c.nombre !== config.column).map(c => c.nombre)} onCambiar={(orderColumn) => onCambiar({ ...config, orderColumn })} /></Campo>
+            <Campo nombre="Shown as"><Elegir valor={config.as || 'amount'} opciones={[['amount', 'the difference'], ['percent', 'a percentage']]} onCambiar={(as) => onCambiar({ ...config, as })} /></Campo>
+            <PorCada nombre="Separately for each" vacio="Add a column…" config={config} cols={cols} fuera={[config.column, config.orderColumn]} onCambiar={onCambiar} />
+            <NombreNuevo config={config} cols={cols} onCambiar={onCambiar} />
+            <p className="ddp-vacio">It needs one row for each month, year or whatever you compare: summarize first.</p>
+        </>
+    );
+}
+
 function EnSql({ config, desde, onCambiar }) {
     const [texto, setTexto] = useState(config.sql);
     const [visto, setVisto] = useState(config.sql);
@@ -371,7 +419,7 @@ function EnSql({ config, desde, onCambiar }) {
 }
 
 const FORMULARIOS = {
-    filter: Filtrar, group_aggregate: Resumir, sort: Ordenar, calculate: Calcular, lookup: Combinar, convert: Convertir, pivot: Pivotar, compare_periods: Comparar,
+    filter: Filtrar, group_aggregate: Resumir, sort: Ordenar, calculate: Calcular, lookup: Combinar, convert: Convertir, pivot: Pivotar, compare_periods: Comparar, share_of_total: Parte, top_per_group: MejoresDeCada, change_from_previous: Cambio,
     first_rows: ({ config, onCambiar }) => <Campo nombre="How many rows"><Escribir valor={config.count} inputMode="numeric" onCambiar={(count) => onCambiar({ ...config, count: count.trim() }, 'filas')} /></Campo>,
     drop_columns: ({ config, cols, onCambiar }) => <Grupo nombre="Columns to hide"><Casillas opciones={nombres(cols)} elegidas={config.columns} onCambiar={(columns) => onCambiar({ ...config, columns })} /></Grupo>,
     deduplicate: ({ config, cols, onCambiar }) => (

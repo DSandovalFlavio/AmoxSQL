@@ -273,7 +273,7 @@ async function valores(db, raiz, doc, { columna, anios = false, busca = '' }, op
 }
 
 /** Los que dejan las mismas filas que había: no hace falta contarlas. */
-const NO_CAMBIAN_FILAS = new Set(['sort', 'calculate', 'convert', 'drop_columns', 'rename_columns']);
+const NO_CAMBIAN_FILAS = new Set(['sort', 'calculate', 'convert', 'drop_columns', 'rename_columns', 'share_of_total', 'change_from_previous']);
 
 /**
  * Cuántas filas deja cada paso, y lo que conviene saber de él: `[{ filas, aviso? }]`.

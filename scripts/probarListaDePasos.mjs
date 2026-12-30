@@ -38,6 +38,9 @@ const TODOS = [
     { tipo: 'pivot', config: { groupColumn: 'region', pivotColumn: 'producto', valueColumn: 'ventas' } },
     { tipo: 'lookup', config: { source: { tipo: 'tabla', tabla: 'metas' }, keys: [{ left: 'region', right: 'zona' }], columns: ['meta'] } },
     { tipo: 'compare_periods', config: { column: 'ventas', dateColumn: 'fecha', groupColumns: ['region'], first: 2024, second: 2025 } },
+    { tipo: 'share_of_total', config: { column: 'ventas', groupColumns: ['region'], name: 'parte' } },
+    { tipo: 'top_per_group', config: { groupColumns: ['region'], column: 'ventas', direction: 'DESC', count: 2 } },
+    { tipo: 'change_from_previous', config: { column: 'ventas', orderColumn: 'fecha', groupColumns: ['region'], as: 'percent', name: 'cambio' } },
     { tipo: 'sql', config: { sql: "SELECT *, ')' AS raro -- un ) suelto\nFROM {antes}" } },
 ];
 const doc = (...pasos) => ({ titulo: '¿Qué región vendió más?', origen: T, pasos });
@@ -178,6 +181,10 @@ console.log('— un paso a medias o imposible');
     mal1({ tipo: 'group_aggregate', config: { aggregations: [{ func: 'SUM(1)) --', column: 'a' }] } }, /calculate/);
     mal1({ tipo: 'calculate', config: { name: 'x', left: { value: '1; DROP' }, operator: '+', right: { value: 2 } } }, /two values/);
     mal1({ tipo: 'compare_periods', config: { column: 'v', dateColumn: 'f', first: 2024, second: 2024 } }, /different/);
+    mal1({ tipo: 'top_per_group', config: { groupColumns: ['r'], column: 'v', count: 0 } }, /how many/);
+    mal1({ tipo: 'top_per_group', config: { groupColumns: ['r'], column: 'v', count: 1, direction: '; DROP' } }, /which/);
+    mal1({ tipo: 'change_from_previous', config: { column: 'v', name: 'x' } }, /order/);
+    mal1({ tipo: 'share_of_total', config: { column: 'v', name: ' ' } }, /name/);
     mal1({ tipo: 'first_rows', config: { count: '3 OFFSET 1' } }, /how many/);
     mal1({ tipo: 'sql', config: { sql: 'SELECT 1) , x AS (SELECT 2' } }, /without its/);
     mal1({ tipo: 'sql', config: { sql: 'DELETE FROM ventas' } }, /only read/);

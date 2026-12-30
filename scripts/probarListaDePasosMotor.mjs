@@ -66,6 +66,16 @@ try {
     casi('por trimestre', await correr(doc(suma([{ column: 'fecha', unit: 'quarter' }], { func: 'COUNT', column: '*', alias: 'n' }))), agrupar(V, f => `${f.fecha.slice(0, 4)}-Q${Math.ceil(+f.fecha.slice(5, 7) / 3)}`).map(([k, f]) => [k, f.length]));
     casi('comparar 2024 y 2025', await correr(doc(paso('compare_periods', { column: 'ventas', dateColumn: 'fecha', groupColumns: ['producto'], first: 2024, second: 2025 }))),
         agrupar(V, f => f.producto).map(([p, f]) => { const a = S(f.filter(EN('2024'))), b = S(f.filter(EN('2025'))); return [p, a, b, Math.round(1000 * (b - a) / a) / 10]; }));
+    const porMes = agrupar(V, f => f.fecha.slice(0, 7)).map(([m, f]) => [m, S(f)]);
+    const r1 = (n) => Math.round(n * 10) / 10;
+    const MES = suma([{ column: 'fecha', unit: 'month' }], { func: 'SUM', column: 'ventas', alias: 't' });
+    casi('el cambio contra el mes anterior, y en %', await correr(doc(MES, paso('change_from_previous', { column: 't', orderColumn: 'month', name: 'c' }), paso('change_from_previous', { column: 't', orderColumn: 'month', as: 'percent', name: 'p' }))),
+        porMes.map(([m, t], i) => { const a = porMes[i - 1]?.[1]; return [m, t, i ? t - a : null, i ? r1(100 * (t - a) / a) : null]; }));
+    const REGPROD = suma(['region', 'producto'], { func: 'SUM', column: 'ventas', alias: 't' });
+    const rp = agrupar(V, f => f.region).map(([r, f]) => [r, agrupar(f, x => x.producto).map(([p, g]) => [r, p, S(g)]), S(f)]);
+    casi('el mayor de cada grupo', await correr(doc(REGPROD, paso('top_per_group', { groupColumns: ['region'], column: 't', count: 1 }))), rp.map(([, ps]) => ps.toSorted((a, b) => b[2] - a[2])[0]));
+    casi('el % dentro de cada grupo', await correr(doc(REGPROD, paso('share_of_total', { column: 't', groupColumns: ['region'], name: 'x' }))), rp.flatMap(([, ps, t]) => ps.map(p => [...p, r1(100 * p[2] / t)])));
+    comprobar('un empate se queda con los dos', (await correr({ titulo: 'x', origen: { tipo: 'sql', sql: 'SELECT * FROM (VALUES (1, 5), (1, 5), (1, 3), (2, NULL)) t(g, v)' }, pasos: [paso('top_per_group', { groupColumns: ['g'], column: 'v', count: 1 })] })).length === 3);
     casi('combinar con las metas y calcular (entre cero, vacío)', await correr(doc(S2025[0], suma(['region'], { func: 'SUM', column: 'ventas', alias: 'ventas' }),
         paso('lookup', { source: { tipo: 'archivo', ruta: ruta('metas.csv') }, keys: [{ left: 'region', right: 'zona' }], columns: ['meta'] }),
         paso('calculate', { name: 'parte', left: { column: 'ventas' }, operator: '/', right: { column: 'meta' } }))),
