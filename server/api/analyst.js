@@ -42,11 +42,12 @@ rutas.delete('/api/analyst/sesiones/:id', conProyecto((req) => { sesiones.borrar
 /** Un archivo como punto de partida: `{ origen, hojas? }`. */
 rutas.post('/api/analyst/abrir', conProyecto((req) => resultado.abrir(ctx.ROOT_DIR, req.body?.ruta)));
 
-/** Una página de una respuesta. Si la ventana deja de esperarla, se corta. */
-rutas.post('/api/analyst/ver', conProyecto(async (req, res) => {
-    const { origen, pasos, titulo, desde, cuantas, contar } = req.body || {};
+/** Una consulta de la pantalla: si la ventana deja de esperarla, se corta. */
+const consulta = (fn) => conProyecto(async (req, res) => {
+    const { origen, pasos, titulo } = req.body || {};
     // Un archivo se lee aunque dbt tenga la base; una tabla de esa base, no.
-    if (origen?.tipo === 'tabla' && dbManager.prestada) throw new resultado.ErrorDeAnalyst('ocupada', 'dbt is using this database. It will be back as soon as dbt finishes.');
+    const deTabla = [origen, ...(Array.isArray(pasos) ? pasos : []).map(p => p?.config?.source)].some(o => o?.tipo === 'tabla');
+    if (deTabla && dbManager.prestada) throw new resultado.ErrorDeAnalyst('ocupada', 'dbt is using this database. It will be back as soon as dbt finishes.');
     const trackId = crypto.randomUUID();
     let cancelada = false;
     res.on('close', () => {
@@ -55,8 +56,16 @@ rutas.post('/api/analyst/ver', conProyecto(async (req, res) => {
         // Sólo si es la que corre: un aviso sin dueño se lo lleva la consulta siguiente.
         if (dbManager.isRunning(resultado.CARRIL, trackId)) dbManager.interruptQuery(resultado.CARRIL);
     });
-    return resultado.ver(dbManager, ctx.ROOT_DIR, { origen, pasos, titulo }, { desde, cuantas, contar, trackId, cancelada: () => cancelada });
-}));
+    return fn({ origen, pasos, titulo }, req.body, { trackId, cancelada: () => cancelada });
+});
+
+/** Una página de una respuesta. */
+rutas.post('/api/analyst/ver', consulta((doc, { desde, cuantas, contar, hasta }, o) => resultado.ver(dbManager, ctx.ROOT_DIR, doc, { desde, cuantas, contar, hasta, ...o })));
+/** Las filas que deja cada paso, y lo que conviene saber de él. */
+rutas.post('/api/analyst/revisar', consulta((doc, _, o) => resultado.revisar(dbManager, ctx.ROOT_DIR, doc, o)));
+/** Para editar un paso: las columnas que recibe (`pasos`: los de antes) y los valores de una. */
+rutas.post('/api/analyst/columnas', consulta((doc, _, o) => resultado.columnas(dbManager, ctx.ROOT_DIR, doc, o)));
+rutas.post('/api/analyst/valores', consulta((doc, { columna, anios, busca }, o) => resultado.valores(dbManager, ctx.ROOT_DIR, doc, { columna, anios, busca }, o)));
 
 /** La copia de trabajo de un archivo (`refrescar`: de nuevo, porque cambió). Contesta cuando está. */
 rutas.post('/api/analyst/preparar', conProyecto((req) => resultado.preparar(dbManager, ctx.ROOT_DIR, req.body?.origen, { refrescar: req.body?.refrescar === true })));

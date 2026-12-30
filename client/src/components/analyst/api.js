@@ -17,6 +17,9 @@ export const guardarSesion = (id, sesion) => pedir('PUT', `sesiones/${id}`, sesi
 export const borrarSesion = (id) => pedir('DELETE', `sesiones/${id}`);
 export const abrirArchivo = (ruta) => pedir('POST', 'abrir', { ruta });
 export const verRespuesta = (cuerpo, signal) => pedir('POST', 'ver', cuerpo, signal);
+export const revisarPasos = (cuerpo, signal) => pedir('POST', 'revisar', cuerpo, signal);
+export const columnasDeEntrada = (cuerpo, signal) => pedir('POST', 'columnas', cuerpo, signal);
+export const valoresDe = (cuerpo, signal) => pedir('POST', 'valores', cuerpo, signal);
 export const prepararArchivo = (origen, refrescar = false) => pedir('POST', 'preparar', { origen, refrescar });
 
 /** Las tablas de la base abierta: `[{ esquema, tabla }]`. */

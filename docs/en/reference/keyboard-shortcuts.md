@@ -82,6 +82,13 @@ AmoxSQL is built to be driven from the keyboard. This page lists every available
 | Ctrl + Z | Undo (each tab keeps its own history) |
 | Ctrl + Shift + Z | Redo |
 
+## Analyst
+
+| Shortcut | Action |
+|---|---|
+| Ctrl + Z | Undo the last change to a session |
+| Ctrl + Shift + Z | Redo it |
+
 ## View
 
 | Shortcut | Action |

@@ -74,7 +74,9 @@ console.log('— la tabla de atajos');
     const tecla = (key, m = {}) => ({ key, code: m.code, ctrlKey: !!m.ctrl, shiftKey: !!m.shift, altKey: !!m.alt, metaKey: !!m.meta });
     const id = (e, mac = false) => atajoDe(e, mac)?.id;
     bien('los ids no se repiten', new Set(ATAJOS.map(a => a.id)).size === ATAJOS.length);
-    bien('las teclas no se repiten', new Set(ATAJOS.map(a => a.teclas)).size === ATAJOS.length);
+    // Las del editor y las de Analyst nunca están a la vez: ahí Ctrl+Z puede ser de los dos.
+    const sinAnalyst = ATAJOS.filter(a => a.donde !== 'analyst');
+    bien('las teclas no se repiten', new Set(sinAnalyst.map(a => a.teclas)).size === sinAnalyst.length && ATAJOS.filter(a => a.donde === 'analyst').every(a => !ATAJOS.some(b => b !== a && b.teclas === a.teclas && b.donde !== 'editor')));
     bien('Ctrl+S', id(tecla('s', { ctrl: true })) === 'guardar');
     bien('Ctrl+S con Bloq Mayús', id(tecla('S', { ctrl: true })) === 'guardar');
     bien('Ctrl+Shift+S no es Ctrl+S', id(tecla('S', { ctrl: true, shift: true })) === 'guardarComo');
@@ -252,7 +254,7 @@ async function foto(pg, nombre) {
     fs.writeFileSync(path.join(process.env.AMOX_CAPTURAS, `${nombre}.png`), Buffer.from(r.result.data, 'base64'));
 }
 
-// ── Analyst (F1): la otra vista de la misma ventana ─────────────────────────
+// ── Analyst (F1 y F2): la otra vista de la misma ventana ─────────────────────────
 async function analyst(app) {
     console.log('— Analyst');
     fs.writeFileSync(path.join(PROYECTO, 'ventas.csv'), `id,region\n${Array.from({ length: 120 }, (_, i) => `${i},R${i % 3}`).join('\n')}\n`);
@@ -275,6 +277,42 @@ async function analyst(app) {
     e = await app.js(`${ver} v[0].click(); await t.dormir(600); const s = document.querySelectorAll('.tab-item').length - document.querySelectorAll('.an-raiz .tab-item').length; v[1].click(); await t.dormir(600);
       return { s, pagina: document.querySelector('.an-ep--act .an-pagina')?.innerText };`);
     bien('ir a Studio y volver no pierde nada en ninguna', e.s === pestanas && /51–100/.test(e.pagina), { ...e, pestanas });
+
+    console.log('— Analyst: los clics');
+    fs.writeFileSync(path.join(PROYECTO, 'tienda.csv'), 'fecha,zona,importe\n2024-05-01,Norte,900\n2025-01-10,Norte,30\n2025-02-11,Sur,20\n2025-03-12,Centro,50\n');
+    fs.writeFileSync(path.join(PROYECTO, 'metas.csv'), 'Zona,meta\nNorte,40\nCentro,45\n');
+    // `clic(sel, texto)`: el primero a la vista que empieza así. `datos()`: la tabla de la abierta, cuando ya no cambia.
+    const A = `const hasta = async (f, ms = 9000) => { const h = Date.now() + ms; while (Date.now() < h) { const x = f(); if (x) return x; await t.dormir(80); } throw new Error('no llegó: ' + f); };
+      const clic = async (sel, txt = '') => (await hasta(() => [...document.querySelectorAll('.an-raiz ' + sel + ', .an-menu ' + sel)].find(x => x.offsetParent && !x.disabled && x.textContent.trim().startsWith(txt)))).click();
+      const filas = () => [...document.querySelectorAll('.an-ep--act tbody tr')].map(x => [...x.children].map(y => y.innerText).join(':')).join(' ');
+      const poner = (el, v) => { Object.getOwnPropertyDescriptor((el.tagName === 'SELECT' ? HTMLSelectElement : HTMLInputElement).prototype, 'value').set.call(el, v); el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); };
+      const queDe = (x) => hasta(() => filas() === x).then(() => true, () => filas());
+      const indice = () => [...document.querySelectorAll('.an-paso-txt')].map(x => x.innerText.replace(/\\s+/g, ' '));`;
+    e = await app.js(`${A} await hasta(() => [...document.querySelectorAll('.an-raiz .file-item')].some(x => x.textContent.includes('tienda.csv'))); [...document.querySelectorAll('.an-raiz .file-item')].find(x => x.textContent.includes('tienda.csv')).click();
+      await hasta(() => filas().includes('Norte:900')); await clic('.an-col', 'fecha'); await clic('.menu-item', 'Filter');
+      const anio = await hasta(() => [...document.querySelectorAll('.ddp select')].find(x => [...x.options].some(o => o.value === '2025'))); poner(anio, '2025');
+      await queDe('2025-01-10:Norte:30 2025-02-11:Sur:20 2025-03-12:Centro:50');
+      await clic('.an-col', 'zona'); await clic('.menu-item', 'Summarize by zona'); await hasta(() => filas().split(' ').length === 3 && filas().includes('Centro:50'));
+      await clic('.an-col', 'importe'); await clic('.menu-item', 'Largest first');
+      return await queDe('Centro:50 Norte:30 Sur:20');`);
+    bien('qué zona vendió más en 2025, sin escribir SQL', e === true, e);
+    e = await app.js(`${A} await clic('.an-acciones button', 'Combine'); const s = await hasta(() => document.querySelector('.ddp select')); poner(s, 'ametas.csv');
+      await hasta(() => filas().includes('Norte:30:40')); await clic('.an-acciones button', 'Calculate'); const r = await queDe('Centro:50:45:5 Norte:30:40:-10 Sur:20:NULL:NULL');
+      await clic('.ddp button', 'Done'); await hasta(() => indice().some(x => /1 without a match/.test(x))); return { r, i: indice() };`);
+    bien('y cuánto le falta a cada una, avisando de la que no tiene meta', e.r === true && /1 without a match/.test(e.i[3]) && e.i.length === 5, e);
+    await foto(app, 'analyst-pasos');
+    e = await app.js(`${A} await clic('.ddr-ind-item', '2'); const r = await hasta(() => /after step 2 of 5/.test(document.querySelector('.an-aviso')?.innerText)); const f = filas(); await clic('.an-aviso button', 'Show the final');
+      await hasta(() => filas().includes('Centro:50:45:5')); return { r, f, panel: !!document.querySelector('.an-raiz .ddp') };`);
+    bien('un paso enseña su resultado, y se vuelve al final', e.r && e.f.split(' ').length === 3 && !e.panel, e);
+    await app.js(`${A} document.activeElement?.blur(); (await hasta(() => { const x = document.querySelectorAll('.an-raiz [title="Remove this step"]'); return x.length === 5 && x; }))[3].click(); await hasta(() => /cannot be calculated/.test(document.querySelector('.an-aviso')?.innerText));`);
+    bien('quitar un paso del que depende otro lo dice', true);
+    await app.tecla('ctrl+z');
+    e = await app.js(`${A} return await queDe('Centro:50:45:5 Norte:30:40:-10 Sur:20:NULL:NULL');`);
+    bien('Ctrl+Z lo devuelve', e === true, e);
+    e = await app.js(`${A} await clic('.ai-chart-btn', 'Continue'); await hasta(() => document.querySelectorAll('.an-raiz .ddr-ind-ep').length === 3); await hasta(() => filas().includes('Centro:50:45:5'));
+      document.querySelector('.an-ep--act td[data-col="0"]').click(); await clic('.menu-item', 'Keep only Centro'); const r = await queDe('Centro:50:45:5'); return { r, i: indice().length };`);
+    bien('otra respuesta parte del resultado de ésta, con un clic en una celda', e.r === true && e.i === 1, e);
+    await app.js(`${A} await clic('.ddp button', 'Done'); await clic('.ddr-ind-preg', 'ventas'); await t.dormir(900);`);
 
     await app.cdp('Page.enable');
     await app.js(`const i = Object.assign(document.createElement('input'), { type: 'file', id: 'prueba-archivo' }); document.body.append(i);`);

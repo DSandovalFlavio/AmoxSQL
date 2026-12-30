@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { prepararArchivo, verRespuesta } from './api';
+import { prepararArchivo, revisarPasos, verRespuesta } from './api';
 import { claveDeDatos, nombreDeArchivo } from './modelo';
 import { vigilar } from '../../state/vigilante';
 
@@ -12,11 +12,13 @@ const alRefrescar = new Set();
  * - Mientras llega una página nueva se sigue viendo la de antes (`esperando`).
  * - Un archivo grande enseña sus primeras filas al momento. La copia y el total llegan
  *   después, y sólo si la respuesta está abierta (`activa`): las demás no copian nada.
+ * - `hasta`: el resultado tras ese paso, en vez del final. `revision`: las filas que deja cada
+ *   paso y sus avisos; se piden después de la tabla, para no hacerla esperar.
  * - Con Analyst escondido (`visible` false) no se pide nada.
  */
-export default function useResultado(respuesta, { activa, visible, cuantas }) {
+export default function useResultado(respuesta, { activa, visible, cuantas, hasta = null }) {
     const { origen, pasos, titulo } = respuesta;
-    const clave = claveDeDatos(respuesta);
+    const clave = claveDeDatos(respuesta, hasta);
     const [donde, setDonde] = useState({ clave, pagina: 0 });
     const pagina = donde.clave === clave ? donde.pagina : 0;
     const [vuelta, setVuelta] = useState(0);
@@ -33,7 +35,7 @@ export default function useResultado(respuesta, { activa, visible, cuantas }) {
         // Lo último que se sabe de estas mismas filas: su total no se vuelve a contar al pasar página.
         const antes = r.clave === clave ? r.datos : null;
         const sabido = antes && antes.vuelta === vuelta ? antes.total : null;
-        verRespuesta({ origen, pasos, titulo, desde: pagina * cuantas, cuantas, contar: sabido === null }, corte.signal)
+        verRespuesta({ origen, pasos, titulo, hasta, desde: pagina * cuantas, cuantas, contar: sabido === null }, corte.signal)
             .then((d) => { hecho.current = peticion; setR({ clave, error: null, datos: { ...d, total: d.total ?? sabido, vuelta } }); setEsperando(false); })
             .catch((e) => { if (corte.signal.aborted) return; hecho.current = peticion; setR({ clave, datos: null, error: e }); setEsperando(false); });
         return () => corte.abort();
@@ -52,29 +54,52 @@ export default function useResultado(respuesta, { activa, visible, cuantas }) {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [pendiente, clave]);
 
-    // El archivo cambió en el disco: se mira de nuevo. Si hay copia, el servidor dirá que es de antes.
-    const suyo = origen?.tipo === 'archivo' ? nombreDeArchivo(origen.ruta).toLowerCase() : null;
+    // Las cuentas de cada paso, cuando la tabla ya está. No dependen de cuál se esté viendo.
+    const [revision, setRevision] = useState({ clave: null });
+    const deRevision = `${vuelta}|${claveDeDatos(respuesta)}`;
+    const toca = activa && visible && pasos.length > 0 && r.clave === clave && datos && datos.vuelta === vuelta && !pendiente && revision.clave !== deRevision;
     useEffect(() => {
-        if (!suyo) return undefined;
+        if (!toca) return undefined;
+        const corte = new AbortController();
+        revisarPasos({ origen, pasos }, corte.signal)
+            .then((x) => setRevision({ ...x, clave: deRevision }))
+            .catch(() => { if (!corte.signal.aborted) setRevision({ clave: deRevision, origen: null, pasos: [] }); });
+        return () => corte.abort();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [toca, deRevision]);
+
+    // El archivo cambió en el disco: se mira de nuevo. Si hay copia, el servidor dirá que es de antes.
+    const archivos = [origen, ...pasos.map(p => p.config?.source)].filter(o => o?.tipo === 'archivo');
+    const suyos = [...new Set(archivos.map(o => nombreDeArchivo(o.ruta).toLowerCase()))].join('|');
+    useEffect(() => {
+        if (!suyos) return undefined;
+        const lista = suyos.split('|');
         let espera;
         const quitar = vigilar((aviso) => {
-            if (nombreDeArchivo(aviso.ruta).toLowerCase() !== suyo) return;
+            if (!lista.includes(nombreDeArchivo(aviso.ruta).toLowerCase())) return;
             clearTimeout(espera);
             espera = setTimeout(() => setVuelta(v => v + 1), 600);      // una carpeta sincronizada escribe en varias veces
         });
-        const otra = (nombre) => { if (nombre === suyo) setVuelta(v => v + 1); };
+        const otra = (otros) => { if (otros.some(n => lista.includes(n))) setVuelta(v => v + 1); };
         alRefrescar.add(otra);
         return () => { clearTimeout(espera); quitar(); alRefrescar.delete(otra); };
-    }, [suyo]);
+    }, [suyos]);
 
     const refrescar = useCallback(async () => {
         setRefrescando(true);
-        try { await prepararArchivo(origen, true); setDonde({ clave, pagina: 0 }); for (const f of alRefrescar) f(suyo); } finally { setRefrescando(false); }
+        const cambiados = datos?.cambiados || [];
+        try {
+            for (const o of archivos) if (cambiados.includes(nombreDeArchivo(o.ruta))) await prepararArchivo(o, true);
+            setDonde({ clave, pagina: 0 });
+            for (const f of alRefrescar) f(cambiados.map(n => n.toLowerCase()));
+        } finally { setRefrescando(false); }
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [clave]);
+    }, [clave, datos]);
 
     return {
-        datos, error: r.clave === clave ? r.error : null, pagina, esperando, preparando: pendiente, refrescando, refrescar,
+        datos, error: r.clave === clave ? r.error : null, pagina, esperando,
+        // Mientras llega la nueva, la de antes; sus filas pueden no ser las de ahora.
+        revision: revision.clave ? { ...revision, alDia: revision.clave === deRevision } : null, preparando: pendiente, refrescando, refrescar,
         irA: useCallback((p) => setDonde({ clave, pagina: Math.max(0, p) }), [clave]),
         reintentar: useCallback(() => setVuelta(v => v + 1), []),
     };

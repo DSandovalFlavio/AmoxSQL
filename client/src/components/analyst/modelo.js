@@ -24,15 +24,51 @@ export function nuevaSesion(respuesta) {
 
 export const conRespuesta = (s, r) => ({ ...s, activa: r.id, respuestas: [...s.respuestas, r] });
 export const conCambio = (s, id, cambios) => ({ ...s, respuestas: s.respuestas.map(r => (r.id === id ? { ...r, ...cambios } : r)) });
-/** Sin una respuesta: la abierta pasa a ser su vecina. */
+/** Sin una respuesta: la abierta pasa a ser su vecina, y las que partían de ella se quedan con sus pasos. */
 export function sinRespuesta(s, id) {
     const i = s.respuestas.findIndex(r => r.id === id);
-    const respuestas = s.respuestas.filter(r => r.id !== id);
+    const fuera = s.respuestas[i];
+    const respuestas = s.respuestas.filter(r => r.id !== id)
+        .map(r => (r.origen?.tipo === 'respuesta' && r.origen.id === id ? { ...r, origen: fuera.origen, pasos: [...fuera.pasos, ...r.pasos] } : r));
     return { ...s, respuestas, activa: s.activa === id ? (respuestas[i] || respuestas[i - 1])?.id ?? null : s.activa };
 }
 
+/**
+ * Una respuesta que parte de otra (`origen: { tipo: 'respuesta', id }`), dicha entera: el origen
+ * del que sale todo y los pasos de las dos. Así, cambiar la primera cambia la segunda.
+ * `previos`: cuántos pasos no son suyos. `de`: la respuesta de la que parte, si es de otra.
+ */
+export function aplanar(s, r, vistas = new Set()) {
+    if (r.origen?.tipo !== 'respuesta') return { origen: r.origen, pasos: r.pasos, previos: 0, de: null };
+    const de = s.respuestas.find(x => x.id === r.origen.id);
+    if (!de || vistas.has(r.id)) return { origen: null, pasos: r.pasos, previos: 0, de: null };
+    const antes = aplanar(s, de, new Set([...vistas, r.id]));
+    return { origen: antes.origen, pasos: [...antes.pasos, ...r.pasos], previos: antes.pasos.length, de };
+}
+export const continuacion = (r) => ({ ...nuevaRespuesta({ tipo: 'respuesta', id: r.id }, `${r.titulo} (continued)`) });
+
 /** Lo que decide qué filas se ven: si no cambia, no hay nada que volver a pedir. */
-export const claveDeDatos = (r) => JSON.stringify([r.origen, r.pasos]);
+export const claveDeDatos = (r, hasta = null) => JSON.stringify([r.origen, r.pasos, hasta]);
+
+// ── Deshacer ────────────────────────────────────────────────────────────────
+
+const MAX_ATRAS = 60;
+export const HISTORIA = { atras: [], adelante: [], clave: null };
+/**
+ * Anota cómo estaba la sesión antes de un cambio. `clave`: los cambios seguidos con la misma
+ * (escribir en una caja) son uno solo; `'mismo'` es parte del cambio anterior.
+ */
+export function anotar(h, antes, clave = null) {
+    if (h.atras.length && (clave === 'mismo' || (clave && clave === h.clave))) return { ...h, adelante: [] };
+    return { atras: [...h.atras, { respuestas: antes.respuestas, activa: antes.activa }].slice(-MAX_ATRAS), adelante: [], clave };
+}
+/** Un paso atrás (o adelante): `{ historia, sesion }`, o null si no hay. */
+export function volver(h, s, atras = true) {
+    const [de, a] = atras ? ['atras', 'adelante'] : ['adelante', 'atras'];
+    const x = h[de].at(-1);
+    if (!x) return null;
+    return { historia: { [de]: h[de].slice(0, -1), [a]: [...h[a], { respuestas: s.respuestas, activa: s.activa }], clave: null }, sesion: { ...s, ...x } };
+}
 
 // ── Las pestañas ────────────────────────────────────────────────────────────
 

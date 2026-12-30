@@ -82,6 +82,13 @@ AmoxSQL está pensado para operarse con el teclado. Esta página lista todos los
 | Ctrl + Z | Deshacer (cada pestaña guarda su historia) |
 | Ctrl + Shift + Z | Rehacer |
 
+## Analyst
+
+| Atajo | Acción |
+|---|---|
+| Ctrl + Z | Deshacer el último cambio de una sesión |
+| Ctrl + Shift + Z | Rehacerlo |
+
 ## Vista
 
 | Atajo | Acción |

@@ -268,7 +268,34 @@ const operando = (o) => (o && o.column != null ? col(o.column) : String(o?.value
 const hayOperando = (o) => !!o && ((o.column != null && o.column !== '') || ES_NUMERO.test(String(o.value ?? '').trim()));
 const ANIO = (v) => Number.isInteger(Number(v)) && Number(v) > 0;
 
+/** Con qué coinciden dos archivos. `texto`: las dos columnas son de tipos distintos y se comparan como se leen. */
+const juntaDe = (keys) => keys.map(k => { const t = k.texto ? '::VARCHAR' : ''; return `_src.${col(k.left)}${t} = _other.${col(k.right)}${t}`; }).join(' AND ');
+
+/**
+ * Un texto como número o como fecha; lo que no se entiende queda vacío. Las comas sólo se
+ * quitan donde van las de los miles («1,234.50»): en «12,5» no se adivina.
+ */
+const FORMATOS_DE_FECHA = { iso: null, dmy: ['%d/%m/%Y', '%d-%m-%Y', '%d.%m.%Y'], mdy: ['%m/%d/%Y', '%m-%d-%Y', '%m.%d.%Y'], excel: null };
+const convertido = (c) => {
+    const k = col(c.column);
+    if (c.to === 'text') return `${k}::VARCHAR`;
+    const t = `trim(${k}::VARCHAR)`;
+    if (c.to === 'number') {
+        const n = `regexp_replace(${t}, '[$] ?', '')`;
+        return `TRY_CAST(CASE WHEN regexp_full_match(${n}, '-?[0-9]{1,3}(,[0-9]{3})+([.][0-9]+)?') THEN replace(${n}, ',', '') ELSE ${n} END AS DOUBLE)`;
+    }
+    if (c.format === 'excel') return `(DATE '1899-12-30' + TRY_CAST(floor(TRY_CAST(${t} AS DOUBLE)) AS INTEGER))`;
+    const f = FORMATOS_DE_FECHA[c.format];
+    return f ? `TRY_STRPTIME(${t}, ['${f.join("', '")}'])::DATE` : `TRY_CAST(TRY_CAST(${t} AS TIMESTAMP) AS DATE)`;
+};
+
 const PASOS_DE_LISTA = {
+    convert: {
+        falta: (c) => (!c.column ? 'Choose a column' : !['number', 'date', 'text'].includes(c.to) ? 'Choose what to turn it into'
+            : c.to === 'date' && !Object.hasOwn(FORMATOS_DE_FECHA, c.format || 'iso') ? 'Choose how the dates are written' : null),
+        select: (c, desde) => `SELECT * REPLACE (${convertido(c)} AS ${col(c.column)}) FROM ${desde} AS _src`,
+    },
+
     calculate: {
         falta: (c) => (!String(c.name || '').trim() ? 'Give the new column a name'
             : !['+', '-', '*', '/'].includes(c.operator) ? 'Choose an operation'
@@ -301,8 +328,7 @@ const PASOS_DE_LISTA = {
         // `lectura`: el SELECT del otro archivo, que lo da la lista.
         select: (c, desde, { lectura } = {}) => {
             const trae = c.columns.map(x => (typeof x === 'string' ? `_other.${col(x)}` : `_other.${col(x.name)} AS ${col(x.alias || x.name)}`));
-            const junta = c.keys.map(k => `_src.${col(k.left)} = _other.${col(k.right)}`).join(' AND ');
-            return `SELECT _src.*, ${trae.join(', ')} FROM ${desde} AS _src ${c.onlyMatches ? 'INNER' : 'LEFT'} JOIN (${lectura}) AS _other ON ${junta}`;
+            return `SELECT _src.*, ${trae.join(', ')} FROM ${desde} AS _src ${c.onlyMatches ? 'INNER' : 'LEFT'} JOIN (${lectura}) AS _other ON ${juntaDe(c.keys)}`;
         },
     },
 
@@ -320,4 +346,4 @@ const PASOS_DE_LISTA = {
     },
 };
 
-module.exports = { PASOS, PASOS_DE_LISTA, PERIODOS, ordenar, nombreDeGrupo, col };
+module.exports = { PASOS, PASOS_DE_LISTA, PERIODOS, ordenar, nombreDeGrupo, col, juntaDe, convertido };

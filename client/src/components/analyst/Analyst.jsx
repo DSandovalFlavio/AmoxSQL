@@ -9,7 +9,8 @@ import Inicio from './Inicio';
 import Sesion from './Sesion';
 import { Archivos, Sesiones } from './Lateral';
 import { abrirArchivo, borrarSesion, guardarSesion, leerSesion, listarArchivos, listarSesiones, listarTablas } from './api';
-import { conCambio, conRespuesta, crearColaDeGuardado, esDeDatos, guardarPestanas, leerPestanas, nuevaRespuesta, nuevaSesion, sinPestana, sinRespuesta } from './modelo';
+import { coincide, teclasDe } from '../../utils/atajos';
+import { anotar, conCambio, conRespuesta, crearColaDeGuardado, esDeDatos, guardarPestanas, leerPestanas, nuevaRespuesta, nuevaSesion, HISTORIA, sinPestana, sinRespuesta, volver } from './modelo';
 
 const NUEVA = 'nueva';
 const ENTRADAS = [
@@ -55,16 +56,32 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
         ...(l || []).filter(x => x.id !== s.id),
     ]), []);
 
-    /** El único camino por el que cambia una sesión: la pantalla, la lista y el disco. */
-    const cambiar = useCallback((id, fn) => {
+    // Lo que se puede deshacer de cada sesión abierta. No se guarda: es de este rato.
+    const [historias, setHistorias] = useState({});
+    const suHistoria = useRef({});
+    const ponerHistoria = useCallback((id, h) => { suHistoria.current = { ...suHistoria.current, [id]: h }; setHistorias(suHistoria.current); }, []);
+
+    /**
+     * El único camino por el que cambia una sesión: la pantalla, la lista y el disco. Lo que toca
+     * a sus respuestas se puede deshacer; `clave`, como en `modelo.anotar`.
+     */
+    const cambiar = useCallback((id, fn, clave) => {
         const antes = ahora.current.sesiones[id];
         const despues = antes && fn(antes);
         if (!despues || despues === antes) return;
+        if (despues.respuestas !== antes.respuestas && clave !== 'sinHistoria') ponerHistoria(id, anotar(suHistoria.current[id] || HISTORIA, antes, clave));
         const s = { ...despues, actualizada: new Date().toISOString() };
         ponerSesiones(x => ({ ...x, [id]: s }));
         cola.poner(id, s);
         ponerEnLista(s);
-    }, [cola, ponerEnLista, ponerSesiones]);
+    }, [cola, ponerEnLista, ponerHistoria, ponerSesiones]);
+    const deshacer = useCallback((id, atras) => {
+        const s = ahora.current.sesiones[id];
+        const v = s && volver(suHistoria.current[id] || HISTORIA, s, atras);
+        if (!v) return;
+        ponerHistoria(id, v.historia);
+        cambiar(id, () => v.sesion, 'sinHistoria');
+    }, [cambiar, ponerHistoria]);
 
     const abrirSesion = useCallback(async (id) => {
         if (!ahora.current.sesiones[id]) {
@@ -164,7 +181,8 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
         ponerPestanas(p => sinPestana(p, id));
         // Ya está en el disco, o en la cola: al volver a abrirla se lee de ahí.
         ponerSesiones(({ [id]: _, ...resto }) => resto);
-    }, [ponerPestanas, ponerSesiones]);
+        ponerHistoria(id, undefined);
+    }, [ponerHistoria, ponerPestanas, ponerSesiones]);
 
     const renombrar = useCallback(async ({ id, titulo }) => {
         const t = (await dialogo.promptAsync({ title: 'Rename session', defaultValue: titulo, confirmLabel: 'Rename' }))?.trim();
@@ -203,6 +221,20 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
         alternarLateral: () => setPlegado(v => !v),
         mostrar: (id) => { setPanel(id); setPlegado(false); },
     }), [nueva, abrir, abrirTabla, cerrar, activa, abiertas, ponerPestanas]);
+
+    // Ctrl+Z en la sesión. En una caja de texto, la tecla es de la caja; con un diálogo delante, de nadie.
+    useEffect(() => {
+        if (!visible || !activa) return undefined;
+        const alPulsar = (e) => {
+            const atras = coincide(e, teclasDe('deshacerPaso'));
+            if ((!atras && !coincide(e, teclasDe('rehacerPaso'))) || e.defaultPrevented) return;
+            if (e.target.closest?.('input:not([type=checkbox]):not([type=radio]), textarea, [contenteditable]') || document.querySelector('[aria-modal="true"]')) return;
+            e.preventDefault();
+            deshacer(activa, atras);
+        };
+        window.addEventListener('keydown', alPulsar);
+        return () => window.removeEventListener('keydown', alPulsar);
+    }, [visible, activa, deshacer]);
 
     const enBarra = useMemo(() => [
         ...abiertas.filter(id => sesiones[id]).map(id => ({ id, name: sesiones[id].titulo })),
@@ -257,7 +289,7 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
                     {/* Las abiertas siguen montadas: al volver a una está en la misma página. */}
                     {abiertas.filter(id => sesiones[id]).map(id => (
                         <div key={id} className={id === activa ? 'an-sesion' : 'an-oculto'}>
-                            <Sesion sesion={sesiones[id]} visible={visible && id === activa} cambiar={cambiar} onOrigen={empezar} onOtroArchivo={enElectron ? examinar : () => { setPanel('files'); setPlegado(false); }}
+                            <Sesion sesion={sesiones[id]} visible={visible && id === activa} cambiar={cambiar} historia={historias[id]} archivos={archivos} tablas={tablas} onDeshacer={deshacer} onOrigen={empezar} onOtroArchivo={enElectron ? examinar : () => { setPanel('files'); setPlegado(false); }}
                                 onBuscarArchivo={enElectron ? buscarArchivo : null} onBorrarRespuesta={borrarRespuesta} />
                         </div>
                     ))}

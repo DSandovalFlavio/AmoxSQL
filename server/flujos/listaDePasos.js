@@ -53,13 +53,17 @@ const y = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.le
 const deAgregado = (a) => (a.func === 'COUNT' && a.column === '*' ? 'Count of rows' : `${FUNCIONES[a.func]} of ${a.column}`);
 const deGrupo = (g) => (typeof g === 'string' ? g : g.unit ? `${g.unit} of ${g.column}` : g.column);
 const deOperando = (o) => (o.column != null ? o.column : o.value);
-const deCondicion = (c) => `${c.column} ${OPERADORES[c.operator]}${SIN_VALOR.has(c.operator) ? '' : c.operator === 'BETWEEN' ? ` ${c.value} and ${c.value2}` : ` ${[].concat(c.value).join(', ')}`}`;
+// De una fecha se dice «on or after», no «at least».
+const DE_FECHA = { '>': 'is after', '>=': 'is on or after', '<': 'is before', '<=': 'is on or before' };
+const deCondicion = (c) => `${c.column} ${(c.tipo === 'fecha' && DE_FECHA[c.operator]) || OPERADORES[c.operator]}${SIN_VALOR.has(c.operator) ? '' : c.operator === 'BETWEEN' ? ` ${c.value} and ${c.value2}` : ` ${[].concat(c.value).join(', ')}`}`;
 const nombreDeAgregado = (a) => a.alias || (a.column === '*' ? 'count' : `${String(a.func).toLowerCase()}_${a.column}`);
 
 function repetido(nombres) {
     const vistos = new Set();
     return nombres.find(n => { const k = String(n).toLowerCase(); if (vistos.has(k)) return true; vistos.add(k); return false; }) ?? null;
 }
+
+const PRIMERO = { numero: ['smallest first', 'largest first'], fecha: ['oldest first', 'newest first'], texto: ['A to Z', 'Z to A'] };
 
 /**
  * Cada tipo: su definición en `pasos.js`, la frase que lee la persona, y lo que la lista
@@ -72,7 +76,9 @@ const TIPOS = {
         frase: (c) => `Keep rows where ${c.conditions.map(deCondicion).join(c.connector === 'OR' ? ' or ' : ' and ')}`,
         falta: (c) => (c.conditions.some(x => !x.column || !Object.hasOwn(OPERADORES, x.operator)) || !['AND', 'OR', undefined].includes(c.connector) ? 'Choose a column and a condition'
             : c.conditions.some(x => (!SIN_VALOR.has(x.operator) && vacio(x.value)) || (x.operator === 'BETWEEN' && vacio(x.value2))) ? 'Choose a value'
-                : c.conditions.some(x => x.operator === 'YEAR' && !/^\d{1,4}$/.test(String(x.value))) ? 'Choose a year' : null),
+                : c.conditions.some(x => x.operator === 'YEAR' && !/^\d{1,4}$/.test(String(x.value))) ? 'Choose a year'
+                    : c.conditions.some(x => x.tipo === 'numero' && !SIN_VALOR.has(x.operator) && [].concat(x.value, x.operator === 'BETWEEN' ? x.value2 : []).some(v => !/^-?(\d+(\.\d+)?|\.\d+)$/.test(String(v).trim()))) ? 'Write a number, without commas'
+                        : c.conditions.some(x => x.tipo === 'fecha' && ['=', '>', '>=', '<', '<=', 'BETWEEN'].includes(x.operator) && [x.value, x.operator === 'BETWEEN' ? x.value2 : x.value].some(v => !/^\d{4}-\d\d-\d\d/.test(String(v)))) ? 'Choose a date' : null),
     },
     group_aggregate: {
         paso: PASOS.group_aggregate,
@@ -88,9 +94,14 @@ const TIPOS = {
     },
     sort: {
         paso: PASOS.sort,
-        frase: (c) => `Sort by ${c.sortColumns.map(x => `${x.column}, ${x.direction === 'DESC' ? 'largest' : 'smallest'} first`).join(', then ')}`,
+        frase: (c) => `Sort by ${c.sortColumns.map(x => `${x.column}, ${(PRIMERO[x.tipo] || PRIMERO.numero)[x.direction === 'DESC' ? 1 : 0]}`).join(', then ')}`,
         falta: (c) => (c.sortColumns.some(x => !x.column || !['ASC', 'DESC', undefined].includes(x.direction)) ? 'Choose the column to sort by' : null),
         orden: (c) => c.sortColumns.map(x => ({ column: x.column, direction: x.direction || 'ASC' })),
+    },
+    convert: {
+        paso: PASOS_DE_LISTA.convert,
+        frase: (c) => `Turn ${c.column} into ${{ number: 'a number', date: 'a date', text: 'text' }[c.to]}`,
+        orden: (c, antes) => antes,
     },
     first_rows: { paso: PASOS_DE_LISTA.first_rows, frase: (c) => `Keep the first ${c.count} rows`, orden: (c, antes) => antes },
     calculate: {
@@ -158,6 +169,26 @@ function falta(paso) {
 
 /** La frase del paso: lo que lee la persona y el comentario de su bloque. Una sola línea. */
 const frase = (paso) => TIPOS[paso.tipo].frase(paso.config || {}).replace(/\s+/g, ' ').trim();
+
+/** Las columnas de su entrada que un paso necesita: si un paso de antes las quitó, no se puede calcular. */
+function columnasQueUsa(paso) {
+    const c = paso.config || {};
+    const nombres = (xs) => (xs || []).map(x => (typeof x === 'string' ? x : x?.column));
+    switch (paso.tipo) {
+        case 'filter': return nombres(c.conditions);
+        case 'group_aggregate': return [...nombres(c.groupColumns), ...nombres(c.aggregations).filter(x => x !== '*')];
+        case 'sort': return nombres(c.sortColumns);
+        case 'convert': return [c.column];
+        case 'calculate': return [c.left?.column, c.right?.column].filter(x => x != null);
+        case 'drop_columns': return c.columns || [];
+        case 'rename_columns': return (c.renames || []).map(r => r.from);
+        case 'deduplicate': return c.keyColumns || [];
+        case 'pivot': return [c.groupColumn, c.pivotColumn, c.valueColumn];
+        case 'lookup': return (c.keys || []).map(k => k.left);
+        case 'compare_periods': return [c.column, c.dateColumn, ...(c.groupColumns || [])];
+        default: return [];
+    }
+}
 
 // ── De dónde salen los datos ────────────────────────────────────────────────
 
@@ -449,4 +480,4 @@ function leer(archivo) {
     return { ok: true, doc, aMano };
 }
 
-module.exports = { componer, leer, falta, frase, construir, sqlDeOrigen, ErrorDePaso, TIPOS, VERSION };
+module.exports = { componer, leer, falta, frase, construir, sqlDeOrigen, columnasQueUsa, mismoNombre, ErrorDePaso, TIPOS, VERSION };

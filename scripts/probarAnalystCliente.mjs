@@ -72,5 +72,55 @@ const en = (d, h = 9) => ({ actualizada: new Date(2026, 11, d, h).toISOString() 
 igual('por fecha', m.porFecha([en(30), en(29, 23), en(25), en(2), { actualizada: '2020-01-01' }, {}], ahora).map(([t, l]) => [t, l.length]),
     [['Today', 1], ['Yesterday', 1], ['This week', 1], ['This month', 1], ['Older', 2]]);
 
+// ── F2: los clics ──
+const c = await import('../client/src/components/analyst/clics.js');
+const { createRequire } = await import('node:module');
+const { falta, frase } = createRequire(import.meta.url)('../server/flujos/listaDePasos.js');
+const COLS = [['fecha', 'DATE'], ['region', 'VARCHAR'], ['producto', 'VARCHAR'], ['folio', 'BIGINT'], ['ventas', 'DECIMAL(12,2)'], ['unidades', 'BIGINT'], ['alta', 'TIMESTAMP'], ['nota', 'VARCHAR[]'], ['activo', 'BOOLEAN']].map(([nombre, tipo]) => ({ nombre, tipo }));
+const col = (n) => COLS.find(x => x.nombre === n);
+const menuDe = (n, vs) => c.menuDeColumna(col(n), COLS, vs).filter(x => x !== '-');
+const elegir = (n, t) => menuDe(n).find(x => x.texto === t).paso;
+igual('resumir por región suma las ventas, no el folio', elegir('region', 'Summarize by region').config, { groupColumns: ['region'], aggregations: [{ func: 'SUM', column: 'ventas', alias: 'ventas' }] });
+igual('y se lee así', frase(elegir('fecha', 'Summarize by month')), 'Sum of ventas by month of fecha');
+igual('ordenar se dice según lo que hay', ['fecha', 'ventas', 'region'].map(n => frase(menuDe(n).find(x => x.icono === 'bajar').paso)), ['Sort by fecha, newest first', 'Sort by ventas, largest first', 'Sort by region, Z to A']);
+const acabados = COLS.flatMap(x => menuDe(x.nombre)).filter(x => !['Filter…', 'Rename…'].includes(x.texto));
+igual('lo que no lleva puntos suspensivos sale terminado', acabados.filter(x => falta(x.paso)).map(x => x.texto), []);
+igual('lo que los lleva, por terminar', ['region', 'ventas', 'fecha'].map(n => falta(elegir(n, 'Filter…'))), ['Choose a value', 'Choose a value', 'Choose a value']);
+const celda = (n, valor) => c.menuDeCelda(col(n), valor).filter(x => x !== '-');
+igual('una celda se queda o se quita', celda('region', 'Sur').map(x => frase(x.paso)), ['Keep rows where region is Sur', 'Keep rows where region is not Sur']);
+igual('una fecha: su año, su mes y su día', celda('fecha', '2025-12-09').map(x => frase(x.paso)), ['Keep rows where fecha is in 2025', 'Keep rows where fecha is on or after 2025-12-01 and fecha is before 2026-01-01', 'Keep rows where fecha is 2025-12-09']);
+igual('con hora, sin el día', celda('alta', '2025-12-09 10:00:00').length, 2);
+igual('una vacía', celda('ventas', null).map(x => falta(x.paso)), [null, null]);
+igual('una lista no se filtra', celda('nota', '[1]'), []);
+igual('todos los de celda salen terminados', COLS.filter(x => x.nombre !== 'nota').flatMap(x => celda(x.nombre, { fecha: '2025-01-02', alta: '2025-01-02 03:04:05' }[x.nombre] ?? '7')).filter(x => falta(x.paso)), []);
+igual('cada paso nuevo se puede construir o dice qué falta', Object.keys(c.PASOS).map(t => [t, falta(c.nuevoPaso(t, COLS))]).filter(([, f]) => f), [['filter', 'Choose a value'], ['lookup', 'Choose what to combine with'], ['drop_columns', 'Choose the columns to hide'], ['rename_columns', 'Give the column a new name'], ['compare_periods', 'Choose two different years']]);
+igual('y sin columnas tampoco se cae', Object.keys(c.PASOS).filter(t => { try { falta(c.nuevoPaso(t, [])); return false; } catch { return true; } }), []);
+igual('dos cuentas de la misma columna no se llaman igual', c.nombrarResumen({ groupColumns: ['ventas', { column: 'f', unit: 'month' }, { column: 'g', unit: 'month' }], aggregations: [{ func: 'SUM', column: 'ventas' }, { func: 'AVG', column: 'ventas' }, { func: 'COUNT', column: '*' }] }),
+    { groupColumns: ['ventas', { column: 'f', unit: 'month', alias: 'month' }, { column: 'g', unit: 'month', alias: 'month 2' }], aggregations: [{ func: 'SUM', column: 'ventas', alias: 'sum_ventas' }, { func: 'AVG', column: 'ventas', alias: 'avg_ventas' }, { func: 'COUNT', column: '*', alias: 'count' }] });
+igual('cómo están escritas las fechas', [['14/03/2025', '01/02/2025'], ['01/14/2025'], ['45730.0', null], ['2025-01-02'], []].map(c.formatoDeFecha), ['dmy', 'mdy', 'excel', 'iso', 'iso']);
+igual('combinar: por la que se llama igual, y sin pisar', c.emparejar(COLS, [{ nombre: 'Región', tipo: 'VARCHAR' }, { nombre: 'meta', tipo: 'BIGINT' }, { nombre: 'producto', tipo: 'VARCHAR' }].slice(0, 2)), { keys: [{ left: 'region', right: 'Región' }], columns: [{ name: 'meta' }] });
+igual('de clases distintas, como texto', c.pareja('folio', 'clave', COLS, [{ nombre: 'clave', tipo: 'VARCHAR' }]), { left: 'folio', right: 'clave', texto: true });
+igual('lo que se llama igual trae otro nombre', c.traer(['Ventas', 'meta'], COLS), [{ name: 'Ventas', alias: 'Ventas 2' }, { name: 'meta' }]);
+igual('el aviso de parejas', c.textoDeAviso({ tipo: 'parejas', sin: 2, repetidas: 1, ejemplos: ['Sur'] }, { config: {} }).corto, '2 without a match · repeats rows');
+
+// Una respuesta que parte de otra.
+const A = { ...m.nuevaRespuesta(O), pasos: [1, 2] };
+let h = m.conRespuesta(m.nuevaSesion(A), { ...m.continuacion(A), pasos: [3] });
+const B = h.respuestas[1];
+igual('parte de la otra y lleva sus pasos', [m.aplanar(h, B).pasos, m.aplanar(h, B).previos, m.aplanar(h, B).origen], [[1, 2, 3], 2, O]);
+igual('si se quita la primera, la segunda queda igual', [m.sinRespuesta(h, A.id).respuestas[0].pasos, m.sinRespuesta(h, A.id).respuestas[0].origen], [[1, 2, 3], O]);
+igual('en círculo no se cuelga', m.aplanar({ respuestas: [{ id: 'x', origen: { tipo: 'respuesta', id: 'x' }, pasos: [] }] }, { id: 'x', origen: { tipo: 'respuesta', id: 'x' }, pasos: [] }).origen, null);
+
+// Deshacer.
+const con = (x) => ({ titulo: 'T', respuestas: [x], activa: null });
+let H = m.HISTORIA;
+H = m.anotar(H, con(0)); H = m.anotar(H, con(1), 'caja'); H = m.anotar(H, con(2), 'caja'); H = m.anotar(H, con(3), 'mismo');
+igual('escribir en una caja es un solo cambio', H.atras.map(x => x.respuestas[0]), [0, 1]);
+const v1 = m.volver(H, { ...con(4), titulo: 'Otro' });
+igual('deshacer vuelve, y el nombre de la sesión no', [v1.sesion.respuestas, v1.sesion.titulo], [[1], 'Otro']);
+igual('y rehacer', m.volver(v1.historia, v1.sesion, false).sesion.respuestas, [4]);
+igual('sin nada que deshacer', m.volver(m.HISTORIA, con(0)), null);
+igual('un cambio nuevo olvida lo rehecho', m.anotar(v1.historia, con(1)).adelante, []);
+
 console.log(`\n${bien} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

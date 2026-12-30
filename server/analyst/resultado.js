@@ -10,12 +10,15 @@ const fs = require('fs');
 const path = require('path');
 const excel = require('../excel');
 const { formatoDe } = require('../fuentes');
-const { construir, componer, falta, frase, sqlDeOrigen, TIPOS } = require('../flujos/listaDePasos');
+const { construir, componer, falta, frase, sqlDeOrigen, columnasQueUsa, mismoNombre, TIPOS } = require('../flujos/listaDePasos');
+const { col, juntaDe, convertido } = require('../flujos/pasos');
 const copias = require('./copias');
 
 const CARRIL = 'analyst';
 const POR_PAGINA = 50;
 const MAX_POR_PAGINA = 500;
+const MAX_COLUMNAS_PIVOTE = 100;
+const MAX_VALORES = 200;
 
 /** Un fallo que la persona puede entender: `codigo` dice a la pantalla qué ofrecer. */
 class ErrorDeAnalyst extends Error {
@@ -84,7 +87,7 @@ function hojasDe(origen) {
  * repetidos o junta filas tampoco promete ninguno.
  */
 function sqlDePagina(partes, pasos, desde, cuantas) {
-    const con = `WITH ${partes.bloques.map(b => `${b.nombreSql} AS (\n${b.sql}\n)`).join(',\n')}\n`;
+    const con = `${conBloques(partes)}\n`;
     const limite = `LIMIT ${cuantas} OFFSET ${desde}`;
     if (partes.propio) return `${con}SELECT * FROM (\n${partes.cierre}\n) AS _fin ${limite}`;
     const final = partes.bloques[partes.bloques.length - 1].nombreSql;
@@ -92,59 +95,222 @@ function sqlDePagina(partes, pasos, desde, cuantas) {
     const orden = partes.orden ? `ORDER BY ${partes.orden}${pasos.some(p => p.tipo === 'sort') ? ', COLUMNS(*)' : ''}` : sinOrden ? 'ORDER BY ALL' : '';
     return `${con}SELECT * FROM ${final} ${orden} ${limite}`;
 }
-const sqlDeCuenta = (partes) => `WITH ${partes.bloques.map(b => `${b.nombreSql} AS (\n${b.sql}\n)`).join(',\n')}\nSELECT count(*) AS n FROM ${partes.propio ? `(\n${partes.cierre}\n) AS _fin` : partes.bloques[partes.bloques.length - 1].nombreSql}`;
+const sqlDeCuenta = (partes) => `${conBloques(partes)}\nSELECT count(*) AS n FROM ${finDe(partes)} AS _fin`;
+
+/**
+ * De dónde se lee un archivo: su copia si está, él mismo si no.
+ * `copia`: 'lista' · 'pendiente' · 'no' (se lee directo).
+ */
+async function fuenteDe(db, origen, raiz) {
+    if (origen?.tipo !== 'archivo') return { fuente: origen, copia: 'no', cambio: false };
+    const bytes = bytesDe(origen, raiz);
+    if (origen.formato === 'xlsx') try { excel.comprobarLibro(origen.ruta); } catch (e) { throw explicar(e, origen); }
+    if (!copias.seCopia(origen, bytes) || copias.fallo(db, origen)) return { fuente: origen, copia: 'no', cambio: false };
+    let c = copias.lista(db, origen);
+    if (!c && copias.esChico(origen, bytes)) {
+        try { await copias.preparar(db, origen, sqlDeOrigen(origen)); } catch (e) { throw explicar(e, origen); }
+        c = copias.lista(db, origen);
+    }
+    return c ? { fuente: { tipo: 'sql', sql: `SELECT * FROM ${c.tabla}` }, copia: 'lista', cambio: c.cambio } : { fuente: origen, copia: 'pendiente', cambio: false };
+}
+
+/**
+ * El documento, listo para correr: el origen y los archivos que se combinan apuntan a sus
+ * copias. `pasos` son los que se pueden calcular: hasta el primero a medias, o hasta el primero
+ * cuyo archivo no se puede leer.
+ */
+async function resolver(db, raiz, doc) {
+    const todos = pasosAqui(Array.isArray(doc?.pasos) ? doc.pasos : [], raiz);
+    const origen = enEstaMaquina(doc?.origen, raiz);
+    const faltas = todos.map(falta);
+    let corte = faltas.findIndex(Boolean);
+    let motivo = corte < 0 ? null : faltas[corte];
+    let roto = false;
+
+    const { fuente, copia, cambio } = await fuenteDe(db, origen, raiz);
+    const cambiados = cambio ? [nombre(origen.ruta)] : [];
+    const pasos = [];
+    for (const [i, p] of (corte < 0 ? todos : todos.slice(0, corte)).entries()) {
+        if (p.tipo !== 'lookup') { pasos.push(p); continue; }
+        const otro = p.config.source;
+        try {
+            const x = await fuenteDe(db, otro, raiz);
+            if (x.cambio && !cambiados.includes(nombre(otro.ruta))) cambiados.push(nombre(otro.ruta));
+            // Uno grande se copia por detrás; mientras, se lee directo.
+            if (x.copia === 'pendiente') copias.preparar(db, otro, sqlDeOrigen(otro)).catch(() => { /* se seguirá leyendo directo */ });
+            pasos.push({ ...p, config: { ...p.config, source: x.fuente } });
+        } catch (e) { corte = i; motivo = explicar(e, otro).message; roto = true; break; }
+    }
+    return { origen, fuente, todos, pasos, faltas, corte, motivo, roto, copia, cambiados };
+}
+
+const conBloques = (partes) => `WITH ${partes.bloques.map(b => `${b.nombreSql} AS (\n${b.sql}\n)`).join(',\n')}`;
+const finDe = (partes) => (partes.propio ? `(\n${partes.cierre}\n)` : partes.bloques[partes.bloques.length - 1].nombreSql);
+
+/** Un pivote abre una columna por valor: con miles, la tabla no se puede ni leer. */
+async function comprobarPivotes(q, fuente, pasos) {
+    for (const [i, p] of pasos.entries()) {
+        if (p.tipo !== 'pivot') continue;
+        const partes = construir({ origen: fuente, pasos: pasos.slice(0, i) });
+        const n = Number((await q(`${conBloques(partes)}\nSELECT count(DISTINCT ${col(p.config.pivotColumn)}) AS n FROM ${finDe(partes)} AS _fin`)).rows[0].n);
+        if (n > MAX_COLUMNAS_PIVOTE) throw Object.assign(new Error(`${p.config.pivotColumn} has ${n.toLocaleString('en-US')} different values, and each one would be a column (up to ${MAX_COLUMNAS_PIVOTE})`), { paso: i });
+    }
+}
+
+/** Tras un error del motor: qué paso lo causa y por qué, probando uno más cada vez. Null si es el origen. */
+async function culpable(q, fuente, pasos, n) {
+    let columnas = [];
+    for (let i = 0; i <= pasos.length; i++) {
+        const hasta = pasos.slice(0, i);
+        try {
+            if (i && hasta[i - 1].tipo === 'pivot') await comprobarPivotes(q, fuente, hasta);
+            columnas = Object.keys((await q(sqlDePagina(construir({ origen: fuente, pasos: hasta }), hasta, 0, n))).types);
+        } catch (e) {
+            if (/Interrupted/i.test(e.message)) throw e;
+            if (!i) return null;
+            const sin = columnasQueUsa(pasos[i - 1]).find(c => !columnas.some(x => mismoNombre(x, c)));
+            return { paso: i - 1, motivo: sin === undefined ? explicar(e).message : `It needs the column “${sin}”, which is not there anymore` };
+        }
+    }
+    return null;
+}
 
 /**
  * Una página de una respuesta.
  *
  * `total` es null mientras no se sabe sin leer el archivo entero: lo sabrá la copia.
  * `copia`: 'lista' · 'pendiente' (la pantalla pide `preparar` y vuelve) · 'no' (se lee directo).
- * `aMedias`: el primer paso sin terminar; la tabla es la de los pasos de antes.
+ * `aMedias`: el primer paso sin terminar, o que ya no se puede calcular (`roto`); la tabla es la
+ * de los pasos de antes.
+ * `hasta`: ver el resultado tras ese paso (su índice), sin dejar de decir los demás.
  */
-async function ver(db, raiz, doc, { desde = 0, cuantas = POR_PAGINA, contar = true, trackId, cancelada } = {}) {
-    const todos = pasosAqui(Array.isArray(doc?.pasos) ? doc.pasos : [], raiz);
-    const origen = enEstaMaquina(doc?.origen, raiz);
+async function ver(db, raiz, doc, { desde = 0, cuantas = POR_PAGINA, contar = true, hasta = null, trackId, cancelada } = {}) {
     const n = Math.min(Math.max(1, Math.trunc(Number(cuantas)) || POR_PAGINA), MAX_POR_PAGINA);
     const d = Math.max(0, Math.trunc(Number(desde)) || 0);
-
-    const faltas = todos.map(falta);
-    const corte = faltas.findIndex(Boolean);
-    const pasos = corte < 0 ? todos : todos.slice(0, corte);
-
-    // De dónde se lee: la copia si está, el archivo si no.
-    let fuente = origen;
-    let copia = 'no';
-    let cambio = false;
-    if (origen?.tipo === 'archivo') {
-        const bytes = bytesDe(origen, raiz);
-        if (origen.formato === 'xlsx') try { excel.comprobarLibro(origen.ruta); } catch (e) { throw explicar(e, origen); }
-        if (copias.seCopia(origen, bytes) && !copias.fallo(db, origen)) {
-            let c = copias.lista(db, origen);
-            if (!c && copias.esChico(origen, bytes)) {
-                try { await copias.preparar(db, origen, sqlDeOrigen(origen)); } catch (e) { throw explicar(e, origen); }
-                c = copias.lista(db, origen);
-            }
-            copia = c ? 'lista' : 'pendiente';
-            if (c) { fuente = { tipo: 'sql', sql: `SELECT * FROM ${c.tabla}` }; cambio = c.cambio; }
-        }
-    }
+    const x = await resolver(db, raiz, doc);
+    const { origen, fuente, todos, faltas, copia } = x;
+    let { corte, motivo, roto } = x;
+    let pasos = Number.isInteger(hasta) ? x.pasos.slice(0, hasta + 1) : x.pasos;
 
     const opciones = { lane: CARRIL, trackId, cancelada };
-    try {
+    const q = (sql) => db.queryWithMetadata(sql, opciones);
+    const pagina = async () => {
+        await comprobarPivotes(q, fuente, pasos);
         const partes = construir({ origen: fuente, pasos });
-        const r = await db.queryWithMetadata(sqlDePagina(partes, pasos, d, n + 1), opciones);
+        const r = await q(sqlDePagina(partes, pasos, d, n + 1));
         const hayMas = r.rows.length > n;
         const filas = hayMas ? r.rows.slice(0, n) : r.rows;
         let total = !hayMas && (filas.length || !d) ? d + filas.length : null;
-        if (total === null && contar && copia !== 'pendiente') total = Number((await db.queryWithMetadata(sqlDeCuenta(partes), opciones)).rows[0].n);
+        if (total === null && contar && copia !== 'pendiente') total = Number((await q(sqlDeCuenta(partes))).rows[0].n);
+        return { columnas: Object.keys(r.types), tipos: r.types, filas, desde: d, hayMas, total };
+    };
+    try {
+        let r;
+        try { r = await pagina(); } catch (e) {
+            if (!pasos.length || /Interrupted/i.test(e.message)) throw e;
+            const c = await culpable(q, fuente, pasos, n + 1);
+            if (!c) throw e;
+            corte = c.paso; motivo = c.motivo; roto = true;
+            pasos = pasos.slice(0, corte);
+            r = await pagina();
+        }
+        // Con `hasta`, los de después no se han probado: sólo se dice lo que se sabe.
         return {
-            columnas: Object.keys(r.types), tipos: r.types, filas, desde: d, hayMas, total, copia, cambio,
-            hojas: hojasDe(origen),
-            pasos: todos.map((p, i) => ({ frase: faltas[i] ? (TIPOS[p.tipo] ? faltas[i] : 'Unknown step') : frase(p), falta: faltas[i] })),
-            aMedias: corte < 0 ? null : { paso: corte, motivo: faltas[corte] },
-            sql: corte < 0 ? componer({ titulo: doc.titulo, origen: doc.origen, pasos: doc.pasos || [] }) : null,
+            ...r, copia, cambio: x.cambiados.length > 0, cambiados: x.cambiados, hojas: hojasDe(origen),
+            pasos: todos.map((p, i) => ({ frase: faltas[i] ? (TIPOS[p.tipo] ? faltas[i] : 'Unknown step') : frase(p), falta: faltas[i], ...(roto && i === corte ? { roto: motivo } : {}) })),
+            aMedias: corte < 0 ? null : { paso: corte, motivo, roto },
+            sql: faltas.some(Boolean) ? null : componer({ titulo: doc.titulo, origen: doc.origen, pasos: doc.pasos || [] }),
         };
     } catch (e) { throw explicar(e, origen); }
+}
+
+// ── Para editar un paso ─────────────────────────────────────────────────────
+
+/** El resultado de los pasos dados, como `{ con, fin }` para consultar encima. Lanza si alguno no se puede calcular. */
+async function encima(db, raiz, doc) {
+    const x = await resolver(db, raiz, doc);
+    if (x.corte >= 0) throw new ErrorDeAnalyst('antes', 'Finish the steps before this one first.');
+    const partes = construir({ origen: x.fuente, pasos: x.pasos });
+    return { con: conBloques(partes), fin: finDe(partes), x };
+}
+
+/** Las columnas que recibe el paso que viene detrás de `doc.pasos`: `[{ nombre, tipo }]`. */
+async function columnas(db, raiz, doc, opciones = {}) {
+    const { con, fin, x } = await encima(db, raiz, doc);
+    try {
+        const r = await db.queryWithMetadata(`${con}\nSELECT * FROM ${fin} AS _fin LIMIT 0`, { lane: CARRIL, ...opciones });
+        return { columnas: Object.entries(r.types).map(([nombre, tipo]) => ({ nombre, tipo })), hojas: hojasDe(x.origen) };
+    } catch (e) {
+        if (doc.pasos?.length && !/Interrupted/i.test(e.message)) throw new ErrorDeAnalyst('antes', 'A step before this one cannot be calculated. Fix it first.');
+        throw explicar(e, x.origen);
+    }
+}
+
+/**
+ * Los valores distintos de una columna, los más repetidos primero (de una fecha, sus años).
+ * `busca`: sólo los que lo contienen. `mas`: hay más de los que caben.
+ */
+async function valores(db, raiz, doc, { columna, anios = false, busca = '' }, opciones = {}) {
+    const { con, fin, x } = await encima(db, raiz, doc);
+    const v = anios ? `year(${col(columna)})` : col(columna);
+    const filtro = busca ? ` AND contains(lower(${col(columna)}::VARCHAR), lower('${String(busca).replace(/'/g, "''")}'))` : '';
+    try {
+        const r = await db.queryWithMetadata(`${con}\nSELECT ${v} AS valor, count(*) AS n FROM ${fin} AS _fin WHERE ${v} IS NOT NULL${filtro} GROUP BY 1 ORDER BY ${anios ? '1 DESC' : 'n DESC, 1'} LIMIT ${MAX_VALORES + 1}`, { lane: CARRIL, ...opciones });
+        return { valores: r.rows.slice(0, MAX_VALORES).map(f => ({ valor: f.valor, n: Number(f.n) })), mas: r.rows.length > MAX_VALORES };
+    } catch (e) { throw explicar(e, x.origen); }
+}
+
+/** Los que dejan las mismas filas que había: no hace falta contarlas. */
+const NO_CAMBIAN_FILAS = new Set(['sort', 'calculate', 'convert', 'drop_columns', 'rename_columns']);
+
+/**
+ * Cuántas filas deja cada paso, y lo que conviene saber de él: `[{ filas, aviso? }]`.
+ *   aviso: { tipo: 'parejas', sin, repetidas, ejemplos } · { tipo: 'vacias', n, ejemplos }
+ * `origen`: las filas de partida. Se calla lo que no se pueda calcular.
+ */
+async function revisar(db, raiz, doc, opciones = {}) {
+    const x = await resolver(db, raiz, doc);
+    const q = (sql) => db.queryWithMetadata(sql, { lane: CARRIL, ...opciones });
+    const pasos = [];
+    if (x.copia === 'pendiente') return { origen: null, pasos };
+    let origen = null;
+    try {
+        const contar = async (hasta) => Number((await q(sqlDeCuenta(construir({ origen: x.fuente, pasos: x.pasos.slice(0, hasta) })))).rows[0].n);
+        let antes = origen = await contar(0);
+        for (const [i, p] of x.pasos.entries()) {
+            const filas = NO_CAMBIAN_FILAS.has(p.tipo) ? antes : await contar(i + 1);
+            const aviso = await avisoDe(q, x.fuente, x.pasos.slice(0, i), p);
+            pasos.push({ filas, ...(aviso ? { aviso } : {}) });
+            antes = filas;
+        }
+    } catch (e) { if (/Interrupted/i.test(e.message)) throw e; /* el paso que no se puede calcular ya lo dice `ver` */ }
+    return { origen, pasos };
+}
+
+async function avisoDe(q, fuente, antes, p) {
+    if (p.tipo !== 'lookup' && !(p.tipo === 'convert' && p.config.to !== 'text')) return null;
+    const partes = construir({ origen: fuente, pasos: antes });
+    const con = conBloques(partes);
+    const fin = finDe(partes);
+    if (p.tipo === 'convert') {
+        const k = col(p.config.column);
+        const mal = `FROM ${fin} AS _src WHERE trim(${k}::VARCHAR) <> '' AND ${convertido(p.config)} IS NULL`;
+        const n = Number((await q(`${con}\nSELECT count(*) AS n ${mal}`)).rows[0].n);
+        if (!n) return null;
+        const e = await q(`${con}\nSELECT DISTINCT ${k}::VARCHAR AS v ${mal} ORDER BY 1 LIMIT 3`);
+        return { tipo: 'vacias', n, ejemplos: e.rows.map(f => f.v) };
+    }
+    const { keys, source } = p.config;
+    const otro = `(${sqlDeOrigen(source)})`;
+    const junta = juntaDe(keys);
+    const suyas = keys.map(k => `_other.${col(k.right)}`).join(', ');
+    const sin = `FROM ${fin} AS _src WHERE NOT EXISTS (SELECT 1 FROM ${otro} AS _other WHERE ${junta})`;
+    const n = Number((await q(`${con}\nSELECT count(*) AS n ${sin}`)).rows[0].n);
+    // Una pareja que sale dos veces en el otro archivo repite la fila de aquí: los totales saldrían de más.
+    const rep = Number((await q(`${con}\nSELECT count(*) AS n FROM (SELECT ${suyas} FROM ${otro} AS _other WHERE EXISTS (SELECT 1 FROM ${fin} AS _src WHERE ${junta}) GROUP BY ${suyas} HAVING count(*) > 1)`)).rows[0].n);
+    if (!n && !rep) return null;
+    const e = n ? await q(`${con}\nSELECT DISTINCT concat_ws(' · ', ${keys.map(k => `coalesce(_src.${col(k.left)}::VARCHAR, '(empty)')`).join(', ')}) AS v ${sin} ORDER BY 1 LIMIT 3`) : { rows: [] };
+    return { tipo: 'parejas', sin: n, repetidas: rep, ejemplos: e.rows.map(f => f.v) };
 }
 
 /** Hacer la copia de un archivo, o rehacerla. Que no se pueda no es un error: se seguirá leyendo directo. */
@@ -160,4 +326,4 @@ async function preparar(db, raiz, origenDado, { refrescar = false } = {}) {
     }
 }
 
-module.exports = { ver, preparar, abrir, ErrorDeAnalyst, CARRIL, POR_PAGINA };
+module.exports = { ver, columnas, valores, revisar, preparar, abrir, ErrorDeAnalyst, CARRIL, POR_PAGINA };

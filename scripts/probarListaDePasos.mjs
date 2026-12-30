@@ -31,6 +31,8 @@ const TODOS = [
     { tipo: 'group_aggregate', config: { groupColumns: [{ column: 'fecha', unit: 'month' }], aggregations: [{ func: 'COUNT', column: '*', alias: 'rows' }], having: [{ column: 'rows', operator: '>', value: '2', tipo: 'numero' }] } },
     { tipo: 'calculate', config: { name: '% de la meta', left: { column: 'ventas' }, operator: '/', right: { column: 'meta' } } },
     { tipo: 'drop_columns', config: { columns: ['nota'] } },
+    { tipo: 'convert', config: { column: 'importe', to: 'number' } },
+    { tipo: 'convert', config: { column: 'alta', to: 'date', format: 'dmy' } },
     { tipo: 'rename_columns', config: { renames: [{ from: 'ventas', to: 'total */ /* 5" pantalla' }] } },
     { tipo: 'deduplicate', config: { keyColumns: ['region'] } },
     { tipo: 'pivot', config: { groupColumn: 'region', pivotColumn: 'producto', valueColumn: 'ventas' } },

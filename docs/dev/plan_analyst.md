@@ -87,6 +87,16 @@ cuando la IA contesta algo distinto de lo que se está viendo.
   siempre; no recuerda lo elegido la vez anterior. Un proyecto reciente abre en la última vista que se usó en él, que se
   lee en su etiqueta; si nunca se abrió en Analyst, es Studio.
 
+- **Dec-110 · Un clic termina el paso; el panel sólo lo afina.** Lo que ofrece un menú o la barra nace con lo más
+  probable ya elegido y se ve al momento, y su panel se abre al lado por si hay que cambiarlo. Lo que no se puede
+  adivinar («Filter…») queda «Not finished yet» y se enseña lo de antes. No hay botón de aplicar, salvo en el paso SQL.
+- **Dec-111 · Un paso roto no borra nada.** Si se queda sin la columna o el archivo que usa, se dice cuál es y por qué,
+  y se ve el resultado hasta el anterior. Nunca se quita ni se arregla solo.
+- **Dec-112 · «Continue in a new answer» es un vínculo, no una copia.** La respuesta nueva parte del resultado de la otra
+  y cambia con ella. Al quitar la primera, sus pasos pasan a la segunda y el resultado queda igual.
+- **Dec-113 · Deshacer es de la sesión abierta.** Unos 60 cambios, en memoria; se pierde al cerrarla. Vale también para
+  una respuesta quitada, no para el nombre de la sesión.
+
 ## 5. Las fases
 
 ### Entrega 1 · Analyst sin IA (publicable)
@@ -131,9 +141,9 @@ Una sola medida de cada, en la misma máquina, con cuatro columnas. En la ventan
 **Lo que hereda la F2:** una columna de Excel cuya primera celda viene vacía llega como texto (así lee el motor el
 Excel), y entonces no se puede sumar: hay que ofrecer convertirla en el menú de la columna.
 
-**F2 · Los clics.** Menú de columna y de celda, la barra, la edición de cada paso, deshacer, ver el resultado tras
+**F2 · Los clics.** *(Hecha el 2026-12-30.)* Menú de columna y de celda, la barra, la edición de cada paso, deshacer, ver el resultado tras
 un paso, combinar con otro archivo (avisa si faltan parejas o si se duplican filas).
-*Cierra cuando:* las tres tareas del §6 se hacen sin escribir SQL.
+*Cierra cuando:* las tareas 1 y 2 del §6 se hacen sin escribir SQL (la 3, mandar el resultado, necesita la exportación de la F3).
 
 **F3 · Ver y llevarse.** Gráfico con Story Flow, **Export session** (notebook, `.sql`, Report Flow, Word),
 «Open in Analyst» en Studio.
@@ -196,3 +206,4 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | 2026-12-30 | — | El autor aprueba las opciones y rechaza el aspecto del primer mockup: usaba los tokens, pero no la composición de la app. Rehecho sobre el armazón real y Deep Dive (Dec-106); la biblia visual gana la sección Composición. La lógica de los pasos no cambió y vuelve a dar lo mismo que DuckDB en los cinco casos |
 | 2026-12-30 | F0 | `listaDePasos.js` (lista ⇄ `.sql`), `lexicoSql.js` y seis pasos propios en `pasos.js` (calcular, primeras filas, ocultar, renombrar, combinar, comparar). Una huella por bloque, para que mejorar el SQL de un paso en otra versión no dé por «tocados» los archivos de antes. En Data Flow: «00123» deja de ser un número, las comillas en los nombres de columna ya no rompen el paso y `having` admite condiciones (falta su pantalla); 1.340 configuraciones de antes dan el mismo SQL, letra por letra. Dec-108 |
 | 2026-12-30 | F1 | La pantalla: bienvenida con Studio primero, interruptor en la barra de título (las dos vistas siguen abiertas), archivos, sesiones en `.amoxsql/analyst/<id>.json`, tabla de 50 en 50 y el SQL a la vista. Excel, CSV y JSON se copian por detrás de la primera vista; si el archivo cambia, avisa y ofrece Refresh. De paso: soltar un archivo del sistema en Studio vuelve a saber su ruta, y la prueba con Electron levanta su propio Vite si el 5173 es de otro proyecto. Sesión que vuelve igual tras recargar, comprobado en Electron; soltar y Browse con el ratón, sin probar a mano |
+| 2026-12-30 | F2 | Los clics: menú de columna y de celda, barra (Filter, Summarize, Sort, Calculate, Combine, More), un panel por paso, filas y avisos de cada uno en el índice, ver el resultado tras un paso, deshacer y rehacer, continuar en otra respuesta. Paso nuevo `convert` (texto a número o fecha, con las que no se entendieron contadas), que hereda de la F1. Combinar dice cuántas filas quedan sin pareja y si alguna se repite. Las tareas 1 y 2 del §6 pasan en Electron sin escribir SQL; resumir un Parquet de un millón de filas por mes tardó 54 ms del clic a la pantalla. La frase calculada (Dec-107) no está: sigue por decidir. Los menús de celda sólo se abren con el ratón; con el teclado, el filtro de la columna hace lo mismo. Dec-110 a 113 |
