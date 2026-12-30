@@ -101,7 +101,9 @@ try {
     const conBloque = { ...MIO, bloque: 'por_region' };
     r = await preguntar([pasos([TOTAL, s('first_rows', { count: 2 })])], { pasos: [conBloque] });
     comprobar('un paso que ya estaba se queda como era', r.pasos?.[0].bloque === 'por_region' && r.pasos.length === 2, r);
-    comprobar('otra pregunta va aparte', await preguntar([pasos([TOTAL], { target: 'new' })]).then(x => x.destino === 'nueva'));
+    comprobar('otra pregunta va aparte', await preguntar([pasos([TOTAL], { target: 'new' })], { pasos: [MIO] }).then(x => x.destino === 'nueva'));
+    comprobar('pero la primera llena la respuesta abierta', await preguntar([pasos([TOTAL], { target: 'new' })]).then(x => x.destino === 'esta'));
+    comprobar('lo que no se entiende se dice sin tecnicismos', await preguntar(['hola', 'hola']).then(x => x.codigo === 'no_sirve' && !/JSON/.test(x.error)));
     r = await preguntar([pasos([TOTAL, s('lookup', { source: 'metas.csv', keys: [{ left: 'region', right: 'region' }], columns: ['meta'] })])], { origenes: [M] });
     comprobar('combina con un archivo que se le dejó ver', r.pasos?.[1].config.source.ruta === 'metas.csv' && r.pasos[1].config.keys[0].left === 'Region', r);
     comprobar('y se puede correr', await pedir('POST', '/api/analyst/ver', { origen: r.origen, pasos: r.pasos }).then(x => x.total === 4 && !x.aMedias));

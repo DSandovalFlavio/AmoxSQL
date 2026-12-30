@@ -189,6 +189,20 @@ Necesita claves del autor y tiene un coste de uso.
 **F5 · La IA en la lista.** La caja, la propuesta, la conversación, la configuración de la primera vez (Dec-103).
 *Cierra cuando:* el banco pasa el listón que se fije con los datos de F4.
 
+*Hecha el 2026-12-30.* Lo que se decidió al hacerla:
+
+- **Dec-120 · Tres pasos más, por clics y para la IA:** parte del total (`share_of_total`), lo mayor de cada grupo
+  (`top_per_group`; si empatan, salen los dos) y cambio contra la fila anterior (`change_from_previous`). Son los tres
+  que la F4 obligaba a escribir en SQL.
+- **Dec-121 · De serie, la nube ve nombres y 5 filas de muestra** (lo eligió el autor). Se puede bajar a sólo nombres o
+  subir a los resultados; la política del workspace manda. A la IA de Analyst se le elige modelo aparte: cambiarlo no
+  cambia el asistente de Studio. De los demás archivos del proyecto sólo sale el nombre; si necesita uno, lo pide.
+- **Dec-122 · Una propuesta no cambia nada hasta que se acepta.** Vive en `sesion.charla` con su estado, así que
+  sobrevive a cerrar la app; mientras se mira, la respuesta no se edita. Seguir preguntando la sustituye. Una pregunta
+  distinta va a una respuesta nueva, salvo que la abierta aún no tenga pasos. Aplicar se deshace con Ctrl+Z.
+- **Falta:** preguntar desde la pantalla de sesión nueva sin haber abierto un archivo (está en el mockup), y volver a
+  pasar el banco entero con las instrucciones de ahora, que son más largas que las que se midieron en la F4.
+
 ### Entrega 3 · Preguntas grandes
 
 **F6 · Deep Dive dentro de la sesión.** Se ofrece, nunca arranca solo; sus hallazgos entran como respuestas.
@@ -219,15 +233,14 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | Un número mal calculado con cara de correcto | Cada paso dice en una frase qué hizo y cuántas filas dejó; combinar avisa de duplicados |
 | Datos en la nube sin que la persona lo sepa | Se pregunta la primera vez y queda siempre escrito bajo la caja |
 
-## 8. Decisiones del autor (quedan la 2 y la 4)
+## 8. Decisiones del autor (todas contestadas)
 
 1. **La bienvenida.** *Decidido el 2026-12-30:* sí, con la elección del mockup, **Studio primero y marcado siempre** al
    abrir la app (Dec-109).
-2. **Qué se marca por defecto para la nube:** nombres y 5 filas (más privado) o todos los resultados (la IA puede
-   explicar las cifras).
+2. **Qué se marca por defecto para la nube.** *Decidido el 2026-12-30:* nombres y 5 filas de muestra (Dec-121).
 3. **Quién abre en Analyst.** *Decidido el 2026-12-30:* los proyectos que ya usas siguen en Studio, y cada uno recuerda
    la última vista que usaste (Dec-109).
-4. **Cuándo se publica.** Propuesta: la entrega 1 sola, como 6.2.0, sin esperar a la IA.
+4. **Cuándo se publica.** *Decidido el 2026-12-30:* no antes de terminar todas las fases.
 
 ## 9. Bitácora
 
@@ -239,3 +252,4 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | 2026-12-30 | F1 | La pantalla: bienvenida con Studio primero, interruptor en la barra de título (las dos vistas siguen abiertas), archivos, sesiones en `.amoxsql/analyst/<id>.json`, tabla de 50 en 50 y el SQL a la vista. Excel, CSV y JSON se copian por detrás de la primera vista; si el archivo cambia, avisa y ofrece Refresh. De paso: soltar un archivo del sistema en Studio vuelve a saber su ruta, y la prueba con Electron levanta su propio Vite si el 5173 es de otro proyecto. Sesión que vuelve igual tras recargar, comprobado en Electron; soltar y Browse con el ratón, sin probar a mano |
 | 2026-12-30 | F2 | Los clics: menú de columna y de celda, barra (Filter, Summarize, Sort, Calculate, Combine, More), un panel por paso, filas y avisos de cada uno en el índice, ver el resultado tras un paso, deshacer y rehacer, continuar en otra respuesta. Paso nuevo `convert` (texto a número o fecha, con las que no se entendieron contadas), que hereda de la F1. Combinar dice cuántas filas quedan sin pareja y si alguna se repite. Las tareas 1 y 2 del §6 pasan en Electron sin escribir SQL; resumir un Parquet de un millón de filas por mes tardó 54 ms del clic a la pantalla. La frase calculada (Dec-107) no está: sigue por decidir. Los menús de celda sólo se abren con el ratón; con el teclado, el filtro de la columna hace lo mismo. Dec-110 a 113 |
 | 2026-12-30 | F3 | Gráfico en cada respuesta (Table / Chart), **Export session** en notebook, `.sql`, Report Flow y Word, y «Open in Analyst» / «Open in Studio». `probarAnalystExportar.mjs` corre el notebook exportado por las rutas del notebook y compara cada celda con la pantalla: siete respuestas, con continuaciones, un orden heredado, un pivote y un cruce, dan los mismos números (también sin las de en medio y desordenadas). De paso: un nombre largo en el explorador ya no pierde un espacio. Sin resolver: «las primeras N» con empates en el orden puede elegir otras filas empatadas |
+| 2026-12-30 | F5 | La caja de preguntar, Before / Proposal, la conversación y la configuración de la primera vez. `probarAnalystIa.mjs` (modelo de mentira), la fase `analyst` de `probarInteraccion.mjs` contra un servidor con el protocolo de Anthropic, y cuatro preguntas reales con el modelo más ligero, las cuatro bien a la primera. Al probarla salió que los pasos propuestos enseñaban un instante el texto de los de antes: cada resultado lleva ahora de qué pasos salió |

@@ -286,11 +286,12 @@ async function preguntar(db, raiz, cuerpo, { proveedor, ve, generar, signal, ...
             const d = aDocumento(x, origenes);
             const { pasos, columnas } = await terminar(db, raiz, d, doc.pasos, opciones);
             if (!pasos.length && !doc.pasos.length) throw new Error('There are no steps. If you want to say something without changing anything, reply with "answer"');
-            const nueva = x.destino === 'nueva' || claveDe(d.origen) !== claveDe(doc.origen);
+            // Sin pasos todavía no hay nada que conservar: la primera pregunta llena la respuesta abierta.
+            const nueva = (x.destino === 'nueva' && doc.pasos.length > 0) || claveDe(d.origen) !== claveDe(doc.origen);
             return { tipo: 'pasos', titulo: x.titulo || pregunta.slice(0, 80), nota: x.nota, destino: nueva ? 'nueva' : 'esta', vista: x.vista === 'chart' && columnas.length > 1 ? 'chart' : 'table', origen: d.origen, pasos, enviado, uso };
         } catch (e) {
             if (/Interrupted/i.test(e.message) || signal?.aborted) throw e;
-            if (intento >= INTENTOS) throw new ErrorDeAnalyst('no_sirve', `The AI proposed something that cannot be calculated: ${e.message.replace(/[.\s]+$/, '')}. Try saying it another way.`);
+            if (intento >= INTENTOS) throw new ErrorDeAnalyst('no_sirve', /JSON|has no steps|Reply with steps/.test(e.message) ? 'The AI did not answer in a way Analyst can use. Try again, or say it another way.' : `The AI proposed something that cannot be calculated: ${e.message.replace(/[.\s]+$/, '')}. Try saying it another way.`);
             aviso = `\n\nYour previous reply could not be used: ${e.message}\nYour previous reply was: ${String(r.text).slice(0, 4000)}\nReply again, corrected, with one JSON object.`;
         }
     }
