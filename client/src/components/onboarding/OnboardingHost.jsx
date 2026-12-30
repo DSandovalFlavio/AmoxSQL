@@ -15,7 +15,7 @@ import { Tour } from './Tour';
 import { LuX } from 'react-icons/lu';
 import { TOURS, OPEN_TOUR_EVENT, OFRECER_TOUR_EVENT, getTour, markTourSeen, hasSeenTour } from './tourRegistry';
 
-export default function OnboardingHost() {
+export default function OnboardingHost({ sinPista = false }) {
     const [queue, setQueue] = useState([]);     // array of tour ids; queue[0] is active
     const shownThisSession = useRef(new Set());  // avoid re-queuing the same tour repeatedly
 
@@ -89,7 +89,7 @@ export default function OnboardingHost() {
 
     const tour = queue[0] ? getTour(queue[0]) : null;
     const pista = !tour && ofrecido ? getTour(ofrecido) : null;
-    if (pista) {
+    if (pista && !sinPista) {
         const Icono = pista.brandIcon;
         return (
             <div className="onb-pista" role="status">

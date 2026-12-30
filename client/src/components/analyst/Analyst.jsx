@@ -1,0 +1,271 @@
+import { memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
+import { LuFolder, LuMessagesSquare, LuPanelLeftClose, LuPanelLeftOpen, LuSettings, LuUpload } from 'react-icons/lu';
+import TabBar from '../TabBar';
+import { useToast } from '../ToastProvider';
+import { useDialog } from '../dialogs/DialogProvider';
+import { vigilar } from '../../state/vigilante';
+import { rutaDeArchivoSoltado } from '../../utils/archivoSoltado';
+import Inicio from './Inicio';
+import Sesion from './Sesion';
+import { Archivos, Sesiones } from './Lateral';
+import { abrirArchivo, borrarSesion, guardarSesion, leerSesion, listarArchivos, listarSesiones, listarTablas } from './api';
+import { conCambio, conRespuesta, crearColaDeGuardado, esDeDatos, guardarPestanas, leerPestanas, nuevaRespuesta, nuevaSesion, sinPestana, sinRespuesta } from './modelo';
+
+const NUEVA = 'nueva';
+const ENTRADAS = [
+    { id: 'files', icono: LuFolder, nombre: 'Files' },
+    { id: 'sessions', icono: LuMessagesSquare, nombre: 'Sessions' },
+];
+const FILTROS = [{ name: 'Data files', extensions: ['xlsx', 'xlsm', 'csv', 'tsv', 'parquet', 'json', 'jsonl', 'ndjson', 'gz'] }, { name: 'All files', extensions: ['*'] }];
+
+/**
+ * Analyst (docs/dev/plan_analyst.md): la vista para quien no sabe SQL, hermana de Studio en la
+ * misma ventana. Las sesiones son archivos del proyecto y se guardan con cada cambio; las
+ * pestañas abiertas son de esta máquina.
+ *
+ * `ref`: lo que la ventana le pide desde el teclado y la paleta.
+ */
+function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
+    const toast = useToast();
+    const dialogo = useDialog();
+    const [panel, setPanel] = useState('files');
+    const [plegado, setPlegado] = useState(false);
+    const [archivos, setArchivos] = useState(null);
+    const [errorArchivos, setErrorArchivos] = useState(null);
+    const [tablas, setTablas] = useState([]);
+    const [lista, setLista] = useState(null);
+    const [pestanas, setPestanas] = useState({ abiertas: [], activa: null });
+    const [sesiones, setSesiones] = useState({});      // id → sesión, las abiertas
+    const [soltando, setSoltando] = useState(false);
+
+    // Lo último, para las acciones que terminan después de un viaje al servidor.
+    const ahora = useRef({ sesiones: {}, pestanas });
+    const ponerSesiones = useCallback((fn) => { ahora.current.sesiones = fn(ahora.current.sesiones); setSesiones(ahora.current.sesiones); }, []);
+    const recordar = useRef(false);     // hasta leer las de antes no se pisan
+    const ponerPestanas = useCallback((fn) => {
+        ahora.current.pestanas = fn(ahora.current.pestanas);
+        setPestanas(ahora.current.pestanas);
+        if (recordar.current) guardarPestanas(projectPath, ahora.current.pestanas);
+    }, [projectPath]);
+
+    const [cola] = useState(() => crearColaDeGuardado(guardarSesion, (e) => toast.error(`The session could not be saved: ${e.message}`)));
+
+    const ponerEnLista = useCallback((s) => setLista(l => [
+        { id: s.id, titulo: s.titulo, creada: s.creada, actualizada: s.actualizada, respuestas: s.respuestas.length },
+        ...(l || []).filter(x => x.id !== s.id),
+    ]), []);
+
+    /** El único camino por el que cambia una sesión: la pantalla, la lista y el disco. */
+    const cambiar = useCallback((id, fn) => {
+        const antes = ahora.current.sesiones[id];
+        const despues = antes && fn(antes);
+        if (!despues || despues === antes) return;
+        const s = { ...despues, actualizada: new Date().toISOString() };
+        ponerSesiones(x => ({ ...x, [id]: s }));
+        cola.poner(id, s);
+        ponerEnLista(s);
+    }, [cola, ponerEnLista, ponerSesiones]);
+
+    const abrirSesion = useCallback(async (id) => {
+        if (!ahora.current.sesiones[id]) {
+            try {
+                const s = await leerSesion(id);
+                ponerSesiones(x => (x[id] ? x : { ...x, [id]: s }));
+            } catch (e) {
+                toast.error(e.message);
+                if (e.codigo === 'no_existe') setLista(l => l?.filter(s => s.id !== id) ?? l);
+                return;
+            }
+        }
+        ponerPestanas(p => ({ abiertas: p.abiertas.includes(id) ? p.abiertas : [...p.abiertas, id], activa: id }));
+    }, [ponerPestanas, ponerSesiones, toast]);
+
+    // ── Al entrar: la lista, y las sesiones que se quedaron abiertas ──
+    const cargarLista = useCallback(() => listarSesiones().then(setLista).catch((e) => { setLista([]); toast.error(e.message); }), [toast]);
+    useEffect(() => {
+        let vivo = true;
+        cargarLista();
+        const antes = leerPestanas(projectPath);
+        Promise.all(antes.abiertas.map(id => leerSesion(id).catch((e) => { if (vivo && e.codigo !== 'no_existe') toast.error(e.message); return null; }))).then((leidas) => {
+            if (!vivo) return;
+            const s = leidas.filter(Boolean);
+            ponerSesiones(x => ({ ...Object.fromEntries(s.map(y => [y.id, y])), ...x }));
+            recordar.current = true;
+            // Si mientras tanto ya se abrió otra, se queda delante.
+            ponerPestanas(p => {
+                const ids = s.map(y => y.id);
+                return { abiertas: [...ids, ...p.abiertas.filter(id => !ids.includes(id))], activa: p.activa ?? (ids.includes(antes.activa) ? antes.activa : null) };
+            });
+        });
+        return () => { vivo = false; };
+    }, [projectPath, cargarLista, ponerPestanas, ponerSesiones, toast]);
+
+    // ── Los archivos y las tablas: al volver a esta vista, y cuando el disco cambia ──
+    const cargarArchivos = useCallback(() => {
+        listarArchivos().then((a) => { setArchivos(a); setErrorArchivos(null); }).catch((e) => setErrorArchivos(e.message));
+        listarTablas().then(setTablas).catch(() => setTablas([]));
+    }, []);
+    useEffect(() => {
+        if (!visible) return undefined;
+        cargarArchivos();
+        let espera;
+        const quitar = vigilar((aviso) => {
+            if (!esDeDatos(aviso.ruta)) return;
+            clearTimeout(espera);
+            espera = setTimeout(cargarArchivos, 500);
+        });
+        return () => { clearTimeout(espera); quitar(); };
+    }, [visible, cargarArchivos]);
+
+    // ── Empezar una respuesta ──
+    /** En la sesión que se ve; si no hay ninguna, en una nueva. */
+    const empezar = useCallback((origen) => {
+        const r = nuevaRespuesta(origen);
+        const id = ahora.current.pestanas.activa;
+        if (id && ahora.current.sesiones[id]) { cambiar(id, s => conRespuesta(s, r)); return; }
+        const s = nuevaSesion(r);
+        ponerSesiones(x => ({ ...x, [s.id]: s }));
+        cola.poner(s.id, s);
+        ponerEnLista(s);
+        ponerPestanas(p => ({ abiertas: [...p.abiertas, s.id], activa: s.id }));
+    }, [cambiar, cola, ponerEnLista, ponerPestanas, ponerSesiones]);
+
+    const abriendo = useRef(false);     // un doble clic no son dos respuestas
+    const conArchivo = useCallback(async (ruta, hacer) => {
+        if (abriendo.current) return;
+        abriendo.current = true;
+        try { await hacer(await abrirArchivo(ruta)); } catch (e) { toast.error(e.message); } finally { abriendo.current = false; }
+    }, [toast]);
+    const abrir = useCallback((ruta) => conArchivo(ruta, ({ origen }) => empezar(origen)), [conArchivo, empezar]);
+    const abrirTabla = useCallback(({ esquema, tabla }) => empezar({ tipo: 'tabla', esquema, tabla }), [empezar]);
+
+    const enElectron = !!window.electronAPI?.openFileDialog;
+    const elegir = useCallback(async () => {
+        const r = await window.electronAPI.openFileDialog({ title: 'Open a data file', filters: FILTROS, defaultPath: projectPath });
+        return r?.canceled ? null : r?.filePaths?.[0] || null;
+    }, [projectPath]);
+    const examinar = useCallback(async () => { const ruta = await elegir(); if (ruta) abrir(ruta); }, [abrir, elegir]);
+
+    /** El archivo de una respuesta ya no está donde estaba: se dice dónde está ahora. */
+    const buscarArchivo = useCallback(async (idSesion, idRespuesta) => {
+        const ruta = await elegir();
+        if (!ruta) return;
+        conArchivo(ruta, ({ origen, hojas }) => cambiar(idSesion, (s) => {
+            const antes = s.respuestas.find(r => r.id === idRespuesta)?.origen?.excel;
+            const mismaHoja = antes?.hoja && hojas?.includes(antes.hoja);
+            return conCambio(s, idRespuesta, { origen: mismaHoja ? { ...origen, excel: antes } : origen });
+        }));
+    }, [cambiar, conArchivo, elegir]);
+
+    // ── Sesiones ──
+    const nueva = useCallback(() => ponerPestanas(p => ({ ...p, activa: null })), [ponerPestanas]);
+    const cerrar = useCallback((id) => {
+        if (id === NUEVA) { ponerPestanas(p => ({ ...p, activa: p.abiertas.at(-1) ?? null })); return; }
+        ponerPestanas(p => sinPestana(p, id));
+        // Ya está en el disco, o en la cola: al volver a abrirla se lee de ahí.
+        ponerSesiones(({ [id]: _, ...resto }) => resto);
+    }, [ponerPestanas, ponerSesiones]);
+
+    const renombrar = useCallback(async ({ id, titulo }) => {
+        const t = (await dialogo.promptAsync({ title: 'Rename session', defaultValue: titulo, confirmLabel: 'Rename' }))?.trim();
+        if (!t || t === titulo) return;
+        if (ahora.current.sesiones[id]) { cambiar(id, s => ({ ...s, titulo: t })); return; }
+        try {
+            const s = { ...(await leerSesion(id)), titulo: t };
+            await guardarSesion(id, s);
+            ponerEnLista({ ...s, actualizada: new Date().toISOString() });
+        } catch (e) { toast.error(`The session could not be renamed: ${e.message}`); }
+    }, [cambiar, dialogo, ponerEnLista, toast]);
+
+    const borrar = useCallback(async ({ id, titulo }) => {
+        if (!await dialogo.confirmAsync({ title: 'Delete this session?', message: `"${titulo}" and its answers are deleted from this project. Your data files are not touched.`, confirmLabel: 'Delete', destructive: true })) return;
+        cerrar(id);
+        try {
+            await cola.olvidar(id);
+            await borrarSesion(id);
+            setLista(l => l?.filter(s => s.id !== id) ?? l);
+        } catch (e) { toast.error(`The session could not be deleted: ${e.message}`); }
+    }, [cerrar, cola, dialogo, toast]);
+
+    const borrarRespuesta = useCallback(async (id, r) => {
+        if (r.pasos.length && !await dialogo.confirmAsync({ title: 'Remove this answer?', message: `"${r.titulo}" and its steps are removed from this session.`, confirmLabel: 'Remove', destructive: true })) return;
+        cambiar(id, s => sinRespuesta(s, r.id));
+    }, [cambiar, dialogo]);
+
+    // ── Lo que pide la ventana ──
+    const { abiertas, activa } = pestanas;
+    useImperativeHandle(ref, () => ({
+        nueva,
+        abrirArchivo: abrir,
+        abrirTabla,
+        cerrarActiva: () => { if (activa) cerrar(activa); else if (abiertas.length) cerrar(NUEVA); },
+        navegar: (d) => { if (abiertas.length) ponerPestanas(p => ({ ...p, activa: p.abiertas[(p.abiertas.indexOf(p.activa) + (p.activa || d > 0 ? d : 0) + p.abiertas.length) % p.abiertas.length] })); },
+        alternarLateral: () => setPlegado(v => !v),
+        mostrar: (id) => { setPanel(id); setPlegado(false); },
+    }), [nueva, abrir, abrirTabla, cerrar, activa, abiertas, ponerPestanas]);
+
+    const enBarra = useMemo(() => [
+        ...abiertas.filter(id => sesiones[id]).map(id => ({ id, name: sesiones[id].titulo })),
+        ...(activa ? [] : [{ id: NUEVA, name: 'New session', sinCierre: !abiertas.length }]),
+    ], [abiertas, activa, sesiones]);
+
+    const alSoltar = (e) => {
+        e.preventDefault();
+        setSoltando(false);
+        const ruta = rutaDeArchivoSoltado(e.dataTransfer.files?.[0] || {});
+        if (ruta) abrir(ruta);
+    };
+    const traeArchivos = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
+    const pulsar = (id) => { if (panel === id && !plegado) setPlegado(true); else { setPanel(id); setPlegado(false); } };
+
+    return (
+        <div className={`app-container app-enter an-raiz${visible ? '' : ' an-oculto'}`}>
+            <div className="left-panel-card">
+                <div className={`activity-bar${conNombres ? ' activity-bar--nombres' : ''}`}>
+                    {ENTRADAS.map(({ id, icono: Icono, nombre }) => (
+                        <button key={id} type="button" className={`activity-bar-btn${panel === id && !plegado ? ' activity-bar-btn--active' : ''}`} onClick={() => pulsar(id)} title={nombre} aria-label={nombre}>
+                            <Icono size={20} />{conNombres && <span className="activity-bar-nombre">{nombre}</span>}
+                        </button>
+                    ))}
+                    <div className="activity-bar-spacer" />
+                    <div className="activity-bar-separator" />
+                    <button type="button" className="activity-bar-collapse-btn" onClick={() => setPlegado(v => !v)} title={plegado ? 'Show sidebar (Ctrl+B)' : 'Hide sidebar (Ctrl+B)'}>
+                        {plegado ? <LuPanelLeftOpen size={16} /> : <LuPanelLeftClose size={16} />}
+                    </button>
+                    <button type="button" className="activity-bar-btn activity-bar-btn--bottom" onClick={onAjustes} title="Settings (Ctrl+,)"><LuSettings size={20} /></button>
+                </div>
+                <div className={`sidebar${plegado ? ' sidebar--collapsed' : ''}`}>
+                    {panel === 'files'
+                        ? <Archivos archivos={archivos} tablas={tablas} error={errorArchivos} onRecargar={cargarArchivos} onArchivo={abrir} onTabla={abrirTabla} onExaminar={enElectron ? examinar : null} />
+                        : <Sesiones sesiones={lista} activa={activa} onAbrir={abrirSesion} onNueva={nueva} onRenombrar={renombrar} onBorrar={borrar} />}
+                </div>
+            </div>
+
+            <div className="main-content">
+                <div className="an-pestanas">
+                    <div className="tab-bar-card">
+                        <TabBar tabs={enBarra} activeTabId={activa || NUEVA} paneId="analyst" etiqueta="Open sessions" onNueva={nueva} tituloNueva="New session"
+                            onTabClick={(id) => ponerPestanas(p => ({ ...p, activa: id === NUEVA ? null : id }))} onTabClose={cerrar}
+                            onTabRename={(id) => { if (id !== NUEVA) renombrar(sesiones[id]); }} />
+                    </div>
+                </div>
+                <div className="an-marco"
+                    onDragOver={(e) => { if (traeArchivos(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; setSoltando(true); } }}
+                    onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSoltando(false); }}
+                    onDrop={alSoltar}>
+                    {!activa && <Inicio archivos={archivos} onAbrir={abrir} onExaminar={enElectron ? examinar : null} />}
+                    {/* Las abiertas siguen montadas: al volver a una está en la misma página. */}
+                    {abiertas.filter(id => sesiones[id]).map(id => (
+                        <div key={id} className={id === activa ? 'an-sesion' : 'an-oculto'}>
+                            <Sesion sesion={sesiones[id]} visible={visible && id === activa} cambiar={cambiar} onOrigen={empezar} onOtroArchivo={enElectron ? examinar : () => { setPanel('files'); setPlegado(false); }}
+                                onBuscarArchivo={enElectron ? buscarArchivo : null} onBorrarRespuesta={borrarRespuesta} />
+                        </div>
+                    ))}
+                    {soltando && <div className="an-suelta"><LuUpload size={20} /><span>{activa ? 'Drop it to start a new answer' : 'Drop it to start a session'}</span></div>}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+export default memo(Analyst);

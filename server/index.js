@@ -82,7 +82,7 @@ function userTablesWhereClause(schemaCol = 'table_schema', nameCol = 'table_name
     // Las fuentes con nombre (C1) viven en su propio catalogo, `fuentes`, con
     // esquema `main`: sin esto se mezclarian con las tablas del proyecto. El
     // explorador las enseña aparte (/api/fuentes/columnas).
-    const fuentesClause = `${catalogCol} <> 'fuentes' AND ${catalogCol} NOT LIKE 'amox\\_lago\\_%' ESCAPE '\\'`;
+    const fuentesClause = `${catalogCol} NOT IN ('fuentes', 'amox_analyst') AND ${catalogCol} NOT LIKE 'amox\\_lago\\_%' ESCAPE '\\'`;
     // 5.14 (J1): las bases de otros proyectos que se están mirando tienen su sección.
     const otros = hermanos.catalogos();
     const hermanosClause = otros.length ? ` AND ${catalogCol} NOT IN (${otros.map(c => `'${c.replace(/'/g, "''")}'`).join(',')})` : '';
@@ -537,6 +537,7 @@ app.use(require('./api/fuentes'));
 app.use(require('./api/operacion'));
 app.use(require('./api/workspaces'));
 app.use(require('./api/ajustes'));
+app.use(require('./api/analyst'));
 // ── fin de las rutas por familias ──
 
 // Lo último antes de arrancar: el atrapa-todo de producción responde 404 a

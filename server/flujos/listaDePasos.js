@@ -234,7 +234,10 @@ function renombrar(sql, cambios) {
     return out + sql.slice(hasta);
 }
 
-/** Los bloques de un documento: `[{ nombre, nota, sql }]` (el origen, el primero) y la consulta del final. */
+/**
+ * Los bloques de un documento: `[{ nombre, nombreSql, nota, sql }]` (el origen, el primero), la
+ * consulta del final y su `orden` (las columnas del ORDER BY, o null).
+ */
 function construir(doc) {
     const malOrigen = faltaOrigen(doc.origen);
     if (malOrigen) throw new ErrorDePaso(malOrigen, -1);
@@ -264,10 +267,11 @@ function construir(doc) {
         bloques.push({ nombre: nombres[i + 1], nota: p.nota || (p.tipo === 'sql' ? '' : `-- ${frase(p)}`), sql });
     });
 
+    bloques.forEach(b => { b.nombreSql = citar(b.nombre); });
     const ultimo = doc.pasos[doc.pasos.length - 1];
-    if (ultimo?.final) return { bloques: bloques.slice(0, -1), cierre: bloques[bloques.length - 1].sql, propio: true };
+    if (ultimo?.final) return { bloques: bloques.slice(0, -1), cierre: bloques[bloques.length - 1].sql, propio: true, orden: null };
     const o = orden[orden.length - 1] || [];
-    return { bloques, cierre: `SELECT * FROM ${citar(nombres[nombres.length - 1])}${o.length ? `\nORDER BY ${ordenar(o)}` : ''}`, propio: false };
+    return { bloques, cierre: `SELECT * FROM ${citar(nombres[nombres.length - 1])}${o.length ? `\nORDER BY ${ordenar(o)}` : ''}`, propio: false, orden: o.length ? ordenar(o) : null };
 }
 
 const huella = (...partes) => crypto.createHash('sha1').update(partes.join('\u0002')).digest('hex').slice(0, 10);
@@ -445,4 +449,4 @@ function leer(archivo) {
     return { ok: true, doc, aMano };
 }
 
-module.exports = { componer, leer, falta, frase, construir, ErrorDePaso, TIPOS, VERSION };
+module.exports = { componer, leer, falta, frase, construir, sqlDeOrigen, ErrorDePaso, TIPOS, VERSION };

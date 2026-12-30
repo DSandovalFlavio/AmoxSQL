@@ -7,7 +7,8 @@
  *
  * Lanza Electron con un AMOXSQL_HOME TEMPORAL y un proyecto de usar y tirar, y lo
  * maneja por el protocolo de depuración. No toca la base real ni el AmoxSQL
- * instalado. Necesita Vite en 5173: si no está, lo levanta.
+ * instalado. Usa el Vite de AmoxSQL en 5173 si está; si no —o si ese puerto es de otro
+ * proyecto, que no se toca— levanta el suyo.
  *
  * Límite: estas teclas no pasan por el teclado físico ni por la capa de ventanas.
  * Bloq Mayús real, las distribuciones y las regiones de arrastre se miran a mano.
@@ -114,14 +115,18 @@ fs.writeFileSync(path.join(PROYECTO, 'tres.sql'), 'SELECT 3 AS tres;\n');
 const hijos = [];
 const conectado = async (u) => { try { await fetch(u, { signal: AbortSignal.timeout(1500) }); return true; } catch { return false; } };
 const shell = process.platform === 'win32';
-if (!await conectado('http://localhost:5173')) {
-    hijos.push(spawn('pnpm', ['client:dev'], { cwd: RAIZ, shell, stdio: 'ignore' }));
-    for (let i = 0; i < 60 && !await conectado('http://localhost:5173'); i++) await dormir(1000);
+const esAmoxSQL = async (u) => { try { return (await (await fetch(u, { signal: AbortSignal.timeout(5000) })).text()).includes('<title>AmoxSQL'); } catch { return false; } };
+let VITE = 'http://localhost:5173';
+if (!await esAmoxSQL(VITE)) {
+    if (await conectado(VITE)) VITE = 'http://localhost:5293';
+    hijos.push(spawn('pnpm', ['exec', 'vite', '--port', VITE.split(':').pop(), '--strictPort'], { cwd: path.join(RAIZ, 'client'), shell, stdio: 'ignore' }));
+    for (let i = 0; i < 60 && !await esAmoxSQL(VITE); i++) await dormir(1000);
+    if (!await esAmoxSQL(VITE)) { console.log(`  MAL  AmoxSQL no responde en ${VITE}`); acabar(1); await dormir(5000); }
 }
 const PUERTO = 9345;
 const electron = spawn(path.join(RAIZ, 'node_modules', '.bin', shell ? 'electron.cmd' : 'electron'), ['.', `--remote-debugging-port=${PUERTO}`], {
     cwd: RAIZ, shell, stdio: 'ignore',
-    env: { ...process.env, AMOXSQL_HOME: path.join(CASA, 'home'), AMOXSQL_LLAVERO_DE_PRUEBA: '1' },
+    env: { ...process.env, AMOXSQL_HOME: path.join(CASA, 'home'), AMOXSQL_LLAVERO_DE_PRUEBA: '1', AMOX_DEV_URL: VITE },
 });
 hijos.push(electron);
 
@@ -226,8 +231,8 @@ try {
 
     // La 5 va antes que la 4, que termina cerrando la ventana principal.
     let actual = app;
-    const fases = { fase1, fase2, fase3, fase6, fase7, fase5, fase4 };
-    for (const [n, f] of Object.entries(fases)) { if (!SOLO || SOLO === n) actual = (await f(actual)) || actual; }
+    const fases = { fase1, fase2, fase3, fase6, fase7, fase5, analyst, fase4 };
+    for (const [n, f] of Object.entries(fases)) { if (!SOLO || SOLO.split(',').includes(n)) actual = (await f(actual)) || actual; }
 } catch (e) {
     hubo = e;
     console.log('  MAL la prueba se cayó →', e.message);
@@ -245,6 +250,48 @@ async function foto(pg, nombre) {
     if (!process.env.AMOX_CAPTURAS) return;
     const r = await pg.cdp('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(process.env.AMOX_CAPTURAS, `${nombre}.png`), Buffer.from(r.result.data, 'base64'));
+}
+
+// ── Analyst (F1): la otra vista de la misma ventana ─────────────────────────
+async function analyst(app) {
+    console.log('— Analyst');
+    fs.writeFileSync(path.join(PROYECTO, 'ventas.csv'), `id,region\n${Array.from({ length: 120 }, (_, i) => `${i},R${i % 3}`).join('\n')}\n`);
+    const pestanas = await app.js(`return document.querySelectorAll('.tab-item').length;`);
+    const ver = `const v = [...document.querySelectorAll('.wtb-vista button')];`;
+    let e = await app.js(`${ver} v[1].click();
+      for (let i = 0; i < 40 && ![...document.querySelectorAll('.an-raiz .file-item')].some(x => x.textContent.includes('ventas.csv')); i++) await t.dormir(200);
+      [...document.querySelectorAll('.an-raiz .file-item')].find(x => x.textContent.includes('ventas.csv')).click();
+      for (let i = 0; i < 40 && !document.querySelector('.an-ep--act .rt-td'); i++) await t.dormir(200);
+      const uno = document.querySelector('.an-ep--act .an-pagina')?.innerText;
+      document.querySelector('.an-ep--act [title="Next page"]').click(); await t.dormir(600);
+      return { uno, dos: document.querySelector('.an-ep--act .an-pagina')?.innerText, primera: document.querySelector('.an-ep--act .rt-td')?.innerText };`);
+    bien('un archivo se abre y se pagina', /1–50 of 120/.test(e.uno) && /51–100 of 120/.test(e.dos) && e.primera === '50', e);
+    await foto(app, 'analyst');
+    await app.tecla('ctrl+n'); await dormir(400);
+    e = await app.js(`const activa = () => document.querySelector('.an-raiz .tab-item.active .tab-label')?.innerText; const a = activa(); return { a, n: document.querySelectorAll('.an-raiz .tab-item').length };`);
+    bien('Ctrl+N empieza otra sesión y no un .sql en Studio', e.a === 'New session' && e.n === 2, e);
+    await app.tecla('ctrl+w'); await dormir(300);
+    bien('Ctrl+W la cierra y vuelve a la de antes', await app.js(`return document.querySelector('.an-raiz .tab-item.active .tab-label')?.innerText;`) === 'ventas');
+    e = await app.js(`${ver} v[0].click(); await t.dormir(600); const s = document.querySelectorAll('.tab-item').length - document.querySelectorAll('.an-raiz .tab-item').length; v[1].click(); await t.dormir(600);
+      return { s, pagina: document.querySelector('.an-ep--act .an-pagina')?.innerText };`);
+    bien('ir a Studio y volver no pierde nada en ninguna', e.s === pestanas && /51–100/.test(e.pagina), { ...e, pestanas });
+
+    await app.cdp('Page.enable');
+    await app.js(`const i = Object.assign(document.createElement('input'), { type: 'file', id: 'prueba-archivo' }); document.body.append(i);`);
+    const { result: { root } } = await app.cdp('DOM.getDocument');
+    const { result: { nodeId } } = await app.cdp('DOM.querySelector', { nodeId: root.nodeId, selector: '#prueba-archivo' });
+    await app.cdp('DOM.setFileInputFiles', { nodeId, files: [path.join(PROYECTO, 'ventas.csv')] });
+    e = await app.js(`const i = document.getElementById('prueba-archivo'); const r = window.electronAPI.rutaDeArchivo(i.files[0]); i.remove(); return r;`);
+    bien('de un archivo soltado se sabe su ruta', path.normalize(e || '') === path.join(PROYECTO, 'ventas.csv'), e);
+
+    await app.js(`setTimeout(() => { const u = new URL(location.href); u.searchParams.set('reanudar', '1'); location.href = u; }, 50);`);
+    await dormir(2500);
+    for (let i = 0; i < 40 && !await app.js(`return !!document.querySelector('.an-ep--act .rt-td')`).catch(() => false); i++) await dormir(300);
+    e = await app.js(`return { titulo: document.querySelector('.an-ep--act .an-titulo')?.value, filas: document.querySelector('.an-ep--act .an-pagina')?.innerText, studio: !!document.querySelector('.lm-panes') };`);
+    bien('al volver a abrir, la sesión está igual y Studio no se carga', e.titulo === 'ventas' && /of 120/.test(e.filas) && !e.studio, e);
+    await app.js(AYUDAS);
+    e = await app.js(`${ver} v[0].click(); for (let i = 0; i < 40 && !document.querySelector('.lm-panes'); i++) await t.dormir(200); await t.dormir(2500); return document.querySelectorAll('.tab-item').length - document.querySelectorAll('.an-raiz .tab-item').length;`);
+    bien('y Studio sigue teniendo sus pestañas', e === pestanas, { e, pestanas });
 }
 
 // ── Fase 1: que nada se pierda ni se bloquee ────────────────────────────────
@@ -742,7 +789,7 @@ async function fase4(app) {
     await app.js(`t.ed().focus();`);
     const v = await app.js(`return t.ed().getValue();`);
     await app.tecla('ctrl+shift+f'); await dormir(500);
-    let e = await app.js(`return { activo: document.querySelector('[class*=activity] [class*=active],[class*=rail] [class*=active]')?.getAttribute('title') || '', igual: t.ed().getValue() === ${'${'}JSON.stringify(v)} };`.replace('${JSON.stringify(v)}', JSON.stringify(v)));
+    let e = await app.js(`return { activo: [...document.querySelectorAll('[class*=activity] [class*=active],[class*=rail] [class*=active]')].find(x => !x.closest('.an-raiz'))?.getAttribute('title') || '', igual: t.ed().getValue() === ${'${'}JSON.stringify(v)} };`.replace('${JSON.stringify(v)}', JSON.stringify(v)));
     bien('Ctrl+Shift+F busca en el proyecto', /Search/i.test(e.activo) && e.igual, e);
     await app.tecla('ctrl+shift+e'); await dormir(300);
 

@@ -114,7 +114,22 @@ hacer una vista con un paso de pivotar, que es lo que hace una celda del noteboo
 
 **F1 · La pantalla.** Analyst junto al IDE, la elección en la bienvenida y el interruptor de la barra de título (Dec-109), archivos, sesiones (Dec-99),
 la tabla paginada y la sesión nueva.
-*Cierra cuando:* se abre un proyecto, se cierra la app y la sesión vuelve igual.
+*Cierra cuando:* se abre un proyecto, se cierra la app y la sesión vuelve igual. **Hecha** (`server/analyst/`,
+`server/api/analyst.js`, `client/src/components/analyst/`).
+
+| Lo que tarda el servidor en responder | CSV 50 mil | Excel 200 mil | CSV 10 M (308 MB) | Parquet 10 M |
+|---|---|---|---|---|
+| Primera vista | 83 ms | 36 ms | 79 ms | 53 ms |
+| Copiarlo, por detrás | con la primera vista | 0,7 s | 0,9 s | no se copia |
+| Página con el total de filas | 8 ms | 8 ms | 7 ms | 17 ms |
+| Una página a la mitad | 7 ms | 7 ms | 6 ms | 24 ms |
+| Primera página, ordenada | 26 ms | 27 ms | 0,4 s | 0,5 s |
+| A la mitad, ordenada | 24 ms | 52 ms | 1,7 s | 1,4 s |
+
+Una sola medida de cada, en la misma máquina, con cuatro columnas. En la ventana, pasar de página (pedirla y pintarla) tarda unos 80 ms.
+
+**Lo que hereda la F2:** una columna de Excel cuya primera celda viene vacía llega como texto (así lee el motor el
+Excel), y entonces no se puede sumar: hay que ofrecer convertirla en el menú de la columna.
 
 **F2 · Los clics.** Menú de columna y de celda, la barra, la edición de cada paso, deshacer, ver el resultado tras
 un paso, combinar con otro archivo (avisa si faltan parejas o si se duplican filas).
@@ -180,3 +195,4 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | 2026-12-30 | — | Plan y mockup. El SQL que enseña el mockup se corrió en DuckDB en cinco casos (filtrar, resumir, comparar, combinar y calcular) y da lo mismo que la pantalla |
 | 2026-12-30 | — | El autor aprueba las opciones y rechaza el aspecto del primer mockup: usaba los tokens, pero no la composición de la app. Rehecho sobre el armazón real y Deep Dive (Dec-106); la biblia visual gana la sección Composición. La lógica de los pasos no cambió y vuelve a dar lo mismo que DuckDB en los cinco casos |
 | 2026-12-30 | F0 | `listaDePasos.js` (lista ⇄ `.sql`), `lexicoSql.js` y seis pasos propios en `pasos.js` (calcular, primeras filas, ocultar, renombrar, combinar, comparar). Una huella por bloque, para que mejorar el SQL de un paso en otra versión no dé por «tocados» los archivos de antes. En Data Flow: «00123» deja de ser un número, las comillas en los nombres de columna ya no rompen el paso y `having` admite condiciones (falta su pantalla); 1.340 configuraciones de antes dan el mismo SQL, letra por letra. Dec-108 |
+| 2026-12-30 | F1 | La pantalla: bienvenida con Studio primero, interruptor en la barra de título (las dos vistas siguen abiertas), archivos, sesiones en `.amoxsql/analyst/<id>.json`, tabla de 50 en 50 y el SQL a la vista. Excel, CSV y JSON se copian por detrás de la primera vista; si el archivo cambia, avisa y ofrece Refresh. De paso: soltar un archivo del sistema en Studio vuelve a saber su ruta, y la prueba con Electron levanta su propio Vite si el 5173 es de otro proyecto. Sesión que vuelve igual tras recargar, comprobado en Electron; soltar y Browse con el ratón, sin probar a mano |

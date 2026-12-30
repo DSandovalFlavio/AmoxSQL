@@ -244,6 +244,7 @@ body.bv {
   <a class="bv-sub" href="#k-armazon">El armazón</a>
   <a class="bv-sub" href="#k-lectura">Índice, lectura, panel</a>
   <a class="bv-sub" href="#k-tarjetas">Tarjetas del contenido</a>
+  <a class="bv-sub" href="#k-vista">Cambiar de vista</a>
   <a class="bv-sub" href="#k-errores">Plano o compuesto</a>
   <a href="#anatomias">Anatomías</a>
   <a href="#textos">Textos de la interfaz</a>
@@ -695,10 +696,16 @@ body.bv {
     <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Pieza</th><th>Clase</th><th>Para qué</th></tr></thead><tbody>
       <tr><td>Origen</td><td class="bv-mono">.ddr-consultas</td><td>De dónde sale lo que se ve, y la puerta al detalle</td></tr>
       <tr><td>Resultado</td><td class="bv-mono">.ai-chart</td><td>Cabecera (título 12 · 600 y subtítulo) · cuerpo · pie con las filas. Tabla o gráfico, la misma tarjeta</td></tr>
+      <tr><td>Aviso de la tarjeta</td><td class="bv-mono">.an-aviso</td><td>Entre la cabecera y la tabla: icono 12, una frase y un <code>btn-secundario btn--peq</code> a la derecha («clientes.csv changed… Refresh»). Lo que falla sustituye a la tabla: eso es <code>&lt;Fallo&gt;</code></td></tr>
       <tr><td>Hallazgo</td><td class="bv-mono">.ddr-concl</td><td>Una frase, debajo de la tarjeta que la sostiene</td></tr>
       <tr><td>Algo espera por ti</td><td class="bv-mono">.dda</td><td>Encima de la caja, a su mismo ancho; opciones <code>dda-opcion</code>, una sola <code>--prim</code></td></tr>
       <tr><td>La caja</td><td class="bv-mono">.ai-composer</td><td>Radio 12, contexto arriba, modelo a la izquierda y enviar redondo a la derecha. Anclada abajo, centrada con la columna</td></tr>
     </tbody></table></div>
+
+    <h3 id="k-vista">Cambiar de vista</h3>
+    <p>Studio y Analyst son dos vistas del mismo proyecto. Se cambia con el control segmentado de la barra de título (<code>.seg.wtb-vista</code>), a la izquierda de los botones de ventana:</p>
+    <p><span class="seg"><button type="button" class="seg-item">Studio</button><button type="button" class="seg-item seg-item--active">Analyst</button></span></p>
+    <p>Al empezar se elige con dos <code>.wsx-opcion</code> lado a lado (<code>.ws-modo</code>), Studio primero y marcado siempre.</p>
 
     <h3 id="k-errores">Plano o compuesto</h3>
     <div class="bv-par">

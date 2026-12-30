@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { LuFolderOpen, LuSettings, LuClock, LuTrash2, LuSparkles, LuBrain, LuRocket, LuPencil, LuFolder, LuLayers } from "react-icons/lu";
+import { LuFolderOpen, LuSettings, LuClock, LuTrash2, LuSparkles, LuBrain, LuRocket, LuPencil, LuFolder, LuLayers, LuCode, LuChartColumn, LuCheck } from "react-icons/lu";
 import VistaWorkspaces from './workspaces/VistaWorkspaces';
 import { listarWorkspaces } from './workspaces/api';
 import { useEtiqueta } from '../etiqueta';
@@ -7,8 +7,15 @@ import Logo from './Logo';
 import AlertDialog from './AlertDialog';
 import LogoMorph from './welcome/LogoMorph';
 import Atencion from './operacion/Atencion';
+import { vistaDeProyecto } from '../utils/vistaDeProyecto';
 
 const RECENT_KEY = 'amoxsql-recent-projects';
+
+// Dec-109: Studio va primero y sale marcado siempre; un proyecto que ya se abrió recuerda la suya.
+const MODOS = [
+    { id: 'studio', icono: LuCode, nombre: 'Studio', nota: 'Write SQL, build pipelines and charts' },
+    { id: 'analyst', icono: LuChartColumn, nombre: 'Analyst', nota: 'Look into your files without writing SQL' },
+];
 
 const getRecentProjects = () => {
     try {
@@ -22,6 +29,8 @@ const WelcomeScreen = ({ initialPath, onSelectWorkspace, onStartSession, onOpenS
     const [path, setPath] = useState('');
     const folderInputRef = useRef(null);
     const [recentProjects, setRecentProjects] = useState(getRecentProjects);
+
+    const [modo, setModo] = useState('studio');
 
     // Step 2 State: Database Config
     const [step, setStep] = useState(1); // 1 = Workspace, 2 = DB
@@ -66,11 +75,11 @@ const WelcomeScreen = ({ initialPath, onSelectWorkspace, onStartSession, onOpenS
     useEffect(() => {
         if (initialPath) {
             setPath(initialPath);
-            processWorkspaceSelection(initialPath);
+            processWorkspaceSelection(initialPath, vistaDeProyecto(initialPath));
         }
     }, [initialPath]);
 
-    const processWorkspaceSelection = async (workspacePath) => {
+    const processWorkspaceSelection = async (workspacePath, enVista) => {
         if (!workspacePath) return;
         if (openingRef.current) return;   // ya hay una apertura en curso
         openingRef.current = true;
@@ -78,6 +87,11 @@ const WelcomeScreen = ({ initialPath, onSelectWorkspace, onStartSession, onOpenS
         let result;
         try {
             result = await onSelectWorkspace(workspacePath);
+            // Analyst no pregunta por la base (Dec-101): la última que se usó aquí, o ninguna.
+            if (result?.success && enVista === 'analyst') {
+                await onStartSession((result.dbs || []).find(d => !d.respaldo)?.path || ':memory:', false, 'analyst');
+                return;
+            }
         } finally {
             openingRef.current = false;
             setOpening(false);
@@ -101,7 +115,7 @@ const WelcomeScreen = ({ initialPath, onSelectWorkspace, onStartSession, onOpenS
     const handleSubmitPath = (e) => {
         e.preventDefault();
         if (path.trim()) {
-            processWorkspaceSelection(path.trim());
+            processWorkspaceSelection(path.trim(), modo);
         }
     };
 
@@ -168,7 +182,7 @@ const WelcomeScreen = ({ initialPath, onSelectWorkspace, onStartSession, onOpenS
             <VistaWorkspaces
                 inicial={inicialWorkspaces}
                 onVolver={() => { setVista('bienvenida'); setInicialWorkspaces(null); listarWorkspaces().then(l => setCuantos(l.length)).catch(() => {}); }}
-                onAbrir={(p) => { setVista('bienvenida'); setInicialWorkspaces(null); setPath(p); processWorkspaceSelection(p); }}
+                onAbrir={(p) => { setVista('bienvenida'); setInicialWorkspaces(null); setPath(p); processWorkspaceSelection(p, vistaDeProyecto(p)); }}
             />
         );
     }
@@ -217,6 +231,17 @@ const WelcomeScreen = ({ initialPath, onSelectWorkspace, onStartSession, onOpenS
                                     />
                                 </div>
                                 <p className="ws-hint">Paste the absolute path or click the folder icon to browse.</p>
+                                <div className="ws-modo" role="radiogroup" aria-label="How do you want to work?">
+                                    {MODOS.map(({ id, icono: Icono, nombre, nota }) => (
+                                        <button key={id} type="button" role="radio" aria-checked={modo === id}
+                                            className={`wsx-opcion${modo === id ? ' wsx-opcion--on' : ''}`} onClick={() => setModo(id)}>
+                                            <Icono size={16} className="wsx-opcion-icono" />
+                                            <span className="wsx-opcion-texto"><b>{nombre}</b><small>{nota}</small></span>
+                                            <span className="wsx-radio">{modo === id && <LuCheck size={12} />}</span>
+                                        </button>
+                                    ))}
+                                </div>
+                                <p className="ws-hint">You can switch at any time from the title bar.</p>
                                 <button type="submit" className="ws-cta" disabled={!path.trim() || opening}>
                                     {opening ? 'Opening…' : 'Open Project'}
                                 </button>
@@ -251,7 +276,7 @@ const WelcomeScreen = ({ initialPath, onSelectWorkspace, onStartSession, onOpenS
                                             return (
                                                 <button
                                                     key={i}
-                                                    onClick={() => { setPath(p); processWorkspaceSelection(p); }}
+                                                    onClick={() => { setPath(p); processWorkspaceSelection(p, vistaDeProyecto(p)); }}
                                                     disabled={opening}
                                                     title={p}
                                                     className="ws-recent-item"
@@ -261,6 +286,7 @@ const WelcomeScreen = ({ initialPath, onSelectWorkspace, onStartSession, onOpenS
                                                         <span className="ws-recent-name">{folderName}</span>
                                                         <span className="ws-recent-path">{p}</span>
                                                     </span>
+                                                    {vistaDeProyecto(p) === 'analyst' && <span className="badge badge-neutral">Analyst</span>}
                                                 </button>
                                             );
                                         })}

@@ -3,6 +3,8 @@
  * Copyright (c) 2026 Flavio Sandoval. All rights reserved.
  * Licensed under the AmoxSQL Community License. See LICENSE in the project root.
  */
+import { recordarVista, vistaDeProyecto } from './utils/vistaDeProyecto';
+import { esDeDatos } from './components/analyst/modelo';
 import { marcarReanudada } from './utils/copiaSinGuardar';
 import { API_BASE } from './api.js';
 import { importarRecientesUnaVez, requisitosQueFaltan, describirFaltantes, avisoDePurgaUnaVez } from './central.js';
@@ -37,7 +39,7 @@ const DataQualityModal    = lazy(() => import('./components/DataQualityModal'));
 const SchemaDiffModal     = lazy(() => import('./components/SchemaDiffModal'));
 const SettingsModal       = lazy(() => import('./components/SettingsModal'));
 const ChartGalleryModal   = lazy(() => import('./components/ChartGalleryModal'));
-import { LuBot, LuX, LuPlay, LuSave, LuActivity, LuSettings, LuFolder, LuDatabase, LuFilePlus, LuPuzzle, LuCode, LuHistory, LuPanelLeftClose, LuPanelLeftOpen, LuLink, LuContainer, LuFileText, LuSparkles, LuPackage, LuZap, LuLayoutGrid, LuGitBranch, LuSquareFunction, LuPencil, LuClipboardCopy, LuFolderOpen, LuArrowLeftRight, LuCopyPlus, LuUnlink, LuSearch, LuPin, LuLibraryBig } from "react-icons/lu";
+import { LuBot, LuX, LuPlay, LuSave, LuActivity, LuSettings, LuFolder, LuDatabase, LuFilePlus, LuPuzzle, LuCode, LuHistory, LuPanelLeftClose, LuPanelLeftOpen, LuLink, LuContainer, LuFileText, LuSparkles, LuPackage, LuZap, LuLayoutGrid, LuGitBranch, LuSquareFunction, LuPencil, LuClipboardCopy, LuFolderOpen, LuArrowLeftRight, LuCopyPlus, LuUnlink, LuSearch, LuPin, LuLibraryBig, LuMessagesSquare } from "react-icons/lu";
 const AnalysisVault = lazy(() => import('./components/ai/AnalysisVault'));
 // Paneles del lateral y diálogos que no hacen falta al arrancar: cada uno en su trozo (6.0, M8).
 const ExtensionExplorer = lazy(() => import('./components/ExtensionExplorer'));
@@ -51,6 +53,7 @@ const ImportExcelModal = lazy(() => import('./components/ImportExcelModal'));
 const WorkspaceWizard = lazy(() => import('./components/WorkspaceWizard'));
 const FichaEjecucion = lazy(() => import('./components/FichaEjecucion'));
 const ExportarProyecto = lazy(() => import('./components/paquete/ExportarProyecto'));
+const Analyst = lazy(() => import('./components/analyst/Analyst'));
 const Ayuda = lazy(() => import('./components/ayuda/Ayuda'));
 const PanelCargando = <Cargando />;
 // Lazy: pulls react-markdown (for the curated docs' GFM tables) into its own chunk.
@@ -95,6 +98,7 @@ const GRUPO_DE_PANEL = {
   snippets: 'library', history: 'library', vault: 'library',
   dbt: 'dbt', git: 'git', deepdive: 'deepdive',
 };
+const SIN_RECIENTES = [];
 const PESTANAS_BIBLIOTECA = [
   { id: 'snippets', label: 'Snippets', icon: LuCode, title: 'SQL snippets and project variables' },
   { id: 'history', label: 'History', icon: LuHistory, title: 'What you ran' },
@@ -119,6 +123,33 @@ function Shell() {
   const dialog = useDialog();
 
   const layoutRef = useRef(null);
+
+  // Analyst y Studio, dos vistas de la misma ventana (Dec-109). La que se visita se queda
+  // montada, así que cambiar no pierde nada; la que no se ha visto no cuesta nada.
+  const [vista, setVista] = useState('studio');
+  const [vistas, setVistas] = useState({ studio: true });
+  const vistaRef = useRef('studio');
+  const analystRef = useRef(null);
+  const proyectoRef = useRef('');
+  const asistentePendiente = useRef(false);
+  const entrarEn = useCallback((v) => {
+    vistaRef.current = v;
+    setVista(v);
+    setVistas({ [v]: true });
+    recordarVista(proyectoRef.current, v);
+  }, []);
+  const cambiarVista = useCallback((v) => {
+    vistaRef.current = v;
+    setVista(v);
+    setVistas(x => (x[v] ? x : { ...x, [v]: true }));
+    recordarVista(proyectoRef.current, v);
+  }, []);
+  /** Lo que se abre en Studio desde cualquier parte: se muestra y se espera a que esté montado. */
+  const enStudio = useCallback(async () => {
+    if (vistaRef.current !== 'studio') cambiarVista('studio');
+    for (let i = 0; !layoutRef.current && i < 100; i++) await new Promise(r => setTimeout(r, 30));
+    return layoutRef.current;
+  }, [cambiarVista]);
 
   // Tab bar state — synced from LayoutManager for rendering in WindowTitleBar
   const [titleBarTabs, setTitleBarTabs] = useState(null);
@@ -192,6 +223,7 @@ function Shell() {
     setActiveSidebarTab(id);
   }, []);
   const abrirGaleria = useCallback(() => setIsGalleryOpen(true), []);
+  const abrirAjustes = useCallback(() => setIsSettingsOpen(true), []);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [sidebarWidth, setSidebarWidth] = useState(
     () => parseInt(localStorage.getItem('amoxsql-sidebar-width')) || 280
@@ -322,6 +354,8 @@ function Shell() {
         if (!sesion.proyecto) { setAppPhase(PHASE.WELCOME); return; }
         marcarReanudada();
         setProjectPath(sesion.proyecto);
+        proyectoRef.current = sesion.proyecto;
+        entrarEn(vistaDeProyecto(sesion.proyecto));
         setCurrentDb(sesion.base || ':memory:');
         setDbReadOnly(!!sesion.soloLectura);
         setRefreshDbTrigger(prev => prev + 1);
@@ -382,12 +416,23 @@ function Shell() {
       // NOT Ctrl+Shift+Enter: el cuaderno ya la usa para ejecutar todas las celdas.
       ambos: () => layoutRef.current?.runBothPanes(),
     };
+    // En Analyst, sólo lo que allí existe; lo demás no hace nada (y no llega al navegador).
+    const EN_ANALYST = {
+      paleta: ACCIONES.paleta, salto: ACCIONES.salto, paleta2: ACCIONES.paleta2, ajustes: ACCIONES.ajustes, lista: ACCIONES.lista,
+      lateral: () => analystRef.current?.alternarLateral(),
+      archivos: () => analystRef.current?.mostrar('files'),
+      cerrar: () => analystRef.current?.cerrarActiva(),
+      nuevoSql: () => analystRef.current?.nueva(),
+      siguiente: () => analystRef.current?.navegar(1),
+      anterior: () => analystRef.current?.navegar(-1),
+    };
+    const enAnalyst = appPhase === PHASE.IDE && vista === 'analyst';
     const handler = (e) => {
       // Esc cancela la consulta de la pestaña activa, como dice el botón. Solo
       // si nadie lo ha usado ya: un modal abierto, o el editor cerrando su búsqueda
       // o sus sugerencias (Monaco no deja pasar esos).
       if (e.key === 'Escape') {
-        if (appPhase === PHASE.IDE
+        if (appPhase === PHASE.IDE && !enAnalyst
           && !document.querySelector('.dialogo-velo, .ww-backdrop, .command-palette-overlay, .ob-overlay, [role="dialog"]:not(.monaco-editor *)')) {
           layoutRef.current?.cancelarActiva();
         }
@@ -396,11 +441,11 @@ function Shell() {
       const atajo = atajoDe(e);
       if (!atajo || (!atajo.siempre && appPhase !== PHASE.IDE)) return;
       e.preventDefault();
-      ACCIONES[atajo.id]?.();
+      (enAnalyst ? EN_ANALYST : ACCIONES)[atajo.id]?.();
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [appPhase]);
+  }, [appPhase, vista]);
 
   // Lo que el editor no deja llegar a la ventana (utils/atajosEnMonaco.js).
   useEffect(() => {
@@ -429,7 +474,7 @@ function Shell() {
         const res = await fetch(`${API_BASE}/api/file?path=${encodeURIComponent(chartPath)}`);
         const data = await res.json();
         if (data.error) throw new Error(data.error);
-        layoutRef.current?.openFile(chartPath, data.content, 'amoxvis', { readOnly });
+        (await enStudio())?.openFile(chartPath, data.content, 'amoxvis', { readOnly });
       } catch (err) {
         console.error('[Gallery] Failed to open chart:', err);
       }
@@ -667,6 +712,15 @@ function Shell() {
 
   const commandPaletteActions = useMemo(() => {
     if (appPhase !== PHASE.IDE) return [];
+    if (vista === 'analyst') {
+      return [
+        { id: 'an-nueva', label: 'New session', category: 'Analyst', icon: LuFilePlus, shortcut: 'Ctrl+N', action: () => analystRef.current?.nueva() },
+        { id: 'an-sesiones', label: 'Sessions', category: 'Analyst', icon: LuMessagesSquare, action: () => analystRef.current?.mostrar('sessions') },
+        { id: 'an-archivos', label: 'Files', category: 'Analyst', icon: LuFolder, action: () => analystRef.current?.mostrar('files') },
+        { id: 'an-studio', label: 'Switch to Studio', category: 'View', icon: LuCode, action: () => cambiarVista('studio') },
+        { id: 'an-ajustes', label: 'Settings', category: 'View', icon: LuSettings, shortcut: 'Ctrl+,', action: () => setIsSettingsOpen(true) },
+      ];
+    }
     return [
       ...buildDefaultActions({
         layoutRef,
@@ -683,15 +737,16 @@ function Shell() {
         onActivateSkill: handleActivateSkill,
       }),
     ];
-  }, [appPhase, showAiSidebar, theme, handleActivateSkill]);
+  }, [appPhase, vista, cambiarVista, showAiSidebar, theme, handleActivateSkill]);
+  const archivosDeDatos = useMemo(() => paletteFiles.filter(f => esDeDatos(f.path)), [paletteFiles]);
 
   // Global first-run onboarding: orient brand-new users on their first IDE
   // session. Delayed slightly so the layout settles before the tour appears.
   useEffect(() => {
-    if (appPhase !== PHASE.IDE || hasSeenTour('getting-started')) return;
+    if (appPhase !== PHASE.IDE || vista !== 'studio' || hasSeenTour('getting-started')) return;
     const t = setTimeout(() => openTour('getting-started'), 500);
     return () => clearTimeout(t);
-  }, [appPhase]);
+  }, [appPhase, vista]);
 
   // Warm heavy lazy modals during idle so their first open is instant (not a
   // chunk download). Cheap, non-blocking — deferred to requestIdleCallback.
@@ -702,7 +757,7 @@ function Shell() {
     return () => { (window.cancelIdleCallback || clearTimeout)(id); };
   }, [appPhase]);
 
-  const startIdeSession = useCallback(async (dbPath, readOnly) => {
+  const startIdeSession = useCallback(async (dbPath, readOnly, enVista = 'studio') => {
     // 1. Configure DB
     if (dbPath === ':memory:') {
       await fetch(`${API_BASE}/api/db/close`, { method: 'POST' });
@@ -740,20 +795,29 @@ function Shell() {
     }
 
     // 2. Enter IDE Phase
+    asistentePendiente.current = true;
+    entrarEn(enVista);
     setAppPhase(PHASE.IDE);
     setRefreshDbTrigger(prev => prev + 1);
+  }, [toast, entrarEn]);
 
-    // 3. Check if workspace wizard should be shown (new/empty project)
-    try {
-      const statusRes = await fetch(`${API_BASE}/api/project/scaffold-status`);
-      if (statusRes.ok) {
-        const statusData = await statusRes.json();
-        if (statusData.isNewProject && !statusData.wizardCompleted) {
-          setShowWorkspaceWizard(true);
+  // El asistente de carpetas de un proyecto nuevo, la primera vez que se ve en Studio:
+  // a Analyst no le hacen falta sus carpetas.
+  useEffect(() => {
+    if (appPhase !== PHASE.IDE || vista !== 'studio' || !asistentePendiente.current) return;
+    asistentePendiente.current = false;
+    (async () => {
+      try {
+        const statusRes = await fetch(`${API_BASE}/api/project/scaffold-status`);
+        if (statusRes.ok) {
+          const statusData = await statusRes.json();
+          if (statusData.isNewProject && !statusData.wizardCompleted) {
+            setShowWorkspaceWizard(true);
+          }
         }
-      }
-    } catch { /* non-critical, ignore */ }
-  }, [toast]);
+      } catch { /* non-critical, ignore */ }
+    })();
+  }, [appPhase, vista]);
 
   const handleWorkspaceSelect = useCallback(async (path) => {
     try {
@@ -766,6 +830,7 @@ function Shell() {
 
       if (response.ok) {
         setProjectPath(data.path);
+        proyectoRef.current = data.path;
 
         // Lo que el proyecto necesita y aquí falta (el manifiesto): se dice al
         // abrir, no a mitad de una carga. Sin esperar: no retrasa la apertura.
@@ -836,7 +901,7 @@ function Shell() {
       // no supiéramos nada.
       // La firma viaja con el contenido: es lo que despues permite saber si el
       // archivo sigue siendo el que abrimos.
-      layoutRef.current?.openFile(path, data.content, tipoDePestana(path), { firma: data.firma }, pane);
+      (await enStudio())?.openFile(path, data.content, tipoDePestana(path), { firma: data.firma }, pane);
       // Los recientes son del USUARIO, no del proyecto: viven donde el tema y
       // el acento. Se guarda la ruta, no el contenido — si el archivo cambio,
       // lo que interesa es el de ahora.
@@ -1094,9 +1159,9 @@ function Shell() {
   // 5.12 (I3): una consulta nueva desde cualquier parte (las filas de un test que
   // falla, en el linaje), y la corre si se pide.
   useEffect(() => {
-    const handler = (e) => {
+    const handler = async (e) => {
       const { sql, ejecutar } = e.detail || {};
-      if (!sql || !layoutRef.current) return;
+      if (!sql || !(await enStudio())) return;
       layoutRef.current.createNew('sql', sql);
       if (ejecutar) setTimeout(() => layoutRef.current?.handleTriggerRun(), 400);
     };
@@ -1307,6 +1372,8 @@ function Shell() {
         onOpenSettings={() => setIsSettingsOpen(true)}
         onOpenShortcuts={() => setAyuda('shortcuts')}
         onSwitchProject={handleSwitchProject}
+        vista={vista}
+        onVista={cambiarVista}
       />
 
       {/* Command Palette — Global */}
@@ -1314,12 +1381,12 @@ function Shell() {
         isOpen={isCommandPaletteOpen}
         onClose={handleCloseCommandPalette}
         actions={commandPaletteActions}
-        files={paletteFiles}
+        files={vista === 'analyst' ? archivosDeDatos : paletteFiles}
         schema={paletteSchema}
-        onOpenFile={handleFileOpen}
+        onOpenFile={vista === 'analyst' ? (ruta) => analystRef.current?.abrirArchivo(ruta) : handleFileOpen}
         onBuscarProyecto={() => handleSidebarTabClick('search')}
-        onPreviewTable={handlePreviewFromPalette}
-        recientes={recientes}
+        onPreviewTable={vista === 'analyst' ? (esquema, tabla) => analystRef.current?.abrirTabla({ esquema, tabla }) : handlePreviewFromPalette}
+        recientes={vista === 'analyst' ? SIN_RECIENTES : recientes}
       />
 
 
@@ -1350,8 +1417,15 @@ function Shell() {
         /></Suspense>
       )}
 
-      {appPhase === PHASE.IDE && (
-        <div className="app-container app-enter" style={{ height: '100%', display: 'flex' }}>
+      {appPhase === PHASE.IDE && vistas.analyst && (
+        <Suspense fallback={vista === 'analyst' ? <Cargando texto="Opening Analyst…" /> : null}>
+          <Analyst key={projectPath} ref={analystRef} projectPath={projectPath} visible={vista === 'analyst'}
+            conNombres={!!editorSettings.activityBarLabels} onAjustes={abrirAjustes} />
+        </Suspense>
+      )}
+
+      {appPhase === PHASE.IDE && vistas.studio && (
+        <div className="app-container app-enter" style={{ height: '100%', display: vista === 'studio' ? 'flex' : 'none' }}>
 
           {/* Left Panel Card — Activity Bar + Sidebar unified */}
           <div className="left-panel-card">
@@ -1792,7 +1866,7 @@ function Shell() {
       {ayuda && <Suspense fallback={null}><Ayuda seccion={ayuda} onClose={() => setAyuda(null)} /></Suspense>}
 
       {/* Global onboarding host — owns all first-run/replay tour rendering */}
-      <OnboardingHost />
+      <OnboardingHost sinPista={appPhase === PHASE.IDE && vista === 'analyst'} />
 
     </div>
   );

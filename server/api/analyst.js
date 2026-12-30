@@ -1,0 +1,64 @@
+/**
+ * Las rutas /api/analyst/*: la vista Analyst (6.2). Las sesiones son archivos del proyecto
+ * (`analyst/sesiones.js`); lo que se ve en cada respuesta sale de `analyst/resultado.js`.
+ */
+const crypto = require('crypto');
+const express = require('express');
+const dbManager = require('../DatabaseManager');
+const registrador = require('../registrador');
+const sesiones = require('../analyst/sesiones');
+const archivos = require('../analyst/archivos');
+const resultado = require('../analyst/resultado');
+const ctx = require('./compartido');
+
+const rutas = express.Router();
+
+const ESTADOS = { no_existe: 404, id: 400, ruta: 400, danada: 422, version: 409, ocupada: 409, sin_proyecto: 409 };
+function responderError(res, e) {
+    if (res.headersSent || res.destroyed) return;
+    if (/Interrupted/i.test(e?.message || '')) return res.status(499).json({ error: 'Stopped', codigo: 'parada' });
+    if (!e?.codigo) registrador.error('[analyst]', e);
+    res.status(ESTADOS[e?.codigo] || (e?.codigo ? 422 : 500)).json({ error: String(e?.message || e).split('\n')[0], codigo: e?.codigo || null });
+}
+/** Con un proyecto abierto: sin él, ROOT_DIR es la carpeta de instalación y nada debe escribir ahí. */
+const conProyecto = (fn) => async (req, res) => {
+    try {
+        if (!ctx.PROYECTO_ABIERTO) throw new sesiones.ErrorDeSesion('sin_proyecto', 'Open a project first.');
+        const r = await fn(req, res);
+        if (r !== undefined && !res.destroyed) res.json(r);
+    } catch (e) { responderError(res, e); }
+};
+
+rutas.get('/api/analyst/archivos', conProyecto(() => archivos.listar(ctx.ROOT_DIR)));
+
+rutas.get('/api/analyst/sesiones', conProyecto(() => sesiones.listar(ctx.ROOT_DIR)));
+rutas.get('/api/analyst/sesiones/:id', conProyecto((req) => sesiones.leer(ctx.ROOT_DIR, req.params.id)));
+rutas.put('/api/analyst/sesiones/:id', conProyecto((req) => {
+    const s = sesiones.guardar(ctx.ROOT_DIR, req.params.id, req.body);
+    return { id: s.id, actualizada: s.actualizada };
+}));
+rutas.delete('/api/analyst/sesiones/:id', conProyecto((req) => { sesiones.borrar(ctx.ROOT_DIR, req.params.id); return { ok: true }; }));
+
+/** Un archivo como punto de partida: `{ origen, hojas? }`. */
+rutas.post('/api/analyst/abrir', conProyecto((req) => resultado.abrir(ctx.ROOT_DIR, req.body?.ruta)));
+
+/** Una página de una respuesta. Si la ventana deja de esperarla, se corta. */
+rutas.post('/api/analyst/ver', conProyecto(async (req, res) => {
+    const { origen, pasos, titulo, desde, cuantas, contar } = req.body || {};
+    // Un archivo se lee aunque dbt tenga la base; una tabla de esa base, no.
+    if (origen?.tipo === 'tabla' && dbManager.prestada) throw new resultado.ErrorDeAnalyst('ocupada', 'dbt is using this database. It will be back as soon as dbt finishes.');
+    const trackId = crypto.randomUUID();
+    let cancelada = false;
+    res.on('close', () => {
+        if (res.writableFinished) return;
+        cancelada = true;
+        // Sólo si es la que corre: un aviso sin dueño se lo lleva la consulta siguiente.
+        if (dbManager.isRunning(resultado.CARRIL, trackId)) dbManager.interruptQuery(resultado.CARRIL);
+    });
+    return resultado.ver(dbManager, ctx.ROOT_DIR, { origen, pasos, titulo }, { desde, cuantas, contar, trackId, cancelada: () => cancelada });
+}));
+
+/** La copia de trabajo de un archivo (`refrescar`: de nuevo, porque cambió). Contesta cuando está. */
+rutas.post('/api/analyst/preparar', conProyecto((req) => resultado.preparar(dbManager, ctx.ROOT_DIR, req.body?.origen, { refrescar: req.body?.refrescar === true })));
+
+module.exports = rutas;

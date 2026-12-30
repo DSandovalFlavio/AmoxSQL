@@ -1,4 +1,4 @@
-const { contextBridge, ipcRenderer, webFrame } = require('electron');
+const { contextBridge, ipcRenderer, webFrame, webUtils } = require('electron');
 
 // Read the actual server port synchronously before the React app loads.
 // Falls back to 3001 if running outside Electron (e.g. Vite dev server).
@@ -21,6 +21,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     serverPort,
     platform: process.platform,
     selectFolder: () => ipcRenderer.invoke('dialog:selectFolder'),
+    // La ruta de un archivo soltado en la ventana (`file.path` desapareció en Electron 32).
+    rutaDeArchivo: (file) => { try { return webUtils.getPathForFile(file); } catch { return ''; } },
     openFileDialog: (opts) => ipcRenderer.invoke('dialog:openFile', opts),
     saveFileDialog: (opts) => ipcRenderer.invoke('dialog:saveFile', opts),
     openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),

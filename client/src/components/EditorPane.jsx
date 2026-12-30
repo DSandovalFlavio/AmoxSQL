@@ -10,6 +10,7 @@ import ExportDataModal from './ExportDataModal';
 import ExportAiContextModal from './ExportAiContextModal';
 import { VariablesToggle, VariablesPanel, resolveVariables } from './VariablesBar';
 import { idiomaDe } from '../utils/tiposDeArchivo';
+import { rutaDeArchivoSoltado } from '../utils/archivoSoltado';
 
 // Lazy pane types (G10): each of these pulls a heavy dependency tree
 // (Recharts, mermaid/katex/highlight via MarkdownPreview, @xyflow/react…).
@@ -613,7 +614,7 @@ const EditorPane = ({
                 const files = e.dataTransfer.files;
                 if (files && files.length > 0 && onFileDrop) {
                     for (const file of files) {
-                        onFileDrop(file.path || file.name);
+                        onFileDrop(rutaDeArchivoSoltado(file));
                     }
                 }
             }}

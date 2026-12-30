@@ -1,0 +1,88 @@
+/* ══════════════════════════════════════════════════════════════════════════
+   Analyst (docs/dev/plan_analyst.md). La composición es la de Deep Dive (Dec-106):
+   `ddr-*`, `ddi0-*`, `ddp-*` y `ai-chart*` de 07-asistente.css. Aquí, sólo lo suyo.
+   ══════════════════════════════════════════════════════════════════════════ */
+.an-raiz { display: flex; height: 100%; }
+.an-raiz.an-oculto, .an-oculto { display: none; }
+.an-pestanas { flex: none; padding: 6px 8px 4px; }
+.an-pestanas .tab-bar-card { margin: 0; min-width: 0; }
+.an-marco { position: relative; flex: 1; min-height: 0; padding: 2px 8px 6px; }
+.an-sesion { height: 100%; }
+.an-hoja { height: 100%; border-radius: var(--radius-lg); outline: 1px solid var(--border-default); overflow: hidden; }
+.an-suelta {
+  position: absolute; inset: 2px 8px 6px; z-index: 5; display: flex; align-items: center; justify-content: center; gap: 12px;
+  border: 1px dashed var(--accent-primary); border-radius: var(--radius-lg); pointer-events: none;
+  background: color-mix(in oklch, var(--accent-primary) 10%, var(--surface-raised)); color: var(--text-primary); font-size: var(--text-md);
+}
+
+/* Lateral */
+.an-raiz .sidebar-header { display: flex; align-items: center; justify-content: space-between; }
+.an-raiz .sidebar .ai-conv-list { flex: 0 1 auto; }
+.an-nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.an-meta { flex: none; font-size: var(--text-xs); color: var(--text-tertiary); }
+.an-pista { margin: 0; padding: 8px 16px; font-size: var(--text-xs); color: var(--text-tertiary); line-height: 1.5; }
+
+/* Botón de sólo un icono, dentro de una línea de texto */
+.an-icono { display: inline-grid; place-items: center; width: 20px; height: 20px; padding: 0; border: none; background: none; border-radius: var(--radius-md); color: var(--text-tertiary); cursor: pointer; flex: none; }
+.an-icono:hover:not(:disabled) { background: var(--hover-bg); color: var(--text-primary); }
+.an-icono:disabled { opacity: .4; cursor: default; }
+.an-icono--fila { opacity: 0; }
+.ddr-ind-paso:hover > .an-icono--fila, .an-icono--fila:focus-visible { opacity: 1; }
+
+/* Índice */
+.an-ind-otra .ddr-ind-preg { color: var(--text-secondary); font-weight: var(--weight-medium); }
+.an-raiz .ddr-ind-preg { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.an-ind-act > .ddr-ind-paso > .ddr-ind-preg { background: color-mix(in oklch, var(--accent-primary) 14%, transparent); }
+.an-raiz .ddr-ind-txt { -webkit-line-clamp: 4; overflow-wrap: anywhere; }
+.an-raiz .ddr-ind-txt small { display: block; font-size: var(--text-xs); color: var(--text-tertiary); }
+.an-fijo, .an-fijo:hover { cursor: default; background: none; border-color: transparent; }
+.an-nueva { flex: none; }
+
+/* Una respuesta */
+.an-raiz .ddr-ep .ai-chart { margin: 0; }
+.an-ep--otra { cursor: pointer; }
+.an-ep--otra:hover .ai-chart, .an-ep--act .ai-chart { border-color: var(--border-strong); }
+.an-raiz .ddr-ep { scroll-margin-top: 32px; }
+.an-abrir { padding: 0; border: none; background: none; font: inherit; letter-spacing: inherit; color: inherit; text-align: left; cursor: pointer; }
+input.an-titulo, input.an-titulo:focus { width: 100%; height: 28px; padding: 0; border: none; border-radius: var(--radius-sm); outline: none; background: none; box-shadow: none; font-family: inherit; font-size: var(--text-xl); line-height: 1.3; font-weight: var(--weight-bold); letter-spacing: -.01em; color: var(--text-primary); }
+input.an-titulo:hover, input.an-titulo:focus { box-shadow: 0 1px 0 var(--border-strong); }
+.an-origen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.an-hoja-libro { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; font-size: var(--text-xs); color: var(--text-tertiary); }
+.an-hoja-libro select { height: var(--alto-control); max-width: 220px; padding: 0 8px; border: 1px solid var(--border-default); border-radius: var(--radius-md); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-size: var(--text-sm); }
+.an-esperando { flex: none; }
+.an-aviso { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--border-subtle); background: color-mix(in oklch, var(--accent-primary) 8%, transparent); font-size: var(--text-xs); color: var(--text-secondary); }
+.an-aviso > svg { flex: none; }
+.an-aviso > button { margin-left: auto; flex: none; }
+
+/* Su tabla: cada columna mide lo que lleva, hasta un tope; si no caben, se desplaza */
+.an-vista { max-height: 372px; overflow: auto; }
+.an-vista:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: -2px; }
+.an-vista .rt-table { table-layout: auto; width: max-content; min-width: 100%; margin: 0; background: none; font-size: var(--text-sm); }
+.an-vista .rt-th { height: 40px; padding: 0 16px; width: auto; max-width: 320px; }
+.an-vista .rt-td { height: 28px; padding: 0 16px; max-width: 320px; }
+.an-vista tr:last-child .rt-td { border-bottom: none; }
+.an-pagina { display: inline-flex; align-items: center; gap: 4px; min-height: 20px; }
+.an-pagina .estado-cargando { margin-left: 8px; }
+
+/* Panel del SQL */
+.an-codigo { margin: 0; padding: 0; border: none; background: none; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.an-codigo .fnd-sql-k { color: var(--syntax-keyword, var(--accent-primary)); }
+.an-codigo .fnd-sql-s { color: var(--syntax-string, var(--text-primary)); }
+.an-codigo .fnd-sql-n { color: var(--syntax-number, var(--text-primary)); }
+.an-codigo .fnd-sql-f { color: var(--syntax-function, var(--text-primary)); }
+.an-codigo .fnd-sql-c { color: var(--text-tertiary); }
+.an-pie-panel { flex: none; display: flex; justify-content: flex-end; gap: 8px; padding: 12px; border-top: 1px solid var(--border-subtle); }
+
+/* Sesión nueva */
+.an-soltar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 24px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); color: var(--text-secondary); font-size: var(--text-sm); }
+.an-idea { flex-direction: row; align-items: center; gap: 12px; }
+.an-idea svg { flex: none; color: var(--accent-primary); }
+.an-idea > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.an-idea b { font-weight: var(--weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* La elección, en la bienvenida y en la barra de título (Dec-109) */
+.ws-modo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 4px; padding: 0; }
+.ws-modo .wsx-opcion { font: inherit; text-align: left; cursor: pointer; }
+.ws-recent-item .badge { margin-left: auto; flex: none; }
+.window-title-bar .wtb-right .wtb-vista { flex: none; margin-right: 8px; -webkit-app-region: no-drag; }
+.window-title-bar .wtb-vista .seg-item { padding: 2px 12px; }

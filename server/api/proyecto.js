@@ -60,6 +60,7 @@ rutas.post('/api/project/open', async (req, res) => {
         // proyecto que se deja: se sueltan, para no retener sus archivos.
         if (path.resolve(newPath) !== path.resolve(ctx.ROOT_DIR)) {
             contextoDeEjecucion.soltarTrabajos(ctx.ROOT_DIR).catch(() => {});
+            require('../analyst/copias').soltarTodo(dbManager).catch(() => {});
         }
         ctx.ROOT_DIR = newPath;
         process.chdir(ctx.ROOT_DIR);
