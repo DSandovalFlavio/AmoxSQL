@@ -1,0 +1,149 @@
+# Plan · Analyst: analizar con clics y preguntas
+
+> Escrito el 2026-12-30 leyendo `main` en `a39fb3f` (6.1.0). Estado: **propuesta, sin código**.
+> Mockup que se puede usar: [`mockup_analyst.html`](mockup_analyst.html) (IA simulada, datos inventados).
+
+## 1. Qué es y para quién
+
+**Analyst** es otra forma de abrir el mismo proyecto, para quien tiene datos y preguntas pero no SQL. La app de
+hoy pasa a llamarse **Studio** y no cambia.
+
+> Una sesión de análisis donde haces clics o preguntas, y al final te llevas un `.sql`, un notebook o un informe.
+
+| Se ve en Analyst | No se ve |
+|---|---|
+| Archivos y fuentes del proyecto | dbt, Git, Extensions, Functions, Snippets |
+| Las respuestas de la sesión y las sesiones anteriores | El editor y las pestañas |
+| Tabla, gráfico, pasos y conversación | El lienzo de Data Flow |
+| Procesos ya preparados, como formulario | Settings avanzados |
+
+**Lo que lo distingue:** la IA responde con **pasos** que cualquiera puede leer, comprobar y cambiar, y los clics
+escriben en esa misma lista. Sin IA, la pantalla sigue siendo útil entera.
+
+## 2. Las palabras
+
+| Palabra | Qué es |
+|---|---|
+| **Session** | Un análisis de principio a fin: sus respuestas y su conversación. Se guarda sola |
+| **Answer** | Una pregunta resuelta: de dónde parte, sus pasos, su tabla o gráfico |
+| **Step** | Una transformación en una frase («Sum of ventas by region») y su SQL |
+
+Una respuesta nueva nace al abrir un archivo, con **Continue in a new answer** (parte del resultado de otra) o
+cuando la IA contesta algo distinto de lo que se está viendo.
+
+## 3. Lo que el código ya da, y lo que no
+
+| Pieza | Sirve para | Qué le falta |
+|---|---|---|
+| `server/flujos/pasos.js` | El SQL de 12 pasos, ya probado | El filtro trata «00123» como número; los nombres de columna con comillas no se escapan; `having` es texto libre. Se arregla ahí, y Data Flow lo gana |
+| `server/ai/estructurados.js` | Propuestas de la IA por operaciones, validadas en el servidor | Aplicarlo a una lista de pasos en vez de a un grafo |
+| `server/excel.js`, `fuentes.js`, `llegadas.js` | Leer Excel difíciles, fuentes con nombre, avisar de un archivo nuevo | Nada |
+| Story Flow (`deStoryFlow.js`) | El gráfico | Una elección por defecto y pocos controles a la vista |
+| `cuadernoFile.js`, Report Flow | Exportar | Montar el archivo desde los pasos |
+| Deep Dive (`InformeDeepDive`) | Preguntas grandes | Abrirse dentro de la sesión. Sigue **sin probar a fondo con un modelo real** |
+| `politica.js` | Qué ve un modelo en la nube, aplicado en el servidor | Hoy es por workspace y, sin configurar, permite **todas las filas** |
+| `App.jsx` (`PHASE`) | Bienvenida → IDE | Una segunda pantalla; hoy todo el shell es el IDE |
+
+**Tres cosas que salieron al hacer el mockup:**
+1. **Resumir se edita sobre las columnas de antes.** Tras agrupar por región ya no existe `ventas`, así que
+   «añade también el promedio» no puede salir de la tabla que se ve: el paso ofrece las columnas de su entrada.
+2. **El orden se repite al final.** Un `ORDER BY` dentro de un bloque no garantiza el orden del resultado.
+3. **La privacidad cambia lo que la IA puede decir.** Con «5 filas de ejemplo» no ve el resultado y no debe citar
+   cifras. La pantalla lo dice en vez de disimularlo.
+
+## 4. Decisiones propuestas
+
+- **Dec-97 · Una vista, no otra app.** Analyst y Studio abren el mismo proyecto; se cambia desde la barra de título
+  y se recuerda por proyecto.
+- **Dec-98 · Un `.sql` normal.** Cada paso es un bloque `WITH` con su frase como comentario. Los pasos viajan en un
+  comentario al final. Al abrir, cada bloque se compara con lo que su paso generaría: si coincide, es visual; si se
+  editó a mano, pasa a ser un **paso SQL**. Nada se pierde y manda el SQL (como en Dec-77).
+- **Dec-99 · La sesión es un archivo** (`.amoxsql/analyst/<id>.json`), no una tabla de la base: así funciona con una
+  base de solo lectura, un DuckLake o sin base.
+- **Dec-100 · Los archivos no se tocan.** Los pasos solo leen. La primera vez que se abre, el archivo se copia a una
+  tabla temporal para que cada clic sea rápido; si el archivo cambia, se avisa y se ofrece **Refresh**.
+- **Dec-101 · Sin preguntar por la base de datos.** Analyst abre la del proyecto, o trabaja en memoria si no hay.
+  Con varias, usa la última. «Read / Write» no es una pregunta para esta persona.
+- **Dec-102 · La IA propone, la persona aplica.** Con vista previa **Before / Proposal**, como en el resto de la app.
+  Si la pregunta es otra, la propuesta va a una respuesta nueva.
+- **Dec-103 · Nube como camino normal, local como opción.** El motor y los archivos siempre son locales. La primera
+  vez se pregunta dónde corre la IA y qué ve; la opción marcada es nombres de columnas y 5 filas. Si el workspace
+  ya tiene una política, manda esa.
+- **Dec-104 · Exportar no usa IA.** El notebook, el `.sql` y el informe se montan con los pasos. Se elige qué
+  respuestas entran.
+- **Dec-105 · No se promete «todo SQL».** Primera versión: filtrar, resumir, ordenar, calcular, combinar, primeras
+  filas, ocultar, renombrar, quitar repetidos, pivotar y comparar periodos. Lo demás, un paso SQL.
+
+## 5. Las fases
+
+### Entrega 1 · Analyst sin IA (publicable)
+
+**F0 · Los pasos.** Módulo puro: lista de pasos → SQL y vuelta (Dec-98), con `pasos.js` como única fuente del SQL.
+Arreglos de `pasos.js` del §3. Medir un clic con 1, 10 y 50 millones de filas, y un Excel grande.
+*Cierra cuando:* ida y vuelta idéntica, un bloque editado a mano sobrevive, y hay tiempos medidos.
+
+**F1 · La pantalla.** Analyst junto al IDE, el interruptor de la barra de título, archivos, sesiones (Dec-99),
+la tabla paginada y la sesión nueva.
+*Cierra cuando:* se abre un proyecto, se cierra la app y la sesión vuelve igual.
+
+**F2 · Los clics.** Menú de columna y de celda, la barra, la edición de cada paso, deshacer, ver el resultado tras
+un paso, combinar con otro archivo (avisa si faltan parejas o si se duplican filas).
+*Cierra cuando:* las tres tareas del §6 se hacen sin escribir SQL.
+
+**F3 · Ver y llevarse.** Gráfico con Story Flow, **Export session** (notebook, `.sql`, Report Flow, Word),
+«Open in Analyst» en Studio y la elección en la bienvenida, si el autor la aprueba.
+*Cierra cuando:* el notebook exportado corre de arriba abajo y da los mismos números.
+
+### Entrega 2 · Preguntar
+
+**F4 · Un banco de preguntas.** Unas 40 preguntas reales con su resultado correcto, para medir modelos antes de
+construir encima: uno de nube por proveedor y dos locales. Mide si los pasos aciertan más que el SQL libre.
+Necesita claves del autor y tiene un coste de uso.
+
+**F5 · La IA en la lista.** La caja, la propuesta, la conversación, la configuración de la primera vez (Dec-103).
+*Cierra cuando:* el banco pasa el listón que se fije con los datos de F4.
+
+### Entrega 3 · Preguntas grandes
+
+**F6 · Deep Dive dentro de la sesión.** Se ofrece, nunca arranca solo; sus hallazgos entran como respuestas.
+
+**F7 · Cerrar.** Procesos como formulario, guía, docs ES/EN, README (hoy dice que «hasta la IA» vive en tu máquina)
+y versión.
+
+El gráfico y la exportación pasan a la entrega 1 respecto a lo hablado: sin ellos, la primera versión no deja
+llevarse nada.
+
+## 6. Cómo sabremos que es sencillo
+
+Tres tareas, con alguien que no sepa SQL y sin ayuda:
+
+1. «¿Qué región vendió más en 2025?», desde un Excel.
+2. «¿Y cuánto le falta a cada una para su meta?», con otro archivo.
+3. «Mándame eso» (un informe o un notebook).
+
+Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite probar la 1 y la 2.
+
+## 7. Riesgos
+
+| Riesgo | Qué lo cubre |
+|---|---|
+| Acaba siendo otra app que mantener | Mismo motor, mismos formatos y componentes; una prueba falla si Analyst escribe su propio SQL |
+| Se confunde con Data Flow | Analyst responde una pregunta; Data Flow repite un proceso. Convertir uno en otro queda para después |
+| La IA acierta poco | Entrega 1 no depende de ella; F4 mide antes de construir |
+| Un número mal calculado con cara de correcto | Cada paso dice en una frase qué hizo y cuántas filas dejó; combinar avisa de duplicados |
+| Datos en la nube sin que la persona lo sepa | Se pregunta la primera vez y queda siempre escrito bajo la caja |
+
+## 8. Decisiones del autor (pendientes)
+
+1. **La bienvenida.** El mockup añade una elección Analyst / Studio bajo la ruta, y una etiqueta en cada proyecto
+   reciente. ¿Vale, o prefieres no tocarla y elegir solo desde la barra de título?
+2. **Qué se marca por defecto para la nube:** nombres y 5 filas (más privado) o todos los resultados (la IA puede
+   explicar las cifras).
+3. **Quién abre en Analyst.** Propuesta: los proyectos que ya usas siguen en Studio; uno nuevo recuerda lo último.
+4. **Cuándo se publica.** Propuesta: la entrega 1 sola, como 6.2.0, sin esperar a la IA.
+
+## 9. Bitácora
+
+| Fecha | Fase | Qué |
+|---|---|---|
+| 2026-12-30 | — | Plan y mockup. El SQL que enseña el mockup se corrió en DuckDB en cinco casos (filtrar, resumir, comparar, combinar y calcular) y da lo mismo que la pantalla |
