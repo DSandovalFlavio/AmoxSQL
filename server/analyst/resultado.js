@@ -6,6 +6,7 @@
  * el resultado: lee de la copia de trabajo si la hay (`copias.js`), y desempata el orden, para
  * que al pasar de página no se repita ni falte una fila.
  */
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 const excel = require('../excel');
@@ -188,6 +189,18 @@ async function culpable(q, fuente, pasos, n) {
 }
 
 /**
+ * Con qué comparar si un resultado sigue siendo el que era: lo que se escribió sobre él (un hallazgo)
+ * deja de valer si cambia. Cabe entero en una página: sus filas, sin mirar el orden ni la última cifra
+ * de una suma, que baila de una vez a otra. Si no: las columnas y el total. `null`: aún no se sabe.
+ */
+function huellaDe({ columnas, filas, total }) {
+    if (total === null || total === undefined) return null;
+    const fijo = (v) => (typeof v === 'number' ? Number(v.toPrecision(9)) : typeof v === 'bigint' ? String(v) : v);
+    const cuerpo = total <= POR_PAGINA && filas.length === total ? filas.map(f => JSON.stringify(columnas.map(c => fijo(f[c])))).sort() : [];
+    return crypto.createHash('sha1').update(JSON.stringify([columnas, total, cuerpo])).digest('hex').slice(0, 16);
+}
+
+/**
  * Una página de una respuesta.
  *
  * `total` es null mientras no se sabe sin leer el archivo entero: lo sabrá la copia.
@@ -228,7 +241,7 @@ async function ver(db, raiz, doc, { desde = 0, cuantas = POR_PAGINA, contar = tr
         }
         // Con `hasta`, los de después no se han probado: sólo se dice lo que se sabe.
         return {
-            ...r, copia, cambio: x.cambiados.length > 0, cambiados: x.cambiados, hojas: hojasDe(origen),
+            ...r, huella: huellaDe(r), copia, cambio: x.cambiados.length > 0, cambiados: x.cambiados, hojas: hojasDe(origen),
             pasos: todos.map((p, i) => ({ frase: faltas[i] ? (TIPOS[p.tipo] ? faltas[i] : 'Unknown step') : frase(p), falta: faltas[i], ...(roto && i === corte ? { roto: motivo } : {}) })),
             aMedias: corte < 0 ? null : { paso: corte, motivo, roto },
             sql: faltas.some(Boolean) ? null : componer({ titulo: doc.titulo, origen: doc.origen, pasos: doc.pasos || [] }),

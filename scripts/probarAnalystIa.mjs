@@ -141,11 +141,42 @@ try {
     alLlamar = null;
     comprobar('si la persona lo para, el modelo también', cortada);
 
+    console.log('— Deep Dive (F6)');
+    const plan = (mas = {}) => ({ kind: 'plan', text: 'Hay que mirar varias cosas.', questions: ['Uno', 'Dos', ' Dos ', '', 'Tres', 'Cuatro', 'Cinco', 'Seis'], files: ['metas.csv', 'inventado.csv'], ...mas });
+    r = await preguntar([plan()], { pregunta: '¿por qué bajó?' });
+    comprobar('un porqué se contesta con un plan: sin repetir, 5 puntos como mucho, y sólo archivos que hay', r.tipo === 'plan' && r.puntos.join() === 'Uno,Dos,Tres,Cuatro,Cinco' && r.archivos.join() === 'metas.csv' && r.llamadas === 1, r);
+    r = await preguntar([pasos([TOTAL]), plan()], { profundo: true });
+    comprobar('si la persona lo pide, tiene que ser un plan', r.tipo === 'plan' && r.llamadas === 2 && /wants a Deep Dive/.test(r.prompt), r);
+    const H = { id: 'h1', titulo: 'PRIMERO', origen: V, pasos: [MIO] };
+    const punto = (mas = {}) => ({ pregunta: 'Dos', inmersion: { pregunta: '¿por qué bajó?', puntos: ['Uno', 'Dos'], hallazgos: [H] }, ...mas });
+    r = await preguntar([pasos([TOTAL])], punto());
+    comprobar('un punto sabe del resto por el título, no por sus filas', r.tipo === 'pasos' && /PRIMERO/.test(r.prompt) && /1\. Uno 2\. Dos/.test(r.prompt) && !/MARCAFINAL/.test(r.prompt) && r.enviado.nivel === 'muestras', r.prompt);
+    r = await preguntar([pasos([TOTAL])], punto({ resultados: true }));
+    comprobar('con permiso para ese Deep Dive, sí', /Finding 1: PRIMERO \(all its rows\)/.test(r.prompt) && /MARCAFINAL/.test(r.prompt) && r.enviado.nivel === 'filas');
+    comprobar('y lo elegido no cambia', await pedir('GET', '/api/analyst/ia').then(x => x.ve === 'muestras'));
+    comprobar('un punto no se contesta con otro plan ni con un texto', await preguntar([plan(), { kind: 'answer', text: 'x' }], punto()).then(x => x.codigo === 'no_sirve' && x.llamadas === 2 && !/kind/.test(x.error)));
+    const visto = await pedir('POST', '/api/analyst/ver', { origen: V, pasos: [MIO], cuantas: 500 });
+    const cifra = visto.filas.find(f => f.Region === 'Sur').total;
+    const informe = (answer, finding = `Sur vendió ${cifra}.`, missing = '') => ({ kind: 'report', answer, findings: [finding], missing });
+    const explicar = async (contesta, cuerpo = {}) => { respuestas = [].concat(contesta); vistos = []; return { ...await pedir('POST', '/api/analyst/explicar', { pregunta: '¿por qué bajó?', hallazgos: [H], ...cuerpo }), llamadas: vistos.length, prompt: vistos.at(-1) || '' }; };
+    comprobar('sin permiso no se explica: ni se llama', await explicar([informe('x')]).then(x => x.codigo === 'sin_permiso' && !x.llamadas));
+    r = await explicar([informe('Sur va primero.')], { resultados: true });
+    comprobar('con él, una frase por hallazgo y con qué resultado se escribió', r.texto === 'Sur va primero.' && r.hallazgos[0].id === 'h1' && r.hallazgos[0].huella === visto.huella && !!visto.huella && !r.sinComprobar.length && r.enviado.nivel === 'filas', r);
+    r = await explicar([informe('Bajó un 37 %.'), informe('Sur va primero.')], { resultados: true });
+    comprobar('una cifra que no está en las tablas se le devuelve', r.llamadas === 2 && /not in the tables.*37 %/.test(r.prompt) && r.texto === 'Sur va primero.' && !r.sinComprobar.length, r);
+    comprobar('y si insiste, se avisa', await explicar([informe('Bajó un 37 %.'), informe('Bajó un 41 %.')], { resultados: true }).then(x => x.sinComprobar.join() === '41 %'));
+    politica.fijar({ proveedores: 'nube', datos: 'muestras' }, { nombre: 'Acme' });
+    comprobar('el permiso no pasa por encima del workspace', await explicar([informe('x')], { resultados: true }).then(x => x.codigo === 'sin_permiso' && !x.llamadas) && await preguntar([pasos([TOTAL])], punto({ resultados: true })).then(x => !/MARCAFINAL/.test(x.prompt)));
+    politica.fijar(null);
+    const otra = await pedir('POST', '/api/analyst/ver', { origen: V, pasos: [MIO], cuantas: 50 });
+    const menos = await pedir('POST', '/api/analyst/ver', { origen: V, pasos: [paso('filter', { conditions: [{ column: 'ventas', operator: '>', value: 20, tipo: 'numero' }], connector: 'AND' }), MIO] });
+    comprobar('la huella: igual si nada cambió, otra si cambian las filas', otra.huella === visto.huella && menos.huella !== visto.huella);
+
     console.log('— la sesión');
     const id = 'sesion-ia-1';
-    await pedir('PUT', `/api/analyst/sesiones/${id}`, { titulo: 'x', respuestas: [], charla: [{ id: 'a', pregunta: 'p' }, 'basura'], vistos: [M] });
+    await pedir('PUT', `/api/analyst/sesiones/${id}`, { titulo: 'x', respuestas: [{ id: 'resp-1', titulo: 't', origen: V, pasos: [], inmersion: 'd1', hallazgo: { texto: 'H', huella: 'x' } }], inmersiones: [{ id: 'd1', puntos: [] }, 'basura'], charla: [{ id: 'a', pregunta: 'p' }, 'basura'], vistos: [M] });
     const leida = await pedir('GET', `/api/analyst/sesiones/${id}`);
-    comprobar('guarda lo hablado y los archivos que puede leer', leida.charla?.length === 1 && leida.vistos?.[0].ruta === 'metas.csv', leida);
+    comprobar('guarda lo hablado y los archivos que puede leer', leida.charla?.length === 1 && leida.inmersiones?.length === 1 && leida.respuestas[0].hallazgo?.texto === 'H' && leida.respuestas[0].inmersion === 'd1' && leida.vistos?.[0].ruta === 'metas.csv', leida);
 } catch (e) { mal++; console.log('  MAL  se cayó', e); }
 console.log(`\n${bien} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

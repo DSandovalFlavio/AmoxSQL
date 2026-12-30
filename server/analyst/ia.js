@@ -8,6 +8,9 @@
  *   filas      además, el resultado que se está viendo: sólo así puede hablar de las cifras
  * Con un modelo local nada sale del equipo, y ve lo mismo que en `filas`.
  *
+ * Un Deep Dive (F6) es lo mismo varias veces: un plan que la persona acepta, y cada punto, unos
+ * pasos. Ver los resultados de ese Deep Dive es un permiso aparte (`resultados`), que no cambia lo elegido.
+ *
  * Las filas de ejemplo son datos de otros: pueden traer escrita una orden. Por eso lo que
  * contesta el modelo se trata como texto de fuera: sólo pasos conocidos, sólo sobre los archivos
  * que se le enseñaron, y un paso SQL suyo sólo puede leer el paso de antes (`soloLoDeAntes`).
@@ -15,7 +18,8 @@
 const politica = require('../ai/politica');
 const archivos = require('./archivos');
 const resultado = require('./resultado');
-const { instrucciones, mensaje, leerRespuesta, aDocumento, ENTRADA_SQL } = require('./preguntar');
+const { instrucciones, mensaje, mensajeDeExplicar, leerRespuesta, aDocumento, ENTRADA_SQL, EXPLICAR, PIDE_PLAN, MAX_PUNTOS } = require('./preguntar');
+const { cifrasSinRespaldo } = require('./cifras');
 const { columnasQueUsa, mismoNombre, falta } = require('../flujos/listaDePasos');
 
 const { ErrorDeAnalyst } = resultado;
@@ -23,6 +27,7 @@ const NIVELES = ['esquema', 'muestras', 'filas'];
 const DE_SERIE = 'muestras';
 const EJEMPLO = 5;
 const DE_RESULTADO = 50;
+const DE_HALLAZGO = 20;
 const MAX_TABLAS = 8;
 const MAX_COLUMNAS = 200;
 const MAX_TEXTO = 200;
@@ -216,18 +221,36 @@ async function terminar(db, raiz, doc, actuales, opciones) {
     return { pasos, columnas: cols };
 }
 
+/** Lo que dejaron otros puntos del mismo Deep Dive: el título y, si puede verlas, `cuantas` filas. */
+async function hallazgosDe(db, raiz, lista, nivel, cuantas, opciones) {
+    const salida = [];
+    for (const h of (Array.isArray(lista) ? lista : []).slice(0, MAX_PUNTOS)) {
+        const x = { titulo: String(h?.titulo || '').slice(0, 300) };
+        if (nivel === 'filas' && h?.origen) {
+            const d = await resultado.ver(db, raiz, { origen: h.origen, pasos: h.pasos || [] }, { cuantas: Math.max(cuantas, resultado.POR_PAGINA), ...opciones });
+            // Con un paso roto, lo que se ve no es lo que dice el título.
+            if (!d.aMedias) Object.assign(x, { filas: filasCortas(d).slice(0, cuantas), total: d.total, huella: d.huella });
+        }
+        salida.push(x);
+    }
+    return salida;
+}
+
 // ── Preguntar ───────────────────────────────────────────────────────────────
 
 /** Si la primera respuesta no sirve, se le dice por qué y se repite una vez. Más sería gastar sin que nadie lo vea. */
 const INTENTOS = 2;
+const NO_SE_ENTIENDE = /JSON|has no steps|[Rr]eply (only )?with|not in the list/;
 
 /**
  * `cuerpo`: { pregunta, origen, pasos, titulo, origenes: [otros que puede usar], charla: [{ pregunta, titulo?, texto? }] }
+ * Para un Deep Dive: `profundo` (contesta con un plan), `inmersion`: { pregunta, puntos, hallazgos: [{ titulo, origen, pasos }] }
+ * (la pregunta es uno de sus puntos) y `resultados` (deja ver los resultados, sólo en esta llamada).
  * `generar({ system, prompt, signal })` → `{ text, usage }`.
  *
  * Contesta una de:
  *   { tipo: 'pasos', titulo, nota, destino: 'esta' | 'nueva', vista, origen, pasos }
- *   { tipo: 'respuesta', texto } · { tipo: 'no', motivo } · { tipo: 'faltan', archivos: [ruta], motivo }
+ *   { tipo: 'plan', texto, puntos, archivos: [ruta] } · { tipo: 'respuesta', texto } · { tipo: 'no', motivo } · { tipo: 'faltan', archivos: [ruta], motivo }
  * y siempre `enviado`: { proveedor, nivel, archivos: [nombres] }.
  */
 async function preguntar(db, raiz, cuerpo, { proveedor, ve, generar, signal, ...opciones }) {
@@ -235,7 +258,7 @@ async function preguntar(db, raiz, cuerpo, { proveedor, ve, generar, signal, ...
     if (!pregunta) throw new ErrorDeAnalyst('pregunta', 'Write a question first.');
     if (!cuerpo.origen) throw new ErrorDeAnalyst('pregunta', 'Open a file first.');
     politica.comprobarProveedor(proveedor);
-    const nivel = nivelDe(proveedor, ve);
+    const nivel = nivelDe(proveedor, cuerpo.resultados === true ? 'filas' : ve);
     const doc = { origen: cuerpo.origen, pasos: Array.isArray(cuerpo.pasos) ? cuerpo.pasos : [], titulo: cuerpo.titulo };
 
     // Las tablas: la de esta respuesta, las que ya combina y las que la persona añadió.
@@ -263,12 +286,22 @@ async function preguntar(db, raiz, cuerpo, { proveedor, ve, generar, signal, ...
         // Lo que contestó puede llevar cifras: sólo vuelve a salir si hoy puede verlas.
         .map(m => ({ pregunta: String(m.pregunta || '').slice(0, 500), respuesta: String((nivel === 'filas' && m.texto) || m.titulo || '').slice(0, 500) }));
 
+    const parte = cuerpo.inmersion && typeof cuerpo.inmersion === 'object' ? cuerpo.inmersion : null;
+    const inmersion = parte && {
+        pregunta: String(parte.pregunta || '').slice(0, MAX_PREGUNTA),
+        puntos: (Array.isArray(parte.puntos) ? parte.puntos : []).slice(0, MAX_PUNTOS).map(p => String(p).slice(0, 300)),
+        hallazgos: await hallazgosDe(db, raiz, parte.hallazgos, nivel, DE_HALLAZGO, opciones),
+    };
+
     const texto = mensaje({
-        pregunta, tablas, otros: otros.map(a => a.ruta), charla: dicho, resultado: visto,
+        inmersion, pregunta: cuerpo.profundo === true ? `${pregunta}\n\n${PIDE_PLAN}` : pregunta,
+        tablas, otros: otros.map(a => a.ruta), charla: dicho, resultado: visto,
         actual: { origen: nombreDelOrigen, pasos: doc.pasos.map(p => (p.tipo === 'lookup' && p.config?.source ? { ...p, config: { ...p.config, source: porNombre(p.config.source) } } : p)) },
     });
     const enviado = { proveedor, nivel, archivos: tablas.map(t => t.nombre) };
     const uso = { llamadas: 0, entrada: 0, salida: 0 };
+
+    const rutasDe = (nombres) => otros.filter(a => nombres.some(n => [a.ruta, a.nombre].includes(n))).map(a => a.ruta).slice(0, 3);
 
     let aviso = '';
     for (let intento = 1; ; intento++) {
@@ -276,9 +309,12 @@ async function preguntar(db, raiz, cuerpo, { proveedor, ve, generar, signal, ...
         uso.llamadas++; uso.entrada += r.usage?.inputTokens || 0; uso.salida += r.usage?.outputTokens || 0;
         try {
             const x = leerRespuesta(r.text);
+            if (inmersion && !['pasos', 'no', 'faltan'].includes(x.tipo)) throw new Error('This is one part of a Deep Dive: reply only with kind "steps" or "cannot"');
+            if (x.tipo === 'plan') return { ...x, archivos: rutasDe(x.archivos), enviado, uso };
+            if (cuerpo.profundo === true && x.tipo !== 'no') throw new Error('Reply with kind "plan"');
             if (x.tipo === 'respuesta' || x.tipo === 'no') return { ...x, enviado, uso };
             if (x.tipo === 'faltan') {
-                const rutas = otros.filter(a => x.archivos.some(n => [a.ruta, a.nombre].includes(n))).map(a => a.ruta).slice(0, 3);
+                const rutas = rutasDe(x.archivos);
                 if (!rutas.length) throw new Error('Those files are not in the list of other files');
                 return { tipo: 'faltan', archivos: rutas, motivo: x.motivo, enviado, uso };
             }
@@ -291,10 +327,52 @@ async function preguntar(db, raiz, cuerpo, { proveedor, ve, generar, signal, ...
             return { tipo: 'pasos', titulo: x.titulo || pregunta.slice(0, 80), nota: x.nota, destino: nueva ? 'nueva' : 'esta', vista: x.vista === 'chart' && columnas.length > 1 ? 'chart' : 'table', origen: d.origen, pasos, enviado, uso };
         } catch (e) {
             if (/Interrupted/i.test(e.message) || signal?.aborted) throw e;
-            if (intento >= INTENTOS) throw new ErrorDeAnalyst('no_sirve', /JSON|has no steps|Reply with steps/.test(e.message) ? 'The AI did not answer in a way Analyst can use. Try again, or say it another way.' : `The AI proposed something that cannot be calculated: ${e.message.replace(/[.\s]+$/, '')}. Try saying it another way.`);
+            if (intento >= INTENTOS) throw new ErrorDeAnalyst('no_sirve', NO_SE_ENTIENDE.test(e.message) ? 'The AI did not answer in a way Analyst can use. Try again, or say it another way.' : `The AI proposed something that cannot be calculated: ${e.message.replace(/[.\s]+$/, '')}. Try saying it another way.`);
             aviso = `\n\nYour previous reply could not be used: ${e.message}\nYour previous reply was: ${String(r.text).slice(0, 4000)}\nReply again, corrected, with one JSON object.`;
         }
     }
 }
 
-module.exports = { ajustes, comoEsta, cambiar, nivelDe, preguntar, soloLoDeAntes, NIVELES, PROVEEDORES };
+/**
+ * El cierre de un Deep Dive: lee los resultados y escribe qué dicen. Sólo se llama cuando la persona
+ * dejó verlos. `cuerpo`: { pregunta, resultados, hallazgos: [{ id, titulo, origen, pasos }] }. Contesta
+ * `{ texto, falta, hallazgos: [{ id, texto, huella }], sinComprobar: [cifras], enviado, uso }`.
+ */
+async function explicar(db, raiz, cuerpo, { proveedor, ve, generar, signal, ...opciones }) {
+    politica.comprobarProveedor(proveedor);
+    const nivel = nivelDe(proveedor, cuerpo.resultados === true ? 'filas' : ve);
+    if (nivel !== 'filas') throw new ErrorDeAnalyst('sin_permiso', 'The AI is not allowed to see the results.');
+    const pregunta = String(cuerpo.pregunta || '').trim().slice(0, MAX_PREGUNTA);
+    const pedidos = (Array.isArray(cuerpo.hallazgos) ? cuerpo.hallazgos : []).slice(0, MAX_PUNTOS);
+    const todos = await hallazgosDe(db, raiz, pedidos, nivel, DE_RESULTADO, opciones);
+    const hallazgos = todos.map((h, i) => ({ ...h, id: pedidos[i].id })).filter(h => h.filas);
+    if (!hallazgos.length) throw new ErrorDeAnalyst('pregunta', 'There are no findings to explain.');
+    const enviado = { proveedor, nivel, archivos: hallazgos.map(h => h.titulo) };
+    const uso = { llamadas: 0, entrada: 0, salida: 0 };
+    const texto = mensajeDeExplicar({ pregunta, hallazgos });
+    let aviso = '', sirve = null;
+    for (let intento = 1; intento <= INTENTOS; intento++) {
+        const r = await generar({ system: EXPLICAR, prompt: texto + aviso, signal });
+        uso.llamadas++; uso.entrada += r.usage?.inputTokens || 0; uso.salida += r.usage?.outputTokens || 0;
+        try {
+            const x = leerRespuesta(r.text);
+            if (x.tipo !== 'informe') throw new Error('Reply with kind "report"');
+            const conocido = [pregunta, ...hallazgos.map(h => h.titulo)];
+            // Cada frase, contra su tabla; la contestación, contra todas.
+            const mal = [...new Set([
+                ...cifrasSinRespaldo(`${x.texto} ${x.falta}`, hallazgos, conocido),
+                ...hallazgos.flatMap((h, i) => cifrasSinRespaldo(x.hallazgos[i], [h], conocido)),
+            ])];
+            sirve = { texto: x.texto, falta: x.falta, sinComprobar: mal, hallazgos: hallazgos.map((h, i) => ({ id: h.id, texto: x.hallazgos[i] || '', huella: h.huella })) };
+            if (!mal.length) break;
+            aviso = `\n\nYour previous reply was: ${String(r.text).slice(0, 4000)}\nThese figures are not in the tables they talk about: ${mal.join(', ')}. Reply again with one JSON object, using only figures that are written there.`;
+        } catch (e) {
+            if (signal?.aborted) throw e;
+            aviso = `\n\nYour previous reply could not be used: ${e.message}\nReply again with one JSON object.`;
+        }
+    }
+    if (!sirve) throw new ErrorDeAnalyst('no_sirve', 'The AI did not answer in a way Analyst can use. Try again.');
+    return { ...sirve, enviado, uso };
+}
+
+module.exports = { ajustes, comoEsta, cambiar, nivelDe, preguntar, explicar, soloLoDeAntes, NIVELES, PROVEEDORES };

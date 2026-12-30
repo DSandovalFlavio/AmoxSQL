@@ -4,7 +4,8 @@
  * Así vale con una base de sólo lectura, con un lago o sin base, y viaja con el proyecto.
  *
  *   { formato: 'amoxanalyst', version: 1, id, titulo, creada, actualizada, activa,
- *     respuestas: [{ id, titulo, origen, pasos, vista, grafico }],
+ *     respuestas: [{ id, titulo, origen, pasos, vista, grafico, inmersion?: id, hallazgo?: { texto, huella } }],
+ *     inmersiones: [los Deep Dive: su plan y lo que contestaron],
  *     charla: [lo que se preguntó a la IA y qué fue de ello], vistos: [otros archivos que puede leer] }
  *
  * `origen` y `pasos` son los de `flujos/listaDePasos.js`; un paso a medias también se guarda
@@ -42,6 +43,8 @@ function normalizar(x, id) {
             pasos: Array.isArray(r.pasos) ? r.pasos.filter(objeto) : [],
             ...(r.vista ? { vista: texto(r.vista, 20) } : {}),
             ...(objeto(r.grafico) ? { grafico: r.grafico } : {}),
+            ...(typeof r.inmersion === 'string' ? { inmersion: r.inmersion } : {}),
+            ...(objeto(r.hallazgo) ? { hallazgo: r.hallazgo } : {}),
         }));
     return {
         formato: FORMATO, version: VERSION, id,
@@ -51,6 +54,7 @@ function normalizar(x, id) {
         activa: respuestas.some(r => r.id === x?.activa) ? x.activa : respuestas[0]?.id ?? null,
         respuestas,
         ...(Array.isArray(x?.charla) && x.charla.length ? { charla: x.charla.filter(m => objeto(m) && m.id).slice(-MAX_CHARLA) } : {}),
+        ...(Array.isArray(x?.inmersiones) && x.inmersiones.length ? { inmersiones: x.inmersiones.filter(d => objeto(d) && d.id && Array.isArray(d.puntos)).slice(-50) } : {}),
         ...(Array.isArray(x?.vistos) && x.vistos.length ? { vistos: x.vistos.filter(objeto).slice(0, 20) } : {}),
     };
 }

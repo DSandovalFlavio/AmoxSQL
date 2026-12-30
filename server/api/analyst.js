@@ -56,7 +56,9 @@ rutas.post('/api/analyst/exportar/guardar', conProyecto((req) => exportacion.gua
 const consulta = (fn) => conProyecto(async (req, res) => {
     const { origen, pasos, titulo } = req.body || {};
     // Un archivo se lee aunque dbt tenga la base; una tabla de esa base, no.
-    const deTabla = [origen, ...(Array.isArray(pasos) ? pasos : []).map(p => p?.config?.source)].some(o => o?.tipo === 'tabla');
+    const { hallazgos = req.body?.inmersion?.hallazgos } = req.body || {};
+    const deTabla = [{ origen, pasos }, ...(Array.isArray(hallazgos) ? hallazgos : [])]
+        .some(d => [d?.origen, ...(Array.isArray(d?.pasos) ? d.pasos : []).map(p => p?.config?.source)].some(o => o?.tipo === 'tabla'));
     if (deTabla && dbManager.prestada) throw new resultado.ErrorDeAnalyst('ocupada', 'dbt is using this database. It will be back as soon as dbt finishes.');
     const trackId = crypto.randomUUID();
     let cancelada = false;
@@ -88,8 +90,8 @@ rutas.put('/api/analyst/ia', conProyecto((req) => {
     aiManager.saveConfig(config);
     return ia.comoEsta(config);
 }));
-/** Una pregunta: contesta una propuesta o un texto; no cambia nada. Si la ventana deja de esperar, se corta. */
-rutas.post('/api/analyst/preguntar', consulta(async (_, cuerpo, o, signal) => {
+/** Lo que habla con el modelo. Si la ventana deja de esperar, se corta. */
+const conModelo = (fn) => consulta(async (_, cuerpo, o, signal) => {
     const { estado, proveedor, modelo, ve } = ia.ajustes(aiManager.getConfig());
     if (estado !== 'si') throw new resultado.ErrorDeAnalyst('sin_ia', 'Set up AI first.');
     let llm;
@@ -107,8 +109,12 @@ rutas.post('/api/analyst/preguntar', consulta(async (_, cuerpo, o, signal) => {
             throw new resultado.ErrorDeAnalyst('proveedor', l.esLimite ? `${modelo} has no quota left right now${l.segundos && !l.diaria ? `. Try again in ${l.segundos} seconds` : ''}.` : `${modelo || proveedor} did not answer: ${String(e?.message || e).split('\n')[0].slice(0, 300)}`);
         }
     };
-    return ia.preguntar(dbManager, ctx.ROOT_DIR, cuerpo, { proveedor, ve, generar, signal, ...o });
-}));
+    return fn(dbManager, ctx.ROOT_DIR, cuerpo, { proveedor, ve, generar, signal, ...o });
+});
+/** Una pregunta: contesta una propuesta, un plan o un texto; no cambia nada. */
+rutas.post('/api/analyst/preguntar', conModelo(ia.preguntar));
+/** El cierre de un Deep Dive: qué dicen sus resultados. */
+rutas.post('/api/analyst/explicar', conModelo(ia.explicar));
 
 /** La copia de trabajo de un archivo (`refrescar`: de nuevo, porque cambió). Contesta cuando está. */
 rutas.post('/api/analyst/preparar', conProyecto((req) => resultado.preparar(dbManager, ctx.ROOT_DIR, req.body?.origen, { refrescar: req.body?.refrescar === true })));
