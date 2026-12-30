@@ -165,7 +165,7 @@ un paso, combinar con otro archivo (avisa si faltan parejas o si se duplican fil
 construir encima: uno de nube por proveedor y dos locales. Mide si los pasos aciertan más que el SQL libre.
 Necesita claves del autor y tiene un coste de uso.
 
-*Estado (2026-12-30): el banco y el medidor están hechos; falta la medición completa.*
+*(Hecha el 2026-12-30.)*
 - **Dec-118 · 20 preguntas, no 40** (el autor pidió gastar menos). Cada una mide algo distinto; dos no tienen
   respuesta en los datos (acertar es decirlo) y dos siguen a una respuesta anterior. `scripts/lib/bancoAnalyst.mjs`.
 - La respuesta correcta se calcula en JavaScript, aparte del motor y de los pasos. `probarBancoAnalyst.mjs` lo
@@ -176,6 +176,15 @@ Necesita claves del autor y tiene un coste de uso.
   Sólo se le da otra oportunidad si algo no corrió, con el error que vería la app.
 - Primera prueba: Haiku 5.5, 3 preguntas con pasos, 3 bien a la primera; unos 2.500 tokens de entrada y 400 de
   salida por pregunta. Es sólo una muestra para saber cuánto gasta.
+- **Medición (Sonnet, 12 preguntas que cubren todo lo que mide el banco):** pasos 12/12 y SQL libre 12/12, todas a la
+  primera; 4,2 s y 3,8 s de media; 24 llamadas, 48.128 tokens de entrada y 5.358 de salida. El empate dice que los
+  pasos no pierden aciertos, no que acierten más: el banco se le queda fácil a este modelo, y los datos son limpios y
+  con nombres claros. No se midieron otros proveedores ni modelos locales.
+- **Dec-119 · La F5 propone pasos.** A igual acierto, los pasos se pueden leer, comprobar y cambiar con clics. El SQL
+  libre queda como un paso más.
+- **Lo que hoy obliga a un paso SQL** (3 de las 12): el porcentaje del total, el mayor dentro de cada grupo y el cambio
+  contra la fila anterior. Son preguntas corrientes y su paso no se entiende sin saber SQL: candidatos a tener su
+  propio paso en la F5.
 
 **F5 · La IA en la lista.** La caja, la propuesta, la conversación, la configuración de la primera vez (Dec-103).
 *Cierra cuando:* el banco pasa el listón que se fije con los datos de F4.
