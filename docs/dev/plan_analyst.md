@@ -13,7 +13,7 @@ hoy pasa a llamarse **Studio** y no cambia.
 | Se ve en Analyst | No se ve |
 |---|---|
 | Archivos y fuentes del proyecto | dbt, Git, Extensions, Functions, Snippets |
-| Las respuestas de la sesión y las sesiones anteriores | El editor y las pestañas |
+| Las respuestas de la sesión y las sesiones anteriores (una pestaña por sesión) | El editor de SQL y los demás tipos de archivo |
 | Tabla, gráfico, pasos y conversación | El lienzo de Data Flow |
 | Procesos ya preparados, como formulario | Settings avanzados |
 
@@ -73,6 +73,13 @@ cuando la IA contesta algo distinto de lo que se está viendo.
   respuestas entran.
 - **Dec-105 · No se promete «todo SQL».** Primera versión: filtrar, resumir, ordenar, calcular, combinar, primeras
   filas, ocultar, renombrar, quitar repetidos, pivotar y comparar periodos. Lo demás, un paso SQL.
+
+- **Dec-106 · Se ve como Deep Dive.** La sesión es un informe que se lee de arriba abajo, con las clases que ya
+  existen (`ddr-*`, `ai-chart`, `dda`, `ai-composer`): a la izquierda las preguntas y los pasos de la abierta, en el
+  centro cada respuesta en su tarjeta, y a la derecha, sólo si se pide, el paso que se edita, el SQL o la
+  conversación. La regla general queda en [`biblia_visual.html`](biblia_visual.html) § Composición.
+- **Dec-107 · Una frase calculada bajo cada resultado** («Centro is the highest…: 34 % of the total»). La escribe
+  AmoxSQL con reglas fijas, sin IA, y calla cuando no aplica (varios grupos, tras un filtro del resultado…).
 
 ## 5. Las fases
 
@@ -147,3 +154,4 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | Fecha | Fase | Qué |
 |---|---|---|
 | 2026-12-30 | — | Plan y mockup. El SQL que enseña el mockup se corrió en DuckDB en cinco casos (filtrar, resumir, comparar, combinar y calcular) y da lo mismo que la pantalla |
+| 2026-12-30 | — | El autor aprueba las opciones y rechaza el aspecto del primer mockup: usaba los tokens, pero no la composición de la app. Rehecho sobre el armazón real y Deep Dive (Dec-106); la biblia visual gana la sección Composición. La lógica de los pasos no cambió y vuelve a dar lo mismo que DuckDB en los cinco casos |

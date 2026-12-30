@@ -9,7 +9,9 @@
 
   Prototipo que se puede usar: los pasos, la tabla, el gráfico y el SQL se calculan
   aquí con datos inventados. La IA está simulada (tres preguntas con respuesta fija).
-  Usa el CSS REAL de la app, como biblia_visual.html: ábrelo desde docs/dev/.
+  Usa el CSS REAL de la app y su composición (biblia_visual.html § Composición), con Deep
+  Dive como modelo: tarjetas que flotan, índice, columna de lectura y caja de preguntar.
+  Ábrelo desde docs/dev/.
 -->
 <link rel="stylesheet" href="../../client/node_modules/@fontsource/manrope/400.css">
 <link rel="stylesheet" href="../../client/node_modules/@fontsource/manrope/500.css">
@@ -18,128 +20,149 @@
 <link rel="stylesheet" href="../../client/node_modules/@fontsource/jetbrains-mono/400.css">
 <link rel="stylesheet" href="../../client/src/index.css">
 <style>
+/* Sólo lo que la app no tiene todavía. El armazón, el índice, la columna de lectura,
+   las tarjetas y la caja de preguntar son las clases reales: app-shell, ddr-*, ai-chart,
+   rt-*, dda-* y ai-composer. */
 body.mk { display: flex; flex-direction: column; height: 100vh; width: auto; overflow: hidden; margin: 0; background: var(--surface-base); color: var(--text-primary); font-family: var(--font-sans); font-size: var(--text-base); }
 .mk *, .mk *::before, .mk *::after { box-sizing: border-box; }
 .ico { display: inline-flex; flex: none; }
 
 /* La barra del mockup: no es parte de la app */
-.mk-barra { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 8px 16px; background: var(--surface-inset); border-bottom: 1px solid var(--border-default); font-size: var(--text-sm); color: var(--text-secondary); }
+.mk-barra { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 6px 16px; background: var(--surface-inset); border-bottom: 1px solid var(--border-default); font-size: var(--text-sm); color: var(--text-secondary); }
 .mk-barra strong { color: var(--text-primary); }
 .mk-barra select { height: 28px; padding: 0 8px; border-radius: var(--radius-md); background: var(--surface-raised); color: var(--text-primary); border: 1px solid var(--border-default); font: inherit; }
 .mk-barra .mk-der { margin-left: auto; display: flex; align-items: center; gap: 8px; }
 .mk-marco { flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; display: flex; }
 
-/* La app */
-.an { flex: 1; min-width: 1120px; min-height: 0; display: grid; grid-template-rows: 36px minmax(0, 1fr); }
-.an-top { display: flex; align-items: center; gap: 12px; padding: 0 8px 0 16px; background: var(--surface-raised); border-bottom: 1px solid var(--border-subtle); }
-.an-top b { font-weight: 600; }
-.an-top .an-ruta { color: var(--text-secondary); font-size: var(--text-sm); }
-.an-top .an-der { margin-left: auto; display: flex; align-items: center; gap: 8px; }
-.an-top .seg { padding: 2px; }
-.an-top .seg-item { padding: 3px 12px; }
-.an-cuerpo { display: grid; grid-template-columns: 240px minmax(0, 1fr) 320px; min-height: 0; }
-.an-cuerpo--inicio { grid-template-columns: 240px minmax(0, 1fr); }
-.an-lado { background: var(--surface-raised); border-right: 1px solid var(--border-subtle); overflow-y: auto; padding-bottom: 16px; min-width: 0; }
-.an-lado .file-item { width: calc(100% - 16px); border: none; background: none; font: inherit; text-align: left; border-radius: var(--radius-md); }
-.an-lado .file-item:hover { background: var(--hover-bg); }
-.an-lado .file-item--selected, .an-lado .file-item--selected:hover { background: color-mix(in srgb, var(--accent-primary) 14%, var(--surface-raised)); color: var(--text-primary); }
-.an-lado .file-item .nom { overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
-.an-lado .file-item .meta { font-size: var(--text-xs); color: var(--text-tertiary); }
+/* Armazón */
+.mk .app-shell { flex: 1; min-width: 1120px; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.mk .window-title-bar { flex: none; grid-template-columns: 1fr auto 1fr; }
+.mk .wtb-right { justify-content: flex-end; gap: 8px; }
+.mk .wtb-right .seg { flex: none; }
+.mk .wtb-right .seg-item { padding: 2px 12px; }
+.an-marco { flex: 1; min-height: 0; padding: 6px 8px; }
+.an-hoja { height: 100%; border-radius: var(--radius-lg); outline: 1px solid var(--border-default); overflow: hidden; }
+.mk .sidebar { width: 248px; flex: none; }
+.mk .sidebar .file-item { width: calc(100% - 16px); border: none; background: none; font: inherit; text-align: left; }
+.mk .sidebar .file-item:hover { background: var(--hover-bg); }
+.mk .file-item .nom { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mk .file-item .meta { font-size: var(--text-xs); color: var(--text-tertiary); }
+.mk .sidebar-header { display: flex; align-items: center; justify-content: space-between; }
+.an-pista { margin: 0; padding: 8px 16px; font-size: var(--text-xs); color: var(--text-tertiary); line-height: 1.5; }
 .icono-btn { display: inline-grid; place-items: center; width: 28px; height: 28px; padding: 0; border: none; background: none; border-radius: var(--radius-md); color: var(--text-tertiary); cursor: pointer; flex: none; }
 .icono-btn:hover { background: var(--hover-bg); color: var(--text-primary); }
 .icono-btn:disabled { opacity: .4; cursor: default; }
-.etiqueta-seccion .icono-btn { width: 20px; height: 20px; }
 
-.an-centro { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
-.an-cab { flex: none; display: flex; align-items: center; gap: 12px; padding: 12px 16px 8px; }
-.mk .an-cab .an-titulo { flex: 1; min-width: 0; font: inherit; font-size: var(--text-lg); font-weight: 600; color: var(--text-primary); background: none; border: none; border-radius: var(--radius-sm); padding: 0; height: 28px; outline: none; box-shadow: none; }
-.mk .an-cab .an-titulo:focus { background: var(--surface-inset); }
-.an-acciones { flex: none; display: flex; align-items: center; gap: 4px; padding: 0 12px 8px; }
-.an-acciones .sep { width: 1px; height: 16px; background: var(--border-default); margin: 0 4px; }
-.an-aviso { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 16px 8px; padding: 6px 12px; border-radius: var(--radius-md); background: var(--accent-subtle); font-size: var(--text-sm); color: var(--text-secondary); }
-.an-aviso .btn-texto { margin-left: auto; }
-.an-vista { flex: 1; min-height: 0; overflow: auto; border-top: 1px solid var(--border-subtle); }
-.mk table.an-tabla { border-collapse: separate; border-spacing: 0; font-size: var(--text-base); background: none; margin: 0; width: auto; min-width: 100%; }
-.mk .an-tabla th, .mk .an-tabla td { height: 28px; padding: 0 12px; border: none; border-bottom: 1px solid var(--border-subtle); background: none; color: var(--text-primary); white-space: nowrap; text-transform: none; letter-spacing: 0; }
-.mk .an-tabla th { position: sticky; top: 0; z-index: 1; background: var(--surface-raised); padding: 0 4px; height: 36px; text-align: left; }
-.mk .an-tabla td.celda-num { text-align: right; }
-.mk .an-tabla td { cursor: default; }
-.mk .an-tabla tbody tr:hover td { background: var(--hover-bg); }
-.mk .an-tabla td:last-child, .mk .an-tabla th:last-child { width: 100%; }
-.an-col { display: inline-flex; align-items: center; gap: 6px; width: 100%; height: 28px; padding: 0 8px; border: none; background: none; border-radius: var(--radius-md); font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--text-secondary); cursor: pointer; }
-.an-col .abre { margin-left: auto; opacity: .55; }
-.an-col:hover, .an-col[aria-expanded="true"] { background: var(--accent-muted); color: var(--accent-primary); }
-.an-pie { flex: none; display: flex; align-items: center; gap: 8px; height: 28px; padding: 0 16px; border-top: 1px solid var(--border-subtle); font-size: var(--text-xs); color: var(--text-tertiary); font-variant-numeric: tabular-nums; }
-.an-grafico { padding: 24px 32px; max-width: 860px; }
-.an-grafico svg { width: 100%; height: auto; display: block; }
-.an-leyenda { display: flex; gap: 16px; font-size: var(--text-sm); color: var(--text-secondary); margin-bottom: 8px; }
-.an-leyenda i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+/* Índice: preguntas y, debajo de la abierta, sus pasos */
+.an-ind-otra .ddr-ind-preg { color: var(--text-secondary); font-weight: var(--weight-medium); }
+.an-ind-act > .ddr-ind-preg { background: color-mix(in oklch, var(--accent-primary) 14%, transparent); }
+.mk .ddr-ind-item b { color: var(--text-primary); font-weight: var(--weight-semibold); }
+.mk .ddr-ind-txt { -webkit-line-clamp: 4; overflow-wrap: anywhere; }
+.ddr-ind-txt small { display: block; font-size: var(--text-xs); color: var(--text-tertiary); }
+.ddr-ind-paso--error .ddr-ind-txt small { color: var(--feedback-error-text); }
+.an-paso-sel { background: var(--surface-overlay); border-radius: var(--radius-md); }
+.an-paso-fuera .ddr-ind-txt { text-decoration: line-through; }
+.an-paso-fuera .ddr-ind-txt small { display: inline-block; text-decoration: none; }
+.mk .ddr-ind-paso .icono-btn { width: 20px; height: 20px; opacity: 0; }
+.mk .ddr-ind-paso:hover .icono-btn, .mk .ddr-ind-paso .icono-btn:focus-visible { opacity: 1; }
 
-/* La caja de preguntar */
-.an-ia { flex: none; padding: 12px 16px; background: var(--surface-raised); border-top: 1px solid var(--border-subtle); display: flex; flex-direction: column; gap: 8px; }
-.an-ideas { display: flex; flex-wrap: wrap; gap: 6px; }
-.an-ideas button { padding: 4px 12px; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: none; color: var(--text-secondary); font: inherit; font-size: var(--text-sm); cursor: pointer; }
-.an-ideas button:hover { border-color: var(--accent-primary); color: var(--accent-primary); background: var(--accent-subtle); }
-.an-caja { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 6px 0 12px; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: var(--surface-inset); }
-.an-caja:focus-within { border-color: var(--accent-primary); }
-.mk .an-caja input[type="text"], .mk .an-caja input[type="text"]:focus { flex: 1; min-width: 0; border: none; background: none; border-radius: 0; outline: none; box-shadow: none; padding: 0; font: inherit; color: var(--text-primary); }
-.an-nota { display: flex; align-items: center; gap: 6px; font-size: var(--text-xs); color: var(--text-secondary); }
-.an-nota button { font: inherit; color: var(--accent-primary); background: none; border: none; padding: 0; cursor: pointer; }
-.an-resp { padding: 12px; border-radius: var(--radius-lg); border: 1px solid var(--border-default); background: var(--surface-overlay); display: flex; flex-direction: column; gap: 12px; color: var(--text-primary); }
-.an-resp p { margin: 0; line-height: 1.5; max-width: 72ch; }
-.an-resp ol { margin: 0; padding-left: 20px; color: var(--text-secondary); line-height: 1.6; }
+/* Una respuesta */
+.an-ep--otra { cursor: pointer; }
+.an-ep--otra:hover .ai-chart { border-color: var(--border-strong); }
+.an-ep--act .ai-chart { border-color: var(--border-strong); }
+.mk input.an-titulo, .mk input.an-titulo:focus { width: 100%; font-family: inherit; font-size: 20px; line-height: 1.3; font-weight: var(--weight-bold); letter-spacing: -.01em; color: var(--text-primary); background: none; border: none; border-radius: var(--radius-sm); outline: none; box-shadow: none; padding: 0; height: 28px; }
+.mk input.an-titulo:hover:not([readonly]), .mk input.an-titulo:focus { box-shadow: 0 1px 0 var(--border-strong); }
+.an-origen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.mk .ddr-ep .ai-chart { margin: 0; }
+.mk .ai-chart-header .seg { flex: none; }
+.an-acciones { display: flex; align-items: center; gap: 2px; padding: 6px 8px; border-bottom: 1px solid var(--border-subtle); }
+.mk .an-acciones .btn-texto { white-space: nowrap; }
+.an-acciones .fin { margin-left: auto; }
+.an-aviso { display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-bottom: 1px solid var(--border-subtle); background: color-mix(in oklch, var(--accent-primary) 8%, transparent); font-size: var(--text-xs); color: var(--text-secondary); }
+.an-aviso > :last-child { margin-left: auto; }
+.an-vista { max-height: 372px; overflow: auto; }
+.mk .an-vista .rt-table { margin: 0; background: none; font-size: var(--text-sm); }
+.mk .an-vista .rt-th { height: 40px; padding: 0 8px; width: auto; }
+.mk .an-vista .rt-td { height: 28px; padding: 0 16px; }
+.mk .an-vista .rt-th, .mk .an-vista .rt-td { border-right: none; border-left: none; }
+.mk .an-vista .rt-td[data-a] { cursor: pointer; }
+.mk .an-vista .rt-td.celda-num { text-align: right; font-variant-numeric: tabular-nums; }
+.mk .an-vista tr:last-child .rt-td { border-bottom: none; }
+.an-col { display: flex; align-items: center; gap: 6px; width: 100%; height: 32px; padding: 0 8px; border: none; background: none; border-radius: var(--radius-md); font: inherit; text-align: left; color: var(--text-tertiary); }
+button.an-col { cursor: pointer; }
+.an-col .rt-th-col { flex: 1; }
+.an-col--num { text-align: right; }
+.an-col .abre { opacity: 0; }
+button.an-col:hover, .an-col[aria-expanded="true"] { background: var(--hover-bg); }
+button.an-col:hover .abre, .an-col[aria-expanded="true"] .abre, .an-col:focus-visible .abre { opacity: 1; }
+.an-pagina { display: inline-flex; align-items: center; gap: 4px; }
+.mk .an-pagina .icono-btn { width: 20px; height: 20px; }
+.mk .ddr-concl .ico { margin-top: 2px; color: var(--feedback-warning-text); }
 
-/* Pasos */
-.an-pasos { display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--surface-raised); border-left: 1px solid var(--border-subtle); }
-.an-pasos-lista { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 4px; }
-.an-paso { border-radius: var(--radius-lg); border: 1px solid transparent; }
-.an-paso-cab { display: flex; align-items: flex-start; gap: 8px; padding: 8px; border-radius: var(--radius-lg); cursor: pointer; }
-.an-paso-cab:hover { background: var(--hover-bg); }
-.an-paso--sel { border-color: var(--border-default); background: var(--surface-overlay); }
-.an-paso--sel .an-paso-cab:hover { background: none; }
-.an-paso-ico { width: 24px; height: 24px; border-radius: var(--radius-md); display: grid; place-items: center; background: var(--surface-inset); color: var(--text-secondary); flex: none; }
-.an-paso-txt { flex: 1; min-width: 0; background: none; border: none; padding: 0; text-align: left; font: inherit; color: var(--text-secondary); line-height: 1.45; cursor: pointer; overflow-wrap: anywhere; }
-.an-paso-txt b { color: var(--text-primary); font-weight: 600; }
-.an-paso-txt small { display: block; font-size: var(--text-xs); color: var(--text-tertiary); }
-.an-paso--fuera .an-paso-txt { text-decoration: line-through; }
-.an-paso-form { padding: 4px 8px 12px 40px; display: flex; flex-direction: column; gap: 8px; }
+/* Gráfico: barras acostadas para categorías, columnas para meses */
+.an-g { padding: 20px 24px; --serie-1: #60a5fa; --serie-2: #9b87f5; }
+.mode-light .an-g { --serie-1: #1c70cb; --serie-2: #755ad2; }
+.an-g-ley { display: flex; gap: 16px; font-size: var(--text-xs); color: var(--text-secondary); margin-bottom: 12px; }
+.an-g-ley i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; }
+.an-g-fila { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: 12px; padding: 5px 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.an-g-fila > span { text-align: right; overflow: hidden; text-overflow: ellipsis; }
+.an-g-barra { display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
+.an-g-barra + .an-g-barra { margin-top: 2px; }
+.an-g-barra i { display: block; height: 22px; border-radius: 0 3px 3px 0; min-width: 2px; }
+.an-g--par .an-g-barra i { height: 14px; }
+.an-g-cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; height: 208px; align-items: end; border-bottom: 1px solid var(--border-default); }
+.an-g-cols > div { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; text-align: center; font-size: var(--text-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.an-g-cols i { display: block; border-radius: 3px 3px 0 0; min-height: 2px; }
+.an-g-pie { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; padding-top: 8px; font-size: var(--text-xs); color: var(--text-tertiary); text-align: center; }
+
+/* Propuesta e ideas, encima de la caja */
+.mk .an-prop { border-color: color-mix(in oklch, var(--accent-primary) 35%, transparent); background: linear-gradient(180deg, color-mix(in oklch, var(--accent-primary) 9%, transparent), transparent); width: calc(100% - 16px); max-width: 752px; }
+.mk .an-prop .dda-et { color: var(--accent-primary); }
+.an-prop p { margin: 0; font-size: var(--text-sm); line-height: 1.55; color: var(--text-primary); }
+.an-prop ol { margin: 0; padding-left: 20px; font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; }
+.an-ideas { width: calc(100% - 16px); max-width: 752px; display: flex; flex-wrap: wrap; gap: 6px; }
+.mk .ai-composer .ai-textarea { height: 44px; }
+.mk .ai-composer-model { font-family: inherit; }
+.an-sinia { display: flex; align-items: center; gap: 8px; font-size: var(--text-xs); color: var(--text-secondary); }
+
+/* Panel derecho: el paso, el SQL o la conversación */
+.an-form { display: flex; flex-direction: column; gap: 12px; }
 .an-campo { display: flex; flex-direction: column; gap: 4px; font-size: var(--text-xs); color: var(--text-secondary); }
-.mk .an-paso-form select, .mk .an-paso-form input[type="text"] { height: 28px; width: 100%; padding: 0 8px; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--surface-inset); color: var(--text-primary); font: inherit; font-size: var(--text-sm); }
+.mk .an-form select, .mk .an-form input[type="text"] { height: 28px; width: 100%; padding: 0 8px; border-radius: var(--radius-md); border: 1px solid var(--border-default); background: var(--surface-raised); color: var(--text-primary); font: inherit; font-size: var(--text-sm); }
 .an-fichas { display: flex; flex-wrap: wrap; gap: 4px; }
 .an-ficha { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 4px 0 8px; border-radius: var(--radius-md); background: var(--accent-muted); color: var(--accent-primary); font-size: var(--text-sm); }
 .mk .an-ficha button, .mk .an-ficha button:hover { display: grid; place-items: center; width: 16px; height: 16px; padding: 0; border: none; background: none; color: inherit; cursor: pointer; min-width: 0; min-height: 0; box-shadow: none; }
-.an-sql { flex: none; border-top: 1px solid var(--border-subtle); max-height: 45%; overflow: auto; }
-.an-codigo { margin: 0; padding: 4px 16px 16px; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.55; color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; background: none; border: none; }
+.an-pie-panel { flex: none; display: flex; justify-content: space-between; gap: 8px; padding: 12px; border-top: 1px solid var(--border-subtle); }
+.an-codigo { margin: 0; font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.6; color: var(--text-primary); white-space: pre-wrap; overflow-wrap: anywhere; background: none; border: none; padding: 0; }
 .an-codigo .k { color: var(--syntax-keyword); } .an-codigo .s { color: var(--syntax-string); } .an-codigo .c { color: var(--syntax-comment); }
-.an-chat { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; line-height: 1.5; }
-.an-chat .yo { align-self: flex-end; max-width: 90%; padding: 8px 12px; border-radius: var(--radius-lg); background: var(--accent-muted); }
-.an-chat .ella { color: var(--text-secondary); }
+.an-yo { align-self: flex-end; max-width: 90%; padding: 8px 12px; border-radius: var(--radius-lg); background: var(--surface-overlay); font-size: var(--text-sm); }
+.an-ella { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.6; }
 
-/* Inicio */
-.an-inicio { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; padding: 48px 32px; }
-.an-inicio > div { width: 100%; max-width: 640px; }
-.an-inicio h1 { font-size: var(--text-2xl); font-weight: 700; letter-spacing: -.01em; margin: 0 0 8px; color: var(--text-primary); }
-.an-inicio p { margin: 0 0 24px; color: var(--text-secondary); line-height: 1.5; }
-.an-soltar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 32px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius-xl); color: var(--text-secondary); margin-bottom: 24px; }
-.an-tarjetas { display: flex; flex-direction: column; gap: 4px; margin-bottom: 24px; }
-.an-tarjeta { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--surface-raised); color: var(--text-primary); font: inherit; text-align: left; cursor: pointer; }
-.an-tarjeta:hover { border-color: var(--accent-primary); background: var(--accent-subtle); }
-.an-tarjeta small { color: var(--text-tertiary); font-size: var(--text-sm); margin-left: auto; }
-.an-inicio .etiqueta-seccion { padding-left: 0; }
+/* Aquí el panel no puede tapar el resultado, que es lo que cambia mientras se edita el paso */
+@container ddr (max-width: 1080px) {
+  .mk .ddr-zonas.ddr-zonas--panel { grid-template-columns: 200px minmax(0, 1fr) 272px; }
+  .mk .ddr-zonas--panel .ddp { position: static; width: auto; box-shadow: none; }
+  .ddr-zonas--panel .an-ideas { display: none; }
+}
+.mk .an-acciones { flex-wrap: wrap; }
 
-/* Diálogos */
-.mk .dialogo-cab { font-size: var(--text-md); font-weight: 600; color: var(--text-primary); margin: 0 0 4px; }
-.mk .dialogo-panel p { margin: 0 0 16px; line-height: 1.5; font-size: var(--text-base); }
-.an-opciones { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-.an-opcion { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--border-default); border-radius: var(--radius-lg); background: none; color: var(--text-secondary); font: inherit; text-align: left; cursor: pointer; line-height: 1.45; }
-.an-opcion b { display: block; color: var(--text-primary); font-weight: 600; }
-.an-opcion[aria-checked="true"] { border-color: var(--accent-primary); background: var(--accent-subtle); }
-.an-opcion .pto { width: 16px; height: 16px; margin-top: 1px; border-radius: 50%; border: 1px solid var(--border-strong); flex: none; }
-.an-opcion[aria-checked="true"] .pto { border: 5px solid var(--accent-primary); }
+/* Sesión nueva */
+.an-soltar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 24px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); color: var(--text-secondary); font-size: var(--text-sm); }
+.mk .ddi0-idea { flex-direction: row; align-items: center; gap: 12px; }
+.mk .ddi0-idea .ico { color: var(--accent-primary); }
+.mk .ddi0-idea span:last-child { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+.mk .ddi0-como .ico { grid-row: span 2; color: var(--accent-primary); }
+
+/* Diálogos: las opciones son las de «How do you organize your work?» */
+.mk .dialogo-panel .ww-header { padding: 0 0 16px; border: none; background: none; }
+.mk .dialogo-panel .wsx-opciones { padding: 0 0 16px; }
+.mk .wsx-opcion { font: inherit; text-align: left; cursor: pointer; }
+.mk .dialogo-panel p { margin: 0; }
 .an-pies { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 .an-exp { width: 880px; padding: 24px; overflow-y: auto; }
-.an-exp-cols { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; margin-top: 16px; }
-.an-exp-prev { height: 340px; overflow: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--surface-inset); padding-top: 12px; }
+.an-exp-cols { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 16px; }
+.an-exp-prev { height: 340px; overflow: auto; border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); background: var(--surface-inset); padding: 12px 16px; }
 .an-check { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; color: var(--text-primary); cursor: pointer; }
 .an-check input { accent-color: var(--accent-primary); margin-top: 2px; }
 .an-check small { display: block; color: var(--text-tertiary); font-size: var(--text-xs); }
@@ -148,14 +171,13 @@ body.mk { display: flex; flex-direction: column; height: 100vh; width: auto; ove
 .mk .menu .menu-item { width: 100%; }
 .mk .menu .menu-titulo { padding: 4px 8px; font-size: var(--text-xs); color: var(--text-tertiary); }
 
-/* Bienvenida: sólo la mitad izquierda, con sus clases reales */
-.mk-bienvenida { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-width: 1000px; }
-.mk-bienvenida .ws-canvas { display: grid; place-items: center; background: var(--surface-inset); color: var(--text-tertiary); }
-.ws-modo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 4px; }
-.ws-modo .an-opcion { padding: 8px 12px; font-size: var(--text-sm); }
+/* Bienvenida: la mitad izquierda, con sus clases reales */
+.mk-bienvenida { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.mk-bienvenida .ws-canvas { display: grid; place-items: center; color: var(--text-tertiary); font-size: var(--text-sm); }
+.mk .ws-modo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; margin: 16px 0 4px; }
 </style>
 </head>
-<body class="mk theme-amoxdark mode-dark">
+<body class="mk theme-deepdark mode-dark accent-graphite glow-tl">
 <div class="mk-barra">
   <strong>Mockup de Analyst</strong>
   <div class="seg" role="tablist" id="mk-pantallas"></div>
@@ -164,12 +186,13 @@ body.mk { display: flex; flex-direction: column; height: 100vh; width: auto; ove
   <div class="mk-der">
     <label class="fila"><input type="checkbox" id="mk-conia" checked> Con IA</label>
     <select id="mk-tema" aria-label="Tema"></select>
+    <select id="mk-acento" aria-label="Acento"></select>
     <button type="button" class="btn-texto" id="mk-reset">Empezar de nuevo</button>
   </div>
 </div>
 <div class="mk-marco" id="app"></div>
 <div id="encima"></div>
-<script>var ICONOS={"LuX":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","LuFilter":"<polygon points=\"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3\"/>","LuSigma":"<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\"/>","LuArrowUpDown":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","LuListOrdered":"<path d=\"M10 12h11\"/><path d=\"M10 18h11\"/><path d=\"M10 6h11\"/><path d=\"M4 10h2\"/><path d=\"M4 6h1v4\"/><path d=\"M6 18H4c0-1 2-2 2-3s-1-1.5-2-1\"/>","LuCalculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","LuEyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","LuCombine":"<path d=\"M10 18H5a3 3 0 0 1-3-3v-1\"/><path d=\"M14 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2\"/><path d=\"M20 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2\"/><path d=\"m7 21 3-3-3-3\"/><rect x=\"14\" y=\"14\" width=\"8\" height=\"8\" rx=\"2\"/><rect x=\"2\" y=\"2\" width=\"8\" height=\"8\" rx=\"2\"/>","LuGitCompare":"<circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"/><path d=\"M11 18H8a2 2 0 0 1-2-2V9\"/>","LuFolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","LuClock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>","LuFolder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","LuShare2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","LuPlus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","LuChartColumn":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","LuTable":"<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>","LuFileSpreadsheet":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","LuFileText":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","LuMessagesSquare":"<path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"/>","LuPlay":"<polygon points=\"6 3 20 12 6 21 6 3\"/>","LuUpload":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/>","LuChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","LuUndo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","LuCornerDownRight":"<polyline points=\"15 10 20 15 15 20\"/><path d=\"M4 4v7a4 4 0 0 0 4 4h12\"/>","LuSparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>","LuEye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","LuChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","LuChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","LuHash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","LuType":"<polyline points=\"4 7 4 4 20 4 20 7\"/><line x1=\"9\" x2=\"15\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"12\" y1=\"4\" y2=\"20\"/>","LuCalendar":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>","LuInbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","LuArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","LuShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","LuCode":"<polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/>","LuDivide":"<circle cx=\"12\" cy=\"6\" r=\"1\"/><line x1=\"5\" x2=\"19\" y1=\"12\" y2=\"12\"/><circle cx=\"12\" cy=\"18\" r=\"1\"/>","LuArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","LuFilterX":"<path d=\"M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.055\"/><path d=\"m22 3-5 5\"/><path d=\"m17 3 5 5\"/>"};</script>
+<script>var ICONOS={"LuFilter":"<polygon points=\"22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3\"/>","LuSigma":"<path d=\"M18 7V5a1 1 0 0 0-1-1H6.5a.5.5 0 0 0-.4.8l4.5 6a2 2 0 0 1 0 2.4l-4.5 6a.5.5 0 0 0 .4.8H17a1 1 0 0 0 1-1v-2\"/>","LuArrowUpDown":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","LuListOrdered":"<path d=\"M10 12h11\"/><path d=\"M10 18h11\"/><path d=\"M10 6h11\"/><path d=\"M4 10h2\"/><path d=\"M4 6h1v4\"/><path d=\"M6 18H4c0-1 2-2 2-3s-1-1.5-2-1\"/>","LuCalculator":"<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><line x1=\"8\" x2=\"16\" y1=\"6\" y2=\"6\"/><line x1=\"16\" x2=\"16\" y1=\"14\" y2=\"18\"/><path d=\"M16 10h.01\"/><path d=\"M12 10h.01\"/><path d=\"M8 10h.01\"/><path d=\"M12 14h.01\"/><path d=\"M8 14h.01\"/><path d=\"M12 18h.01\"/><path d=\"M8 18h.01\"/>","LuEyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","LuCombine":"<path d=\"M10 18H5a3 3 0 0 1-3-3v-1\"/><path d=\"M14 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2\"/><path d=\"M20 2a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2\"/><path d=\"m7 21 3-3-3-3\"/><rect x=\"14\" y=\"14\" width=\"8\" height=\"8\" rx=\"2\"/><rect x=\"2\" y=\"2\" width=\"8\" height=\"8\" rx=\"2\"/>","LuGitCompare":"<circle cx=\"18\" cy=\"18\" r=\"3\"/><circle cx=\"6\" cy=\"6\" r=\"3\"/><path d=\"M13 6h3a2 2 0 0 1 2 2v7\"/><path d=\"M11 18H8a2 2 0 0 1-2-2V9\"/>","LuHash":"<line x1=\"4\" x2=\"20\" y1=\"9\" y2=\"9\"/><line x1=\"4\" x2=\"20\" y1=\"15\" y2=\"15\"/><line x1=\"10\" x2=\"8\" y1=\"3\" y2=\"21\"/><line x1=\"16\" x2=\"14\" y1=\"3\" y2=\"21\"/>","LuType":"<polyline points=\"4 7 4 4 20 4 20 7\"/><line x1=\"9\" x2=\"15\" y1=\"20\" y2=\"20\"/><line x1=\"12\" x2=\"12\" y1=\"4\" y2=\"20\"/>","LuCalendar":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/>","LuCheck":"<path d=\"M20 6 9 17l-5-5\"/>","LuMinus":"<path d=\"M5 12h14\"/>","LuSquare":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/>","LuX":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","LuFolderOpen":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","LuChartColumn":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M18 17V9\"/><path d=\"M13 17V5\"/><path d=\"M8 17v-3\"/>","LuCode":"<polyline points=\"16 18 22 12 16 6\"/><polyline points=\"8 6 2 12 8 18\"/>","LuClock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><polyline points=\"12 6 12 12 16 14\"/>","LuFolder":"<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>","LuSearch":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/>","LuMessagesSquare":"<path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\"/>","LuPlay":"<polygon points=\"6 3 20 12 6 21 6 3\"/>","LuSettings":"<path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","LuPlus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","LuMessageSquare":"<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>","LuFileSpreadsheet":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","LuFileText":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","LuUpload":"<path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"17 8 12 3 7 8\"/><line x1=\"12\" x2=\"12\" y1=\"3\" y2=\"15\"/>","LuSparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\"/><path d=\"M20 3v4\"/><path d=\"M22 5h-4\"/><path d=\"M4 17v2\"/><path d=\"M5 18H3\"/>","LuMousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","LuShare2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","LuPencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","LuTable":"<path d=\"M12 3v18\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/>","LuCornerDownRight":"<polyline points=\"15 10 20 15 15 20\"/><path d=\"M4 4v7a4 4 0 0 0 4 4h12\"/>","LuCircleMinus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/>","LuCircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","LuCircleDashed":"<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\"/><path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\"/><path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\"/><path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\"/><path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\"/><path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\"/><path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\"/><path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\"/>","LuCirclePlus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","LuCircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","LuNotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","LuPresentation":"<path d=\"M2 3h20\"/><path d=\"M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3\"/><path d=\"m7 21 5-5 5 5\"/>","LuChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","LuUndo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","LuEye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","LuChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","LuChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","LuLightbulb":"<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\"/><path d=\"M9 18h6\"/><path d=\"M10 22h4\"/>","LuInbox":"<polyline points=\"22 12 16 12 14 15 10 15 8 12 2 12\"/><path d=\"M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z\"/>","LuCloud":"<path d=\"M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z\"/>","LuShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","LuArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","LuCpu":"<rect width=\"16\" height=\"16\" x=\"4\" y=\"4\" rx=\"2\"/><rect width=\"6\" height=\"6\" x=\"9\" y=\"9\" rx=\"1\"/><path d=\"M15 2v2\"/><path d=\"M15 20v2\"/><path d=\"M2 15h2\"/><path d=\"M2 9h2\"/><path d=\"M20 15h2\"/><path d=\"M20 9h2\"/><path d=\"M9 2v2\"/><path d=\"M9 20v2\"/>","LuDivide":"<circle cx=\"12\" cy=\"6\" r=\"1\"/><line x1=\"5\" x2=\"19\" y1=\"12\" y2=\"12\"/><circle cx=\"12\" cy=\"18\" r=\"1\"/>","LuArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","LuFilterX":"<path d=\"M13.013 3H2l8 9.46V19l4 2v-8.54l.9-1.055\"/><path d=\"m22 3-5 5\"/><path d=\"m17 3 5 5\"/>"};</script>
 <script>
 (function () {
 'use strict';
@@ -235,9 +258,9 @@ var P = {
 var S;
 function nueva(titulo, archivo, pasos, extra) { return Object.assign({ id: 'r' + (++S.n), titulo: titulo, archivo: archivo, pasos: pasos || [], vista: 'table' }, extra || {}); }
 function reiniciar() {
-  S = { n: 0, pantalla: 'analisis', ia: true, sel: null, hasta: null, sql: false, lado: 'steps', prop: null, antes: false, resp: null, chat: [], pag: 0, nivel: 1, modo: 'analyst', atras: [] };
+  S = { n: 0, pantalla: 'analisis', ia: true, sel: null, hasta: null, lado: null, panel: 'files', prop: null, antes: false, resp: null, chat: [], pag: 0, nivel: 1, modo: 'analyst', atras: [] };
   S.rs = [
-    nueva('Ventas 2025 por región', 'ventas.xlsx', [{ t: 'filter', col: 'fecha', op: 'year', val: '2025' }, { t: 'sum', by: [{ col: 'region' }], vals: [{ f: 'sum', col: 'ventas' }] }, { t: 'sort', col: 'ventas', dir: 'desc' }]),
+    nueva('Ventas 2025 por región', 'ventas.xlsx', [{ t: 'filter', col: 'fecha', op: 'year', val: '2025' }, { t: 'sum', by: [{ col: 'region' }], vals: [{ f: 'sum', col: 'ventas' }] }, { t: 'sort', col: 'ventas', dir: 'desc' }], { vista: 'chart' }),
     nueva('Ventas del Norte por mes', 'ventas.xlsx', [{ t: 'filter', col: 'region', op: 'is', val: 'Norte' }, { t: 'filter', col: 'fecha', op: 'year', val: '2025' }, { t: 'sum', by: [{ col: 'fecha', u: 'month' }], vals: [{ f: 'sum', col: 'ventas' }] }], { vista: 'chart' })
   ];
   S.act = S.rs[0].id;
@@ -269,93 +292,146 @@ var color = function (t) { return E(t).split('\n').map(function (l) { return /^\
 var num = function (v) { return v.toLocaleString('en-US', { maximumFractionDigits: 2 }); };
 
 // ── Pintar ──
-var foco = null;
+var foco = null, irA = null, antesP = null;
+var TI = { num: 'LuHash', text: 'LuType', date: 'LuCalendar' }, TN = { num: 'number', text: 'text', date: 'date' };
+var LOGO = '<svg width="18" height="18" viewBox="70 42 260 260" fill="none" stroke="currentColor" stroke-width="24" stroke-linecap="round" aria-hidden="true"><path d="M 135 285 Q 125 290 115 275 L 185 75 Q 200 45 215 75 L 285 275 Q 275 290 265 285"/><path d="M 130 210 Q 200 330 270 210"/></svg>';
+var plano = function (h) { return h.replace(/<[^>]+>/g, ''); };
+var NOMP = { filter: 'Filter', sum: 'Summarize', sort: 'Sort', top: 'First rows', calc: 'Calculate', hide: 'Hide a column', join: 'Combine', compare: 'Compare years' };
+function segm(ops, val, a, rol) { return '<div class="seg" role="radiogroup" aria-label="' + rol + '">' + ops.map(function (o) { var on = o[0] === val; return '<button type="button" role="radio" aria-checked="' + on + '" class="seg-item' + (on ? ' seg-item--active' : '') + '" data-a="' + a + '" data-v="' + o[0] + '">' + (o[2] ? ico(o[2], 12) : '') + o[1] + '</button>'; }).join('') + '</div>'; }
 function pintar() {
   var a = document.activeElement; foco = a && a.dataset && a.dataset.foco ? { k: a.dataset.foco, p: a.selectionStart } : null;
-  var y = document.querySelector('.an-pasos-lista'), yy = y ? y.scrollTop : 0;
+  var ZONAS = ['.ddr-scroll', '.ddr-ind-scroll', '.ddp-cuerpo', '.an-ep--act .an-vista'], ys = ZONAS.map(function (z) { var e = document.querySelector(z); return e ? e.scrollTop : 0; });
   $('mk-pantallas').innerHTML = [['bienvenida', 'Bienvenida'], ['inicio', 'Sesión nueva'], ['analisis', 'Análisis']].map(function (p) { return '<button type="button" role="tab" aria-selected="' + (S.pantalla === p[0]) + '" class="seg-item' + (S.pantalla === p[0] ? ' seg-item--active' : '') + '" data-a="pantalla" data-v="' + p[0] + '">' + p[1] + '</button>'; }).join('');
   $('mk-conia').checked = S.ia;
   $('app').innerHTML = S.pantalla === 'bienvenida' ? bienvenida() : app();
-  if ((y = document.querySelector('.an-pasos-lista'))) y.scrollTop = yy;
-  if (foco) { var el = document.querySelector('[data-foco="' + foco.k + '"]'); if (el) { el.focus(); try { el.setSelectionRange(foco.p, foco.p); } catch (e) {} } }
+  ZONAS.forEach(function (z, i) { var e = document.querySelector(z); if (e && antesP === S.pantalla) e.scrollTop = ys[i]; }); antesP = S.pantalla;
+  if (irA) { var d = document.querySelector('#r-' + irA); irA = null; if (d) d.scrollIntoView({ block: 'start' }); }
+  if (foco) { var el = document.querySelector('[data-foco="' + foco.k + '"]'); if (el) { el.focus({ preventScroll: true }); try { el.setSelectionRange(foco.p, foco.p); } catch (e) {} } }
 }
-function opcion(sel, a, v, t, d) { return '<button type="button" role="radio" aria-checked="' + sel + '" class="an-opcion" data-a="' + a + '" data-v="' + v + '"><span class="pto"></span><span><b>' + t + '</b>' + d + '</span></button>'; }
+function opcion(sel, a, v, i, t, d) { return '<button type="button" role="radio" aria-checked="' + sel + '" class="wsx-opcion' + (sel ? ' wsx-opcion--on' : '') + '" data-a="' + a + '" data-v="' + v + '"><span class="ico wsx-opcion-icono">' + ico(i, 16) + '</span><span class="wsx-opcion-texto"><b>' + t + '</b><small>' + d + '</small></span><span class="wsx-radio">' + (sel ? ico('LuCheck', 12) : '') + '</span></button>'; }
+function ventana(centro, der, crumb) {
+  return '<div class="window-title-bar"><div class="wtb-left fila"><button type="button" class="wtb-appmenu" title="AmoxSQL">' + LOGO + '</button>' + (crumb || '') + '</div><div class="wtb-center fila">' + (centro || '') + '</div><div class="wtb-right">' + (der || '') +
+    '<div class="window-controls" aria-hidden="true"><span class="control-btn">' + ico('LuMinus', 12) + '</span><span class="control-btn">' + ico('LuSquare', 12) + '</span><span class="control-btn">' + ico('LuX', 12) + '</span></div></div></div>';
+}
 function bienvenida() {
-  return '<div class="mk-bienvenida"><div class="ws-pane"><div class="ws-col"><div class="ws-brand"><div class="ws-brand-text"><span class="ws-brand-name">Amox<span>SQL</span></span><p class="ws-tagline">The Modern Codex for Local Data Analysis</p></div></div>' +
+  return '<div class="app-shell app-shell--welcome">' + ventana() + '<div class="mk-bienvenida"><div class="ws-pane"><div class="ws-col"><div class="ws-brand"><div class="ws-brand-text"><span class="ws-brand-name">Amox<span>SQL</span></span><p class="ws-tagline">The Modern Codex for Local Data Analysis</p></div></div>' +
     '<div class="ws-form"><label class="ws-label" for="ws-path">Open a project</label><div class="ws-field"><input id="ws-path" type="text" placeholder="C:/Users/Dev/MyProject"><button type="button" class="ws-icon-btn" title="Browse for folder">' + ico('LuFolderOpen', 16) + '</button></div>' +
-    '<div class="ws-modo" role="radiogroup" aria-label="Open in">' + opcion(S.modo === 'analyst', 'modo', 'analyst', 'Analyst', 'Files, clicks and questions') + opcion(S.modo === 'studio', 'modo', 'studio', 'Studio', 'The full SQL workspace') + '</div>' +
-    '<p class="ws-hint">You can switch at any time from the title bar.</p></div>' +
+    '<div class="wsx-opciones ws-modo" role="radiogroup" aria-label="Open in">' + opcion(S.modo === 'analyst', 'modo', 'analyst', 'LuChartColumn', 'Analyst', 'Files, clicks and questions') + opcion(S.modo === 'studio', 'modo', 'studio', 'LuCode', 'Studio', 'The full SQL workspace') + '</div>' +
+    '<p class="ws-hint">You can switch at any time from the title bar.</p><button type="button" class="ws-cta" data-a="abrir" data-v="' + (S.modo === 'analyst' ? 'Analyst' : 'Studio') + '">Open Project</button></div>' +
     '<div class="ws-recent"><div class="ws-recent-head">' + ico('LuClock', 12) + 'Recent projects</div><div class="ws-recent-list">' +
     [['tienda-electronica', 'Analyst'], ['reportes-mensuales', 'Studio'], ['cliente-norte', 'Studio']].map(function (p) { return '<button type="button" class="ws-recent-item" data-a="abrir" data-v="' + p[1] + '"><span class="ws-recent-icon">' + ico('LuFolder', 16) + '</span><span class="ws-recent-text"><span class="ws-recent-name">' + p[0] + '</span><span class="ws-recent-path">C:/Proyectos/' + p[0] + '</span></span><span class="badge badge-neutral" style="margin-left:auto">' + p[1] + '</span></button>'; }).join('') +
-    '</div></div></div></div><div class="ws-canvas">(la animación del logo, sin cambios)</div></div>';
+    '</div></div></div></div><div class="ws-canvas">(la animación del logo, sin cambios)</div></div></div>';
 }
 function app() {
-  var ini = S.pantalla === 'inicio';
-  return '<div class="an"><div class="an-top"><b>tienda-electronica</b><span class="an-ruta">' + (ini ? 'New session' : 'Ventas de 2025') + '</span><div class="an-der">' +
-    (ini ? '' : '<button type="button" class="btn-secundario btn--peq" data-a="exportar">' + ico('LuShare2', 12) + 'Export session…</button>') +
-    '<div class="seg" role="radiogroup" aria-label="Workspace view"><button type="button" role="radio" aria-checked="true" class="seg-item seg-item--active">Analyst</button><button type="button" role="radio" aria-checked="false" class="seg-item" data-a="studio">Studio</button></div></div></div>' +
-    '<div class="an-cuerpo' + (ini ? ' an-cuerpo--inicio' : '') + '">' + lado(ini) + '<main class="an-centro">' + (ini ? inicio() : centro()) + cajaIA(ini) + '</main>' + (ini ? '' : derecha()) + '</div></div>';
+  var ini = S.pantalla === 'inicio', bt = function (v, i, t) { return '<button type="button" class="activity-bar-btn' + (S.panel === v ? ' activity-bar-btn--active' : '') + '" data-a="panel" data-v="' + v + '" title="' + t + '" aria-pressed="' + (S.panel === v) + '">' + ico(i, 20) + '</button>'; };
+  var tab = function (t, on, a, v) { return '<div class="tab-item' + (on ? ' active' : '') + '" role="tab" tabindex="0" aria-selected="' + on + '" data-a="' + a + '" data-v="' + v + '"><span class="tab-label">' + t + '</span></div>'; };
+  return '<div class="app-shell">' + ventana('<button type="button" class="wtb-omnibox" data-a="nohay" data-v="buscador">' + ico('LuSearch', 14) + '<span class="wtb-omnibox-text">Search files, sessions and answers…</span><span class="wtb-omnibox-kbd">Ctrl K</span></button>',
+      '<div class="seg" role="radiogroup" aria-label="Workspace view"><button type="button" role="radio" aria-checked="true" class="seg-item seg-item--active">Analyst</button><button type="button" role="radio" aria-checked="false" class="seg-item" data-a="studio">Studio</button></div>',
+      '<span class="wtb-crumb"><span class="wtb-crumb-project">tienda-electronica</span></span>') +
+    '<div class="app-container"><div class="left-panel-card"><div class="activity-bar">' + bt('files', 'LuFolder', 'Files') + bt('sessions', 'LuMessagesSquare', 'Sessions') + bt('reports', 'LuPlay', 'Reports to run') + '<div class="activity-bar-spacer"></div><button type="button" class="activity-bar-btn activity-bar-btn--bottom" data-a="ia" title="AI settings">' + ico('LuSettings', 20) + '</button></div>' + lado() + '</div>' +
+    '<main class="main-content"><div class="tab-bar-card"><div class="tab-bar"><div class="tab-bar-new"><button type="button" class="tab-bar-new-btn" data-a="pantalla" data-v="inicio" title="New session">' + ico('LuPlus') + '</button></div><div class="tab-bar-tabs" role="tablist">' + tab('Ventas de 2025', !ini, 'pantalla', 'analisis') + (ini ? tab('New session', true, 'pantalla', 'inicio') : '') + '</div></div></div>' +
+    '<div class="an-marco"><div class="ai-diving ddr an-hoja">' + (ini ? inicio() : sesion()) + '</div></div></main></div></div>';
 }
-function lado(ini) {
-  var fila = function (i, t, m, a, v, sel) { return '<button type="button" class="file-item' + (sel ? ' file-item--selected' : '') + '" data-a="' + a + '" data-v="' + E(v) + '" title="' + E(t) + '">' + ico(i) + '<span class="nom">' + E(t) + '</span><span class="meta">' + (m || '') + '</span></button>'; };
-  return '<nav class="an-lado" aria-label="Session">' +
-    (ini ? '' : '<div class="etiqueta-seccion"><span class="etiqueta-seccion-titulo">This session</span><button type="button" class="icono-btn" data-a="nueva" title="New answer">' + ico('LuPlus') + '</button></div>' + S.rs.map(function (r) { return fila(r.vista === 'chart' ? 'LuChartColumn' : 'LuTable', r.titulo, '', 'abrirR', r.id, r.id === S.act); }).join('')) +
-    '<div class="etiqueta-seccion"><span class="etiqueta-seccion-titulo">Files</span><span class="etiqueta-seccion-n">2</span></div>' + fila('LuFileSpreadsheet', 'ventas.xlsx', num(FILES['ventas.xlsx'].filas.length) + ' rows', 'archivo', 'ventas.xlsx') + fila('LuFileText', 'metas.csv', '4 rows', 'archivo', 'metas.csv') +
-    '<div class="etiqueta-seccion"><span class="etiqueta-seccion-titulo">Past sessions</span></div>' + fila('LuMessagesSquare', 'Inventario de octubre', '', 'nohay', 'sesion') + fila('LuMessagesSquare', 'Clientes nuevos', '', 'nohay', 'sesion') +
-    '<div class="etiqueta-seccion"><span class="etiqueta-seccion-titulo">Reports to run</span></div>' + fila('LuPlay', 'Cierre mensual', '', 'nohay', 'proceso') + '</nav>';
+function lado() {
+  var fila = function (i, t, m, a, v) { return '<button type="button" class="file-item" data-a="' + a + '" data-v="' + E(v) + '" title="' + E(t) + '">' + ico(i) + '<span class="nom">' + E(t) + '</span><span class="meta">' + (m || '') + '</span></button>'; };
+  var ses = function (t, on) { return '<div class="ai-conv-item' + (on ? ' ai-conv-item--active' : '') + '" role="option" tabindex="0" aria-selected="' + !!on + '" data-a="' + (on ? 'pantalla' : 'nohay') + '" data-v="' + (on ? 'analisis' : 'sesion') + '">' + ico('LuMessageSquare') + '<span class="ai-conv-item-title">' + t + '</span></div>'; };
+  var X = { files: ['LuFolder', 'Files', 'Add a file', 'buscar', fila('LuFileSpreadsheet', 'ventas.xlsx', num(FILES['ventas.xlsx'].filas.length) + ' rows', 'archivo', 'ventas.xlsx') + fila('LuFileText', 'metas.csv', '4 rows', 'archivo', 'metas.csv') + '<p class="an-pista">Click a file to start a new answer from it. Your files are never changed.</p>'],
+    sessions: ['LuMessagesSquare', 'Sessions', 'New session', '', '<div class="ai-conv-list" role="listbox"><div class="ai-conv-group">Today</div>' + ses('Ventas de 2025', S.pantalla === 'analisis') + '<div class="ai-conv-group">This month</div>' + ses('Inventario de octubre') + ses('Clientes nuevos') + '</div>'],
+    reports: ['LuPlay', 'Reports to run', '', '', fila('LuPlay', 'Cierre mensual', 'monthly', 'nohay', 'proceso') + '<p class="an-pista">Prepared in Studio by someone on your team. You fill in the form and run them.</p>'] }[S.panel];
+  return '<nav class="sidebar" aria-label="' + X[1] + '"><div class="sidebar-header"><span class="fila">' + ico(X[0]) + X[1] + '</span>' + (X[2] ? '<button type="button" class="fe-header-btn" title="' + X[2] + '" data-a="' + (X[3] ? 'nohay' : 'pantalla') + '" data-v="' + (X[3] || 'inicio') + '">' + ico('LuPlus') + '</button>' : '') + '</div><div style="padding:8px 0;overflow:auto">' + X[4] + '</div></nav>';
 }
+var NUBE = '<span class="ai-badge-cloud" title="This model runs in the cloud">CLOUD</span>';
 function inicio() {
-  return '<div class="an-inicio"><div><h1>What do you want to find out?</h1><p>Open a file and work on it with clicks' + (S.ia ? ', or ask a question below.' : '.') + ' Your files stay as they are: nothing here changes them.</p>' +
-    '<div class="an-soltar">' + ico('LuUpload', 20) + '<span>Drop an Excel, CSV or Parquet file here</span><button type="button" class="btn-secundario" data-a="nohay" data-v="buscar">Browse…</button></div>' +
-    '<div class="etiqueta-seccion">In this project</div><div class="an-tarjetas"><button type="button" class="an-tarjeta" data-a="archivo" data-v="ventas.xlsx">' + ico('LuFileSpreadsheet', 16) + 'ventas.xlsx<small>' + num(FILES['ventas.xlsx'].filas.length) + ' rows · sales by date, region and product</small></button><button type="button" class="an-tarjeta" data-a="archivo" data-v="metas.csv">' + ico('LuFileText', 16) + 'metas.csv<small>4 rows · target by region</small></button></div></div></div>';
+  var idea = function (a, v, i, t, d) { return '<button type="button" class="ddi0-idea" data-a="' + a + '" data-v="' + v + '">' + ico(i, 16) + '<span><b>' + t + '</b><small>' + d + '</small></span></button>'; };
+  return '<header class="ddr-cab">' + ico('LuChartColumn', 16) + '<span class="ddr-nombre"><span>New session</span></span>' + (S.ia ? NUBE : '') + '</header><div class="ddr-zonas ddr-zonas--vacio"><section class="ddr-informe"><div class="ai-diving-messages ddr-scroll"><div class="ddi0">' +
+    '<div class="ddi0-cab"><span class="ddi0-icono">' + ico('LuChartColumn', 24) + '</span><h2>What do you want to find out?</h2><p>Open a file and work on it with clicks' + (S.ia ? ', or ask a question below.' : '.') + ' Your files stay as they are: nothing here changes them.</p></div>' +
+    '<div class="an-soltar">' + ico('LuUpload', 16) + '<span>Drop an Excel, CSV or Parquet file here</span><button type="button" class="btn-secundario btn--peq" data-a="nohay" data-v="buscar">Browse…</button></div>' +
+    '<div class="ddi0-ideas">' + idea('archivo', 'ventas.xlsx', 'LuFileSpreadsheet', 'ventas.xlsx', num(FILES['ventas.xlsx'].filas.length) + ' rows · sales by date, region and product') + idea('archivo', 'metas.csv', 'LuFileText', 'metas.csv', '4 rows · target by region') + (S.ia ? idea('preg', 1, 'LuSparkles', PREG[1], 'Uses ventas.xlsx') + idea('preg', 2, 'LuSparkles', PREG[2], 'Uses ventas.xlsx') : '') + '</div>' +
+    '<ul class="ddi0-como"><li>' + ico('LuFileSpreadsheet', 14) + '<b>Open a file</b><span>Excel, CSV or Parquet, of any size.</span></li><li>' + ico('LuMousePointerClick', 14) + '<b>Click or ask</b><span>Both write the same steps, and you can change them.</span></li><li>' + ico('LuShare2', 14) + '<b>Take it with you</b><span>As a notebook, a presentation or SQL.</span></li></ul>' +
+    '</div></div>' + cajaIA(true) + '</section></div>';
 }
-function centro() {
-  var r = R(), prop = S.prop && !S.antes, ps = prop ? S.prop.pasos : r.pasos, hasta = S.prop ? null : S.hasta, ev = evaluar(r, ps, hasta), t = ev.tabla, vista = prop && S.prop.vista ? S.prop.vista : r.vista;
-  var h = '<div class="an-cab"><input class="an-titulo" type="text" aria-label="Answer title" data-foco="titulo" data-c="titulo" value="' + E(prop && S.prop.nueva || r.titulo) + '"' + (S.prop ? ' readonly' : '') + '>' +
-    '<div class="seg" role="radiogroup" aria-label="View">' + [['table', 'Table', 'LuTable'], ['chart', 'Chart', 'LuChartColumn']].map(function (v) { return '<button type="button" role="radio" aria-checked="' + (vista === v[0]) + '" class="seg-item' + (vista === v[0] ? ' seg-item--active' : '') + '" data-a="vista" data-v="' + v[0] + '">' + ico(v[2], 12) + v[1] + '</button>'; }).join('') + '</div></div>';
-  if (!S.prop) h += '<div class="an-acciones">' + [['LuFilter', 'Filter', 'filter'], ['LuSigma', 'Summarize', 'sum'], ['LuArrowUpDown', 'Sort', 'sort'], ['LuCalculator', 'Calculate', 'calc'], ['LuCombine', 'Combine', 'join']].map(function (b) { return '<button type="button" class="btn-texto" data-a="anadir" data-v="' + b[2] + '">' + ico(b[0]) + b[1] + '</button>'; }).join('') +
-    '<button type="button" class="btn-texto" data-a="mas">More' + ico('LuChevronDown', 12) + '</button><span class="sep"></span><button type="button" class="icono-btn" data-a="deshacer" title="Undo"' + (S.atras.length && !S.prop ? '' : ' disabled') + '>' + ico('LuUndo2') + '</button><button type="button" class="btn-texto" data-a="continuar">' + ico('LuCornerDownRight') + 'Continue in a new answer</button></div>';
-  if (S.prop) h += '<div class="an-aviso">' + ico('LuSparkles') + '<span>' + (S.antes ? 'This is what you have now.' : 'This is a preview of what the AI proposes. Nothing has changed yet.') + '</span><div class="seg" role="radiogroup" style="margin-left:auto">' + [['1', 'Before'], ['0', 'Proposal']].map(function (v) { var on = (v[0] === '1') === S.antes; return '<button type="button" role="radio" aria-checked="' + on + '" class="seg-item' + (on ? ' seg-item--active' : '') + '" data-a="antes" data-v="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</div></div>';
-  else if (hasta != null && hasta < r.pasos.length - 1) h += '<div class="an-aviso">' + ico('LuEye') + '<span>You are looking at the result after step ' + (hasta + 1) + ' of ' + r.pasos.length + '.</span><button type="button" class="btn-texto" data-a="final">Show the final result</button></div>';
-  h += '<div class="an-vista">' + (vista === 'chart' ? grafico(t) : tabla(t)) + '</div>';
-  var ini = S.pag * 50, n = t.filas.length;
-  return h + '<div class="an-pie">' + (vista === 'chart' ? num(n) + ' rows' : (n ? 'Rows ' + num(ini + 1) + '–' + num(Math.min(n, ini + 50)) + ' of ' + num(n) : 'No rows') + (n > 50 ? '<button type="button" class="icono-btn" data-a="pag" data-v="-1" title="Previous page"' + (S.pag ? '' : ' disabled') + '>' + ico('LuChevronLeft') + '</button><button type="button" class="icono-btn" data-a="pag" data-v="1" title="Next page"' + (ini + 50 < n ? '' : ' disabled') + '>' + ico('LuChevronRight') + '</button>' : '')) + '<span style="margin-left:auto">Calculated on the whole file</span></div>';
+function sesion() {
+  var panel = derecha(), on = function (v) { return S.lado === v; };
+  var rs = S.rs.slice(), f = S.prop && S.prop.nueva ? fantasma() : null; if (f) rs.push(f);
+  return '<header class="ddr-cab">' + ico('LuChartColumn', 16) + '<button type="button" class="ddr-nombre" data-a="nohay" data-v="nombre" title="Rename this session"><span>Ventas de 2025</span>' + ico('LuPencil', 12) + '</button>' + (S.ia ? NUBE : '') +
+    '<span class="ddr-cab-der"><button type="button" class="ddr-interruptor' + (on('sql') ? ' ddr-interruptor--on' : '') + '" role="switch" aria-checked="' + on('sql') + '" data-a="lado" data-v="sql"><i></i> Show SQL</button><button type="button" class="ai-icon-btn" data-a="lado" data-v="chat" title="Conversation" aria-pressed="' + on('chat') + '">' + ico('LuMessagesSquare') + '</button></span></header>' +
+    '<div class="ddr-zonas' + (panel ? ' ddr-zonas--panel' : '') + '">' + indice(rs, f) + '<section class="ddr-informe"><div class="ai-diving-messages ddr-scroll"><div class="ddr-hoja">' + rs.map(function (r) { return articulo(r, f ? r === f : r.id === S.act, r === f); }).join('') + '</div></div>' + cajaIA(false) + '</section>' + panel + '</div>';
 }
-var TI = { num: 'LuHash', text: 'LuType', date: 'LuCalendar' };
-function tabla(t) {
-  if (!t.filas.length) return '<div class="estado-vacio">' + ico('LuInbox', 20) + '<div class="estado-vacio-titulo">No rows left</div><div class="estado-vacio-texto">A filter removed everything. Change it or remove it in Steps.</div></div>';
-  return '<table class="an-tabla"><thead><tr>' + t.cols.map(function (c) { return '<th><button type="button" class="an-col" data-a="columna" data-v="' + E(c[0]) + '" aria-haspopup="menu" title="What to do with ' + E(c[0]) + '">' + ico(TI[c[1]], 12) + E(c[0]) + '<span class="abre">' + ico('LuChevronDown', 12) + '</span></button></th>'; }).join('') + '<th></th></tr></thead><tbody>' +
-    t.filas.slice(S.pag * 50, S.pag * 50 + 50).map(function (f) { return '<tr>' + t.cols.map(function (c) { var v = f[c[0]]; return v == null ? '<td><span class="celda-nula">NULL</span></td>' : c[1] === 'num' ? '<td class="celda-num">' + (c[0] === 'anio' ? v : num(v)) + '</td>' : '<td data-a="celda" data-c1="' + E(c[0]) + '" data-v="' + E(v) + '" title="Click to keep or remove this value">' + E(v) + '</td>'; }).join('') + '<td></td></tr>'; }).join('') + '</tbody></table>';
+var fantasma = function () { return { id: 'prop', titulo: S.prop.nueva, archivo: S.prop.archivo, pasos: S.prop.pasos, vista: S.prop.vista }; };
+function indice(rs, f) {
+  return '<nav class="ddr-indice" aria-label="Answers and steps"><div class="ddr-ind-scroll">' + rs.map(function (r) {
+    var act = f ? r === f : r.id === S.act, h = '<div class="ddr-ind-ep ' + (act ? 'an-ind-act' : 'an-ind-otra') + '"><button type="button" class="ddr-ind-preg" data-a="abrirR" data-v="' + r.id + '">' + ico(r.vista === 'chart' ? 'LuChartColumn' : 'LuTable', 12) + '<span>' + E(r.titulo) + '</span></button>';
+    if (!act) return h + '</div>';
+    var prop = S.prop && !S.antes, ps = prop ? S.prop.pasos : r.pasos, ev = evaluar(r, ps);
+    h += '<ol class="ddr-ind-pasos"><li class="ddr-ind-paso ddr-ind-paso--gris"><span class="ddr-ind-item">' + ico(r.desde ? 'LuCornerDownRight' : 'LuFileSpreadsheet') + '<span class="ddr-ind-txt">' + E(r.desde ? R(r.desde).titulo : r.archivo) + '<small>' + num(base(r).filas.length) + ' rows</small></span></span></li>';
+    if (prop) h += S.prop.quitados.map(function (s) { return '<li class="ddr-ind-paso ddr-ind-paso--gris an-paso-fuera"><span class="ddr-ind-item">' + ico('LuCircleMinus') + '<span class="ddr-ind-txt">' + plano(P[s.t].lee(s)) + '</span></span></li>'; }).join('');
+    h += ps.map(function (s, i) {
+      var nv = prop && S.prop.nuevos.indexOf(s) >= 0, mal = ev.errores[i], fa = P[s.t].falta(s), sel = !S.prop && S.sel === i;
+      return '<li class="ddr-ind-paso ddr-ind-paso--' + (mal ? 'error' : fa ? 'aviso' : nv ? 'vivo' : 'ok') + (sel ? ' an-paso-sel' : '') + '"><button type="button" class="ddr-ind-item" data-a="paso" data-v="' + i + '" aria-expanded="' + sel + '">' + ico(mal ? 'LuCircleAlert' : fa ? 'LuCircleDashed' : nv ? 'LuCirclePlus' : 'LuCircleCheck') + '<span class="ddr-ind-num">' + (i + 1) + '</span><span class="ddr-ind-txt">' + P[s.t].lee(s) + '<small>' + (mal || (fa ? 'Not finished yet' : num(ev.cuentas[i]) + (ev.cuentas[i] === 1 ? ' row' : ' rows'))) + (nv ? ' · new' : s.ia ? ' · from the AI' : '') + '</small></span></button>' + (S.prop ? '' : '<button type="button" class="icono-btn" data-a="quitar" data-v="' + i + '" title="Remove this step">' + ico('LuX', 12) + '</button>') + '</li>';
+    }).join('') + '</ol>';
+    return h + (S.prop ? '' : '<button type="button" class="ddr-ind-item ddr-ind-item--accion" data-a="mas" data-todo="1">' + ico('LuPlus') + '<span>Add a step</span></button>') + '</div>';
+  }).join('') + (S.prop ? '' : '<button type="button" class="ddr-ind-item ddr-ind-item--accion" style="flex:none" data-a="nueva">' + ico('LuPlus') + '<span>New answer</span></button>') + '</div>' +
+  '<div class="ddr-ind-salidas"><div class="ddr-ind-t">Deliverables</div>' + [['nb', 'LuNotebookPen', 'Save as notebook'], ['deck', 'LuPresentation', 'Send to Report Flow'], ['sql', 'LuCode', 'Save as SQL']].map(function (x) { return '<button type="button" class="ddr-ind-item ddr-ind-item--accion" data-a="exportar" data-v="' + x[0] + '">' + ico(x[1]) + '<span>' + x[2] + '</span></button>'; }).join('') + '</div></nav>';
 }
-function grafico(t) {
-  var cat = t.cols.filter(function (c) { return c[1] !== 'num'; })[0], ns = t.cols.filter(function (c) { return c[1] === 'num' && c[0] !== 'cambio_pct'; }).slice(0, 2);
-  if (!cat || !ns.length || t.filas.length > 40) return '<div class="estado-vacio">' + ico('LuChartColumn', 20) + '<div class="estado-vacio-titulo">Summarize first to draw a chart</div><div class="estado-vacio-texto">A chart needs a few groups and a number: for example, ventas by region.</div><div class="estado-vacio-accion"><button type="button" class="btn-secundario btn--peq" data-a="anadir" data-v="sum">Summarize</button></div></div>';
-  var par = ns.length === 2, max = Math.max.apply(null, t.filas.map(function (f) { return Math.max.apply(null, ns.map(function (n) { return f[n[0]] || 0; })); })) || 1, alto = par ? 44 : 32, W = 760;
-  var col = par ? ['var(--text-tertiary)', 'var(--accent-primary)'] : ['var(--accent-primary)'];
-  return '<div class="an-grafico">' + (par ? '<div class="an-leyenda">' + ns.map(function (n, i) { return '<span><i style="background:' + col[i] + '"></i>' + E(n[0]) + '</span>'; }).join('') + '</div>' : '') + '<svg viewBox="0 0 ' + W + ' ' + (t.filas.length * alto + 8) + '" role="img" aria-label="Bar chart">' + t.filas.map(function (f, i) { var y = i * alto, h = par ? 16 : 20; return '<text x="104" y="' + (y + alto / 2 + 4) + '" text-anchor="end" font-size="13" fill="var(--text-secondary)">' + E(f[cat[0]]) + '</text>' + ns.map(function (n, j) { var v = f[n[0]] || 0, w = Math.max(2, v / max * 530), yy = y + (par ? 4 + j * 18 : 6); return '<rect x="116" y="' + yy + '" width="' + w + '" height="' + h + '" rx="2" fill="' + col[j] + '"/><text x="' + (122 + w) + '" y="' + (yy + h / 2 + 4) + '" font-size="12" fill="var(--text-secondary)">' + num(v) + '</text>'; }).join(''); }).join('') + '</svg></div>';
+function articulo(r, act, f) {
+  var prop = act && S.prop, ps = prop && !S.antes ? S.prop.pasos : r.pasos, hasta = act && !S.prop ? S.hasta : null, ev = evaluar(r, ps, hasta), t = ev.tabla, vista = prop && !f && !S.antes && S.prop.vista ? S.prop.vista : r.vista;
+  var ag = ps.filter(function (s, i) { return (s.t === 'sum' || s.t === 'compare') && (hasta == null || i <= hasta); }).slice(-1)[0], fil = ps.filter(function (s) { return s.t === 'filter' && !P.filter.falta(s); });
+  var h = '<article class="ddr-ep an-ep--' + (act ? 'act' : 'otra') + '" id="r-' + r.id + '"' + (act ? '' : ' data-a="abrirR" data-v="' + r.id + '"') + '>' + (act && !S.prop ? '<input class="an-titulo" type="text" aria-label="Answer title" data-foco="titulo" data-c="titulo" value="' + E(r.titulo) + '">' : '<h2 class="ddr-pregunta">' + E(r.titulo) + '</h2>') +
+    '<div class="an-origen"><button type="button" class="ddr-consultas" data-a="verSql" data-v="' + r.id + '">' + ico(r.desde ? 'LuCornerDownRight' : 'LuFileSpreadsheet', 12) + '<span>' + E(r.desde ? 'From “' + R(r.desde).titulo + '”' : r.archivo) + ' · ' + ps.length + (ps.length === 1 ? ' step' : ' steps') + '</span><span class="ddr-consultas-ver">See the SQL</span></button>' + (prop ? '<span class="ddr-chip ddr-chip--vivo">' + ico('LuSparkles', 12) + 'Preview</span>' : '') + '</div>';
+  h += '<div class="ai-chart"><div class="ai-chart-header"><div class="ai-chart-titleblock"><span class="ai-chart-title">' + (ag ? plano(P[ag.t].lee(ag)) : E(r.desde ? R(r.desde).titulo : r.archivo)) + '</span><span class="ai-chart-subtitle">' + (fil.length ? fil.map(function (s) { return plano(P.filter.lee(s)).replace('Keep rows where ', ''); }).join(' · ') : 'All rows') + '</span></div>' + (act ? segm([['table', 'Table', 'LuTable'], ['chart', 'Chart', 'LuChartColumn']], vista, 'vista', 'View') : '') + '</div>';
+  if (act && !S.prop) h += '<div class="an-acciones">' + [['LuFilter', 'Filter', 'filter'], ['LuSigma', 'Summarize', 'sum'], ['LuArrowUpDown', 'Sort', 'sort'], ['LuCalculator', 'Calculate', 'calc'], ['LuCombine', 'Combine', 'join']].map(function (b) { return '<button type="button" class="btn-texto btn--peq" data-a="anadir" data-v="' + b[2] + '">' + ico(b[0], 12) + b[1] + '</button>'; }).join('') + '<button type="button" class="btn-texto btn--peq" data-a="mas">More' + ico('LuChevronDown', 12) + '</button><button type="button" class="icono-btn fin" data-a="deshacer" title="Undo"' + (S.atras.length ? '' : ' disabled') + '>' + ico('LuUndo2') + '</button></div>';
+  if (prop && !f) h += '<div class="an-aviso">' + ico('LuSparkles', 12) + '<span>' + (S.antes ? 'This is what you have now.' : 'Nothing has changed yet.') + '</span>' + segm([['1', 'Before'], ['0', 'Proposal']], S.antes ? '1' : '0', 'antes', 'Compare') + '</div>';
+  else if (hasta != null && hasta < r.pasos.length - 1) h += '<div class="an-aviso">' + ico('LuEye', 12) + '<span>The result after step ' + (hasta + 1) + ' of ' + r.pasos.length + '</span><button type="button" class="ddr-enlace" data-a="final">Show the final result</button></div>';
+  var n = t.filas.length, por = act ? 50 : 6, ini = act ? S.pag * 50 : 0, chart = vista === 'chart';
+  h += chart ? grafico(t, act) : '<div class="an-vista">' + tabla(t, act && !S.prop, ini, por) + '</div>';
+  h += '<div class="ai-chart-footer"><span class="ai-chart-meta an-pagina">' + (chart ? 'Based on ' + num(n) + (n === 1 ? ' row' : ' rows') : n ? (n > por ? 'Rows ' + num(ini + 1) + '–' + num(Math.min(n, ini + por)) + ' of ' + num(n) : num(n) + (n === 1 ? ' row' : ' rows')) : 'No rows') + (act && !chart && n > 50 ? '<button type="button" class="icono-btn" data-a="pag" data-v="-1" title="Previous page"' + (S.pag ? '' : ' disabled') + '>' + ico('LuChevronLeft', 12) + '</button><button type="button" class="icono-btn" data-a="pag" data-v="1" title="Next page"' + (ini + 50 < n ? '' : ' disabled') + '>' + ico('LuChevronRight', 12) + '</button>' : '') + ' · calculated on the whole file</span><div class="ai-chart-footer-actions">' + (act && !S.prop ? '<button type="button" class="ai-chart-btn" data-a="continuar">' + ico('LuCornerDownRight', 12) + 'Continue in a new answer</button>' : '') + '</div></div></div>';
+  var c = hallazgo(t, ag, ps); return h + (c ? '<p class="ddr-concl">' + ico('LuLightbulb', 14) + '<span>' + c + '</span></p>' : '') + '</article>';
 }
-var NIVEL = ['column names only', 'column names and 5 sample rows', 'every result it needs'];
+var NUMS = function (t) { return t.cols.filter(function (c) { return c[1] === 'num' && c[0] !== 'cambio_pct' && c[0] !== 'anio'; }); };
+/** Una línea calculada, sin IA: qué es lo más alto, o qué cambió más. */
+function hallazgo(t, ag, ps) {
+  var fs = t.filas, cat = t.cols[0] && t.cols[0][0]; if (!ag || fs.length < 2 || !cat || !(ag.t === 'compare' || ag.by.length === 1)) return '';
+  var por = function (k) { return fs.filter(function (f) { return f[k] != null; }).sort(function (a, b) { return b[k] - a[k]; }); }, signo = function (v) { return (v > 0 ? '+' : '') + num(v) + ' %'; };
+  if (ag.t === 'compare') { var o = por('cambio_pct'); if (o.length < 2) return ''; var u = o[o.length - 1]; return '<b>' + E(o[0][cat]) + '</b> had the best change (' + signo(o[0].cambio_pct) + ') and <b>' + E(u[cat]) + '</b> the lowest (' + signo(u.cambio_pct) + ').'; }
+  if (!ag.vals.length || !tipoDe(t, nomVal(ag.vals[0]))) return '';
+  var v = ag.vals[0], k = nomVal(v), x = por(k); if (x.length < 2) return '';
+  if (ag.by[0].u) return 'The highest is <b>' + E(x[0][cat]) + '</b> with ' + num(x[0][k]) + ', and the lowest <b>' + E(x[x.length - 1][cat]) + '</b> with ' + num(x[x.length - 1][k]) + '.';
+  var solo = (v.f === 'sum' || v.f === 'count') && ps.indexOf(ag) >= 0 && !ps.slice(ps.indexOf(ag)).some(function (s) { return s.t === 'top' || s.t === 'filter'; }), tot = x.reduce(function (a, f) { return a + f[k]; }, 0);
+  return '<b>' + E(x[0][cat]) + '</b> is the highest, with ' + num(x[0][k]) + (solo && tot > 0 ? ': ' + Math.round(100 * x[0][k] / tot) + ' % of the total.' : '.');
+}
+function tabla(t, viva, ini, por) {
+  if (!t.filas.length) return '<div class="estado-vacio">' + ico('LuInbox', 20) + '<div class="estado-vacio-titulo">No rows left</div><div class="estado-vacio-texto">A filter removed everything. Change it or remove it in the list of steps.</div></div>';
+  return '<table class="rt-table"' + (t.cols.length > 4 ? ' style="min-width:' + t.cols.length * 116 + 'px"' : '') + '><thead class="rt-thead"><tr>' + t.cols.map(function (c) {
+    var d = '<span class="rt-th-col"><span class="rt-th-name">' + E(c[0]) + '</span><span class="rt-th-type">' + TN[c[1]] + '</span></span>', k = 'an-col' + (c[1] === 'num' ? ' an-col--num' : '');
+    return '<th class="rt-th">' + (viva ? '<button type="button" class="' + k + '" data-a="columna" data-v="' + E(c[0]) + '" aria-haspopup="menu" title="What to do with ' + E(c[0]) + '">' + (c[1] === 'num' ? '<span class="abre ico">' + ico('LuChevronDown', 12) + '</span>' + d : d + '<span class="abre ico">' + ico('LuChevronDown', 12) + '</span>') + '</button>' : '<span class="' + k + '">' + d + '</span>') + '</th>'; }).join('') + '</tr></thead><tbody>' +
+    t.filas.slice(ini, ini + por).map(function (f) { return '<tr>' + t.cols.map(function (c) { var v = f[c[0]]; return v == null ? '<td class="rt-td' + (c[1] === 'num' ? ' celda-num' : '') + '"><span class="celda-nula">NULL</span></td>' : c[1] === 'num' ? '<td class="rt-td celda-num">' + (c[0] === 'anio' ? v : num(v)) + '</td>' : '<td class="rt-td"' + (viva ? ' data-a="celda" data-c1="' + E(c[0]) + '" data-v="' + E(v) + '" title="Click to keep or remove this value"' : '') + '>' + E(v) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+}
+function grafico(t, act) {
+  var cat = t.cols.filter(function (c) { return c[1] !== 'num' || c[0] === 'anio'; })[0], ns = NUMS(t).slice(0, 2);
+  if (!cat || !ns.length || t.filas.length > 40 || !t.filas.length) return '<div class="estado-vacio">' + ico('LuChartColumn', 20) + '<div class="estado-vacio-titulo">Summarize first to draw a chart</div><div class="estado-vacio-texto">A chart needs a few groups and a number: for example, ventas by region.</div>' + (act && !S.prop ? '<div class="estado-vacio-accion"><button type="button" class="btn-secundario btn--peq" data-a="anadir" data-v="sum">Summarize</button></div>' : '') + '</div>';
+  var par = ns.length === 2, k = cat[0], max = Math.max.apply(null, t.filas.map(function (f) { return Math.max.apply(null, ns.map(function (n) { return f[n[0]] || 0; })); })) || 1, col = par ? ['var(--serie-1)', 'var(--serie-2)'] : ['var(--serie-2)'];
+  var corto = function (v) { return Math.abs(v) >= 1e6 ? (v / 1e6).toFixed(1) + 'M' : Math.abs(v) >= 1e4 ? Math.round(v / 1e3) + 'K' : num(v); };
+  if (!par && (k === 'mes' || k === 'anio')) return '<div class="an-g" role="img" aria-label="Column chart of ' + E(ns[0][0]) + '"><div class="an-g-cols">' + t.filas.map(function (f) { var v = f[ns[0][0]] || 0; return '<div title="' + E(f[k]) + ': ' + num(v) + '">' + (t.filas.length <= 12 ? '<span>' + corto(v) + '</span>' : '') + '<i style="height:' + (v / max * 88) + '%;background:' + col[0] + '"></i></div>'; }).join('') + '</div><div class="an-g-pie">' + t.filas.map(function (f, i) { return '<span>' + (t.filas.length <= 12 || i % 6 === 0 ? E(String(f[k]).slice(-5)) : '') + '</span>'; }).join('') + '</div></div>';
+  return '<div class="an-g' + (par ? ' an-g--par' : '') + '" role="img" aria-label="Bar chart">' + (par ? '<div class="an-g-ley">' + ns.map(function (n, i) { return '<span><i style="background:' + col[i] + '"></i>' + E(n[0]) + '</span>'; }).join('') + '</div>' : '') + t.filas.map(function (f) { return '<div class="an-g-fila"><span title="' + E(f[k]) + '">' + E(f[k]) + '</span><div>' + ns.map(function (n, j) { var v = f[n[0]] || 0; return '<div class="an-g-barra"><i style="width:' + (v / max * 80) + '%;background:' + col[j] + '"></i>' + num(v) + '</div>'; }).join('') + '</div></div>'; }).join('') + '</div>';
+}
+var NIVEL = ['Sees column names only', 'Sees names and 5 sample rows', 'Sees every result it needs'];
 function cajaIA(ini) {
-  if (!S.ia) return '<div class="an-ia"><div class="an-nota">' + ico('LuSparkles') + 'AI is off. Everything else on this screen works without it.<button type="button" data-a="ia">Set up AI</button></div></div>';
-  var h = '<div class="an-ia">', r = R();
-  if (S.resp && !ini) h += '<div class="an-resp"><p>' + S.resp.texto + '</p>' + (S.resp.plan ? '<ol>' + S.resp.plan.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>' : '') + '<div class="fila">' + (S.prop ? (S.prop.nueva ? '<button type="button" class="btn-primario" data-a="otra">Keep as a new answer</button>' : '<button type="button" class="btn-primario" data-a="aplicar">Apply to this answer</button><button type="button" class="btn-secundario" data-a="otra">Keep as a new answer</button>') + '<button type="button" class="btn-texto" data-a="descartar">Discard</button>' : (S.resp.plan ? '<button type="button" class="btn-primario" data-a="nohay" data-v="dive">Start Deep Dive</button>' : '') + '<button type="button" class="btn-texto" data-a="cerrar">Close</button>') + '</div></div>';
-  else h += '<div class="an-ideas" aria-label="Suggested questions">' + PREG.map(function (p, i) { return ini && !i ? '' : '<button type="button" data-a="preg" data-v="' + i + '">' + p + '</button>'; }).join('') + '</div>';
-  return h + '<form class="an-caja" id="an-form">' + ico('LuSparkles', 16) + '<input type="text" data-foco="preg" id="an-preg" aria-label="Ask" placeholder="' + (ini ? 'Ask about your files…' : 'Ask about “' + E(r.titulo) + '”…') + '"><button type="submit" class="icono-btn" title="Ask">' + ico('LuArrowUp', 16) + '</button></form><div class="an-nota">' + ico('LuShieldCheck', 12) + 'Claude sees ' + NIVEL[S.nivel] + '.<button type="button" data-a="ia">Change</button></div></div>';
+  var h = '<div class="ai-diving-composer-wrap">', r = R();
+  if (!S.ia) return h + '<div class="an-sinia">' + ico('LuSparkles') + 'AI is off. Everything else on this screen works without it.<button type="button" class="ddr-enlace" data-a="ia">Set up AI</button></div></div>';
+  if (S.resp && !ini) { var b = function (c, a, t, v) { return '<button type="button" class="dda-opcion' + (c ? ' dda-opcion--' + c : '') + '" data-a="' + a + '"' + (v ? ' data-v="' + v + '"' : '') + '>' + t + '</button>'; };
+    h += '<div class="dda an-prop" role="region" aria-label="Answer from the AI"><span class="dda-et">' + ico('LuSparkles') + (S.prop ? 'Proposal' : S.resp.plan ? 'A plan for Deep Dive' : 'Answer') + '</span><p>' + S.resp.texto + '</p>' + (S.resp.plan ? '<ol>' + S.resp.plan.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ol>' : '') + '<div class="dda-opciones">' + (S.prop ? (S.prop.nueva ? b('prim', 'otra', 'Keep as a new answer') : b('prim', 'aplicar', 'Apply to this answer') + b('', 'otra', 'Keep as a new answer')) + b('fant', 'descartar', 'Discard') : (S.resp.plan ? b('prim', 'nohay', 'Start Deep Dive', 'dive') : '') + b('fant', 'cerrar', 'Close')) + '</div></div>'; }
+  else if (!ini) h += '<div class="an-ideas" aria-label="Suggested questions">' + PREG.map(function (p, i) { return '<button type="button" class="ddr-consultas" data-a="preg" data-v="' + i + '">' + p + '</button>'; }).join('') + '</div>';
+  return h + '<form class="ai-diving-composer" id="an-form"><div class="ai-composer">' + (ini ? '' : '<div class="ai-composer-ctx"><span class="ai-composer-chip" title="What the question is about">' + ico(r.vista === 'chart' ? 'LuChartColumn' : 'LuTable', 12) + '<span>' + E(r.titulo) + '</span></span></div>') +
+    '<textarea class="ai-textarea" rows="1" data-foco="preg" id="an-preg" aria-label="Ask" placeholder="' + (ini ? 'Ask about your files…' : 'Ask a question, or say what to change…') + '"></textarea><div class="ai-composer-toolbar"><div class="ai-composer-toolbar-left"><button type="button" class="ai-composer-model" data-a="ia" title="Model">' + ico('LuCloud', 12) + '<span class="ai-composer-model-text">Claude</span>' + ico('LuChevronDown', 12) + '</button><button type="button" class="ai-composer-model" data-a="ia" title="Change what the AI can see">' + ico('LuShieldCheck', 12) + '<span class="ai-composer-model-text">' + NIVEL[S.nivel] + '</span></button></div><div class="ai-composer-toolbar-right"><span class="ai-composer-hint">Enter ↵</span><button type="submit" class="ai-composer-send idle" title="Ask">' + ico('LuArrowUp', 16) + '</button></div></div></div></form></div>';
 }
 function derecha() {
-  var r = R();
-  var h = '<aside class="an-pasos" aria-label="Steps"><div class="seg-wrap"><div class="seg seg--fill" role="tablist">' + [['steps', 'Steps'], ['chat', 'Conversation']].map(function (v) { return '<button type="button" role="tab" aria-selected="' + (S.lado === v[0]) + '" class="seg-item' + (S.lado === v[0] ? ' seg-item--active' : '') + '" data-a="lado" data-v="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</div></div>';
-  if (S.lado === 'chat') return h + '<div class="an-chat">' + (S.chat.length ? S.chat.map(function (m) { return '<div class="' + (m[0] ? 'yo' : 'ella') + '">' + m[1] + '</div>'; }).join('') : '<div class="estado-vacio">' + ico('LuMessagesSquare', 20) + '<div class="estado-vacio-titulo">No questions yet</div><div class="estado-vacio-texto">What you ask, and what the AI changed, stays here.</div></div>') + '</div></aside>';
-  var prop = S.prop && !S.antes, ps = prop ? S.prop.pasos : r.pasos, ev = evaluar(r, ps);
-  h += '<div class="an-pasos-lista"><div class="an-paso"><div class="an-paso-cab" style="cursor:default"><span class="an-paso-ico">' + ico(r.desde ? 'LuCornerDownRight' : 'LuFileSpreadsheet') + '</span><div class="an-paso-txt" style="cursor:default">Start from <b>' + E(r.desde ? R(r.desde).titulo : r.archivo) + '</b><small>' + num(base(r).filas.length) + ' rows</small></div></div></div>';
-  if (prop) S.prop.quitados.forEach(function (s) { h += '<div class="an-paso an-paso--fuera"><div class="an-paso-cab" style="cursor:default"><span class="an-paso-ico">' + ico(P[s.t].ico) + '</span><div class="an-paso-txt">' + P[s.t].lee(s) + '</div><span class="badge badge-neutral">Removed</span></div></div>'; });
-  ps.forEach(function (s, i) {
-    var sel = !S.prop && S.sel === i, m = prop && S.prop.nuevos.indexOf(s) >= 0;
-    h += '<div class="an-paso' + (sel ? ' an-paso--sel' : '') + '"><div class="an-paso-cab"><span class="an-paso-ico">' + ico(P[s.t].ico) + '</span><button type="button" class="an-paso-txt" data-a="paso" data-v="' + i + '" aria-expanded="' + sel + '">' + P[s.t].lee(s) + '<small' + (ev.errores[i] ? ' style="color:var(--color-error-text)"' : '') + '>' + (ev.errores[i] || (P[s.t].falta(s) ? 'Not finished yet' : num(ev.cuentas[i]) + (ev.cuentas[i] === 1 ? ' row' : ' rows'))) + (s.ia ? ' · from the AI' : '') + '</small></button>' + (m ? '<span class="badge badge-neutral">New</span>' : S.prop ? '' : '<button type="button" class="icono-btn" data-a="quitar" data-v="' + i + '" title="Remove this step">' + ico('LuX') + '</button>') + '</div>' + (sel && !ev.errores[i] ? forma(s, i, ev.entradas[i]) : '') + '</div>';
-  });
-  h += S.prop ? '' : '<div style="padding:4px 8px"><button type="button" class="btn-texto" data-a="mas" data-todo="1">' + ico('LuPlus') + 'Add a step</button></div>';
-  h += '</div><div class="an-sql"><button type="button" class="etiqueta-seccion" data-a="sql" aria-expanded="' + S.sql + '">' + ico(S.sql ? 'LuChevronDown' : 'LuChevronRight', 12) + '<span class="etiqueta-seccion-titulo">SQL behind these steps</span></button>' + (S.sql ? '<pre class="an-codigo">' + color(sqlDe(r, ps)) + '</pre><div class="fila" style="padding:0 12px 12px"><button type="button" class="btn-secundario btn--peq" data-a="nohay" data-v="sql">Save as .sql…</button><button type="button" class="btn-texto btn--peq" data-a="studio">Open in Studio</button></div>' : '') + '</div>';
-  return h + '</aside>';
+  var r = S.prop && S.prop.nueva ? fantasma() : R(), ps = S.prop && !S.antes ? S.prop.pasos : r.pasos;
+  var pan = function (i, t, d, c, pie) { return '<aside class="ddp" aria-label="' + plano(t) + '"><div class="ddp-cab">' + ico(i) + '<div class="ddp-titulo"><b>' + t + '</b><span>' + d + '</span></div><button type="button" class="ddp-cerrar" data-a="cerrarP" title="Close">' + ico('LuX') + '</button></div><div class="ddp-cuerpo">' + c + '</div>' + (pie ? '<div class="an-pie-panel">' + pie + '</div>' : '') + '</aside>'; };
+  if (S.lado === 'chat') return pan('LuMessagesSquare', 'Conversation', 'What you asked in this session', S.chat.length ? S.chat.map(function (m) { return '<div class="' + (m[0] ? 'an-yo' : 'an-ella') + '">' + m[1] + '</div>'; }).join('') : '<div class="estado-vacio">' + ico('LuMessagesSquare', 20) + '<div class="estado-vacio-titulo">No questions yet</div><div class="estado-vacio-texto">What you ask, and what the AI changed, stays here.</div></div>');
+  if (S.lado === 'sql') return pan('LuCode', 'SQL behind this answer', E(r.titulo), '<pre class="an-codigo">' + color(sqlDe(r, ps)) + '</pre>', '<button type="button" class="btn-texto btn--peq" data-a="studio">Open in Studio</button><button type="button" class="btn-secundario btn--peq" data-a="nohay" data-v="sql">Save as .sql…</button>');
+  if (S.lado !== 'steps' || S.sel == null || S.prop || !r.pasos[S.sel]) return '';
+  var s = r.pasos[S.sel], ev = evaluar(r), mal = ev.errores[S.sel];
+  return pan(P[s.t].ico, 'Step ' + (S.sel + 1) + ' · ' + NOMP[s.t], mal || (P[s.t].falta(s) ? 'Not finished yet' : num(ev.cuentas[S.sel]) + (ev.cuentas[S.sel] === 1 ? ' row' : ' rows') + ' after this step'), mal ? '<p class="ddp-vacio">Remove this step, or change the one that removed the column.</p>' : forma(s, S.sel, ev.entradas[S.sel]), '<button type="button" class="btn-texto btn--peq" data-a="quitar" data-v="' + S.sel + '">Remove step</button><button type="button" class="btn-secundario btn--peq" data-a="cerrarP">Done</button>');
 }
 function sel(k, v, ops) { return '<select data-c="' + k + '" data-foco="f-' + k + '" aria-label="' + k + '">' + ops.map(function (o) { o = Array.isArray(o) ? o : [o, o]; return '<option value="' + E(o[0]) + '"' + (String(o[0]) === String(v) ? ' selected' : '') + '>' + E(o[1]) + '</option>'; }).join('') + '</select>'; }
 function campo(t, c) { return '<label class="an-campo">' + t + c + '</label>'; }
@@ -373,12 +449,13 @@ function forma(s, i, t) {
   else if (s.t === 'hide') h = campo('Column', sel('col', s.col, cols));
   else if (s.t === 'join') h = '<div class="an-campo">File: metas.csv · 4 of 4 regions have a match</div>';
   else h = '<div class="an-campo">2025 against 2024. Ask the AI to compare other years.</div>';
-  return '<div class="an-paso-form" data-paso="' + i + '">' + h + '</div>';
+  return '<div class="an-form" data-paso="' + i + '">' + h + '</div>';
 }
+
 
 // ── La IA simulada ──
 var PREG = ['Compare it with last year', 'Which 3 products sell the most?', 'Why did March drop in Norte?'];
-var CIEGA = 'With your current setting I cannot see the results, so the numbers are in the table and not in this text.';
+var CIEGA = 'With your current setting I cannot see the results, so the numbers are in the result and not in this text.';
 function preguntar(txt) {
   if (S.pantalla === 'inicio') { S.pantalla = 'analisis'; }
   var r = R(), i = PREG.indexOf(txt); S.prop = null; S.sel = null; S.hasta = null; S.pag = 0; S.antes = false;
@@ -390,14 +467,12 @@ function preguntar(txt) {
     var f = evaluar(r, S.prop.pasos).tabla.filas, a = f[0], b = f[f.length - 1];
     S.resp = { texto: a && S.nivel < 2 ? 'I put 2024 next to 2025 and added the change, smallest first. ' + CIEGA : a ? 'I put 2024 next to 2025 and added the change. <b>' + E(b[by]) + '</b> grew the most (' + b.cambio_pct + ' %) and <b>' + E(a[by]) + '</b> the least (' + a.cambio_pct + ' %).' : 'There are no rows to compare.' };
   } else if (i === 1) {
-    if (r.archivo !== 'ventas.xlsx') S.act = S.rs[0].id;
     var n3 = [{ t: 'filter', col: 'fecha', op: 'year', val: '2025', ia: 1 }, { t: 'sum', by: [{ col: 'producto' }], vals: [{ f: 'sum', col: 'ventas' }], ia: 1 }, { t: 'sort', col: 'ventas', dir: 'desc', ia: 1 }, { t: 'top', n: 3, ia: 1 }];
     S.prop = { pasos: n3, nuevos: n3, quitados: [], nueva: 'Los 3 productos con más ventas', vista: 'chart', archivo: 'ventas.xlsx' };
-    if (R().desde) { S.act = S.rs[0].id; }
-    S.resp = { texto: S.nivel < 2 ? 'I kept 2025, added up ventas by producto and took the first 3. This is a different question, so it goes in its own answer. ' + CIEGA : 'In 2025 the best sellers were <b>' + evaluar(R(), n3).tabla.filas.map(function (x) { return E(x.producto); }).join('</b>, <b>') + '</b>. This is a different question, so it goes in its own answer.' };
+    S.resp = { texto: S.nivel < 2 ? 'I kept 2025, added up ventas by producto and took the first 3. This is a different question, so it goes in its own answer. ' + CIEGA : 'In 2025 the best sellers were <b>' + evaluar({ archivo: 'ventas.xlsx', pasos: n3 }).tabla.filas.map(function (x) { return E(x.producto); }).join('</b>, <b>') + '</b>. This is a different question, so it goes in its own answer.' };
   } else if (i === 2) S.resp = { texto: 'Finding out why takes more than one table. This is what I would look at:', plan: ['How much Norte fell in March, against other months and regions', 'Whether it was fewer sales or cheaper ones', 'Which products and channels explain it', 'Whether April recovered'] };
   else S.resp = { texto: 'In this mockup only the three suggested questions have an answer. In the app, this goes to your model.' };
-  S.chat.push([1, E(txt)], [0, S.resp.texto]); S.lado = 'steps'; pintar();
+  S.chat.push([1, E(txt)], [0, S.resp.texto]); if (S.lado === 'steps') S.lado = null; irA = S.prop ? (S.prop.nueva ? 'prop' : S.act) : null; pintar();
 }
 
 // ── Menús, diálogos, avisos ──
@@ -418,9 +493,9 @@ var tmp = {};
 function dlgIA() {
   if (tmp.prov == null) tmp = { prov: 'nube', nivel: S.nivel };
   var nube = tmp.prov === 'nube';
-  dialogo('<div class="dialogo-cab">Set up AI for Analyst</div><p>Your files and every calculation stay on this computer. You choose where the AI runs and what it can see.</p>' +
-    '<div class="an-opciones" role="radiogroup" aria-label="Where the AI runs">' + opcion(nube, 'prov', 'nube', 'Cloud model', 'Claude, Gemini or OpenAI, with your own key. The best answers on any computer.') + opcion(!nube, 'prov', 'local', 'On this computer', 'With Ollama. Nothing leaves this computer; speed and quality depend on it.') + '</div>' +
-    (nube ? '<div class="etiqueta-seccion" style="padding-left:0">What the cloud model can see</div><div class="an-opciones" role="radiogroup" aria-label="What it can see">' + opcion(tmp.nivel === 0, 'niv', 0, 'Only column names', 'It builds the steps. It cannot tell you what the numbers say.') + opcion(tmp.nivel === 1, 'niv', 1, 'Column names and 5 sample rows', 'Recommended. It understands your data better, but does not see complete results.') + opcion(tmp.nivel === 2, 'niv', 2, 'Every result it needs', 'It can explain the numbers. The rows it reads are sent to the provider.') + '</div>' : '') +
+  dialogo('<div class="ww-header"><div class="ww-header-icon">' + ico('LuSparkles', 20) + '</div><div class="ww-header-text"><h2 class="ww-title">Set up AI for Analyst</h2><p class="ww-subtitle">Your files and every calculation stay on this computer. You choose where the AI runs and what it can see.</p></div></div>' +
+    '<div class="wsx-opciones" role="radiogroup" aria-label="Where the AI runs">' + opcion(nube, 'prov', 'nube', 'LuCloud', 'Cloud model', 'Claude, Gemini or OpenAI, with your own key. The best answers on any computer.') + opcion(!nube, 'prov', 'local', 'LuCpu', 'On this computer', 'With Ollama. Nothing leaves this computer; speed and quality depend on it.') + '</div>' +
+    (nube ? '<div class="etiqueta-seccion" style="padding-left:0">What the cloud model can see</div><div class="wsx-opciones" role="radiogroup" aria-label="What it can see">' + opcion(tmp.nivel === 0, 'niv', 0, 'LuType', 'Only column names', 'It builds the steps. It cannot tell you what the numbers say.') + opcion(tmp.nivel === 1, 'niv', 1, 'LuTable', 'Column names and 5 sample rows', 'Recommended. It understands your data better, but does not see complete results.') + opcion(tmp.nivel === 2, 'niv', 2, 'LuEye', 'Every result it needs', 'It can explain the numbers. The rows it reads are sent to the provider.') + '</div>' : '') +
     '<div class="an-pies"><button type="button" class="btn-texto" data-a="sinia">Continue without AI</button><button type="button" class="btn-primario" data-a="ponia">Continue</button></div>', 'dialogo-panel--relleno', 'Set up AI for Analyst');
   document.querySelector('.dialogo-panel').style.width = '520px';
 }
@@ -435,7 +510,7 @@ function textoExp() {
 function dlgExp() {
   if (!ex.ids) { ex.ids = {}; S.rs.forEach(function (r) { ex.ids[r.id] = true; }); }
   var n = S.rs.filter(function (r) { return ex.ids[r.id]; }).length;
-  dialogo('<div class="dialogo-cab">Export session</div><p style="margin:0">Choose the answers worth keeping. AmoxSQL writes the file from your steps, without using AI.</p><div class="an-exp-cols"><div><div class="etiqueta-seccion" style="padding:0 0 4px">Answers</div>' + S.rs.map(function (r) { return '<label class="an-check"><input type="checkbox" data-exp="' + r.id + '"' + (ex.ids[r.id] ? ' checked' : '') + '><span>' + E(r.titulo) + '<small>' + (r.vista === 'chart' ? 'Chart' : 'Table') + ' · ' + r.pasos.length + (r.pasos.length === 1 ? ' step' : ' steps') + '</small></span></label>'; }).join('') +
+  dialogo('<div class="ww-header"><div class="ww-header-icon">' + ico('LuShare2', 20) + '</div><div class="ww-header-text"><h2 class="ww-title">Export session</h2><p class="ww-subtitle">Choose the answers worth keeping. AmoxSQL writes the file from your steps, without using AI.</p></div></div><div class="an-exp-cols"><div><div class="etiqueta-seccion" style="padding:0 0 4px">Answers</div>' + S.rs.map(function (r) { return '<label class="an-check"><input type="checkbox" data-exp="' + r.id + '"' + (ex.ids[r.id] ? ' checked' : '') + '><span>' + E(r.titulo) + '<small>' + (r.vista === 'chart' ? 'Chart' : 'Table') + ' · ' + r.pasos.length + (r.pasos.length === 1 ? ' step' : ' steps') + '</small></span></label>'; }).join('') +
     '</div><div><div class="seg seg--fill" role="radiogroup" aria-label="Format" style="margin-bottom:8px">' + [['nb', 'Notebook'], ['sql', 'SQL'], ['deck', 'Report Flow']].map(function (v) { return '<button type="button" role="radio" aria-checked="' + (ex.f === v[0]) + '" class="seg-item' + (ex.f === v[0] ? ' seg-item--active' : '') + '" data-a="fmt" data-v="' + v[0] + '">' + v[1] + '</button>'; }).join('') + '</div><div class="an-exp-prev"><pre class="an-codigo">' + color(textoExp()) + '</pre></div></div></div>' +
     '<div class="an-pies"><button type="button" class="btn-secundario" data-a="cerrarD">Cancel</button><button type="button" class="btn-primario" data-a="hacerExp"' + (n ? '' : ' disabled') + '>Export ' + n + (n === 1 ? ' answer' : ' answers') + '</button></div>', 'an-exp', 'Export session');
 }
@@ -454,29 +529,30 @@ function anadir(t) {
   else if (t === 'top') poner({ t: 'top', n: 10 });
   else if (t === 'hide') poner({ t: 'hide', col: c0[0] });
 }
-function abrirArchivo(f) { guardar(); var r = nueva(f.replace(/\.\w+$/, ''), f); S.rs.push(r); S.act = r.id; S.pantalla = 'analisis'; limpiar(); pintar(); }
-function limpiar() { S.sel = S.hasta = S.prop = S.resp = null; S.pag = 0; S.antes = false; S.lado = 'steps'; }
+function abrirArchivo(f) { guardar(); var r = nueva(f.replace(/\.\w+$/, ''), f); S.rs.push(r); S.act = r.id; S.pantalla = 'analisis'; limpiar(); irA = r.id; pintar(); }
+function limpiar() { S.sel = S.hasta = S.prop = S.resp = null; S.pag = 0; S.antes = false; if (S.lado === 'steps') S.lado = null; }
 var A = {
   pantalla: function (v) { S.pantalla = v; pintar(); }, modo: function (v) { S.modo = v; pintar(); },
   abrir: function (v) { if (v === 'Analyst') { S.pantalla = 'analisis'; pintar(); } else aviso('This one opens in Studio: the app as it is today.'); },
   studio: function () { aviso('Studio opens this same project, with this answer as a .sql file.'); },
-  nohay: function (v) { aviso({ sesion: 'It opens a past session as you left it, with its answers and questions.', proceso: 'A Data Flow that someone already prepared: here you only fill in its form and run it.', buscar: 'It opens the file picker.', dive: 'Deep Dive opens here with its report; what it finds joins this session.', sql: 'It saves this answer as a .sql file in the project.' }[v]); },
-  abrirR: function (v) { S.act = v; limpiar(); pintar(); }, archivo: abrirArchivo,
+  nohay: function (v) { aviso({ sesion: 'It opens a past session as you left it, with its answers and questions.', proceso: 'A Data Flow that someone already prepared: here you only fill in its form and run it.', buscar: 'It opens the file picker.', dive: 'Deep Dive opens here with its report; what it finds joins this session.', sql: 'It saves this answer as a .sql file in the project.', nombre: 'Here you rename the session.', buscador: 'It searches your files, sessions and answers.' }[v]); },
+  abrirR: function (v) { if (v === 'prop') return; S.act = v; limpiar(); irA = v; pintar(); }, panel: function (v) { S.panel = v; pintar(); },
+  verSql: function (v) { if (v !== 'prop' && v !== S.act) { S.act = v; limpiar(); } S.lado = 'sql'; pintar(); }, cerrarP: function () { S.sel = S.hasta = S.lado = null; pintar(); }, archivo: abrirArchivo,
   nueva: function (v, el) { menu(el, ['Start from'].concat(Object.keys(FILES).map(function (f) { return ['LuFileSpreadsheet', f, function () { abrirArchivo(f); }]; }))); },
   vista: function (v) { if (S.prop && !S.antes) S.prop.vista = v; else R().vista = v; pintar(); },
   anadir: anadir,
   mas: function (v, el) { var x = [['LuListOrdered', 'Keep the first rows', function () { anadir('top'); }], ['LuEyeOff', 'Hide a column', function () { anadir('hide'); }], '-', ['LuCode', 'Write a step in SQL…', function () { aviso('For what clicks do not cover. Not simulated in this mockup.'); }]]; if (el.dataset.todo) x = [['LuFilter', 'Filter', 'filter'], ['LuSigma', 'Summarize', 'sum'], ['LuArrowUpDown', 'Sort', 'sort'], ['LuCalculator', 'Calculate', 'calc'], ['LuCombine', 'Combine with another file', 'join']].map(function (i) { return [i[0], i[1], function () { anadir(i[2]); }]; }).concat(x); menu(el, x); },
   deshacer: function () { var p = JSON.parse(S.atras.pop()); S.rs = p[0]; S.act = p[1]; limpiar(); pintar(); },
-  continuar: function () { guardar(); var o = R(), r = nueva(o.titulo + ' (continuación)', o.archivo, [], { desde: o.id }); S.rs.push(r); S.act = r.id; limpiar(); pintar(); },
-  paso: function (v) { if (S.prop) return; v = +v; if (S.sel === v) { S.sel = S.hasta = null; } else { S.sel = v; S.hasta = v; } S.pag = 0; pintar(); },
+  continuar: function () { guardar(); var o = R(), r = nueva(o.titulo + ' (continuación)', o.archivo, [], { desde: o.id }); S.rs.push(r); S.act = r.id; limpiar(); irA = r.id; pintar(); },
+  paso: function (v) { if (S.prop) return; v = +v; if (S.sel === v) { S.sel = S.hasta = null; } else { S.sel = v; S.hasta = v; S.lado = 'steps'; } S.pag = 0; pintar(); },
   final: function () { S.sel = S.hasta = null; pintar(); },
   quitar: function (v) { guardar(); R().pasos.splice(+v, 1); S.sel = S.hasta = null; S.pag = 0; pintar(); },
   fuera: function (v, el) { guardar(); R().pasos[S.sel][el.dataset.l].splice(+v, 1); pintar(); },
-  sql: function () { S.sql = !S.sql; pintar(); }, lado: function (v) { S.lado = v; pintar(); },
+  lado: function (v) { S.lado = S.lado === v ? null : v; S.sel = S.hasta = null; pintar(); },
   pag: function (v) { S.pag += +v; pintar(); }, antes: function (v) { S.antes = v === '1'; pintar(); },
   preg: function (v) { preguntar(PREG[+v]); },
   aplicar: function () { guardar(); R().pasos = S.prop.pasos; limpiar(); pintar(); aviso('Applied. Undo brings back what you had.'); },
-  otra: function () { guardar(); var o = R(), r = nueva(S.prop.nueva || o.titulo + ' contra 2024', o.archivo, JSON.parse(JSON.stringify(S.prop.pasos)), { vista: S.prop.vista || o.vista }); S.rs.push(r); S.act = r.id; limpiar(); pintar(); },
+  otra: function () { guardar(); var o = R(), r = nueva(S.prop.nueva || o.titulo + ' contra 2024', S.prop.archivo || o.archivo, JSON.parse(JSON.stringify(S.prop.pasos)), { vista: S.prop.vista || o.vista }); S.rs.push(r); S.act = r.id; limpiar(); irA = r.id; pintar(); },
   descartar: function () { limpiar(); pintar(); }, cerrar: function () { S.resp = null; pintar(); },
   columna: function (v, el) {
     if (S.prop) return; var tp = tipoDe(tablaAct(), v), it = [];
@@ -490,7 +566,7 @@ var A = {
   celda: function (v, el) { if (S.prop) return; var c = el.dataset.c1, f = tipoDe(tablaAct(), c) === 'date'; menu(el, f ? [['LuFilter', 'Keep only ' + v.slice(0, 4), function () { poner({ t: 'filter', col: c, op: 'year', val: v.slice(0, 4) }); }]] : [['LuFilter', 'Keep only ' + v, function () { poner({ t: 'filter', col: c, op: 'is', val: v }); }], ['LuFilterX', 'Remove ' + v, function () { poner({ t: 'filter', col: c, op: 'not', val: v }); }]]); },
   ia: function () { tmp = {}; dlgIA(); }, prov: function (v) { tmp.prov = v; dlgIA(); }, niv: function (v) { tmp.nivel = +v; dlgIA(); },
   ponia: function () { S.ia = true; if (tmp.prov === 'nube') S.nivel = tmp.nivel; else aviso('With a local model, nothing leaves this computer. The mockup keeps showing the cloud one.'); cierra(); pintar(); }, sinia: function () { S.ia = false; S.prop = S.resp = null; cierra(); pintar(); },
-  exportar: function () { ex.ids = null; dlgExp(); }, fmt: function (v) { ex.f = v; dlgExp(); }, cerrarD: cierra, hacerExp: function () { cierra(); aviso('It writes the file in the project and offers to open it in Studio.'); }
+  exportar: function (v) { ex.ids = null; if (v) ex.f = v; dlgExp(); }, fmt: function (v) { ex.f = v; dlgExp(); }, cerrarD: cierra, hacerExp: function () { cierra(); aviso('It writes the file in the project and offers to open it in Studio.'); }
 };
 document.addEventListener('click', function (e) {
   var d = e.target.closest('[data-a]');
@@ -500,8 +576,10 @@ document.addEventListener('click', function (e) {
   if (d && !d.disabled && A[d.dataset.a]) A[d.dataset.a](d.dataset.v, d);
 });
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cierra(); });
+document.addEventListener('keydown', function (e) { if (e.target.id === 'an-preg' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (e.target.value.trim()) preguntar(e.target.value.trim()); } else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('div[data-a]')) { e.preventDefault(); e.target.click(); } });
 document.addEventListener('submit', function (e) { e.preventDefault(); var v = $('an-preg').value.trim(); if (v) preguntar(v); });
 document.addEventListener('input', function (e) {
+  if (e.target.id === 'an-preg') { document.querySelector('.ai-composer-send').className = 'ai-composer-send ' + (e.target.value.trim() ? 'ready' : 'idle'); return; }
   var c = e.target.dataset.c, v = e.target.value; if (e.target.dataset.exp) { ex.ids[e.target.dataset.exp] = e.target.checked; return dlgExp(); }
   if (!c) return; if (c === 'titulo') { R().titulo = v; return pintar(); }
   if (e.target.tagName === 'SELECT') guardar();
@@ -516,7 +594,9 @@ $('mk-conia').onchange = function (e) { S.ia = e.target.checked; S.prop = S.resp
 $('mk-reset').onclick = function () { reiniciar(); pintar(); };
 var TEMAS = [['amoxdark', 'Amox Dark', 'dark'], ['amoxlight', 'Amox Light', 'light'], ['sterlingdeep', 'Sterling Deep', 'dark'], ['sterlinglight', 'Sterling Light', 'light'], ['deepdark', 'Deep Dark', 'dark'], ['mist', 'Mist', 'light'], ['obsidian', 'Obsidian', 'dark'], ['ember', 'Ember', 'dark'], ['islands', 'Dark Islands', 'dark'], ['nord', 'Nord', 'dark']];
 $('mk-tema').innerHTML = TEMAS.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('');
-$('mk-tema').onchange = function (e) { var t = TEMAS.filter(function (x) { return x[0] === e.target.value; })[0]; document.body.className = 'mk theme-' + t[0] + ' mode-' + t[2]; };
+$('mk-tema').onchange = function (e) { var t = TEMAS.filter(function (x) { return x[0] === e.target.value; })[0]; document.body.className = 'mk glow-tl theme-' + t[0] + ' mode-' + t[2] + ($('mk-acento').value ? ' accent-' + $('mk-acento').value : ''); };
+$('mk-acento').innerHTML = [['graphite', 'Graphite'], ['', 'Theme'], ['cyan', 'Cyan'], ['blue', 'Blue'], ['violet', 'Violet'], ['green', 'Green'], ['red', 'Red']].map(function (a) { return '<option value="' + a[0] + '">' + a[1] + '</option>'; }).join('');
+$('mk-tema').value = 'deepdark'; $('mk-acento').onchange = function () { $('mk-tema').onchange({ target: $('mk-tema') }); };
 reiniciar(); pintar();
 window.__mk = { S: function () { return S; }, evaluar: evaluar, sqlDe: sqlDe, R: R };
 })();
