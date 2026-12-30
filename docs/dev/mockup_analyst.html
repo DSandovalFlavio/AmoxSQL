@@ -258,7 +258,7 @@ var P = {
 var S;
 function nueva(titulo, archivo, pasos, extra) { return Object.assign({ id: 'r' + (++S.n), titulo: titulo, archivo: archivo, pasos: pasos || [], vista: 'table' }, extra || {}); }
 function reiniciar() {
-  S = { n: 0, pantalla: 'analisis', ia: true, sel: null, hasta: null, lado: null, panel: 'files', prop: null, antes: false, resp: null, chat: [], pag: 0, nivel: 1, modo: 'analyst', atras: [] };
+  S = { n: 0, pantalla: 'analisis', ia: true, sel: null, hasta: null, lado: null, panel: 'files', prop: null, antes: false, resp: null, chat: [], pag: 0, nivel: 1, modo: 'studio', atras: [] };
   S.rs = [
     nueva('Ventas 2025 por región', 'ventas.xlsx', [{ t: 'filter', col: 'fecha', op: 'year', val: '2025' }, { t: 'sum', by: [{ col: 'region' }], vals: [{ f: 'sum', col: 'ventas' }] }, { t: 'sort', col: 'ventas', dir: 'desc' }], { vista: 'chart' }),
     nueva('Ventas del Norte por mes', 'ventas.xlsx', [{ t: 'filter', col: 'region', op: 'is', val: 'Norte' }, { t: 'filter', col: 'fecha', op: 'year', val: '2025' }, { t: 'sum', by: [{ col: 'fecha', u: 'month' }], vals: [{ f: 'sum', col: 'ventas' }] }], { vista: 'chart' })
@@ -316,7 +316,7 @@ function ventana(centro, der, crumb) {
 function bienvenida() {
   return '<div class="app-shell app-shell--welcome">' + ventana() + '<div class="mk-bienvenida"><div class="ws-pane"><div class="ws-col"><div class="ws-brand"><div class="ws-brand-text"><span class="ws-brand-name">Amox<span>SQL</span></span><p class="ws-tagline">The Modern Codex for Local Data Analysis</p></div></div>' +
     '<div class="ws-form"><label class="ws-label" for="ws-path">Open a project</label><div class="ws-field"><input id="ws-path" type="text" placeholder="C:/Users/Dev/MyProject"><button type="button" class="ws-icon-btn" title="Browse for folder">' + ico('LuFolderOpen', 16) + '</button></div>' +
-    '<div class="wsx-opciones ws-modo" role="radiogroup" aria-label="Open in">' + opcion(S.modo === 'analyst', 'modo', 'analyst', 'LuChartColumn', 'Analyst', 'Files, clicks and questions') + opcion(S.modo === 'studio', 'modo', 'studio', 'LuCode', 'Studio', 'The full SQL workspace') + '</div>' +
+    '<div class="wsx-opciones ws-modo" role="radiogroup" aria-label="Open in">' + opcion(S.modo === 'studio', 'modo', 'studio', 'LuCode', 'Studio', 'The full SQL workspace') + opcion(S.modo === 'analyst', 'modo', 'analyst', 'LuChartColumn', 'Analyst', 'Files, clicks and questions') + '</div>' +
     '<p class="ws-hint">You can switch at any time from the title bar.</p><button type="button" class="ws-cta" data-a="abrir" data-v="' + (S.modo === 'analyst' ? 'Analyst' : 'Studio') + '">Open Project</button></div>' +
     '<div class="ws-recent"><div class="ws-recent-head">' + ico('LuClock', 12) + 'Recent projects</div><div class="ws-recent-list">' +
     [['tienda-electronica', 'Analyst'], ['reportes-mensuales', 'Studio'], ['cliente-norte', 'Studio']].map(function (p) { return '<button type="button" class="ws-recent-item" data-a="abrir" data-v="' + p[1] + '"><span class="ws-recent-icon">' + ico('LuFolder', 16) + '</span><span class="ws-recent-text"><span class="ws-recent-name">' + p[0] + '</span><span class="ws-recent-path">C:/Proyectos/' + p[0] + '</span></span><span class="badge badge-neutral" style="margin-left:auto">' + p[1] + '</span></button>'; }).join('') +

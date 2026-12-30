@@ -83,6 +83,9 @@ cuando la IA contesta algo distinto de lo que se está viendo.
 - **Dec-108 · Se copia lo que es lento de leer** (matiza la Dec-100, con los tiempos de la F0). Excel, CSV y JSON se
   copian a una tabla temporal, por detrás de la primera vista; Parquet y las tablas se leen donde están: ahí la copia
   ahorra poco y 50 millones de filas ocupan 3,3 GB de memoria.
+- **Dec-109 · Studio es lo predeterminado** (decidido por el autor). En la bienvenida, Studio va primero y sale marcado
+  siempre; no recuerda lo elegido la vez anterior. Un proyecto reciente abre en la última vista que se usó en él, que se
+  lee en su etiqueta; si nunca se abrió en Analyst, es Studio.
 
 ## 5. Las fases
 
@@ -109,7 +112,7 @@ guarda aparte (F1); las rutas se escriben como llegan, y para que el archivo via
 (F1); quien edite un paso con comentario propio debe decidir si el comentario sigue valiendo (F2); y el motor no deja
 hacer una vista con un paso de pivotar, que es lo que hace una celda del notebook (F3).
 
-**F1 · La pantalla.** Analyst junto al IDE, el interruptor de la barra de título, archivos, sesiones (Dec-99),
+**F1 · La pantalla.** Analyst junto al IDE, la elección en la bienvenida y el interruptor de la barra de título (Dec-109), archivos, sesiones (Dec-99),
 la tabla paginada y la sesión nueva.
 *Cierra cuando:* se abre un proyecto, se cierra la app y la sesión vuelve igual.
 
@@ -118,7 +121,7 @@ un paso, combinar con otro archivo (avisa si faltan parejas o si se duplican fil
 *Cierra cuando:* las tres tareas del §6 se hacen sin escribir SQL.
 
 **F3 · Ver y llevarse.** Gráfico con Story Flow, **Export session** (notebook, `.sql`, Report Flow, Word),
-«Open in Analyst» en Studio y la elección en la bienvenida, si el autor la aprueba.
+«Open in Analyst» en Studio.
 *Cierra cuando:* el notebook exportado corre de arriba abajo y da los mismos números.
 
 ### Entrega 2 · Preguntar
@@ -160,13 +163,14 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | Un número mal calculado con cara de correcto | Cada paso dice en una frase qué hizo y cuántas filas dejó; combinar avisa de duplicados |
 | Datos en la nube sin que la persona lo sepa | Se pregunta la primera vez y queda siempre escrito bajo la caja |
 
-## 8. Decisiones del autor (pendientes)
+## 8. Decisiones del autor (quedan la 2 y la 4)
 
-1. **La bienvenida.** El mockup añade una elección Analyst / Studio bajo la ruta, y una etiqueta en cada proyecto
-   reciente. ¿Vale, o prefieres no tocarla y elegir solo desde la barra de título?
+1. **La bienvenida.** *Decidido el 2026-12-30:* sí, con la elección del mockup, **Studio primero y marcado siempre** al
+   abrir la app (Dec-109).
 2. **Qué se marca por defecto para la nube:** nombres y 5 filas (más privado) o todos los resultados (la IA puede
    explicar las cifras).
-3. **Quién abre en Analyst.** Propuesta: los proyectos que ya usas siguen en Studio; uno nuevo recuerda lo último.
+3. **Quién abre en Analyst.** *Decidido el 2026-12-30:* los proyectos que ya usas siguen en Studio, y cada uno recuerda
+   la última vista que usaste (Dec-109).
 4. **Cuándo se publica.** Propuesta: la entrega 1 sola, como 6.2.0, sin esperar a la IA.
 
 ## 9. Bitácora
