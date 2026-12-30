@@ -52,7 +52,7 @@ Data Flow validates the pipeline live as you build it: nodes with problems are f
   - its name and description, one field per parameter that has a type (a date picker, a list, yes/no), and **Run**;
   - when it finishes, the files it left, with **Open** and **Show in folder**; if it failed, the step and why.
 
-  Tick **Always open this process as a form** and the process opens like that for anyone; **Edit the process** goes back to the canvas. Give each parameter a label in **Parameters**: that is what the form shows.
+  Tick **Always open this process as a form, and list it in Analyst** and the process opens like that for anyone, and appears under **Reports** in [Analyst](../analyst/analyst.md#run-a-report-someone-prepared), where people who never open Studio can run it; **Edit the process** goes back to the canvas. Give each parameter a label in **Parameters**: that is what the form shows.
 - **Run for each…** (in **⋯**) runs the process once per value of a parameter. The values come from a list, or from the distinct values of a column of a source or table ("each store"). Put the parameter in the output file name (`outputs/report_${store}.xlsx`) so each run leaves its own file. Every run is in the process history.
 
 ### Template gallery

@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { LuEllipsisVertical, LuFileSpreadsheet, LuFolder, LuMessageSquare, LuMessagesSquare, LuPencil, LuPlus, LuSearch, LuTable, LuTrash2 } from 'react-icons/lu';
+import { LuEllipsisVertical, LuFileSpreadsheet, LuFolder, LuMessageSquare, LuMessagesSquare, LuPencil, LuPlay, LuPlus, LuSearch, LuTable, LuTrash2 } from 'react-icons/lu';
 import { Cargando, Fallo, Vacio } from '../base/Estados';
 import Menu from '../base/Menu';
 import { useListaConTeclado } from '../../hooks/useListaConTeclado';
@@ -55,6 +55,26 @@ export function Archivos({ archivos, tablas, error, onRecargar, onArchivo, onTab
                     : q && !fs.length && !ts.length ? <Vacio compacto titulo="Nothing matches" />
                         : !hay ? <Vacio compacto titulo="No data files yet" texto="Put an Excel, CSV, Parquet or JSON file in the project folder, or add one from this computer." />
                             : <p className="an-pista">Click a file to start a new answer from it. Your files are never changed.</p>}
+        </>
+    );
+}
+
+/** Lo que alguien dejó preparado en Data Flow: aquí sólo se rellena y se corre. */
+export function Procesos({ procesos, activo, onAbrir }) {
+    const lista = useRef(null);
+    useListaConTeclado(lista, { items: '.file-item', rol: 'option', rolContenedor: 'listbox', etiqueta: 'Reports to run' });
+    return (
+        <>
+            <Cabecera icono={LuPlay} titulo="Reports to run" />
+            <div className="ai-conv-list" ref={lista}>
+                {(procesos || []).map(p => (
+                    <div key={p.ruta} className={`file-item${p.ruta === activo ? ' active' : ''}`} aria-selected={p.ruta === activo} onClick={() => onAbrir(p.ruta)} title={p.descripcion || p.ruta}>
+                        <LuPlay size={14} /><span className="an-nom">{p.nombre}</span>
+                    </div>
+                ))}
+            </div>
+            {!procesos ? <Cargando /> : procesos.length ? <p className="an-pista">Prepared in Studio by someone on your team. You fill in the form and run them.</p>
+                : <Vacio compacto titulo="No reports in this project" texto="In Studio, open a Data Flow as a form and tick “Always open this process as a form”." />}
         </>
     );
 }

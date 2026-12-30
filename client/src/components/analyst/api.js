@@ -10,6 +10,8 @@ async function pedir(metodo, ruta, cuerpo, signal) {
 }
 
 export const listarArchivos = () => pedir('GET', 'archivos');
+export const listarProcesos = () => pedir('GET', 'procesos');
+export const leerProceso = (ruta) => pedir('POST', 'proceso', { ruta });
 export const listarSesiones = () => pedir('GET', 'sesiones');
 export const leerSesion = (id) => pedir('GET', `sesiones/${id}`);
 export const guardarSesion = (id, sesion) => pedir('PUT', `sesiones/${id}`, sesion);

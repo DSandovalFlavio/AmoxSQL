@@ -410,6 +410,41 @@ async function analyst(app) {
     await app.js(`document.activeElement?.blur();`); await app.tecla('ctrl+z');
     e = await app.js(`${A} ${hallados} await t.dormir(900); return { n: hallados(), inm: [...document.querySelectorAll('.an-inm')].filter(x => x.offsetParent).length };`);
     bien('Ctrl+Z lo quita entero', e.n === 0 && e.inm === 0, e);
+
+    console.log('— Analyst: preguntar de cero');
+    e = await app.js(`${A} ${caja} document.querySelector('.an-raiz .tab-bar-new-btn').click(); await hasta(() => visible('.ddi0') && visible('.ai-textarea')); await t.dormir(300);
+      const x = visible('.ai-composer-chip-x'); x?.click(); await t.dormir(200); const vacia = visible('.ai-textarea').placeholder; await clic('.ai-composer-ctx .ai-composer-model', 'Add a file'); await clic('.menu-item', 'tienda.csv'); await t.dormir(200);
+      const lleva = visible('.ai-textarea').placeholder; return { vacia, lleva };`);
+    bien('la pregunta dice sobre qué archivo va', /Add the file/.test(e.vacia) && /tienda\.csv/.test(e.lleva), e);
+    await foto(app, 'analyst-inicio');
+    const nCero = IA.pedidos.length;
+    e = await app.js(`${A} ${caja} await preguntar('share of each zone'); await hasta(() => visible('.an-prop')); return { pestana: [...document.querySelectorAll('.an-raiz .tab-item')].map(x => x.innerText.trim()), resp: visible('.an-ep--act').innerText.slice(0, 60) };`);
+    await dormir(1200);
+    bien('preguntar sin haber abierto nada empieza la sesión y pregunta una vez', e.pestana.includes('share of each zone') && IA.pedidos.length === nCero + 1, { e, n: IA.pedidos.length - nCero });
+
+    console.log('— Analyst: un proceso como formulario');
+    fs.writeFileSync(path.join(PROYECTO, 'cierre.sqlchain'), JSON.stringify({ name: 'Cierre por zona', description: 'Las ventas de una zona.', vista: 'formulario', config: { base: 'memoria' }, variables: { zona: 'Norte' }, parametros: [{ nombre: 'zona', tipo: 'lista', etiqueta: 'Zone', opciones: ['Norte', 'Sur'] }],
+        nodes: [{ id: 'a', type: 'import_file', label: 'Leer', position: { x: 0, y: 0 }, config: { sourcePath: 'tienda.csv', tableName: 'v_cierre' } }, { id: 'b', type: 'sql_inline', label: 'Zona', position: { x: 200, y: 0 }, config: { query: "SELECT * FROM v_cierre WHERE zona = '${zona}'" } },
+            { id: 'c', type: 'export_file', label: 'Salida', position: { x: 400, y: 0 }, config: { outputPath: 'cierre_zona.csv', format: 'csv' } }],
+        edges: [{ id: 'e1', source: 'a', target: 'b' }, { id: 'e2', source: 'b', target: 'c' }] }));
+    e = await app.js(`${A} ${caja} await clic('.activity-bar-btn[title="Reports"]'); await clic('.file-item', 'Cierre por zona'); const s = await hasta(() => visible('.cf-input')); const antes = !!visible('.cf-siempre'); poner(s, 'Sur'); await t.dormir(200); await clic('.cf-correr', 'Run');
+      const r = await hasta(() => visible('.cf-resultado'), 20000); return { texto: r.innerText, antes, pestana: [...document.querySelectorAll('.an-raiz .tab-item')].map(x => x.innerText.trim()), pie: visible('.cf-pie').innerText };`);
+    bien('un proceso preparado se rellena y se corre sin salir', /Finished/.test(e.texto) && /cierre_zona\.csv/.test(e.texto) && !e.antes && e.pestana.includes('Cierre por zona') && /Open in Studio/.test(e.pie), e);
+    await foto(app, 'analyst-proceso');
+    e = await app.js(`${A} await clic('.cf-boton', 'Look at it here'); const suyas = () => [...document.querySelectorAll('.an-ep--act tbody tr')].filter(x => x.offsetParent).map(x => [...x.children].map(y => y.innerText).join(':')).join(' '); await hasta(suyas); await t.dormir(300); return suyas();`);
+    bien('y lo que dejó se abre ahí mismo', /Sur:20/.test(e) && !/Norte/.test(e), e);
+    e = await app.js(`${A} ${caja} window.dispatchEvent(new CustomEvent('amox_abrir_ayuda', { detail: 'analyst' })); const r = (await hasta(() => document.querySelector('.ayuda-pasos'))).innerText; return r;`);
+    await foto(app, 'analyst-guia');
+    await app.tecla('escape');
+    {   // lo cambian en Studio: el formulario abierto se entera, y se puede ir a él
+        const f = path.join(PROYECTO, 'cierre.sqlchain'), d = JSON.parse(fs.readFileSync(f, 'utf8'));
+        await app.js(`${A} ${caja} await clic('.tab-item', 'Cierre por zona'); await hasta(() => visible('.cf-pie'));`);
+        fs.writeFileSync(f, JSON.stringify({ ...d, description: 'Cambiado en Studio.' }));
+        const r = await app.js(`${A} ${caja} await hasta(() => visible('.an-raiz')?.innerText.includes('Cambiado en Studio.')); await clic('.cf-pie button', 'Open in Studio'); return await hasta(() => [...document.querySelectorAll('.tab-item')].filter(x => x.offsetParent && !x.closest('.an-raiz')).map(x => x.innerText.trim()).find(x => /cierre/.test(x)));`);
+        bien('un reporte cambiado en Studio se vuelve a leer, y se abre allí', /cierre/.test(r), r);
+        await app.js(`${A} ${caja} [...document.querySelectorAll('button')].find(x => x.offsetParent && x.innerText.trim() === 'Analyst').click(); await hasta(() => visible('.an-raiz'));`);
+    }
+    bien('la guía se abre en Help', /Ask with clicks/.test(e) && /Run a report/.test(e), e);
     await app.js(`${ver} v[0].click(); await t.dormir(600);`);     // las fases que siguen son de Studio
 }
 

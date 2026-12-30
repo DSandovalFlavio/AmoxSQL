@@ -56,7 +56,7 @@ function IndiceDeInmersion({ d, marcha, fijo, onIr, onQuitar }) {
  * `guardada` es la sesión; `sesion`, la que se ve: con una propuesta de la IA delante, la misma con
  * la propuesta puesta (`ia.conPropuesta`). Mientras se mira no se edita nada.
  */
-function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambiarLa, historia, archivos, tablas, onDeshacer, onOrigen, onOtroArchivo, onBuscarArchivo, onBorrarRespuesta, onAbrirEnStudio }) {
+function Sesion({ sesion: guardada, ia, primera, onConfigurarIA, visible, cambiar: cambiarLa, historia, archivos, tablas, onDeshacer, onOrigen, onOtroArchivo, onBuscarArchivo, onBorrarRespuesta, onAbrirEnStudio }) {
     const toast = useToast();
     const dialogo = useDialog();
     const { id: idSesion } = guardada;
@@ -143,6 +143,16 @@ function Sesion({ sesion: guardada, ia, onConfigurarIA, visible, cambiar: cambia
             return false;
         } finally { if (enCurso.current === corte) enCurso.current = null; }
     };
+    // La pregunta con la que nació la sesión, una sola vez.
+    const nacer = useRef(null);
+    useEffect(() => { nacer.current = () => preguntar(primera.texto, { profundo: primera.profundo }); });
+    const conPrimera = !!primera && guardada.respuestas[0]?.id === primera.id && !guardada.charla?.length;
+    const hecha = useRef(false);
+    useEffect(() => {
+        if (!conPrimera || hecha.current) return undefined;
+        const t = setTimeout(() => { hecha.current = true; nacer.current(); });     // si se desmonta antes, no salió nada
+        return () => clearTimeout(t);
+    }, [conPrimera]);
     const dejarVer = async (rutas, tabla = null) => {
         try {
             const nuevos = tabla ? [{ tipo: 'tabla', ...tabla }] : (await Promise.all(rutas.map(abrirArchivo))).map(x => x.origen);

@@ -230,6 +230,17 @@ y versión.
 El gráfico y la exportación pasan a la entrega 1 respecto a lo hablado: sin ellos, la primera versión no deja
 llevarse nada.
 
+Hecha el 2026-12-30:
+
+- **Dec-127 · Un reporte es un proceso de Data Flow marcado como formulario** (`vista: 'formulario'`), nada nuevo que guardar.
+  Sale en **Reports**, que sólo está en la barra si el proyecto tiene alguno, y se corre con el mismo `ChainFormulario`.
+  Los datos que deja se abren en una sesión (**Look at it here**).
+- **Dec-128 · Se puede preguntar antes de abrir nada**: la caja está en la pantalla de inicio (sólo con la IA puesta) con el
+  archivo más reciente ya elegido y a la vista. La primera pregunta da nombre a la sesión.
+- **Dec-129 · Versión 6.2.0**, puesta en local. El CHANGELOG dice «Sin publicar» hasta que el autor diga cuándo.
+- La guía vive en **Help › Analyst** y la documentación en `docs/{es,en}/analyst/`. Las capturas usan un modelo de prueba:
+  sus textos no los escribió una IA real.
+
 ## 6. Cómo sabremos que es sencillo
 
 Tres tareas, con alguien que no sepa SQL y sin ayuda:
@@ -271,3 +282,4 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | 2026-12-30 | F3 | Gráfico en cada respuesta (Table / Chart), **Export session** en notebook, `.sql`, Report Flow y Word, y «Open in Analyst» / «Open in Studio». `probarAnalystExportar.mjs` corre el notebook exportado por las rutas del notebook y compara cada celda con la pantalla: siete respuestas, con continuaciones, un orden heredado, un pivote y un cruce, dan los mismos números (también sin las de en medio y desordenadas). De paso: un nombre largo en el explorador ya no pierde un espacio. Sin resolver: «las primeras N» con empates en el orden puede elegir otras filas empatadas |
 | 2026-12-30 | F5 | La caja de preguntar, Before / Proposal, la conversación y la configuración de la primera vez. `probarAnalystIa.mjs` (modelo de mentira), la fase `analyst` de `probarInteraccion.mjs` contra un servidor con el protocolo de Anthropic, y cuatro preguntas reales con el modelo más ligero, las cuatro bien a la primera. Al probarla salió que los pasos propuestos enseñaban un instante el texto de los de antes: cada resultado lleva ahora de qué pasos salió |
 | 2026-12-30 | F6 | Deep Dive en la sesión: el plan, los puntos uno a uno, parar y seguir, explicar con permiso, y la contestación y sus frases en el notebook, Report Flow y Word. `probarCifras.mjs`, y más casos en `probarAnalystIa.mjs`, `probarAnalystCliente.mjs` y la fase `analyst` de `probarInteraccion.mjs`. Una prueba impide ya que dos módulos se distingan sólo en mayúsculas: volvió a pasar y dejaba la ventana en blanco |
+| 2026-12-30 | F7 | Reports, preguntar desde la pantalla de inicio, guía en Help, documentación ES/EN con siete capturas, READMEs y versión 6.2.0. Al probarla en Electron salió que, con el doble montaje de React en desarrollo, la primera pregunta se cancelaba y no se repetía. Sin hacer: un Deep Dive con un modelo real |

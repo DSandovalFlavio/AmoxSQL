@@ -1,11 +1,27 @@
+import { useState } from 'react';
 import { LuChartColumn, LuFileSpreadsheet, LuListChecks, LuTable, LuUpload } from 'react-icons/lu';
-import { tamano } from './modelo';
+import { emitir } from '../../eventos.js';
+import { nombreDeOrigen, tamano } from './modelo';
+import Preguntar from './Preguntar';
 
 const cuando = (iso) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
 
-/** Una sesión que aún no empieza: qué abrir. No existe en el disco hasta que se abre algo. */
-export default function Inicio({ archivos, onAbrir, onExaminar }) {
+/**
+ * Una sesión que aún no empieza: qué abrir, o qué preguntar. No existe en el disco hasta que se abre algo.
+ * La pregunta va sobre los archivos elegidos: de partida, el último que cambió.
+ */
+export default function Inicio({ archivos, tablas, ia, visible, onAbrir, onExaminar, onConfigurarIA, onPreguntar }) {
     const recientes = [...(archivos || [])].sort((a, b) => b.modificado.localeCompare(a.modificado)).slice(0, 6);
+    const [elegidos, setElegidos] = useState(null);
+    const [abriendo, setAbriendo] = useState(false);
+    const suyos = elegidos || (recientes[0] ? [{ tipo: 'archivo', ruta: recientes[0].ruta }] : []);
+    const preguntar = async (texto, opciones) => {
+        if (!suyos.length) return false;
+        setAbriendo(true);
+        const ok = await onPreguntar(suyos, texto, opciones);
+        if (!ok) setAbriendo(false);
+        return ok;
+    };
     return (
         <div className="ai-diving ddr an-hoja">
             <header className="ddr-cab"><LuChartColumn size={16} /><span className="ddr-nombre an-fijo"><span>New session</span></span></header>
@@ -36,8 +52,15 @@ export default function Inicio({ archivos, onAbrir, onExaminar }) {
                                 <li><LuTable size={14} /><b>See its rows</b><span>Page by page, with the total and every sheet.</span></li>
                                 <li><LuListChecks size={14} /><b>Come back to it</b><span>The session is saved as you go and opens where you left it.</span></li>
                             </ul>
+                            <button type="button" className="ddr-enlace an-guia" onClick={() => emitir('amox_abrir_ayuda', 'analyst')}>What you can do here</button>
                         </div>
                     </div>
+                    {ia?.estado === 'si' && (suyos.length > 0 || elegidos || tablas.length > 0) && (
+                        <Preguntar ia={ia} visible={visible} m={null} estado={abriendo ? { pensando: true, haciendo: 'Opening the file…' } : null} ideas={[]} archivos={archivos} tablas={tablas}
+                            vistos={suyos.map(origen => ({ origen, anadido: true }))} textoVacio={suyos.length ? `Ask about ${nombreDeOrigen(suyos[0])}…` : 'Add the file you want to ask about…'}
+                            onPreguntar={preguntar} onParar={() => {}} onConfigurar={onConfigurarIA}
+                            onAnadirArchivo={({ ruta, tabla }) => setElegidos([...suyos, tabla ? { tipo: 'tabla', ...tabla } : { tipo: 'archivo', ruta }])} onQuitarArchivo={(o) => setElegidos(suyos.filter(x => x !== o))} />
+                    )}
                 </section>
             </div>
         </div>

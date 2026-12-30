@@ -50,6 +50,22 @@ try {
     comprobar('sin proyecto no hay sesiones', (await pedir('GET', '/api/analyst/sesiones')).estado === 409);
     await pedir('POST', '/api/project/open', { path: P });
 
+    console.log('— los procesos');
+    {
+        const cadena = (mas) => JSON.stringify({ name: 'Cierre', description: 'Del mes', nodes: [], edges: [], ...mas });
+        fs.mkdirSync(path.join(P, 'flujos'), { recursive: true });
+        fs.writeFileSync(path.join(P, 'flujos', 'cierre.sqlchain'), cadena({ vista: 'formulario' }));
+        fs.writeFileSync(path.join(P, 'flujos', 'interno.sqlchain'), cadena({ name: 'Interno' }));
+        fs.writeFileSync(path.join(P, 'flujos', 'roto.sqlchain'), '{');
+        const ps = (await pedir('GET', '/api/analyst/procesos')).lista;
+        comprobar('sólo los preparados como formulario; uno roto no estorba', ps.length === 1 && ps[0].ruta === 'flujos/cierre.sqlchain' && ps[0].nombre === 'Cierre' && ps[0].descripcion === 'Del mes', ps);
+        const uno = await pedir('POST', '/api/analyst/proceso', { ruta: 'flujos/cierre.sqlchain' });
+        comprobar('se lee entero', uno.definicion?.vista === 'formulario' && !!uno.version, uno);
+        const malos = await Promise.all(['../fuera.sqlchain', 'flujos/no.sqlchain', 'flujos/roto.sqlchain', 'ventas.csv'].map(ruta => pedir('POST', '/api/analyst/proceso', { ruta }).then(x => x.codigo)));
+        comprobar('y nada de fuera del proyecto', malos.join() === 'ruta,no_existe,danada,ruta', malos);
+        fs.rmSync(path.join(P, 'flujos'), { recursive: true });
+    }
+
     console.log('— los archivos');
     const lista = (await pedir('GET', '/api/analyst/archivos')).lista;
     comprobar('sólo los de datos', lista.map(a => a.ruta).join() === 'datos/ventas.csv,mal.json,roto.xlsx', lista);

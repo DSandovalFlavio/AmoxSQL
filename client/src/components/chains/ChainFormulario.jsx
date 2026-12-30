@@ -6,11 +6,14 @@
  *
  * Values go as "from outside" (`deFuera`): they are checked against their type
  * before running and can never change a query (server/parametros.js).
+ *
+ * También es como se corre un proceso en Analyst (`analyst/Proceso.jsx`): `tipo` y `textoEditar` son sus
+ * palabras; `onMirar(ruta)` da cómo ver ahí un archivo, o null; `onCorre(bool)` avisa de cuándo corre.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
     LuCircleAlert, LuCircleCheck, LuExternalLink, LuFileSpreadsheet, LuFile, LuFolderOpen,
-    LuLoader, LuPencil, LuPlay, LuCalendarClock,
+    LuLoader, LuPencil, LuPlay, LuCalendarClock, LuTable,
 } from 'react-icons/lu';
 import { API_BASE } from '../../api.js';
 import { emitir } from '../../eventos.js';
@@ -55,7 +58,7 @@ function Campo({ def, valor, onChange, error }) {
     );
 }
 
-const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiempreFormulario, onEditar, onProgramar }) => {
+const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiempreFormulario, onEditar, onProgramar, tipo = 'Process', textoEditar = 'Edit the process', onMirar, onCorre }) => {
     const defs = useMemo(() => chainDefinition.parametros || [], [chainDefinition]);
     const [valores, setValores] = useState(() => Object.fromEntries(defs.map(d => {
         const v = chainDefinition.variables?.[d.nombre];
@@ -82,7 +85,8 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
         for (const d of defs) if (d.requerido !== false && !String(valores[d.nombre] ?? '').trim()) faltan[d.nombre] = 'Needs a value.';
         setErrores(faltan);
         if (Object.keys(faltan).length) return;
-        setError(null); setResumen(null); setEstado('corre'); setDesde(Date.now());
+        setError(null); setResumen(null); setEstado('corre'); setDesde(Date.now()); setAhora(Date.now());
+        onCorre?.(true);
         try {
             const r = await fetch(`${API_BASE}/api/chains/run`, {
                 method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -102,7 +106,7 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
         } catch (err) {
             setError(err.message);
             setEstado('listo');
-        }
+        } finally { onCorre?.(false); }
     };
 
     const abrir = (ruta) => window.electronAPI?.openPath?.(ruta);
@@ -114,7 +118,7 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
         <div className="cf">
             <div className="cf-hoja">
                 <header className="cf-cabecera">
-                    <div className="cf-tipo">Process</div>
+                    <div className="cf-tipo">{tipo}</div>
                     <h1 className="cf-nombre">{nombre}</h1>
                     {chainDefinition.description && <p className="cf-descripcion">{chainDefinition.description}</p>}
                 </header>
@@ -157,6 +161,9 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
                                                 <strong title={g.ruta}>{nombreArchivo}</strong>
                                                 <small>{[g.filas != null ? `${Number(g.filas).toLocaleString()} rows` : null, tamano(g.bytes), g.existe === false ? 'no longer there' : null].filter(Boolean).join(' · ')}</small>
                                             </div>
+                                            {g.existe && !g.remoto && onMirar?.(g.ruta) && (
+                                                <button type="button" className="cf-boton" onClick={onMirar(g.ruta)}><LuTable size={14} /> Look at it here</button>
+                                            )}
                                             {g.existe && !g.remoto && window.electronAPI?.openPath && (
                                                 <button type="button" className="cf-boton" onClick={() => abrir(g.ruta)}><LuExternalLink size={14} /> Open</button>
                                             )}
@@ -181,13 +188,15 @@ const ChainFormulario = ({ chainDefinition, filePath, siempreFormulario, onSiemp
                 )}
 
                 <footer className="cf-pie">
-                    <label className="cf-siempre">
-                        <input type="checkbox" checked={!!siempreFormulario} onChange={e => onSiempreFormulario?.(e.target.checked)} />
-                        Always open this process as a form
-                    </label>
+                    {onSiempreFormulario && (
+                        <label className="cf-siempre" title="People who use Analyst find it under Reports, and only fill in this form">
+                            <input type="checkbox" checked={!!siempreFormulario} onChange={e => onSiempreFormulario(e.target.checked)} />
+                            Always open this process as a form, and list it in Analyst
+                        </label>
+                    )}
                     <span className="cf-pie-acciones">
                         {onProgramar && <button type="button" className="cf-editar" onClick={onProgramar}><LuCalendarClock size={14} /> Schedule…</button>}
-                        <button type="button" className="cf-editar" onClick={onEditar}><LuPencil size={14} /> Edit the process</button>
+                        <button type="button" className="cf-editar" onClick={onEditar}><LuPencil size={14} /> {textoEditar}</button>
                     </span>
                 </footer>
             </div>

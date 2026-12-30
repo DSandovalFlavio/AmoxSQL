@@ -13,7 +13,7 @@
 [![License: Source Available](https://img.shields.io/badge/License-Source%20Available-blue)](./LICENSE)
 [![Maintainer](https://img.shields.io/badge/maintainer-@dsandovalflavio-blue)](https://github.com/dsandovalflavio)
 
-**AmoxSQL** es un IDE de datos de escritorio construido para [DuckDB](https://duckdb.org/): una mesa de trabajo local donde entran archivos, se analizan y se explican, y salen como un Excel, una presentación o un proceso que corre solo. Para analistas e ingenieros de datos que necesitan velocidad y privacidad: tus datos, el motor y hasta la IA viven en tu máquina.
+**AmoxSQL** es un IDE de datos de escritorio construido para [DuckDB](https://duckdb.org/): una mesa de trabajo local donde entran archivos, se analizan y se explican, y salen como un Excel, una presentación o un proceso que corre solo. Para analistas e ingenieros de datos que necesitan velocidad y privacidad, y para quien vive en Excel y no sabe SQL. Tus datos y el motor viven en tu máquina; la IA es opcional, y corre ahí mismo o en la nube con tu clave.
 
 <img src="./images/02_main_ide.png" alt="AmoxSQL: un Canvas con la fuente de ventas, dos ramas con sus gráficos, una cifra y una nota" width="100%" />
 
@@ -23,6 +23,7 @@
 
 | | Qué hace | Guía |
 |---|---|---|
+| **Analyst** | La vista para quien no sabe SQL: abres un Excel y le preguntas con clics, o con tus palabras. La IA propone los pasos y tú decides; siempre dice qué se envía. Sale como cuaderno, `.sql`, presentación o Word. | [→](./docs/es/analyst/analyst.md) |
 | **Editor SQL** | Monaco con autocompletado que conoce tu esquema real (las columnas de cada alias, las CTE, tus métricas como funciones), depuración de CTE, variables del proyecto con `$nombre`, historial y snippets. | [→](./docs/es/editor/sql-editor.md) |
 | **Cuadernos** | `.sqlnb` en markdown: cada celda deja una vista con su nombre, la siguiente la lee y **Refresh** las corre en orden de dependencias. Parámetros, borradores, exporta a Word y HTML. | [→](./docs/es/notebooks/notebooks.md) |
 | **Canvas** | Un lienzo infinito para pensar un análisis: fuentes, consultas, gráficos, cifras y notas conectadas por lo que lee cada consulta. Se presenta por marcos y sale a un deck, un cuaderno o un proceso. | [→](./docs/es/notebooks/canvas.md) |
@@ -76,6 +77,7 @@ El [**proyecto de ejemplo**](./docs/es/user-guide/example-project.md) recorre un
 La guía completa (bilingüe ES/EN) vive en **[`docs/`](./docs/README.md)**:
 
 - **Empezar:** [Introducción](./docs/es/user-guide/introduction.md) · [Instalación](./docs/es/user-guide/installation.md) · [Primeros pasos](./docs/es/user-guide/first-steps.md) · [Proyecto de ejemplo](./docs/es/user-guide/example-project.md) · [La interfaz](./docs/es/user-guide/interface.md) · [Workspaces](./docs/es/user-guide/workspaces.md)
+- **Sin SQL:** [Analyst](./docs/es/analyst/analyst.md) · [Preguntar a la IA](./docs/es/analyst/asking-ai.md)
 - **Editor y datos:** [Editor SQL](./docs/es/editor/sql-editor.md) · [Fuentes con nombre](./docs/es/data/sources.md) · [Contratos](./docs/es/data/source-contracts.md) · [Importar](./docs/es/data/importing-data.md) · [Exportar](./docs/es/data/exporting-data.md)
 - **Análisis:** [Cuadernos](./docs/es/notebooks/notebooks.md) · [Canvas](./docs/es/notebooks/canvas.md) · [Tabla de resultados](./docs/es/results/results-table.md) · [Data Profiler](./docs/es/results/data-profiler.md) · [Plan de ejecución](./docs/es/results/execution-plan.md)
 - **Studios:** [Story Flow](./docs/es/visualization/story-flow.md) · [Report Flow](./docs/es/reports/report-flow.md) · [Data Flow](./docs/es/data-flow/data-flow.md) · [Programar procesos](./docs/es/data-flow/scheduling.md) · [dbt](./docs/es/dbt/dbt-studio.md)
@@ -102,7 +104,9 @@ Guía completa: [Instalación](./docs/es/user-guide/installation.md).
 
 ## 🆕 Novedades
 
-La versión actual es **v6.0.0 — El motor nuevo**: AmoxSQL corre sobre **DuckDB 2.0**. Variables del proyecto con `$nombre` y su tipo, JSON sin forma fija como VARIANT, subesquemas, **Upgrade…** para pasar una base de la 5.x al formato nuevo y un plan de ejecución que dice qué bloques se saltó. La interfaz se ordena: una barra lateral de siete entradas, pestañas y archivos que se encuentran (búsqueda en todo el proyecto, vista de árbol, Favorites), cada tema con su acento y un gráfico que acierta a la primera. Reúne además lo de la 5.16 a la 5.19: gráficos en Vega-Lite con el código a la vista, Deep Dive como un informe que se lee, el Assistant que propone cambios dentro de cada tipo de archivo y pestañas que recuerdan lo suyo.
+La versión actual es **v6.2.0 — Analyst**: una segunda vista del mismo proyecto para contestar preguntas sobre tus archivos sin escribir SQL, con clics o preguntándole a la IA, que contesta con pasos que puedes revisar. La **6.1** rehízo el diseño entero de la interfaz.
+
+De la **6.0**: AmoxSQL corre sobre **DuckDB 2.0**. Variables del proyecto con `$nombre` y su tipo, JSON sin forma fija como VARIANT, subesquemas, **Upgrade…** para pasar una base de la 5.x al formato nuevo y un plan de ejecución que dice qué bloques se saltó. La interfaz se ordena: una barra lateral de siete entradas, pestañas y archivos que se encuentran (búsqueda en todo el proyecto, vista de árbol, Favorites), cada tema con su acento y un gráfico que acierta a la primera. Reúne además lo de la 5.16 a la 5.19: gráficos en Vega-Lite con el código a la vista, Deep Dive como un informe que se lee, el Assistant que propone cambios dentro de cada tipo de archivo y pestañas que recuerdan lo suyo.
 
 ¿Vienes de la 5.x? Lee antes **[Novedades de la 6.0](./docs/es/user-guide/whats-new-6.md)**: las bases nuevas no abren en la 5.x y las lambdas se escriben `lambda x: …`.
 

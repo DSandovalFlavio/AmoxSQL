@@ -223,6 +223,7 @@ input.an-titulo:hover, input.an-titulo:focus { box-shadow: 0 1px 0 var(--border-
 
 /* Sesión nueva */
 .an-soltar { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 24px 16px; border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); color: var(--text-secondary); font-size: var(--text-sm); }
+.an-guia { align-self: flex-start; margin-left: -6px; }
 .an-idea { flex-direction: row; align-items: center; gap: 12px; }
 .an-idea svg { flex: none; color: var(--accent-primary); }
 .an-idea > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
@@ -234,3 +235,11 @@ input.an-titulo:hover, input.an-titulo:focus { box-shadow: 0 1px 0 var(--border-
 .ws-recent-item .badge { margin-left: auto; flex: none; }
 .window-title-bar .wtb-right .wtb-vista { flex: none; margin-right: 8px; -webkit-app-region: no-drag; }
 .window-title-bar .wtb-vista .seg-item { padding: 2px 12px; }
+
+/* La guía, en Help */
+.ayuda-pasos { display: flex; flex-direction: column; gap: 16px; margin: 0 0 16px; padding: 0; list-style: none; }
+.ayuda-pasos li { display: grid; grid-template-columns: 16px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; font-size: var(--text-sm); line-height: 1.55; }
+.ayuda-pasos svg { margin-top: 2px; color: var(--accent-primary); }
+.ayuda-pasos b { font-weight: var(--weight-semibold); color: var(--text-primary); }
+.ayuda-pasos p { grid-column: 2; margin: 0; max-width: 62ch; color: var(--text-secondary); }
+.ayuda-notas { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; padding-left: 16px; max-width: 65ch; font-size: var(--text-sm); line-height: 1.55; color: var(--text-secondary); }

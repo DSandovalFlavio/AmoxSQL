@@ -39,7 +39,7 @@ const DataQualityModal    = lazy(() => import('./components/DataQualityModal'));
 const SchemaDiffModal     = lazy(() => import('./components/SchemaDiffModal'));
 const SettingsModal       = lazy(() => import('./components/SettingsModal'));
 const ChartGalleryModal   = lazy(() => import('./components/ChartGalleryModal'));
-import { LuBot, LuX, LuPlay, LuSave, LuActivity, LuSettings, LuFolder, LuDatabase, LuFilePlus, LuPuzzle, LuCode, LuHistory, LuPanelLeftClose, LuPanelLeftOpen, LuLink, LuContainer, LuFileText, LuSparkles, LuPackage, LuZap, LuLayoutGrid, LuGitBranch, LuSquareFunction, LuPencil, LuClipboardCopy, LuFolderOpen, LuArrowLeftRight, LuCopyPlus, LuUnlink, LuSearch, LuPin, LuLibraryBig, LuMessagesSquare } from "react-icons/lu";
+import { LuBot, LuX, LuPlay, LuSave, LuActivity, LuSettings, LuFolder, LuDatabase, LuFilePlus, LuPuzzle, LuCode, LuHistory, LuPanelLeftClose, LuPanelLeftOpen, LuLink, LuContainer, LuFileText, LuSparkles, LuPackage, LuZap, LuLayoutGrid, LuGitBranch, LuSquareFunction, LuPencil, LuClipboardCopy, LuFolderOpen, LuArrowLeftRight, LuCopyPlus, LuUnlink, LuSearch, LuPin, LuLibraryBig, LuMessagesSquare, LuLifeBuoy } from "react-icons/lu";
 const AnalysisVault = lazy(() => import('./components/ai/AnalysisVault'));
 // Paneles del lateral y diálogos que no hacen falta al arrancar: cada uno en su trozo (6.0, M8).
 const ExtensionExplorer = lazy(() => import('./components/ExtensionExplorer'));
@@ -717,6 +717,8 @@ function Shell() {
         { id: 'an-nueva', label: 'New session', category: 'Analyst', icon: LuFilePlus, shortcut: 'Ctrl+N', action: () => analystRef.current?.nueva() },
         { id: 'an-sesiones', label: 'Sessions', category: 'Analyst', icon: LuMessagesSquare, action: () => analystRef.current?.mostrar('sessions') },
         { id: 'an-archivos', label: 'Files', category: 'Analyst', icon: LuFolder, action: () => analystRef.current?.mostrar('files') },
+        { id: 'an-reportes', label: 'Reports to run', category: 'Analyst', icon: LuPlay, action: () => analystRef.current?.mostrar('reports') },
+        { id: 'an-guia', label: 'Guide: Analyst', category: 'Help & Tours', icon: LuLifeBuoy, action: () => emitir('amox_abrir_ayuda', 'analyst') },
         { id: 'an-studio', label: 'Switch to Studio', category: 'View', icon: LuCode, action: () => cambiarVista('studio') },
         { id: 'an-ajustes', label: 'Settings', category: 'View', icon: LuSettings, shortcut: 'Ctrl+,', action: () => setIsSettingsOpen(true) },
       ];

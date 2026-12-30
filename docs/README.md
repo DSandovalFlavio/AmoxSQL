@@ -24,6 +24,12 @@ Status legend: 🟢 written · ⚪ planned (see [dev/plan_documentacion.md](dev/
 | Workspaces | [es](es/user-guide/workspaces.md) | [en](en/user-guide/workspaces.md) | 🟢 |
 | Themes & appearance | [es](es/user-guide/themes-and-appearance.md) | [en](en/user-guide/themes-and-appearance.md) | 🟢 |
 
+## Analyst — no SQL · Sin SQL
+| Page | Español | English | Status |
+|---|---|---|---|
+| Analyst | [es](es/analyst/analyst.md) | [en](en/analyst/analyst.md) | 🟢 |
+| Asking the AI · Preguntar a la IA | [es](es/analyst/asking-ai.md) | [en](en/analyst/asking-ai.md) | 🟢 |
+
 ## Editor
 | Page | Español | English | Status |
 |---|---|---|---|

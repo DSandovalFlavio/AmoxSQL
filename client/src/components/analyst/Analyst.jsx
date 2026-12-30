@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import { LuFolder, LuMessagesSquare, LuPanelLeftClose, LuPanelLeftOpen, LuSettings, LuUpload } from 'react-icons/lu';
+import { LuFolder, LuMessagesSquare, LuPanelLeftClose, LuPanelLeftOpen, LuPlay, LuSettings, LuUpload } from 'react-icons/lu';
 import TabBar from '../TabBar';
 import { useToast } from '../ToastProvider';
 import { useDialog } from '../dialogs/DialogProvider';
@@ -8,15 +8,20 @@ import { rutaDeArchivoSoltado } from '../../utils/archivoSoltado';
 import Inicio from './Inicio';
 import Sesion from './Sesion';
 import DialogoIA from './DialogoIA';
-import { Archivos, Sesiones } from './Lateral';
-import { abrirArchivo, abrirSql, borrarSesion, guardarSesion, leerIA, leerSesion, listarArchivos, listarSesiones, listarTablas } from './api';
+import Proceso from './Proceso';
+import { Archivos, Procesos, Sesiones } from './Lateral';
+import { abrirArchivo, abrirSql, borrarSesion, guardarSesion, leerIA, leerSesion, listarArchivos, listarProcesos, listarSesiones, listarTablas } from './api';
 import { coincide, teclasDe } from '../../utils/atajos';
 import { anotar, conCambio, conRespuesta, crearColaDeGuardado, esDeDatos, guardarPestanas, leerPestanas, nuevaRespuesta, nuevaSesion, HISTORIA, sinPestana, sinRespuesta, volver } from './modelo';
 
 const NUEVA = 'nueva';
+/** La pestaña de un proceso: su ruta, con esto delante. Las demás son ids de sesión. */
+const DE_PROCESO = 'proceso:';
+const rutaDeProceso = (id) => (id?.startsWith(DE_PROCESO) ? id.slice(DE_PROCESO.length) : null);
 const ENTRADAS = [
     { id: 'files', icono: LuFolder, nombre: 'Files' },
     { id: 'sessions', icono: LuMessagesSquare, nombre: 'Sessions' },
+    { id: 'reports', icono: LuPlay, nombre: 'Reports' },
 ];
 const FILTROS = [{ name: 'Data files', extensions: ['xlsx', 'xlsm', 'csv', 'tsv', 'parquet', 'json', 'jsonl', 'ndjson', 'gz'] }, { name: 'All files', extensions: ['*'] }];
 
@@ -35,6 +40,7 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
     const [archivos, setArchivos] = useState(null);
     const [errorArchivos, setErrorArchivos] = useState(null);
     const [tablas, setTablas] = useState([]);
+    const [procesos, setProcesos] = useState(null);
     const [lista, setLista] = useState(null);
     const [pestanas, setPestanas] = useState({ abiertas: [], activa: null });
     const [sesiones, setSesiones] = useState({});      // id → sesión, las abiertas
@@ -104,14 +110,15 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
         let vivo = true;
         cargarLista();
         const antes = leerPestanas(projectPath);
-        Promise.all(antes.abiertas.map(id => leerSesion(id).catch((e) => { if (vivo && e.codigo !== 'no_existe') toast.error(e.message); return null; }))).then((leidas) => {
+        Promise.all(antes.abiertas.filter(id => !rutaDeProceso(id)).map(id => leerSesion(id).catch((e) => { if (vivo && e.codigo !== 'no_existe') toast.error(e.message); return null; }))).then((leidas) => {
             if (!vivo) return;
             const s = leidas.filter(Boolean);
             ponerSesiones(x => ({ ...Object.fromEntries(s.map(y => [y.id, y])), ...x }));
             recordar.current = true;
             // Si mientras tanto ya se abrió otra, se queda delante.
             ponerPestanas(p => {
-                const ids = s.map(y => y.id);
+                const leidos = new Set(s.map(y => y.id));
+                const ids = antes.abiertas.filter(id => rutaDeProceso(id) || leidos.has(id));
                 return { abiertas: [...ids, ...p.abiertas.filter(id => !ids.includes(id))], activa: p.activa ?? (ids.includes(antes.activa) ? antes.activa : null) };
             });
         });
@@ -122,13 +129,14 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
     const cargarArchivos = useCallback(() => {
         listarArchivos().then((a) => { setArchivos(a); setErrorArchivos(null); }).catch((e) => setErrorArchivos(e.message));
         listarTablas().then(setTablas).catch(() => setTablas([]));
+        listarProcesos().then(setProcesos).catch(() => setProcesos([]));
     }, []);
     useEffect(() => {
         if (!visible) return undefined;
         cargarArchivos();
         let espera;
         const quitar = vigilar((aviso) => {
-            if (!esDeDatos(aviso.ruta)) return;
+            if (!esDeDatos(aviso.ruta) && !/\.sqlchain$/i.test(aviso.ruta)) return;
             clearTimeout(espera);
             espera = setTimeout(cargarArchivos, 500);
         });
@@ -148,8 +156,8 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
     }, [visible]);
 
     // ── Empezar una respuesta ──
-    const empezarSesion = useCallback((r) => {
-        const s = nuevaSesion(r);
+    const empezarSesion = useCallback((r, mas = {}) => {
+        const s = { ...nuevaSesion(r), ...mas };
         ponerSesiones(x => ({ ...x, [s.id]: s }));
         cola.poner(s.id, s);
         ponerEnLista(s);
@@ -161,6 +169,21 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
         const id = ahora.current.pestanas.activa;
         if (id && ahora.current.sesiones[id]) cambiar(id, s => conRespuesta(s, r)); else empezarSesion(r);
     }, [cambiar, empezarSesion]);
+
+    /**
+     * Preguntar sin haber abierto nada: se empieza una sesión con el primero de los elegidos, los demás
+     * quedan a la vista de la IA, y la sesión hace la pregunta al nacer (`primera`).
+     */
+    const [primera, setPrimera] = useState(null);       // { id, texto, profundo }
+    const preguntarDeCero = useCallback(async (elegidos, texto, { profundo }) => {
+        try {
+            const [origen, ...vistos] = await Promise.all(elegidos.map(async (o) => (o.tipo === 'archivo' ? (await abrirArchivo(o.ruta)).origen : o)));
+            const r = nuevaRespuesta(origen);
+            setPrimera({ id: r.id, texto, profundo });
+            empezarSesion(r, { titulo: texto.length > 60 ? `${texto.slice(0, 59).trim()}…` : texto, ...(vistos.length ? { vistos } : {}) });
+            return true;
+        } catch (e) { toast.error(e.message); return false; }
+    }, [empezarSesion, toast]);
 
     const abriendo = useRef(false);     // un doble clic no son dos respuestas
     const conArchivo = useCallback(async (ruta, hacer) => {
@@ -205,6 +228,7 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
     }, [cambiar, conArchivo, elegir]);
 
     // ── Sesiones ──
+    const abrirProceso = useCallback((ruta) => { const id = DE_PROCESO + ruta; ponerPestanas(p => ({ abiertas: p.abiertas.includes(id) ? p.abiertas : [...p.abiertas, id], activa: id })); }, [ponerPestanas]);
     const nueva = useCallback(() => ponerPestanas(p => ({ ...p, activa: null })), [ponerPestanas]);
     const cerrar = useCallback((id) => {
         if (id === NUEVA) { ponerPestanas(p => ({ ...p, activa: p.abiertas.at(-1) ?? null })); return; }
@@ -268,10 +292,15 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
     }, [visible, activa, deshacer]);
 
     const enBarra = useMemo(() => [
-        ...abiertas.filter(id => sesiones[id]).map(id => ({ id, name: sesiones[id].titulo })),
+        ...abiertas.filter(id => sesiones[id] || rutaDeProceso(id)).map((id) => {
+            const ruta = rutaDeProceso(id);
+            return { id, name: ruta ? procesos?.find(p => p.ruta === ruta)?.nombre || ruta.split('/').pop().replace(/\.sqlchain$/i, '') : sesiones[id].titulo };
+        }),
         ...(activa ? [] : [{ id: NUEVA, name: 'New session', sinCierre: !abiertas.length }]),
-    ], [abiertas, activa, sesiones]);
+    ], [abiertas, activa, procesos, sesiones]);
 
+    // Como dbt y Git en Studio: la entrada sale si el proyecto tiene algo ahí.
+    const entradas = ENTRADAS.filter(x => x.id !== 'reports' || procesos?.length || panel === 'reports');
     const alSoltar = (e) => {
         e.preventDefault();
         setSoltando(false);
@@ -285,7 +314,7 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
         <div className={`app-container app-enter an-raiz${visible ? '' : ' an-oculto'}`}>
             <div className="left-panel-card">
                 <div className={`activity-bar${conNombres ? ' activity-bar--nombres' : ''}`}>
-                    {ENTRADAS.map(({ id, icono: Icono, nombre }) => (
+                    {entradas.map(({ id, icono: Icono, nombre }) => (
                         <button key={id} type="button" className={`activity-bar-btn${panel === id && !plegado ? ' activity-bar-btn--active' : ''}`} onClick={() => pulsar(id)} title={nombre} aria-label={nombre}>
                             <Icono size={20} />{conNombres && <span className="activity-bar-nombre">{nombre}</span>}
                         </button>
@@ -300,7 +329,8 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
                 <div className={`sidebar${plegado ? ' sidebar--collapsed' : ''}`}>
                     {panel === 'files'
                         ? <Archivos archivos={archivos} tablas={tablas} error={errorArchivos} onRecargar={cargarArchivos} onArchivo={abrir} onTabla={abrirTabla} onExaminar={enElectron ? examinar : null} />
-                        : <Sesiones sesiones={lista} activa={activa} onAbrir={abrirSesion} onNueva={nueva} onRenombrar={renombrar} onBorrar={borrar} />}
+                        : panel === 'reports' ? <Procesos procesos={procesos} activo={rutaDeProceso(activa)} onAbrir={abrirProceso} />
+                            : <Sesiones sesiones={lista} activa={activa} onAbrir={abrirSesion} onNueva={nueva} onRenombrar={renombrar} onBorrar={borrar} />}
                 </div>
             </div>
 
@@ -309,18 +339,23 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnSt
                     <div className="tab-bar-card">
                         <TabBar tabs={enBarra} activeTabId={activa || NUEVA} paneId="analyst" etiqueta="Open sessions" onNueva={nueva} tituloNueva="New session"
                             onTabClick={(id) => ponerPestanas(p => ({ ...p, activa: id === NUEVA ? null : id }))} onTabClose={cerrar}
-                            onTabRename={(id) => { if (id !== NUEVA) renombrar(sesiones[id]); }} />
+                            onTabRename={(id) => { if (sesiones[id]) renombrar(sesiones[id]); }} />
                     </div>
                 </div>
                 <div className="an-marco"
                     onDragOver={(e) => { if (traeArchivos(e)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; setSoltando(true); } }}
                     onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setSoltando(false); }}
                     onDrop={alSoltar}>
-                    {!activa && <Inicio archivos={archivos} onAbrir={abrir} onExaminar={enElectron ? examinar : null} />}
+                    {!activa && <Inicio archivos={archivos} tablas={tablas} ia={ia} visible={visible} onAbrir={abrir} onExaminar={enElectron ? examinar : null} onConfigurarIA={configurarIA} onPreguntar={preguntarDeCero} />}
+                    {abiertas.filter(rutaDeProceso).map(id => (
+                        <div key={id} className={id === activa ? 'an-sesion' : 'an-oculto'}>
+                            <div className="an-hoja"><Proceso ruta={rutaDeProceso(id)} onMirar={abrir} onEditar={() => onAbrirEnStudio(rutaDeProceso(id))} /></div>
+                        </div>
+                    ))}
                     {/* Las abiertas siguen montadas: al volver a una está en la misma página. */}
                     {abiertas.filter(id => sesiones[id]).map(id => (
                         <div key={id} className={id === activa ? 'an-sesion' : 'an-oculto'}>
-                            <Sesion sesion={sesiones[id]} visible={visible && id === activa} cambiar={cambiar} historia={historias[id]} archivos={archivos} tablas={tablas} ia={ia} onConfigurarIA={configurarIA} onDeshacer={deshacer} onOrigen={empezar} onOtroArchivo={enElectron ? examinar : () => { setPanel('files'); setPlegado(false); }}
+                            <Sesion sesion={sesiones[id]} visible={visible && id === activa} cambiar={cambiar} historia={historias[id]} archivos={archivos} tablas={tablas} ia={ia} primera={primera} onConfigurarIA={configurarIA} onDeshacer={deshacer} onOrigen={empezar} onOtroArchivo={enElectron ? examinar : () => { setPanel('files'); setPlegado(false); }}
                                 onBuscarArchivo={enElectron ? buscarArchivo : null} onBorrarRespuesta={borrarRespuesta} onAbrirEnStudio={alAbrirExportado} />
                         </div>
                     ))}

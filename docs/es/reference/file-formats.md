@@ -22,6 +22,7 @@ Esta página es la referencia de todos ellos. Para el detalle técnico del parse
 | `.sqlchain` | Pipeline de transformación | JSON (DAG) | [Data Flow](../data-flow/data-flow.md) |
 | `.amoxproject` | Un proyecto en un archivo, o una plantilla | ZIP con `amoxproject.json` | [Proyectos](../user-guide/projects-and-connections.md) |
 | `.amoxcanvas` | Canvas: tarjetas conectadas, con su foto | JSON | [Canvas](../notebooks/canvas.md) |
+| `.amoxsql/analyst/<id>.json` | Una sesión de Analyst: sus respuestas y pasos, sin los datos | JSON | [Analyst](../analyst/analyst.md) |
 | `RULES.md` | Reglas de IA del proyecto | Markdown | Editor de texto |
 | `agent/skills/<id>/SKILL.md` | Skill de IA | Markdown + YAML | [Skills](../ai/skills.md) |
 | `context/*` | Contexto de dominio para IA | YAML + Markdown | [Contexto como código](../ai/context-as-code.md) |
@@ -35,6 +36,7 @@ Un archivo de texto con SQL de DuckDB. Es el formato más simple y el que abres 
 | Contenido | Una o varias sentencias SQL separadas por `;` |
 | Estructura | Texto plano (sin metadatos) |
 | Se edita en | Editor SQL |
+| Pasos de Analyst | Un `.sql` exportado de [Analyst](../analyst/analyst.md) termina con un comentario `amoxsql:analyst` que guarda sus pasos. Se puede borrar: la consulta no cambia |
 | Gema | Si contiene varias sentencias `;`, AmoxSQL ofrece convertirlo en un Notebook (una celda por sentencia) |
 
 ## `.sqlnb` — SQL Notebook

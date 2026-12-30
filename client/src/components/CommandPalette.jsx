@@ -366,6 +366,7 @@ export function buildDefaultActions({
         // wired), duplicating 'Show DBT Studio'. Re-add with a real action if needed.
 
         // Help & Tours — the guides (Help, 6.0 M8) and replay any onboarding tour from anywhere
+        { id: 'guia-analyst', label: 'Guide: Analyst', category: 'Help & Tours', icon: LuLifeBuoy, action: () => emitir('amox_abrir_ayuda', 'analyst') },
         { id: 'guia-storyflow', label: 'Guide: Story Flow', category: 'Help & Tours', icon: LuLifeBuoy, action: () => emitir('amox_abrir_ayuda', 'storyflow') },
         { id: 'guia-dataflow', label: 'Guide: Data Flow', category: 'Help & Tours', icon: LuLifeBuoy, action: () => emitir('amox_abrir_ayuda', 'dataflow') },
         ...TOURS.map((t) => ({

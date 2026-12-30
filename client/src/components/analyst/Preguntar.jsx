@@ -67,7 +67,7 @@ function Plan({ m, ia, onEmpezar, onCerrar }) {
  * La caja de preguntar (F5). Lo que se escribe no se pierde si algo falla, y debajo dice siempre
  * qué se envía y a quién.
  */
-export default function Preguntar({ ia, visible, m, estado, ideas, vistos, archivos, tablas, onPreguntar, onParar, onConfigurar, onAplicar, onDescartar, onCerrar, onDejarVer, onAnadirArchivo, onQuitarArchivo, onEmpezar }) {
+export default function Preguntar({ ia, visible, m, estado, ideas, vistos, archivos, tablas, onPreguntar, onParar, onConfigurar, onAplicar, onDescartar, onCerrar, onDejarVer, onAnadirArchivo, onQuitarArchivo, onEmpezar, textoVacio = 'Ask a question, or say what to change…' }) {
     const [texto, setTexto] = useState('');
     const [profundo, setProfundo] = useState(false);
     const [menu, setMenu] = useState(null);
@@ -126,7 +126,7 @@ export default function Preguntar({ ia, visible, m, estado, ideas, vistos, archi
                         ))}
                         {otros.length > 0 && <button type="button" className="ai-composer-model" aria-haspopup="menu" title="Let the AI read another file of this project" onClick={(e) => { const c = e.currentTarget.getBoundingClientRect(); setMenu({ x: c.left, y: c.top }); }}><LuPlus size={12} /><span className="ai-composer-model-text">Add a file</span></button>}
                     </div>
-                    <textarea ref={caja} className="ai-textarea" rows={1} aria-label="Ask the AI" placeholder={m?.tipo === 'pasos' ? 'Say what to change in the proposal…' : 'Ask a question, or say what to change…'} value={texto} onChange={(e) => setTexto(e.target.value)}
+                    <textarea ref={caja} className="ai-textarea" rows={1} aria-label="Ask the AI" placeholder={m?.tipo === 'pasos' ? 'Say what to change in the proposal…' : textoVacio} value={texto} onChange={(e) => setTexto(e.target.value)}
                         onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); enviar(); } }} />
                     <div className="ai-composer-toolbar">
                         <div className="ai-composer-toolbar-left">

@@ -21,6 +21,7 @@ Se lee como **un informe que se escribe solo**:
 - Tienes una pregunta abierta de negocio: *"¿por qué cayó el churn?"*, *"encuentra los drivers de ingresos"*.
 - Quieres un overview completo de un dataset que no conoces.
 - Necesitas un notebook con el análisis narrado y sus gráficos.
+- Si no trabajas con SQL, [Analyst tiene el suyo](../analyst/asking-ai.md#deep-dive-para-un-por-qué): más corto, y cada parte es una respuesta que puedes cambiar.
 - Para una ayuda puntual sobre la query que estás escribiendo, usa el [Asistente del editor](editor-assistant.md).
 
 ## Cómo usarlo

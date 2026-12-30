@@ -12,6 +12,7 @@ AmoxSQL is a desktop application for data analysts and engineers who want to exp
 
 Around that engine, AmoxSQL adds what a modern data IDE needs:
 
+- **[Analyst](../analyst/analyst.md)**, a view for looking into your files with clicks or questions, without writing SQL.
 - A **SQL editor** with autocomplete that understands your real schema.
 - **Notebooks** for narrated analyses.
 - **Story Flow** for storytelling visualization, **Report Flow** for presentations, and **Data Flow** for visual pipelines.
@@ -20,12 +21,13 @@ Around that engine, AmoxSQL adds what a modern data IDE needs:
 
 ## Philosophy: local-first
 
-Your data never has to leave your machine. The engine is local, storage is local, and even the AI can run 100% offline with local models. That means **privacy** (nothing is uploaded to an external service unless you choose to), **speed** (no network round-trips), and **control**. See [Local-first](../concepts/local-first.md).
+Your data never has to leave your machine. The engine is local, storage is local, and the AI is optional: it can run 100% offline with local models, or in the cloud with your key, and then it receives what you ask and part of your data. That means **privacy** (nothing is uploaded to an external service unless you choose to), **speed** (no network round-trips), and **control**. See [Local-first](../concepts/local-first.md).
 
 ## Who it's for
 
 - **Data analysts** who live in SQL and want to iterate fast over CSVs, Parquet, Excel, or DuckDB databases.
 - **Data engineers** building transformations, pipelines, and DBT models locally.
+- **People who work in Excel** and don't know SQL: that is what [Analyst](../analyst/analyst.md) is for.
 - **Anyone** who wants to explore data with AI help without sending it to the cloud.
 
 ## The name

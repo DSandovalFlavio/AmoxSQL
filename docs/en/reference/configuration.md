@@ -12,7 +12,7 @@ Settings is AmoxSQL's central configuration panel. Open it with **Ctrl+,** (or t
 
 The tabs fall into three blocks: **the app** (Appearance, Editor, Behavior, AI), **data and where you work** (Credentials, Cloud storage, Project, Workspaces) and **About**. Most changes apply live.
 
-Keyboard shortcuts and the Story Flow and Data Flow guides are not settings: since 6.0 they live in the **Help** dialog — **Ctrl+Shift+/**, the application menu → **Keyboard Shortcuts**, or the command palette → **Help & Tours**.
+Keyboard shortcuts and the Analyst, Story Flow and Data Flow guides are not settings: since 6.0 they live in the **Help** dialog — **Ctrl+Shift+/**, the application menu → **Keyboard Shortcuts**, or the command palette → **Help & Tours**.
 
 Configuration persists to `~/.amoxsql/config.json`; UI preferences are also stored in `localStorage` (see [Where configuration is stored](#where-configuration-is-stored)).
 
@@ -102,6 +102,7 @@ Not part of Settings since 6.0. Open it with **Ctrl+Shift+/**, the application m
 | Section | What it holds |
 |---|---|
 | Keyboard Shortcuts | The complete keyboard-shortcut set, grouped by category — the same content as [Keyboard shortcuts](keyboard-shortcuts.md) |
+| Analyst | What you can do without writing SQL. See [Analyst](../analyst/analyst.md) |
 | Story Flow | The guide to the visualization section and **Replay tour**. See [Story Flow](../visualization/story-flow.md) |
 | Data Flow | The guide to the pipeline editor and **Replay tour**. See [Data Flow](../data-flow/data-flow.md) |
 

@@ -35,6 +35,10 @@ const conProyecto = (fn) => async (req, res) => {
 
 rutas.get('/api/analyst/archivos', conProyecto(() => archivos.listar(ctx.ROOT_DIR)));
 
+/** Los procesos de Data Flow preparados como formulario, y uno entero. Se corren por `/api/chains/run`. */
+rutas.get('/api/analyst/procesos', conProyecto(() => archivos.procesos(ctx.ROOT_DIR)));
+rutas.post('/api/analyst/proceso', conProyecto((req) => archivos.proceso(ctx.ROOT_DIR, req.body?.ruta)));
+
 rutas.get('/api/analyst/sesiones', conProyecto(() => sesiones.listar(ctx.ROOT_DIR)));
 rutas.get('/api/analyst/sesiones/:id', conProyecto((req) => sesiones.leer(ctx.ROOT_DIR, req.params.id)));
 rutas.put('/api/analyst/sesiones/:id', conProyecto((req) => {

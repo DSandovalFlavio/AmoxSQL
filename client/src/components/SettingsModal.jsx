@@ -152,7 +152,7 @@ function SourceControlPanel() {
 }
 
 // Map legacy tab IDs to new IDs + sub-tab to pre-select
-const SECCIONES_DE_AYUDA = ['shortcuts', 'storyflow', 'dataflow'];
+const SECCIONES_DE_AYUDA = ['shortcuts', 'analyst', 'storyflow', 'dataflow'];
 
 const LEGACY_TAB_MAP = {
     formatter:    { tab: 'editor',     sub: 'formatting' },

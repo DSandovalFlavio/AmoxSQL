@@ -2,7 +2,7 @@
 
 **🌐 English · [Español](../../es/concepts/local-first.md)**
 
-> "Local-first" is AmoxSQL's core idea: your data, the engine, and even the AI live on your machine. Nothing is uploaded to the cloud unless you explicitly choose to.
+> "Local-first" is AmoxSQL's core idea: your data and the engine live on your machine, and the AI can too. Nothing is uploaded to the cloud unless you explicitly choose to.
 
 ## What it means
 
@@ -23,7 +23,7 @@ Everything is a file you own: `.sql`, `.sqlnb`, `.amoxvis`, `.amoxdeck`, `.sqlch
 
 ## When something does leave your machine
 Only when you ask for it:
-- Using a **cloud AI provider** (Gemini, Anthropic, OpenAI, Vertex, MiniMax) — you send prompts/context to that provider. The local alternative (Ollama) sends nothing.
+- Using a **cloud AI provider** (Gemini, Anthropic, OpenAI, Vertex, MiniMax) — you send prompts/context to that provider. The local alternative (Ollama) sends nothing. In [Analyst](../analyst/asking-ai.md) you choose how much the model sees, and what is sent is written under the box.
 - **Exporting to the cloud** (S3/GCS) — you upload the data you export.
 - **Google Sheets** — you read remote sheets you connect.
 - **Downloading models** from Ollama or **installing extensions** from DuckDB.

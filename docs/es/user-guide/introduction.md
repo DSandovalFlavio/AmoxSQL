@@ -12,6 +12,7 @@ AmoxSQL es una aplicación de escritorio para analistas e ingenieros de datos qu
 
 Alrededor de ese motor, AmoxSQL añade lo que un IDE de datos moderno necesita:
 
+- **[Analyst](../analyst/analyst.md)**, una vista para mirar tus archivos con clics o preguntando, sin escribir SQL.
 - Un **editor SQL** con autocompletado que entiende tu esquema real.
 - **Notebooks** tipo cuaderno para análisis narrados.
 - **Story Flow** para visualización con storytelling, **Report Flow** para presentaciones, y **Data Flow** para canalizaciones visuales.
@@ -20,12 +21,13 @@ Alrededor de ese motor, AmoxSQL añade lo que un IDE de datos moderno necesita:
 
 ## Filosofía: local-first
 
-Tus datos nunca tienen que salir de tu máquina. El motor es local, el almacenamiento es local, y hasta la IA puede correr 100% offline con modelos locales. Esto significa **privacidad** (nada se sube a un servicio externo salvo que tú lo elijas), **velocidad** (sin round-trips de red) y **control**. Ver [Local-first](../concepts/local-first.md).
+Tus datos nunca tienen que salir de tu máquina. El motor es local, el almacenamiento es local, y la IA es opcional: puede correr 100% offline con modelos locales, o en la nube con tu clave, y entonces recibe lo que le preguntas y parte de tus datos. Esto significa **privacidad** (nada se sube a un servicio externo salvo que tú lo elijas), **velocidad** (sin round-trips de red) y **control**. Ver [Local-first](../concepts/local-first.md).
 
 ## Para quién es
 
 - **Analistas de datos** que viven en SQL y quieren iterar rápido sobre CSVs, Parquet, Excel o bases DuckDB.
 - **Ingenieros de datos** que construyen transformaciones, pipelines y modelos DBT localmente.
+- **Quien trabaja con Excel** y no sabe SQL: [Analyst](../analyst/analyst.md) es para eso.
 - **Cualquiera** que quiera explorar datos con ayuda de IA sin mandarlos a la nube.
 
 ## El nombre

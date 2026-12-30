@@ -13,7 +13,7 @@
 [![License: Source Available](https://img.shields.io/badge/License-Source%20Available-blue)](./LICENSE)
 [![Maintainer](https://img.shields.io/badge/maintainer-@dsandovalflavio-blue)](https://github.com/dsandovalflavio)
 
-**AmoxSQL** is a desktop data IDE built for [DuckDB](https://duckdb.org/): a local workbench where files come in, get analyzed and explained, and go out as an Excel workbook, a deck or a process that runs on its own. For analysts and data engineers who need speed and privacy — your data, the engine and even the AI live on your machine.
+**AmoxSQL** is a desktop data IDE built for [DuckDB](https://duckdb.org/): a local workbench where files come in, get analyzed and explained, and go out as an Excel workbook, a deck or a process that runs on its own. For analysts and data engineers who need speed and privacy, and for people who live in Excel and don't know SQL. Your data and the engine live on your machine; the AI is optional, and runs right there or in the cloud with your key.
 
 <img src="./images/02_main_ide.png" alt="AmoxSQL: a Canvas with the sales source, two branches with their charts, a number and a note" width="100%" />
 
@@ -23,6 +23,7 @@
 
 | | What it does | Guide |
 |---|---|---|
+| **Analyst** | The view for people who don't know SQL: open an Excel workbook and ask with clicks, or in your own words. The AI proposes the steps and you decide; it always says what is sent. Goes out as a notebook, `.sql`, presentation or Word. | [→](./docs/en/analyst/analyst.md) |
 | **SQL editor** | Monaco with autocomplete that knows your real schema (each alias's columns, CTEs, your metrics as functions), CTE debugging, project variables written `$name`, history and snippets. | [→](./docs/en/editor/sql-editor.md) |
 | **Notebooks** | `.sqlnb` in plain markdown: each cell leaves a view named after it, the next one reads it, and **Refresh** runs them in dependency order. Parameters, drafts, export to Word and HTML. | [→](./docs/en/notebooks/notebooks.md) |
 | **Canvas** | An infinite canvas to think an analysis through: sources, queries, charts, numbers and notes connected by what each query reads. Presents as slides and exports to a deck, notebook or process. | [→](./docs/en/notebooks/canvas.md) |
@@ -102,7 +103,9 @@ Full guide: [Installation](./docs/en/user-guide/installation.md).
 
 ## 🆕 What's new
 
-The current version is **v6.0.0 — The new engine**: AmoxSQL runs on **DuckDB 2.0**. Project variables written `$name` with their type, JSON with no fixed shape as VARIANT, sub-schemas, **Upgrade…** to move a 5.x database to the new format, and an execution plan that says which blocks it skipped. The interface gets tidier: a seven-entry sidebar, tabs and files you can find (whole-project search, tree view, Favorites), an accent per theme and a chart that gets it right first time. It also gathers 5.16 to 5.19: Vega-Lite charts with the code in view, Deep Dive as a report you read, the Assistant proposing changes inside each kind of file, and tabs that remember their own state.
+The current version is **v6.2.0 — Analyst**: a second view of the same project for answering questions about your files without writing SQL, with clicks or by asking the AI, which answers with steps you can review. **6.1** redid the design of the whole interface.
+
+From **6.0**: AmoxSQL runs on **DuckDB 2.0**. Project variables written `$name` with their type, JSON with no fixed shape as VARIANT, sub-schemas, **Upgrade…** to move a 5.x database to the new format, and an execution plan that says which blocks it skipped. The interface gets tidier: a seven-entry sidebar, tabs and files you can find (whole-project search, tree view, Favorites), an accent per theme and a chart that gets it right first time. It also gathers 5.16 to 5.19: Vega-Lite charts with the code in view, Deep Dive as a report you read, the Assistant proposing changes inside each kind of file, and tabs that remember their own state.
 
 Coming from 5.x? Read **[What's new in 6.0](./docs/en/user-guide/whats-new-6.md)** first: new databases don't open in 5.x, and lambdas are written `lambda x: …`.
 

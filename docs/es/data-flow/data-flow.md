@@ -52,7 +52,7 @@ Data Flow valida el pipeline en vivo mientras lo construyes: los nodos con probl
   - su nombre y su descripción, un campo por cada parámetro con tipo (un calendario, una lista, sí/no) y **Run**;
   - al terminar, los archivos que dejó, con **Open** y **Show in folder**; si falló, el paso y por qué.
 
-  Marca **Always open this process as a form** y el proceso se abre así para cualquiera; **Edit the process** vuelve al lienzo. Ponle a cada parámetro una etiqueta en **Parameters**: es lo que enseña el formulario.
+  Marca **Always open this process as a form, and list it in Analyst** y el proceso se abre así para cualquiera, y sale en **Reports** de [Analyst](../analyst/analyst.md#correr-un-reporte-que-alguien-preparó), donde lo corre quien no entra a Studio; **Edit the process** vuelve al lienzo. Ponle a cada parámetro una etiqueta en **Parameters**: es lo que enseña el formulario.
 - **Run for each…** (en **⋯**) corre el proceso una vez por cada valor de un parámetro. Los valores salen de una lista, o de los valores distintos de una columna de una fuente o tabla («cada tienda»). Pon el parámetro en el nombre del archivo de salida (`salidas/reporte_${tienda}.xlsx`) para que cada ejecución deje el suyo. Cada ejecución queda en el historial del proceso.
 
 ### Galería de plantillas
