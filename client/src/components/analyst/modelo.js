@@ -2,7 +2,8 @@
  * La sesión de Analyst, sin React ni red: lo que se guarda, las pestañas abiertas, la cola de
  * guardado y cómo se dice cada cosa. Lo prueba `scripts/probarAnalystCliente.mjs`.
  *
- * Una sesión: { id, titulo, creada, actualizada, activa, respuestas: [{ id, titulo, origen, pasos, vista }] }
+ * Una sesión: { id, titulo, creada, actualizada, activa, respuestas: [{ id, titulo, origen, pasos, vista, grafico? }] }
+ *   vista: 'table' | 'chart'; grafico: lo elegido, con las claves de Story Flow (`grafico.js`)
  */
 import { claveDeProyecto } from '../../utils/vistaDeProyecto.js';
 
@@ -158,4 +159,12 @@ export function porFecha(sesiones, ahora = new Date()) {
     const grupos = [['Today', hoy], ['Yesterday', hace(1)], ['This week', hace(7)], ['This month', hace(30)], ['Older', new Date(0)]].map(([t, d]) => [t, d, []]);
     for (const s of sesiones) (grupos.find(([, d]) => new Date(s.actualizada || 0) >= d) || grupos[4])[2].push(s);
     return grupos.filter(([, , l]) => l.length).map(([t, , l]) => [t, l]);
+}
+
+/** Lo que contesta el servidor, o su error. */
+export async function loQueDice(r) {
+    // Un error puede venir sin JSON. Una respuesta buena, no: si se corta a medias, es un corte y no un objeto vacío.
+    const d = await r.json().catch((e) => { if (r.ok) throw e; return {}; });
+    if (!r.ok) throw Object.assign(new Error(d.error || `The server answered ${r.status}`), { codigo: d.codigo || null });
+    return d;
 }

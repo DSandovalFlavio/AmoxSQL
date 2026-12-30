@@ -9,6 +9,7 @@ const registrador = require('../registrador');
 const sesiones = require('../analyst/sesiones');
 const archivos = require('../analyst/archivos');
 const resultado = require('../analyst/resultado');
+const exportacion = require('../analyst/exportar');
 const ctx = require('./compartido');
 
 const rutas = express.Router();
@@ -41,6 +42,12 @@ rutas.delete('/api/analyst/sesiones/:id', conProyecto((req) => { sesiones.borrar
 
 /** Un archivo como punto de partida: `{ origen, hojas? }`. */
 rutas.post('/api/analyst/abrir', conProyecto((req) => resultado.abrir(ctx.ROOT_DIR, req.body?.ruta)));
+/** Una consulta de Studio (`sql`, o el `.sql` de `ruta`): `{ titulo, origen, pasos }`. */
+rutas.post('/api/analyst/abrir-sql', conProyecto((req) => resultado.abrirSql(ctx.ROOT_DIR, req.body || {})));
+
+/** Llevarse la sesión: el SQL de las respuestas elegidas y un nombre libre; y escribir los archivos. */
+rutas.post('/api/analyst/exportar', conProyecto((req) => exportacion.exportar(dbManager, ctx.ROOT_DIR, req.body || {})));
+rutas.post('/api/analyst/exportar/guardar', conProyecto((req) => exportacion.guardar(ctx.ROOT_DIR, req.body?.archivos)));
 
 /** Una consulta de la pantalla: si la ventana deja de esperarla, se corta. */
 const consulta = (fn) => conProyecto(async (req, res) => {

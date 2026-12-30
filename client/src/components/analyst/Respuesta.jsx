@@ -1,6 +1,6 @@
-import { memo, useCallback, useEffect, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import {
-    LuArrowDown, LuArrowUp, LuCalendar, LuChevronDown, LuChevronLeft, LuChevronRight, LuCopy, LuCornerDownRight, LuDivide, LuEye, LuEyeOff, LuFileSearch, LuFileSpreadsheet,
+    LuArrowDown, LuArrowUp, LuCalendar, LuChartColumn, LuChevronDown, LuChevronLeft, LuChevronRight, LuCopy, LuCornerDownRight, LuDivide, LuEye, LuEyeOff, LuFileSearch, LuFileSpreadsheet,
     LuFilter, LuFilterX, LuHash, LuInbox, LuPencil, LuRedo2, LuRefreshCw, LuSigma, LuTable, LuTriangleAlert, LuType, LuUndo2,
 } from 'react-icons/lu';
 import { Celda, claseDeCelda } from '../base/Celda';
@@ -8,9 +8,11 @@ import { Cargando, Fallo, Vacio } from '../base/Estados';
 import Menu from '../base/Menu';
 import { textoDeCelda } from '../../utils/celda.js';
 import useResultado from './useResultado';
+import Grafico from './VistaGrafico';
+import { FILAS_DE_GRAFICO, graficoDe } from './grafico.js';
 import { EN_LA_BARRA, ICONO_DE_PASO, pasosQueHay } from './barra';
 import { columnasDe, menuDeCelda, menuDeColumna, nuevoPaso, PASOS } from './clics';
-import { nombreDeOrigen, textoDePagina, tipoEnPalabras } from './modelo';
+import { filas as contarFilas, nombreDeOrigen, textoDePagina, tipoEnPalabras } from './modelo';
 
 const POR_PAGINA = 50;
 const DE_MUESTRA = 6;
@@ -39,10 +41,11 @@ const conIcono = (items) => items.map(x => (x === '-' ? x : { ...x, Icono: ICONO
  * —la barra, una columna, una celda— añade un paso; las demás enseñan unas filas.
  * `plana`: la respuesta entera, con los pasos de la que parte (`modelo.aplanar`).
  */
-function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActivar, onCambiar, onAnadir, onHasta, onContinuar, onDeshacer, onVerSql, onBuscarArchivo, onDatos }) {
+function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActivar, onCambiar, onAnadir, onHasta, onContinuar, onDeshacer, onVerSql, onBuscarArchivo, onStoryFlow, onDatos }) {
     const { previos, de } = plana;
     const verHasta = activa && hasta !== null ? previos + hasta : null;
-    const { datos, error, pagina, esperando, preparando, refrescando, refrescar, irA, reintentar, revision } = useResultado({ ...plana, titulo: respuesta.titulo }, { activa, visible, cuantas: POR_PAGINA, hasta: verHasta });
+    const enGrafico = respuesta.vista === 'chart';
+    const { datos, error, pagina, esperando, preparando, refrescando, refrescar, irA, reintentar, revision } = useResultado({ ...plana, titulo: respuesta.titulo }, { activa, visible, cuantas: enGrafico ? FILAS_DE_GRAFICO : POR_PAGINA, hasta: verHasta });
     const [falloRefresco, setFalloRefresco] = useState(null);
     const [menu, setMenu] = useState(null);
     const revisado = revision?.clave;
@@ -79,6 +82,9 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
     }, [datos]);
 
     const cols = columnasDe(datos);
+    // Mientras llegan las filas que faltan, lo que hay es una página de la tabla: aún no se dibuja.
+    const g = useMemo(() => (enGrafico && datos && !(datos.hayMas && datos.filas.length < FILAS_DE_GRAFICO) && !datos.desde ? graficoDe(respuesta.grafico, datos) : null), [enGrafico, datos, respuesta.grafico]);
+    const ver = (vista) => { if (vista !== respuesta.vista) onCambiar(respuesta.id, { vista }, `vista|${respuesta.id}`); };
     const tarjeta = (
         <div className="ai-chart">
             <div className="ai-chart-header">
@@ -87,6 +93,11 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
                     <span className="ai-chart-subtitle">{ultima ? nombre : de ? 'All its rows' : 'All rows'}</span>
                 </div>
                 {esperando && datos && <span className="an-esperando"><Cargando enLinea texto="Updating…" /></span>}
+                {activa && datos && (
+                    <div className="seg an-vistas" role="tablist" aria-label="See it as">
+                        {[['table', LuTable, 'Table'], ['chart', LuChartColumn, 'Chart']].map(([id, I, t]) => <button key={id} type="button" role="tab" aria-selected={enGrafico === (id === 'chart')} className={`seg-item${enGrafico === (id === 'chart') ? ' seg-item--active' : ''}`} onClick={() => ver(id)}><I size={12} /> {t}</button>)}
+                    </div>
+                )}
             </div>
 
             {activa && datos && (
@@ -126,12 +137,13 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
                     accion={deArchivo && onBuscarArchivo ? <button type="button" className="btn-secundario btn--peq" onClick={(e) => { e.stopPropagation(); onBuscarArchivo(respuesta.id); }}><LuFileSearch size={12} /> Find the file…</button> : null} />
             ) : !datos ? <Cargando texto={`Reading ${nombre}…`} /> : (
                 <>
-                    <Tabla datos={datos} cuantas={activa ? POR_PAGINA : DE_MUESTRA} viva={activa} onPulsar={activa ? alPulsar : undefined} />
+                    {!enGrafico ? <Tabla datos={datos} cuantas={activa ? POR_PAGINA : DE_MUESTRA} viva={activa} onPulsar={activa ? alPulsar : undefined} />
+                        : g ? <Grafico g={g} datos={datos} activa={activa} onElegir={(grafico) => onCambiar(respuesta.id, { grafico })} onPaso={poner} /> : <Cargando texto="Drawing…" />}
                     <div className="ai-chart-footer">
                         <span className="ai-chart-meta an-pagina" aria-live="polite">
-                            {activa ? textoDePagina({ desde: datos.desde, cuantas: datos.filas.length, total: datos.total, hayMas: datos.hayMas })
+                            {enGrafico ? (g && !g.falta ? `Based on ${contarFilas(datos.filas.length)}${g.repite ? `, adding up those with the same ${g.config.xAxisKey}` : ''}` : '') : activa ? textoDePagina({ desde: datos.desde, cuantas: datos.filas.length, total: datos.total, hayMas: datos.hayMas })
                                 : textoDePagina({ desde: datos.desde, cuantas: Math.min(DE_MUESTRA, datos.filas.length), total: datos.total, hayMas: datos.hayMas || datos.filas.length > DE_MUESTRA })}
-                            {activa && (datos.hayMas || pagina > 0) && (
+                            {activa && !enGrafico && (datos.hayMas || pagina > 0) && (
                                 <>
                                     <button type="button" className="an-icono" title="Previous page" disabled={!pagina || esperando} onClick={() => irA(pagina - 1)}><LuChevronLeft size={12} /></button>
                                     <button type="button" className="an-icono" title="Next page" disabled={!datos.hayMas || esperando} onClick={() => irA(pagina + 1)}><LuChevronRight size={12} /></button>
@@ -141,6 +153,7 @@ function Respuesta({ respuesta, plana, activa, visible, hasta, historia, onActiv
                         </span>
                         {activa && pasos.length > 0 && (
                             <div className="ai-chart-footer-actions">
+                                {enGrafico && g && !g.falta && datos.sql && verHasta === null && <button type="button" className="ai-chart-btn" onClick={() => onStoryFlow(respuesta, g.config, datos.sql)} title="Make a chart file from it, to change anything else about it"><LuPencil size={12} /> Edit in Story Flow</button>}
                                 <button type="button" className="ai-chart-btn" onClick={() => onContinuar(respuesta.id)} title="Keep this one and start another from its result"><LuCornerDownRight size={12} /> Continue in a new answer</button>
                             </div>
                         )}

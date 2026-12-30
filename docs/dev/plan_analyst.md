@@ -96,6 +96,16 @@ cuando la IA contesta algo distinto de lo que se está viendo.
   y cambia con ella. Al quitar la primera, sus pasos pasan a la segunda y el resultado queda igual.
 - **Dec-113 · Deshacer es de la sesión abierta.** Unos 60 cambios, en memoria; se pierde al cerrarla. Vale también para
   una respuesta quitada, no para el nombre de la sesión.
+- **Dec-114 · Analyst sólo elige lo que hace falta para leer el gráfico.** Tipo (seis), eje, valores y color. Se guarda
+  con las claves de Story Flow, así que el mismo gráfico viaja al notebook, al informe y a un `.amoxvis`; lo demás se
+  cambia allí («Edit in Story Flow»). Con más de 500 filas o 40 grupos no se dibuja media verdad: se dice y se ofrece
+  resumir o quedarse con las primeras. Un área empieza en cero.
+- **Dec-115 · Exportar escribe archivos nuevos del proyecto, y nunca encima de otro.** El nombre sale de la sesión y se
+  enseña antes; si ya existe, lleva un número. Es una foto: cambiar luego la sesión no cambia el archivo.
+- **Dec-116 · Una celda por respuesta, no por paso.** Los pasos van en palabras encima y como comentarios dentro. La que
+  continúa otra lee de su celda, si también va; si no, lleva todos sus pasos. Un pivote pide celda `materializada`.
+- **Dec-117 · Lo que llega de Studio empieza una sesión.** Nunca se mete en la que hubiera abierta. Un `.sql` de Analyst
+  vuelve como pasos; cualquier otra consulta de lectura es el punto de partida.
 
 ## 5. Las fases
 
@@ -145,7 +155,7 @@ Excel), y entonces no se puede sumar: hay que ofrecer convertirla en el menú de
 un paso, combinar con otro archivo (avisa si faltan parejas o si se duplican filas).
 *Cierra cuando:* las tareas 1 y 2 del §6 se hacen sin escribir SQL (la 3, mandar el resultado, necesita la exportación de la F3).
 
-**F3 · Ver y llevarse.** Gráfico con Story Flow, **Export session** (notebook, `.sql`, Report Flow, Word),
+**F3 · Ver y llevarse.** *(Hecha el 2026-12-30.)* Gráfico con Story Flow, **Export session** (notebook, `.sql`, Report Flow, Word),
 «Open in Analyst» en Studio.
 *Cierra cuando:* el notebook exportado corre de arriba abajo y da los mismos números.
 
@@ -207,3 +217,4 @@ Si se atascan, se cambia la pantalla antes de seguir. El mockup ya permite proba
 | 2026-12-30 | F0 | `listaDePasos.js` (lista ⇄ `.sql`), `lexicoSql.js` y seis pasos propios en `pasos.js` (calcular, primeras filas, ocultar, renombrar, combinar, comparar). Una huella por bloque, para que mejorar el SQL de un paso en otra versión no dé por «tocados» los archivos de antes. En Data Flow: «00123» deja de ser un número, las comillas en los nombres de columna ya no rompen el paso y `having` admite condiciones (falta su pantalla); 1.340 configuraciones de antes dan el mismo SQL, letra por letra. Dec-108 |
 | 2026-12-30 | F1 | La pantalla: bienvenida con Studio primero, interruptor en la barra de título (las dos vistas siguen abiertas), archivos, sesiones en `.amoxsql/analyst/<id>.json`, tabla de 50 en 50 y el SQL a la vista. Excel, CSV y JSON se copian por detrás de la primera vista; si el archivo cambia, avisa y ofrece Refresh. De paso: soltar un archivo del sistema en Studio vuelve a saber su ruta, y la prueba con Electron levanta su propio Vite si el 5173 es de otro proyecto. Sesión que vuelve igual tras recargar, comprobado en Electron; soltar y Browse con el ratón, sin probar a mano |
 | 2026-12-30 | F2 | Los clics: menú de columna y de celda, barra (Filter, Summarize, Sort, Calculate, Combine, More), un panel por paso, filas y avisos de cada uno en el índice, ver el resultado tras un paso, deshacer y rehacer, continuar en otra respuesta. Paso nuevo `convert` (texto a número o fecha, con las que no se entendieron contadas), que hereda de la F1. Combinar dice cuántas filas quedan sin pareja y si alguna se repite. Las tareas 1 y 2 del §6 pasan en Electron sin escribir SQL; resumir un Parquet de un millón de filas por mes tardó 54 ms del clic a la pantalla. La frase calculada (Dec-107) no está: sigue por decidir. Los menús de celda sólo se abren con el ratón; con el teclado, el filtro de la columna hace lo mismo. Dec-110 a 113 |
+| 2026-12-30 | F3 | Gráfico en cada respuesta (Table / Chart), **Export session** en notebook, `.sql`, Report Flow y Word, y «Open in Analyst» / «Open in Studio». `probarAnalystExportar.mjs` corre el notebook exportado por las rutas del notebook y compara cada celda con la pantalla: siete respuestas, con continuaciones, un orden heredado, un pivote y un cruce, dan los mismos números (también sin las de en medio y desordenadas). De paso: un nombre largo en el explorador ya no pierde un espacio. Sin resolver: «las primeras N» con empates en el orden puede elegir otras filas empatadas |

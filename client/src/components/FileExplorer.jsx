@@ -9,7 +9,7 @@ import {
     LuFileCode2, LuPackage, LuBot,
     LuFolderInput, LuEyeOff, LuExternalLink, LuScissors, LuCheck, LuSquare, LuSquareCheck, LuFiles, LuSparkles,
     LuPresentation, LuPlus, LuEllipsis, LuLink,
-    LuChevronsDownUp, LuChevronRight, LuStar, LuFilter, LuColumns2, LuX,
+    LuChartColumn, LuChevronsDownUp, LuChevronRight, LuStar, LuFilter, LuColumns2, LuX,
 } from "react-icons/lu";
 import DeleteConfirmModal from './DeleteConfirmModal';
 import AlertDialog from './AlertDialog';
@@ -21,6 +21,7 @@ import { useDialog } from './dialogs/DialogProvider';
 import { comoAbrir, recordarApertura, olvidarApertura, moverPreferencia } from '../utils/preferenciaApertura';
 import { tipoDeArchivo } from '../utils/tiposDeArchivo';
 import { vigilar } from '../state/vigilante';
+import { emitir } from '../eventos.js';
 import { leerAmoxvis } from './DataVisualizer/vega/figura';
 import { anidarRelacionados } from '../utils/anidarArchivos';
 import { TIPOS_DE_FILTRO, buscarEnProyecto, carpetasConCambios } from '../utils/filtroDeArchivos';
@@ -1518,6 +1519,11 @@ const FileExplorer = ({ editorSettings = {}, projectPath = '', archivoActivo = n
                     {contextMenu.file.name.match(/\.(csv|tsv|xlsx|xls|parquet|json)$/i) && (
                         <div onClick={() => { olvidarApertura(projectPath, contextMenu.file.path); onQueryFile(contextMenu.file.path); setContextMenu(null); }} className="context-menu-item">
                             <LuSearch size={14} /> Direct query
+                        </div>
+                    )}
+                    {/\.(csv|tsv|xlsx|xlsm|parquet|json|jsonl|ndjson|sql)$/i.test(contextMenu.file.name) && !contextMenu.file.isDirectory && (
+                        <div onClick={() => { emitir('amox_abrir_en_analyst', { ruta: contextMenu.file.path }); setContextMenu(null); }} className="context-menu-item">
+                            <LuChartColumn size={14} /> Open in Analyst
                         </div>
                     )}
                     {contextMenu.file.name.match(/\.(csv|tsv|xlsx|xls|parquet|json)$/i) && (

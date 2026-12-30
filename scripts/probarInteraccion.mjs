@@ -254,7 +254,7 @@ async function foto(pg, nombre) {
     fs.writeFileSync(path.join(process.env.AMOX_CAPTURAS, `${nombre}.png`), Buffer.from(r.result.data, 'base64'));
 }
 
-// ── Analyst (F1 y F2): la otra vista de la misma ventana ─────────────────────────
+// ── Analyst (F1 a F3): la otra vista de la misma ventana ─────────────────────────
 async function analyst(app) {
     console.log('— Analyst');
     fs.writeFileSync(path.join(PROYECTO, 'ventas.csv'), `id,region\n${Array.from({ length: 120 }, (_, i) => `${i},R${i % 3}`).join('\n')}\n`);
@@ -328,8 +328,29 @@ async function analyst(app) {
     e = await app.js(`return { titulo: document.querySelector('.an-ep--act .an-titulo')?.value, filas: document.querySelector('.an-ep--act .an-pagina')?.innerText, studio: !!document.querySelector('.lm-panes') };`);
     bien('al volver a abrir, la sesión está igual y Studio no se carga', e.titulo === 'ventas' && /of 120/.test(e.filas) && !e.studio, e);
     await app.js(AYUDAS);
-    e = await app.js(`${ver} v[0].click(); for (let i = 0; i < 40 && !document.querySelector('.lm-panes'); i++) await t.dormir(200); await t.dormir(2500); return document.querySelectorAll('.tab-item').length - document.querySelectorAll('.an-raiz .tab-item').length;`);
-    bien('y Studio sigue teniendo sus pestañas', e === pestanas, { e, pestanas });
+    // Studio aún no está montado: lo que se le manda espera a que vuelvan sus pestañas.
+    e = await app.js(`window.dispatchEvent(new CustomEvent('amox_nueva_consulta', { detail: { sql: 'SELECT 41 + 1', nombre: 'desde_analyst' } })); for (let i = 0; i < 40 && !document.querySelector('.lm-panes'); i++) await t.dormir(200); await t.dormir(2500); return document.querySelectorAll('.tab-item').length - document.querySelectorAll('.an-raiz .tab-item').length;`);
+    bien('y Studio sigue teniendo sus pestañas, más la que se le mandó', e === pestanas + 1, { e, pestanas });
+
+    console.log('— Analyst: ver y llevarse');
+    e = await app.js(`${A} ${ver} v[1].click(); await clic('.ddr-ind-preg', 'tienda'); await hasta(() => filas().includes('Centro:50:45:5'));
+      await clic('.an-vistas .seg-item', 'Chart'); await hasta(() => document.querySelector('.an-ep--act .an-figura canvas, .an-ep--act .an-figura svg')); const pie = document.querySelector('.an-ep--act .ai-chart-footer')?.innerText; await clic('.an-vistas .seg-item', 'Table'); const t2 = await queDe('Centro:50:45:5 Norte:30:40:-10 Sur:20:NULL:NULL'); await clic('.an-vistas .seg-item', 'Chart'); await t.dormir(900);
+      return { quieto: !document.querySelector('.an-ep--act .an-esperando'), pie, t2, mandos: document.querySelectorAll('.an-ep--act .an-mando').length };`);
+    bien('una respuesta se ve como gráfico, y vuelve a tabla', /Based on 3 rows/.test(e.pie) && e.t2 === true && e.mandos >= 3 && e.quieto, e);
+    await foto(app, 'analyst-grafico');
+    const exportar = (que, texto = '') => app.js(`${A} await clic('.ddr-ind-salidas .ddr-ind-item', '${que}'); const b = await hasta(() => [...document.querySelectorAll('.an-exp .btn-primario')].find(x => !x.disabled && /^Export/.test(x.textContent))); await t.dormir(300);
+      const destino = document.querySelector('.an-exp-destino').innerText.replace('In the project: ', ''); ${texto} b.click(); await hasta(() => !document.querySelector('.an-exp'), 20000); return destino;`);
+    const estan = [];
+    for (const que of ['Save as notebook', 'Save as SQL', 'Send to Report Flow', 'Save as Word']) estan.push(await exportar(que));
+    bien('la sesión se lleva en los cuatro formatos', estan.length === 4 && estan.every(f => f && fs.existsSync(path.join(PROYECTO, f)) && (f.endsWith('/') ? fs.readdirSync(path.join(PROYECTO, f)).length === 2 : fs.statSync(path.join(PROYECTO, f)).size > 0)) && estan.every(f => /^ventas[./]/.test(f)) && fs.readFileSync(path.join(PROYECTO, estan[3])).subarray(0, 2).toString() === 'PK', estan);
+    const cuaderno = fs.readFileSync(path.join(PROYECTO, estan[0]), 'utf8');
+    bien('el notebook trae las dos respuestas con pasos, y la segunda lee de la primera', (cuaderno.match(/```sql/g) || []).length === 2 && /FROM "tienda"/.test(cuaderno), cuaderno.slice(0, 900));
+    e = await app.js(`${A} ${ver} (await hasta(() => [...document.querySelectorAll('button')].filter(x => x.textContent.trim() === 'Open in Studio' && x.offsetParent).pop())).click(); await hasta(() => v[0].classList.contains('seg-item--active')); await t.dormir(1500); return [...document.querySelectorAll('.tab-item')].filter(x => !x.closest('.an-raiz')).map(x => x.innerText);`);
+    bien('y se abre en Studio desde el aviso', e.length === pestanas + 2, e);
+    e = await app.js(`${A} const n = document.querySelectorAll('.an-raiz .tab-item').length; const f = await hasta(() => t.fila('uno.sql')); f.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 200, clientY: 300 }));
+      (await hasta(() => [...document.querySelectorAll('.context-menu-item')].find(x => /Open in Analyst/.test(x.textContent)))).click(); await hasta(() => filas().startsWith('0:0 1:2')); return { n, m: document.querySelectorAll('.an-raiz .tab-item').length, titulo: [...document.querySelectorAll('.an-ep--act .an-titulo')].find(x => x.offsetParent)?.value };`);
+    bien('«Open in Analyst» sobre un .sql empieza otra sesión con esa consulta', e.m === e.n + 1 && e.titulo === 'uno', e);
+    await app.js(`${ver} v[0].click(); await t.dormir(600);`);     // las fases que siguen son de Studio
 }
 
 // ── Fase 1: que nada se pierda ni se bloquee ────────────────────────────────

@@ -19,7 +19,8 @@ import FuentesExplorador from './fuentes/FuentesExplorador';
 import OtrosProyectos from './OtrosProyectos';
 import DestinosDeEntrega from './fuentes/DestinosDeEntrega';
 import { VersionesDelLago, NuevoLago, ComoEstaba, esLago } from './lago/Lago';
-import { LuWaves, LuPuzzle, LuHistory as LuVersiones } from 'react-icons/lu';
+import { emitir } from '../eventos.js';
+import { LuChartColumn, LuWaves, LuPuzzle, LuHistory as LuVersiones } from 'react-icons/lu';
 
 import { Cargando, Vacio } from './base/Estados';
 import Menu from './base/Menu';
@@ -597,6 +598,9 @@ const DatabaseExplorer = ({ currentDb, onRefresh, onTablesLoaded, onSelectQuery,
                         setContextMenu(null);
                     }}>
                         <LuEye size={14} /> Preview table
+                    </div>
+                    <div className="ctx-menu-item" onClick={() => { emitir('amox_abrir_en_analyst', { esquema: contextMenu.schema, tabla: contextMenu.tableName }); setContextMenu(null); }}>
+                        <LuChartColumn size={14} /> Open in Analyst
                     </div>
                     <div className="ctx-menu-item" onClick={() => {
                         navigator.clipboard.writeText(displayName(contextMenu.schema, contextMenu.tableName));

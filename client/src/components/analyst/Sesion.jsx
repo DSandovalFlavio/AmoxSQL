@@ -1,5 +1,5 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { LuChartColumn, LuCircleAlert, LuCircleCheck, LuCircleDashed, LuCopy, LuCornerDownRight, LuFileSpreadsheet, LuPencil, LuPlus, LuTable, LuX, LuCode } from 'react-icons/lu';
+import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { LuChartColumn, LuCircleAlert, LuCircleCheck, LuCircleDashed, LuCopy, LuCornerDownRight, LuFileSpreadsheet, LuPencil, LuPlus, LuShare2, LuTable, LuX, LuCode } from 'react-icons/lu';
 import { Cargando, Vacio } from '../base/Estados';
 import Menu from '../base/Menu';
 import { useToast } from '../ToastProvider';
@@ -7,14 +7,20 @@ import { resaltarSql } from '../funciones/fichaDeFuncion';
 import Respuesta, { MenuDeClics } from './Respuesta';
 import { pasosQueHay } from './barra';
 import Paso from './Paso';
+import { FORMATOS } from './formatos';
+import { sinPasos } from './exportar.js';
+import { emitir } from '../../eventos.js';
 import { columnasDe, PASOS, textoDeAviso } from './clics';
 import { aplanar, conCambio, conRespuesta, continuacion, filas, nombreDeOrigen } from './modelo';
+
+// El editor de láminas, Word y el gráfico pesan: se cargan al exportar.
+const Exportar = lazy(() => import('./DialogoExportar'));
 
 /**
  * Una sesión, compuesta como Deep Dive (Dec-106): el índice con las respuestas y los pasos de la
  * abierta, la columna de lectura, y a la derecha —sólo si se pide— el paso que se edita o el SQL.
  */
-function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tablas, onDeshacer, onOrigen, onOtroArchivo, onBuscarArchivo, onBorrarRespuesta }) {
+function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tablas, onDeshacer, onOrigen, onOtroArchivo, onBuscarArchivo, onBorrarRespuesta, onAbrirEnStudio }) {
     const toast = useToast();
     const { id: idSesion } = sesion;
     const cambiar = useCallback((fn, clave) => cambiarLa(idSesion, fn, clave), [cambiarLa, idSesion]);
@@ -25,6 +31,7 @@ function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tabla
     const [foco, setFoco] = useState({ de: null, paso: null, hasta: null });
     const [nombrando, setNombrando] = useState(null);
     const [menu, setMenu] = useState(null);
+    const [exportando, setExportando] = useState(null);
     const [menuPasos, setMenuPasos] = useState(null);
     const cerrarMenuPasos = useCallback(() => setMenuPasos(null), []);
     // De cada respuesta, lo que el índice y el panel necesitan de su resultado.
@@ -58,8 +65,9 @@ function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tabla
     }, clave && clave !== 'mismo' ? `${foco.de}|${foco.paso}|${clave}` : clave), [cambiar, foco.de, foco.paso]);
     const continuar = useCallback((id) => { cambiar(s => conRespuesta(s, continuacion(s.respuestas.find(r => r.id === id)))); cerrarPaso(); }, [cambiar, cerrarPaso]);
 
-    const cambiarRespuesta = useCallback((id, cambios) => cambiar(s => conCambio(s, id, cambios)), [cambiar]);
+    const cambiarRespuesta = useCallback((id, cambios, clave) => cambiar(s => conCambio(s, id, cambios), clave), [cambiar]);
     const activar = useCallback((id) => cambiar(s => (s.activa === id ? s : { ...s, activa: id })), [cambiar]);
+    const enStoryFlow = useCallback((r, config, sql) => emitir('amox_create_chart', { title: r.titulo, query: sinPasos(sql), config: { ...config, chartTitle: r.titulo, ...(/[.?!…]$/.test(r.titulo) ? { titleMark: false } : {}) } }), []);
     const mostrarSql = useCallback(() => { setVerSql(v => !v || editando !== null); cerrarPaso(); }, [editando, cerrarPaso]);
 
     // La abierta, a la vista: al elegirla y cuando llega su tabla (antes no tiene alto).
@@ -83,6 +91,7 @@ function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tabla
                         onKeyDown={(e) => { if (e.key === 'Enter') renombrar(); else if (e.key === 'Escape') { e.stopPropagation(); setNombrando(null); } }} />
                 )}
                 <span className="ddr-cab-der">
+                    <button type="button" className="btn-secundario btn--peq" disabled={!respuestas.length} onClick={() => setExportando('notebook')}><LuShare2 size={12} /> Export…</button>
                     <button type="button" className={`ddr-interruptor${verSql && editando === null ? ' ddr-interruptor--on' : ''}`} role="switch" aria-checked={verSql && editando === null} onClick={mostrarSql}><i /> Show SQL</button>
                 </span>
             </header>
@@ -99,7 +108,7 @@ function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tabla
                             return (
                                 <div key={r.id} className={`ddr-ind-ep ${abierta ? 'an-ind-act' : 'an-ind-otra'}`}>
                                     <div className="ddr-ind-paso">
-                                        <button type="button" className="ddr-ind-preg" onClick={() => activar(r.id)} aria-current={abierta || undefined} title={r.titulo}><LuTable size={12} /><span>{r.titulo}</span></button>
+                                        <button type="button" className="ddr-ind-preg" onClick={() => activar(r.id)} aria-current={abierta || undefined} title={r.titulo}>{r.vista === 'chart' ? <LuChartColumn size={12} /> : <LuTable size={12} />}<span>{r.titulo}</span></button>
                                         <button type="button" className="an-icono an-icono--fila" onClick={() => onBorrarRespuesta(idSesion, r)} title="Remove this answer"><LuX size={12} /></button>
                                     </div>
                                     {abierta && (
@@ -138,6 +147,12 @@ function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tabla
                             <LuPlus size={14} /><span>New answer</span>
                         </button>
                     </div>
+                    {respuestas.length > 0 && (
+                        <div className="ddr-ind-salidas">
+                            <div className="ddr-ind-t">Deliverables</div>
+                            {FORMATOS.map(f => <button key={f.id} type="button" className="ddr-ind-item" onClick={() => setExportando(f.id)}><f.Icono size={14} /><span>{f.accion}</span></button>)}
+                        </div>
+                    )}
                 </nav>
 
                 <section className="ddr-informe" ref={informe}>
@@ -147,7 +162,7 @@ function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tabla
                             {sesion.respuestas.map(r => (
                                 <Respuesta key={r.id} respuesta={r} plana={planas[r.id]} activa={r.id === sesion.activa} visible={visible} hasta={r.id === sesion.activa ? hasta : null} historia={r.id === sesion.activa ? historia : null}
                                     onActivar={activar} onCambiar={cambiarRespuesta} onAnadir={anadir} onHasta={ponerHasta} onContinuar={continuar} onDeshacer={deshacer}
-                                    onVerSql={mostrarSql} onBuscarArchivo={buscarArchivo} onDatos={alLlegar} />
+                                    onVerSql={mostrarSql} onBuscarArchivo={buscarArchivo} onStoryFlow={enStoryFlow} onDatos={alLlegar} />
                             ))}
                         </div>
                     </div>
@@ -166,12 +181,13 @@ function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tabla
                             <button type="button" className="ddp-cerrar" onClick={mostrarSql} title="Close"><LuX size={14} /></button>
                         </div>
                         <div className="ddp-cuerpo">
-                            {suyos?.sql ? <pre className="an-codigo">{resaltarSql(suyos.sql.split('\n/* amoxsql:analyst')[0].trim()).map((p, i) => (p.clase ? <span key={i} className={`fnd-sql-${p.clase}`}>{p.texto}</span> : p.texto))}</pre>
+                            {suyos?.sql ? <pre className="an-codigo">{resaltarSql(sinPasos(suyos.sql)).map((p, i) => (p.clase ? <span key={i} className={`fnd-sql-${p.clase}`}>{p.texto}</span> : p.texto))}</pre>
                                 : suyos?.pasos?.some(p => p.falta) ? <p className="ddp-vacio">A step is not finished yet, so there is no query for the whole answer.</p>
                                     : suyos ? <p className="ddp-vacio">There is no query to show while this answer cannot be calculated.</p> : <Cargando />}
                         </div>
                         {suyos?.sql && (
                             <div className="an-pie-panel">
+                                <button type="button" className="btn-texto btn--peq" onClick={() => emitir('amox_nueva_consulta', { sql: suyos.sql })}><LuCode size={12} /> Open in Studio</button>
                                 <button type="button" className="btn-secundario btn--peq" onClick={() => navigator.clipboard.writeText(suyos.sql).then(() => toast.success('SQL copied'), () => toast.error('The SQL could not be copied'))}><LuCopy size={12} /> Copy</button>
                             </div>
                         )}
@@ -179,6 +195,7 @@ function Sesion({ sesion, visible, cambiar: cambiarLa, historia, archivos, tabla
                 )}
             </div>
 
+            {exportando && <Suspense fallback={null}><Exportar sesion={sesion} planas={planas} datos={datos} formato={exportando} onCerrar={() => setExportando(null)} onAbrir={onAbrirEnStudio} /></Suspense>}
             {menuPasos && <MenuDeClics menu={menuPasos} onCerrar={cerrarMenuPasos} onPaso={(p) => anadir(activa.id, p, menuPasos.antesDe)} />}
             {menu && (
                 <Menu x={menu.x} y={menu.y} onCerrar={() => setMenu(null)} etiqueta="New answer from">

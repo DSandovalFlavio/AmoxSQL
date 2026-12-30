@@ -122,5 +122,49 @@ igual('y rehacer', m.volver(v1.historia, v1.sesion, false).sesion.respuestas, [4
 igual('sin nada que deshacer', m.volver(m.HISTORIA, con(0)), null);
 igual('un cambio nuevo olvida lo rehecho', m.anotar(v1.historia, con(1)).adelante, []);
 
+// El gráfico de una respuesta.
+const g = await import('../client/src/components/analyst/grafico.js');
+const REG = { columnas: ['region', 'ventas'], tipos: { region: 'VARCHAR', ventas: 'DOUBLE' }, filas: [{ region: 'Sur', ventas: 9 }, { region: 'Norte', ventas: 5 }, { region: 'Centro', ventas: 1 }], hayMas: false };
+const barras = g.graficoDe(undefined, REG);
+igual('sin elegir nada: barras, y en el orden de la tabla', [barras.config.chartType, barras.config.xAxisKey, barras.config.yAxisKeys, barras.config.sortMode, barras.repite], ['bar', 'region', ['ventas'], 'natural', false]);
+const MES = { columnas: ['mes', 'ventas'], tipos: { mes: 'DATE', ventas: 'DOUBLE' }, filas: Array.from({ length: 9 }, (_, i) => ({ mes: `2025-0${i + 1}-01`, ventas: 100 + i })), hayMas: false };
+igual('con fechas, una línea en orden', [g.graficoDe(null, MES).config.chartType, g.graficoDe(null, MES).config.sortMode], ['line', 'x-asc']);
+igual('un área empieza en cero', g.graficoDe({ chartType: 'area' }, MES).config.zeroBaseline, 'on');
+igual('una columna que ya no está se cambia por otra', g.graficoDe({ chartType: 'line', xAxisKey: 'canal', yAxisKeys: ['meta'], splitByKey: 'x' }, REG).config.yAxisKeys, ['ventas']);
+igual('puntos con texto en el eje no se puede', g.graficoDe({ chartType: 'scatter', xAxisKey: 'region', yAxisKeys: ['ventas'] }, REG).config.chartType, 'bar');
+igual('demasiadas filas', g.graficoDe(null, { ...REG, hayMas: true }).falta, 'filas');
+igual('ningún número', g.graficoDe(null, { columnas: ['a', 'b'], tipos: { a: 'VARCHAR', b: 'VARCHAR' }, filas: [{ a: 1, b: 2 }, { a: 3, b: 4 }] }).falta, 'numero');
+igual('una sola fila', g.graficoDe(null, { ...REG, filas: REG.filas.slice(1, 2) }).falta, 'grupos');
+const MUCHOS = { ...REG, filas: Array.from({ length: 60 }, (_, i) => ({ region: `r${i}`, ventas: i })) };
+igual('demasiadas barras, y se puede cambiar', [g.graficoDe(null, MUCHOS).falta, g.graficoDe(null, MUCHOS).n, !!g.graficoDe(null, MUCHOS).config], ['muchos', 60, true]);
+igual('si suma filas del mismo grupo, lo dice', g.graficoDe({ chartType: 'bar', xAxisKey: 'region', yAxisKeys: ['ventas'], splitByKey: '' }, { ...REG, filas: [...REG.filas, REG.filas[0]] }).repite, true);
+igual('elegir guarda lo que se ve', g.elegir(barras.config, { chartType: 'donut' }), { chartType: 'donut', xAxisKey: 'region', yAxisKeys: ['ventas'], splitByKey: '' });
+
+// Cancelar mientras se lee la respuesta es cancelar, y no una respuesta vacía (la ventana caía).
+const dice = (r) => m.loQueDice(r).catch(x => `${x.name}: ${x.message}`);
+igual('un corte a mitad de la respuesta', await dice({ ok: true, json: async () => { throw new DOMException('cortada', 'AbortError'); } }), 'AbortError: cortada');
+igual('un error sin JSON', await dice({ ok: false, status: 502, json: async () => { throw new SyntaxError('x'); } }), 'Error: The server answered 502');
+
+// Exportar.
+const e = await import('../client/src/components/analyst/exportar.js');
+const { leerCuaderno } = await import('../client/src/utils/cuadernoFile.js');
+const { parseDeck } = await import('../client/src/utils/deckParser.js');
+const RX = { id: 'a', titulo: '¿Qué *vendió* más?', nombre: 'que_vendio', origen: O, frases: ['Sum of `x` | y'], todas: ['Sum of `x` | y'], celda: 'SELECT 1', consulta: 'SELECT 1', archivo: 'SELECT 1', materializada: true, lee: null, grafico: barras.config };
+const RY = { ...RX, id: 'b', titulo: 'Otra', nombre: 'otra', lee: 'que_vendio', grafico: null, materializada: false };
+const nb = e.aNotebook({ titulo: 'Mi *sesión*', respuestas: [RX, RY] });
+const leido = leerCuaderno(nb.texto).celdas;
+igual('el notebook: texto y celda por respuesta (el título va con el primer texto)', leido.map(x => x.tipo), ['texto', 'sql', 'texto', 'sql']);
+igual('sus celdas', leido.filter(x => x.tipo === 'sql').map(x => [x.nombre, !!x.materializada]), [['que_vendio', true], ['otra', false]]);
+igual('un asterisco del título es un asterisco', leido[0].contenido.includes('## ¿Qué \\*vendió\\* más?'), true);
+igual('la que continúa dice de cuál', leido[2].contenido.includes('Starts from “¿Qué'), true);
+igual('el gráfico va en el estado de su celda', Object.keys(nb.estado.celdas), ['n:que_vendio']);
+const datosX = { ...REG, filas: [...REG.filas, { region: 'a|b', ventas: null }], total: 40 };
+const dk = e.aDeck({ titulo: 'T: "x"', graficos: 'charts/t', respuestas: [{ ...RX, datos: datosX }, { ...RY, datos: datosX }], escribirGrafico: (c) => JSON.stringify(c), fecha: new Date(2026, 0, 2) });
+const deck = parseDeck(dk.texto);
+igual('el informe: portada y una lámina por respuesta', [deck.slides.length, deck.meta?.title ?? deck.frontMatter?.title], [3, 'T: "x"']);
+igual('el gráfico, con su consulta', [dk.graficos[0].ruta, JSON.parse(dk.graficos[0].texto).query], ['charts/t_1.amoxvis', 'SELECT 1']);
+igual('la tabla dice cuánto falta y no se rompe con una barra', [dk.texto.includes('*Showing 4 of 40 rows.*'), dk.texto.includes('a\\|b')], [true, true]);
+igual('los nombres de los .sql', e.aSql({ base: 'B', respuestas: [RX, { ...RX }] }).map(x => x.ruta), ['B/¿Qué vendió más.sql', 'B/¿Qué vendió más 2.sql']);
+
 console.log(`\n${bien} bien, ${mal} mal`);
 process.exit(mal ? 1 : 0);

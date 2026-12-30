@@ -897,6 +897,9 @@ const EditorPane = ({
                                                 <div className="ep-action-dropdown-item" onClick={() => { setShowAiMeta(true); setShowExportMenu(false); }}>
                                                     Metadata for AI…
                                                 </div>
+                                                <button type="button" className="ep-action-dropdown-item" onClick={() => { emitir('amox_abrir_en_analyst', { sql: activeTab.content, titulo: String(activeTab.name || '').replace(/\.sql$/i, '') }); setShowExportMenu(false); }}>
+                                                    Open in Analyst
+                                                </button>
                                             </div>
                                         )}
                                     </div>

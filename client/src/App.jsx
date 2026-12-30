@@ -144,10 +144,10 @@ function Shell() {
     setVistas(x => (x[v] ? x : { ...x, [v]: true }));
     recordarVista(proyectoRef.current, v);
   }, []);
-  /** Lo que se abre en Studio desde cualquier parte: se muestra y se espera a que esté montado. */
+  /** Lo que se abre en Studio desde cualquier parte: se muestra y se espera a que esté montado y con sus pestañas. */
   const enStudio = useCallback(async () => {
     if (vistaRef.current !== 'studio') cambiarVista('studio');
-    for (let i = 0; !layoutRef.current && i < 100; i++) await new Promise(r => setTimeout(r, 30));
+    for (let i = 0; !layoutRef.current?.restaurado() && i < 200; i++) await new Promise(r => setTimeout(r, 30));
     return layoutRef.current;
   }, [cambiarVista]);
 
@@ -1121,9 +1121,9 @@ function Shell() {
     }
   }, []);
 
-  const handleExportAmoxvis = useCallback(async (title, query, config) => {
+  const handleExportAmoxvis = useCallback(async (title, query, config, prefijo = 'AI_') => {
     const safeTitle = (title || 'chart').replace(/[^a-z0-9]/gi, '_').toLowerCase();
-    const filename = `AI_${safeTitle}_${Date.now()}.amoxvis`;
+    const filename = `${prefijo}${safeTitle}_${Date.now()}.amoxvis`;
     // El mismo archivo que escribe Story Flow: Vega-Lite con la consulta y los
     // paneles en usermeta (plan_graficos_vega_lite.md, Dec-69).
     const amoxvisContent = escribirAmoxvis({ ...(config || {}), query: query || '' });
@@ -1138,7 +1138,7 @@ function Shell() {
       const data = await response.json();
       if (data.error) throw new Error(data.error);
 
-      layoutRef.current?.openFile(filename, JSON.stringify(amoxvisContent, null, 2), 'amoxvis');
+      (await enStudio())?.openFile(filename, JSON.stringify(amoxvisContent, null, 2), 'amoxvis');
       setFileRefreshTrigger(t => t + 1);
       toast.success(`Exported chart to ${filename}`);
     } catch (err) {
@@ -1146,11 +1146,18 @@ function Shell() {
     }
   }, [toast]);
 
+  // «Open in Analyst» desde cualquier parte de Studio (F3): se muestra y se espera a que esté montado.
+  useEffect(() => escuchar('amox_abrir_en_analyst', async (detalle) => {
+    cambiarVista('analyst');
+    for (let i = 0; !analystRef.current && i < 200; i++) await new Promise(r => setTimeout(r, 30));
+    analystRef.current?.desdeStudio(detalle);
+  }), [cambiarVista]);
+
   // Create a new editable .amoxvis chart tab on request (e.g. "Plot" from the data profiler).
   useEffect(() => {
     const handler = (e) => {
       const { title, query, config } = e.detail || {};
-      if (query) handleExportAmoxvis(title || 'chart', query, config || {});
+      if (query) handleExportAmoxvis(title || 'chart', query, config || {}, '');
     };
     window.addEventListener('amox_create_chart', handler);
     return () => window.removeEventListener('amox_create_chart', handler);
@@ -1420,7 +1427,7 @@ function Shell() {
       {appPhase === PHASE.IDE && vistas.analyst && (
         <Suspense fallback={vista === 'analyst' ? <Cargando texto="Opening Analyst…" /> : null}>
           <Analyst key={projectPath} ref={analystRef} projectPath={projectPath} visible={vista === 'analyst'}
-            conNombres={!!editorSettings.activityBarLabels} onAjustes={abrirAjustes} />
+            conNombres={!!editorSettings.activityBarLabels} onAjustes={abrirAjustes} onAbrirEnStudio={handleFileOpen} />
         </Suspense>
       )}
 

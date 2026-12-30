@@ -27,13 +27,17 @@ export default function useResultado(respuesta, { activa, visible, cuantas, hast
     const [refrescando, setRefrescando] = useState(false);
     const hecho = useRef(null);
 
-    const peticion = `${pagina}|${vuelta}|${clave}`;
+    const peticion = `${pagina}|${cuantas}|${vuelta}|${clave}`;
     useEffect(() => {
-        if (!visible || hecho.current === peticion) return undefined;
-        const corte = new AbortController();
-        setEsperando(true);
+        if (!visible) return undefined;
         // Lo último que se sabe de estas mismas filas: su total no se vuelve a contar al pasar página.
         const antes = r.clave === clave ? r.datos : null;
+        // De tabla a gráfico y al revés, si ya estaban todas no hay nada que pedir.
+        const todas = antes && antes.vuelta === vuelta && !pagina && !antes.desde && !antes.hayMas && antes.filas.length <= cuantas;
+        // Ya está: también al volver a la de antes sin haber esperado a la otra.
+        if (hecho.current === peticion || todas) { hecho.current = peticion; setEsperando(false); return undefined; }
+        const corte = new AbortController();
+        setEsperando(true);
         const sabido = antes && antes.vuelta === vuelta ? antes.total : null;
         verRespuesta({ origen, pasos, titulo, hasta, desde: pagina * cuantas, cuantas, contar: sabido === null }, corte.signal)
             .then((d) => { hecho.current = peticion; setR({ clave, error: null, datos: { ...d, total: d.total ?? sabido, vuelta } }); setEsperando(false); })

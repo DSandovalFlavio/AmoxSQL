@@ -20,8 +20,9 @@ async function listar(raiz) {
             const abs = path.join(dir, it.name);
             if (it.isDirectory()) { if (!FUERA(it.name)) await rec(abs); continue; }
             const formato = formatoDe(it.name);
-            // Un `.txt` casi nunca son datos; `~$libro.xlsx` es el cerrojo de Excel.
-            if (!formato || /\.txt(\.gz)?$/i.test(it.name) || it.name.startsWith('~$') || it.name.startsWith('.')) continue;
+            // Un `.txt` casi nunca son datos; `~$libro.xlsx` es el cerrojo de Excel, y
+            // `.sqlnb.state.json`, cómo se ve un notebook.
+            if (!formato || /\.txt(\.gz)?$/i.test(it.name) || it.name.startsWith('~$') || it.name.endsWith('.sqlnb.state.json') || it.name.startsWith('.')) continue;
             try {
                 const st = await fs.promises.stat(abs);
                 salida.push({ nombre: it.name, ruta: path.relative(raiz, abs).split(path.sep).join('/'), formato, bytes: st.size, modificado: st.mtime.toISOString() });

@@ -213,14 +213,15 @@ function cellWidth(numColumns) {
     return { size: Math.floor(100 / numColumns), type: WidthType.PERCENTAGE };
 }
 
-function buildResultTable(data, maxRows = 200) {
+function buildResultTable(data, maxRows = 200, { total = data?.length, derecha = [] } = {}) {
     if (!data || data.length === 0) return null;
     const columns = Object.keys(data[0]);
     const width = cellWidth(columns.length);
+    const alinear = (col) => (derecha.includes(col) ? AlignmentType.END : undefined);
 
     const headerRow = new TableRow({
         children: columns.map((col) => new TableCell({
-            children: [new Paragraph({ children: [new TextRun({ text: col, bold: true })] })],
+            children: [new Paragraph({ alignment: alinear(col), children: [new TextRun({ text: col, bold: true })] })],
             shading: { type: ShadingType.CLEAR, fill: 'F1F3F5' },
             margins: { top: 80, bottom: 80, left: 100, right: 100 },
             width,
@@ -229,7 +230,7 @@ function buildResultTable(data, maxRows = 200) {
 
     const bodyRows = data.slice(0, maxRows).map((row) => new TableRow({
         children: columns.map((col) => new TableCell({
-            children: [new Paragraph({ children: [new TextRun({ text: formatCellValue(row[col]) })] })],
+            children: [new Paragraph({ alignment: alinear(col), children: [new TextRun({ text: formatCellValue(row[col]) })] })],
             margins: { top: 60, bottom: 60, left: 100, right: 100 },
             width,
         })),
@@ -237,9 +238,10 @@ function buildResultTable(data, maxRows = 200) {
 
     const nodes = [new Table({ rows: [headerRow, ...bodyRows], width: { size: 100, type: WidthType.PERCENTAGE }, borders: TABLE_BORDERS })];
 
-    if (data.length > maxRows) {
+    const puestas = Math.min(data.length, maxRows);
+    if (total > puestas) {
         nodes.push(new Paragraph({
-            children: [new TextRun({ text: `Showing first ${maxRows.toLocaleString()} of ${data.length.toLocaleString()} rows`, italics: true, color: '888888', size: 18 })],
+            children: [new TextRun({ text: `Showing first ${puestas.toLocaleString()} of ${total.toLocaleString()} rows`, italics: true, color: '888888', size: 18 })],
             spacing: { before: 80, after: 160 },
         }));
     } else {
@@ -421,10 +423,14 @@ async function markdownToDocxNodes(markdown) {
  * @param {Array} cells - Array of { id, type, content }
  * @param {Object} results - Map of cellId → { data, executionTime, error }
  * @param {boolean} hideCode - Whether SQL code blocks should be hidden
+ * @param {string} baseName - File name, without the extension
+ * @param {object} [op] `titulo`: the document's title. `devolver`: give the Blob back instead of
+ *   downloading it. With them, a result may bring its own `figura` ({ dataUrl, width, height },
+ *   drawn off screen), its real `total` and the columns that go to the right (`derecha`).
  */
-export async function generateWordReport(cells, results, hideCode = false, baseName = '') {
+export async function generateWordReport(cells, results, hideCode = false, baseName = '', { titulo = 'AmoxSQL Report', devolver = false } = {}) {
     const docChildren = [
-        new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: 'AmoxSQL Report' })], spacing: { after: 80 } }),
+        new Paragraph({ heading: HeadingLevel.TITLE, children: [new TextRun({ text: titulo })], spacing: { after: 80 } }),
         new Paragraph({ children: [new TextRun({ text: `Generated on ${new Date().toLocaleString()}`, color: '888888', size: 18 })], spacing: { after: 320 } }),
     ];
 
@@ -446,7 +452,13 @@ export async function generateWordReport(cells, results, hideCode = false, baseN
                 });
             }
 
-            if (result?.data?.length > 0) {
+            if (result?.figura) {
+                const { width, height } = fitDimensions(result.figura.width, result.figura.height);
+                docChildren.push(new Paragraph({
+                    children: [new ImageRun({ type: 'png', data: dataUrlToUint8Array(result.figura.dataUrl), transformation: { width, height } })],
+                    alignment: AlignmentType.CENTER, spacing: { before: 80, after: 200 },
+                }));
+            } else if (result?.data?.length > 0) {
                 const activeView = detectCellViewMode(cell.id);
                 if (activeView === 'chart') {
                     const captured = await captureCellChart(cell.id);
@@ -480,7 +492,7 @@ export async function generateWordReport(cells, results, hideCode = false, baseN
                         docChildren.push(...(buildResultTable(result.data) || []));
                     }
                 } else {
-                    docChildren.push(...(buildResultTable(result.data) || []));
+                    docChildren.push(...(buildResultTable(result.data, 200, result) || []));
                 }
             }
 
@@ -511,6 +523,7 @@ export async function generateWordReport(cells, results, hideCode = false, baseN
     });
 
     const blob = await Packer.toBlob(doc);
+    if (devolver) return blob;
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

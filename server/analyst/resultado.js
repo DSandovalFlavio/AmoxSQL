@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const excel = require('../excel');
 const { formatoDe } = require('../fuentes');
-const { construir, componer, falta, frase, sqlDeOrigen, columnasQueUsa, mismoNombre, TIPOS } = require('../flujos/listaDePasos');
+const { construir, componer, abrir: abrirLista, falta, frase, sqlDeOrigen, columnasQueUsa, mismoNombre, TIPOS } = require('../flujos/listaDePasos');
 const { col, juntaDe, convertido } = require('../flujos/pasos');
 const copias = require('./copias');
 
@@ -73,6 +73,18 @@ function abrir(raiz, ruta) {
         const opciones = antes && (!antes.hoja || hojas.includes(antes.hoja)) ? antes : {};
         return { origen: { ...origen, excel: { ...opciones, ...(opciones.hoja || opciones.hojas ? {} : { hoja: hojas[0] }) } }, hojas };
     } catch (e) { throw explicar(e, o); }
+}
+
+/** Una consulta en una respuesta nueva: los pasos que lleva, si la escribió Analyst, o ella entera de partida. */
+function abrirSql(raiz, { ruta, sql }) {
+    let texto = sql;
+    if (ruta) {
+        const donde = path.isAbsolute(ruta) ? ruta : path.join(raiz, ruta);
+        try { texto = fs.readFileSync(donde, 'utf8'); } catch { throw new ErrorDeAnalyst('no_existe', `${nombre(ruta)} could not be read.`); }
+    }
+    const r = abrirLista(texto);
+    if (!r.ok) throw new ErrorDeAnalyst('formato', `Analyst starts from one query that reads data. ${r.motivo}.`);
+    return { titulo: r.doc.titulo || (ruta ? nombre(ruta).replace(/\.sql$/i, '') : ''), origen: r.doc.origen, pasos: r.doc.pasos };
 }
 
 /** Las hojas de un libro, o nada: no poder leerlas ya lo dirá la tabla. */
@@ -326,4 +338,4 @@ async function preparar(db, raiz, origenDado, { refrescar = false } = {}) {
     }
 }
 
-module.exports = { ver, columnas, valores, revisar, preparar, abrir, ErrorDeAnalyst, CARRIL, POR_PAGINA };
+module.exports = { ver, columnas, valores, revisar, preparar, abrir, abrirSql, ErrorDeAnalyst, CARRIL, POR_PAGINA };

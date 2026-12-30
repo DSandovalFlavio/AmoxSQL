@@ -9,7 +9,7 @@
  * `.amoxdeck` directly (same relationship Story Flow has with its `.amoxvis`
  * JSON).
  */
-import { parseAmoxChartBlock } from './deckParser';
+import { parseAmoxChartBlock } from './deckParser.js';
 
 const CHART_PLACEHOLDER = 'charts/example.amoxvis';
 // `\r?\n` y no `\n`: en Windows un .amoxdeck guardado por cualquier editor

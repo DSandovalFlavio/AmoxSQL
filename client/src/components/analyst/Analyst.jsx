@@ -8,7 +8,7 @@ import { rutaDeArchivoSoltado } from '../../utils/archivoSoltado';
 import Inicio from './Inicio';
 import Sesion from './Sesion';
 import { Archivos, Sesiones } from './Lateral';
-import { abrirArchivo, borrarSesion, guardarSesion, leerSesion, listarArchivos, listarSesiones, listarTablas } from './api';
+import { abrirArchivo, abrirSql, borrarSesion, guardarSesion, leerSesion, listarArchivos, listarSesiones, listarTablas } from './api';
 import { coincide, teclasDe } from '../../utils/atajos';
 import { anotar, conCambio, conRespuesta, crearColaDeGuardado, esDeDatos, guardarPestanas, leerPestanas, nuevaRespuesta, nuevaSesion, HISTORIA, sinPestana, sinRespuesta, volver } from './modelo';
 
@@ -26,7 +26,7 @@ const FILTROS = [{ name: 'Data files', extensions: ['xlsx', 'xlsm', 'csv', 'tsv'
  *
  * `ref`: lo que la ventana le pide desde el teclado y la paleta.
  */
-function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
+function Analyst({ ref, projectPath, visible, conNombres, onAjustes, onAbrirEnStudio }) {
     const toast = useToast();
     const dialogo = useDialog();
     const [panel, setPanel] = useState('files');
@@ -135,17 +135,19 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
     }, [visible, cargarArchivos]);
 
     // ── Empezar una respuesta ──
-    /** En la sesión que se ve; si no hay ninguna, en una nueva. */
-    const empezar = useCallback((origen) => {
-        const r = nuevaRespuesta(origen);
-        const id = ahora.current.pestanas.activa;
-        if (id && ahora.current.sesiones[id]) { cambiar(id, s => conRespuesta(s, r)); return; }
+    const empezarSesion = useCallback((r) => {
         const s = nuevaSesion(r);
         ponerSesiones(x => ({ ...x, [s.id]: s }));
         cola.poner(s.id, s);
         ponerEnLista(s);
         ponerPestanas(p => ({ abiertas: [...p.abiertas, s.id], activa: s.id }));
-    }, [cambiar, cola, ponerEnLista, ponerPestanas, ponerSesiones]);
+    }, [cola, ponerEnLista, ponerPestanas, ponerSesiones]);
+    /** En la sesión que se ve; si no hay ninguna, en una nueva. */
+    const empezar = useCallback((origen) => {
+        const r = nuevaRespuesta(origen);
+        const id = ahora.current.pestanas.activa;
+        if (id && ahora.current.sesiones[id]) cambiar(id, s => conRespuesta(s, r)); else empezarSesion(r);
+    }, [cambiar, empezarSesion]);
 
     const abriendo = useRef(false);     // un doble clic no son dos respuestas
     const conArchivo = useCallback(async (ruta, hacer) => {
@@ -155,6 +157,21 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
     }, [toast]);
     const abrir = useCallback((ruta) => conArchivo(ruta, ({ origen }) => empezar(origen)), [conArchivo, empezar]);
     const abrirTabla = useCallback(({ esquema, tabla }) => empezar({ tipo: 'tabla', esquema, tabla }), [empezar]);
+
+    /** Lo que llega de Studio (`amox_abrir_en_analyst`) siempre empieza una sesión: no se mete en la que hubiera. */
+    const desdeStudio = useCallback(async ({ ruta, sql, titulo, esquema, tabla }) => {
+        try {
+            if (tabla) { empezarSesion(nuevaRespuesta({ tipo: 'tabla', esquema, tabla })); return; }
+            if (sql === undefined && !/\.sql$/i.test(ruta)) { empezarSesion(nuevaRespuesta((await abrirArchivo(ruta)).origen)); return; }
+            const d = await abrirSql(sql === undefined ? { ruta } : { sql });
+            empezarSesion({ ...nuevaRespuesta(d.origen, d.titulo || titulo), pasos: d.pasos });
+        } catch (e) { toast.error(e.message); }
+    }, [empezarSesion, toast]);
+    /** Cómo se abre un archivo recién exportado, o null si aquí no se puede. */
+    const alAbrirExportado = useCallback((ruta) => {
+        if (!/\.docx$/i.test(ruta)) return () => onAbrirEnStudio(ruta);
+        return window.electronAPI?.openPath ? () => window.electronAPI.openPath(`${projectPath.replace(/[\\/]+$/, '')}/${ruta}`) : null;
+    }, [onAbrirEnStudio, projectPath]);
 
     const enElectron = !!window.electronAPI?.openFileDialog;
     const elegir = useCallback(async () => {
@@ -216,11 +233,12 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
         nueva,
         abrirArchivo: abrir,
         abrirTabla,
+        desdeStudio,
         cerrarActiva: () => { if (activa) cerrar(activa); else if (abiertas.length) cerrar(NUEVA); },
         navegar: (d) => { if (abiertas.length) ponerPestanas(p => ({ ...p, activa: p.abiertas[(p.abiertas.indexOf(p.activa) + (p.activa || d > 0 ? d : 0) + p.abiertas.length) % p.abiertas.length] })); },
         alternarLateral: () => setPlegado(v => !v),
         mostrar: (id) => { setPanel(id); setPlegado(false); },
-    }), [nueva, abrir, abrirTabla, cerrar, activa, abiertas, ponerPestanas]);
+    }), [nueva, abrir, abrirTabla, desdeStudio, cerrar, activa, abiertas, ponerPestanas]);
 
     // Ctrl+Z en la sesión. En una caja de texto, la tecla es de la caja; con un diálogo delante, de nadie.
     useEffect(() => {
@@ -290,7 +308,7 @@ function Analyst({ ref, projectPath, visible, conNombres, onAjustes }) {
                     {abiertas.filter(id => sesiones[id]).map(id => (
                         <div key={id} className={id === activa ? 'an-sesion' : 'an-oculto'}>
                             <Sesion sesion={sesiones[id]} visible={visible && id === activa} cambiar={cambiar} historia={historias[id]} archivos={archivos} tablas={tablas} onDeshacer={deshacer} onOrigen={empezar} onOtroArchivo={enElectron ? examinar : () => { setPanel('files'); setPlegado(false); }}
-                                onBuscarArchivo={enElectron ? buscarArchivo : null} onBorrarRespuesta={borrarRespuesta} />
+                                onBuscarArchivo={enElectron ? buscarArchivo : null} onBorrarRespuesta={borrarRespuesta} onAbrirEnStudio={alAbrirExportado} />
                         </div>
                     ))}
                     {soltando && <div className="an-suelta"><LuUpload size={20} /><span>{activa ? 'Drop it to start a new answer' : 'Drop it to start a session'}</span></div>}

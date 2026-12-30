@@ -226,9 +226,8 @@ class ErrorDePaso extends Error {
     constructor(mensaje, paso) { super(mensaje); this.name = 'ErrorDePaso'; this.paso = paso; }
 }
 
-/** El orden de las filas tras cada paso: el último ORDER BY que sigue teniendo sentido. */
-function ordenes(pasos) {
-    let orden = [];
+/** El orden de las filas tras cada paso: el último ORDER BY que sigue teniendo sentido. `orden`: el que traen de antes. */
+function ordenes(pasos, orden = []) {
     return pasos.map(p => { const t = TIPOS[p.tipo]; orden = t.orden ? t.orden(p.config || {}, orden) : []; return orden; });
 }
 
@@ -267,7 +266,8 @@ function renombrar(sql, cambios) {
 
 /**
  * Los bloques de un documento: `[{ nombre, nombreSql, nota, sql }]` (el origen, el primero), la
- * consulta del final y su `orden` (las columnas del ORDER BY, o null).
+ * consulta del final y su `orden` (las columnas del ORDER BY, o null). `doc.orden`: el que ya
+ * traen las filas del origen, si es el resultado de otra lista (`ordenDe`).
  */
 function construir(doc) {
     const malOrigen = faltaOrigen(doc.origen);
@@ -277,7 +277,7 @@ function construir(doc) {
     const nombres = nombrar(doc);
     const cambios = new Map();
     [doc.origen, ...doc.pasos].forEach((b, i) => { if (b.bloque && b.bloque !== nombres[i]) cambios.set(b.bloque.toLowerCase(), nombres[i]); });
-    const orden = ordenes(doc.pasos);
+    const orden = ordenes(doc.pasos, doc.orden);
 
     const bloques = [{ nombre: nombres[0], nota: doc.origen.nota || '', sql: sqlDeOrigen(doc.origen) }];
     doc.pasos.forEach((p, i) => {
@@ -291,7 +291,7 @@ function construir(doc) {
             sql = renombrar(String(c.sql).trim(), suyos);
         } else {
             sql = TIPOS[p.tipo].paso.select(c, citar(desde), {
-                orden: i ? orden[i - 1] : [],
+                orden: i ? orden[i - 1] : doc.orden || [],
                 lectura: p.tipo === 'lookup' ? sqlDeOrigen(c.source) : undefined,
             });
         }
@@ -301,7 +301,7 @@ function construir(doc) {
     bloques.forEach(b => { b.nombreSql = citar(b.nombre); });
     const ultimo = doc.pasos[doc.pasos.length - 1];
     if (ultimo?.final) return { bloques: bloques.slice(0, -1), cierre: bloques[bloques.length - 1].sql, propio: true, orden: null };
-    const o = orden[orden.length - 1] || [];
+    const o = orden[orden.length - 1] || doc.orden || [];
     return { bloques, cierre: `SELECT * FROM ${citar(nombres[nombres.length - 1])}${o.length ? `\nORDER BY ${ordenar(o)}` : ''}`, propio: false, orden: o.length ? ordenar(o) : null };
 }
 
@@ -316,16 +316,26 @@ const enComentario = (v) => JSON.stringify(v).replace(/\*(?=\/)|(?<=\/)\*/g, '\\
 /** El origen sin lo que es del archivo y no suyo. */
 const soloOrigen = ({ bloque, nota, h, ...o }) => o;
 
+/** Con qué orden salen las filas de una lista: `[{ column, direction }]`. */
+const ordenDe = (doc) => ordenes(doc.pasos, doc.orden).at(-1) || doc.orden || [];
+
+const enTexto = ({ bloques, cierre }) => `WITH${bloques[0].nota ? '\n' : ' '}${bloques.map(b => `${b.nota ? `${b.nota}\n` : ''}${b.nombreSql} AS (\n  ${b.sql}\n)`).join(',\n')}\n${cierre}`;
+
+/** Sólo la consulta: sin título y sin los pasos al final. Si no hay ningún paso, la del origen. */
+function consulta(doc) {
+    const partes = construir(doc);
+    return !doc.pasos.length && !partes.orden ? partes.bloques[0].sql : enTexto(partes);
+}
+
 /** El documento como un `.sql`. Lanza `ErrorDePaso` si un paso está a medias. */
 function componer(doc) {
     const pasos = doc.pasos || [];
     const cabeza = [doc.titulo ? `-- ${String(doc.titulo).replace(/\s+/g, ' ').trim()}` : null, doc.nota || null].filter(Boolean).join('\n');
     // Una consulta que no tiene nuestra forma, sin pasos encima: tal cual.
     const entera = doc.origen?.tipo === 'sql' && doc.origen.entera && !pasos.length;
-    const { bloques, cierre, propio } = construir({ ...doc, pasos });
-
-    const cuerpo = entera ? bloques[0].sql
-        : `WITH${bloques[0].nota ? '\n' : ' '}${bloques.map(b => `${b.nota ? `${b.nota}\n` : ''}${citar(b.nombre)} AS (\n  ${b.sql}\n)`).join(',\n')}\n${cierre}`;
+    const partes = construir({ ...doc, pasos });
+    const { bloques, cierre, propio } = partes;
+    const cuerpo = entera ? bloques[0].sql : enTexto(partes);
 
     // Lo que un paso `sql` dice ya está en su bloque: el comentario no lo repite.
     const origen = doc.origen.tipo === 'sql' ? { tipo: 'sql', ...(entera ? { entera: true } : {}) } : soloOrigen(doc.origen);
@@ -480,4 +490,21 @@ function leer(archivo) {
     return { ok: true, doc, aMano };
 }
 
-module.exports = { componer, leer, falta, frase, construir, sqlDeOrigen, columnasQueUsa, mismoNombre, ErrorDePaso, TIPOS, VERSION };
+/**
+ * Cualquier consulta como punto de partida: la lista que lleva dentro, si la escribió Analyst, o
+ * ella entera como origen. `{ ok, doc, aMano }`, o `{ ok: false, motivo }`.
+ */
+function abrir(archivo) {
+    const r = leer(archivo);
+    if (r.ok) return r;
+    let sql = String(archivo ?? '').replace(/^\uFEFF/, '').trim();
+    try {
+        const ps = piezas(sql);
+        const ultima = ps.findLast(p => p.tipo !== 'comentario');
+        if (ultima?.texto === ';') sql = `${sql.slice(0, ultima.i).trimEnd()}${sql.slice(ultima.f)}`.trim();
+    } catch { /* lo dice faltaSql */ }
+    const mal = faltaSql(sql);
+    return mal ? { ok: false, motivo: mal } : { ok: true, doc: { titulo: '', origen: { tipo: 'sql', sql, entera: true }, pasos: [] }, aMano: 0 };
+}
+
+module.exports = { componer, consulta, ordenDe, leer, abrir, falta, frase, construir, sqlDeOrigen, columnasQueUsa, mismoNombre, ErrorDePaso, TIPOS, VERSION };

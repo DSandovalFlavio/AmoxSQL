@@ -4,10 +4,10 @@
  * Así vale con una base de sólo lectura, con un lago o sin base, y viaja con el proyecto.
  *
  *   { formato: 'amoxanalyst', version: 1, id, titulo, creada, actualizada, activa,
- *     respuestas: [{ id, titulo, origen, pasos, vista }] }
+ *     respuestas: [{ id, titulo, origen, pasos, vista, grafico }] }
  *
  * `origen` y `pasos` son los de `flujos/listaDePasos.js`; un paso a medias también se guarda
- * (en un `.sql` no cabría). Las rutas de los archivos van relativas al proyecto.
+ * (en un `.sql` no cabría). `vista`: 'table' o 'chart'; `grafico`: lo elegido, con las claves de Story Flow. Las rutas de los archivos van relativas al proyecto.
  *
  * Puro disco: no toca el motor.
  */
@@ -39,6 +39,7 @@ function normalizar(x, id) {
             id: r.id, titulo: texto(r.titulo) || 'Untitled', origen: r.origen,
             pasos: Array.isArray(r.pasos) ? r.pasos.filter(objeto) : [],
             ...(r.vista ? { vista: texto(r.vista, 20) } : {}),
+            ...(objeto(r.grafico) ? { grafico: r.grafico } : {}),
         }));
     return {
         formato: FORMATO, version: VERSION, id,

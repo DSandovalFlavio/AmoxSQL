@@ -1185,9 +1185,9 @@
 }
 /* El nombre cortado por el medio: la cabeza cede, pero nunca desaparece. */
 .fe-nombre { flex: 1; display: flex; align-items: center; min-width: 0; }
-.fe-nombre-cabeza { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fe-nombre-cabeza { overflow: hidden; text-overflow: ellipsis; white-space: pre; }
 .fe-nombre-cabeza--larga { min-width: 3.5em; }
-.fe-nombre-cola { flex-shrink: 0; }
+.fe-nombre-cola { flex-shrink: 0; white-space: pre; }
 
 /* 6.0 (M11): encima del árbol, las pestañas abiertas y los favoritos. */
 .fe-secciones { flex-shrink: 0; }
