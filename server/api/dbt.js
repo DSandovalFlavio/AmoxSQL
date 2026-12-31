@@ -27,6 +27,7 @@ const {
 const rutas = express.Router();
 
 const { exec } = require('child_process');
+const condaSeguro = require('../dbt/condaSeguro');
 
 const dbtEntorno       = require('../dbt/entorno');
 
@@ -240,7 +241,8 @@ rutas.get('/api/dbt/validate-env', async (req, res) => {
 
 // List conda environments and check for dbt in each
 rutas.get('/api/dbt/conda-envs', async (req, res) => {
-    const condaCmd = req.query.condaPath || 'conda';
+    let condaCmd;
+    try { condaCmd = condaSeguro.rutaDeConda(req.query.condaPath); } catch (e) { return res.status(400).json({ success: false, envs: [], error: e.message }); }
     try {
         // exec async: execSync here froze the WHOLE server (including the AI
         // SSE stream) for up to 10s whenever the DBT panel opened.
@@ -287,10 +289,14 @@ rutas.get('/api/dbt/check-env-dbt', async (req, res) => {
     const { envName, condaPath: cp } = req.query;
     if (!envName) return res.status(400).json({ error: 'envName is required' });
 
-    const condaCmd = cp || 'conda';
+    let condaCmd, entornoSeguro;
+    try {
+        condaCmd = condaSeguro.rutaDeConda(cp);
+        entornoSeguro = condaSeguro.nombreDeEntorno(envName);
+    } catch (e) { return res.status(400).json({ error: e.message }); }
     try {
         const output = await new Promise((resolve, reject) => {
-            exec(`"${condaCmd}" run --no-capture-output -n ${envName} pip show dbt-core`, {
+            exec(`"${condaCmd}" run --no-capture-output -n ${entornoSeguro} pip show dbt-core`, {
                 encoding: 'utf8', timeout: 10000, maxBuffer: 1024 * 512
             }, (err, stdout) => {
                 if (err) reject(err);
@@ -764,7 +770,9 @@ rutas.post('/api/dbt/execute', async (req, res) => {
     if (!entorno) {
         if (condaEnv && condaEnv !== 'none') {
             if (!/^[\w.-]+$/.test(condaEnv)) return res.status(400).json({ error: 'Invalid condaEnv value. Only alphanumeric characters, hyphens, underscores, and dots are allowed.' });
-            entorno = { tipo: 'conda', nombre: condaEnv, conda: condaPath || null };
+            let conda = null;
+            try { if (condaPath) conda = condaSeguro.rutaDeConda(condaPath); } catch (e) { return res.status(400).json({ error: e.message }); }
+            entorno = { tipo: 'conda', nombre: condaEnv, conda };
         } else entorno = { tipo: 'sistema' };
     }
 
