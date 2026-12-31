@@ -1,6 +1,6 @@
 /**
  * Lo que llega de la interfaz para hablar con conda, comprobado antes de que
- * toque una línea de órdenes (6.1.1).
+ * toque una línea de órdenes (6.2.0).
  *
  * `/api/dbt/conda-envs` y `/api/dbt/check-env-dbt` lanzan conda con `exec`,
  * que pasa por el shell: una ruta o un nombre de entorno con `"`, `&`, `|`…

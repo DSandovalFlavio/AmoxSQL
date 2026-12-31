@@ -5,7 +5,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ---
 
-## [6.2.0] — Sin publicar — Analyst
+## [6.2.0] — 2026-12-30 — Analyst
 
 Una segunda vista del mismo proyecto, para quien no sabe SQL. Studio sigue igual y sigue siendo la que viene marcada.
 
@@ -28,6 +28,9 @@ Una segunda vista del mismo proyecto, para quien no sabe SQL. Studio sigue igual
 - **Data Flow**: un código como «00123» ya no se compara como número, y un nombre de columna con comillas ya no rompe el paso.
 - **Soltar en Studio un archivo de fuera** vuelve a saber su ruta.
 - **Un nombre largo en el explorador** ya no pierde un espacio.
+
+### Seguridad
+- **dbt con conda**: la ruta de conda y el nombre del entorno se comprueban antes de usarse. Un valor preparado a propósito podía ejecutar otra orden en tu máquina. Se recomienda actualizar.
 
 ## [6.1.0] — 2026-11-28 — Una sola aplicación
 

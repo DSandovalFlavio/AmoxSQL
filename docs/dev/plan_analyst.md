@@ -237,7 +237,7 @@ Hecha el 2026-12-30:
   Los datos que deja se abren en una sesión (**Look at it here**).
 - **Dec-128 · Se puede preguntar antes de abrir nada**: la caja está en la pantalla de inicio (sólo con la IA puesta) con el
   archivo más reciente ya elegido y a la vista. La primera pregunta da nombre a la sesión.
-- **Dec-129 · Versión 6.2.0**, puesta en local. El CHANGELOG dice «Sin publicar» hasta que el autor diga cuándo.
+- **Dec-129 · Versión 6.2.0**: el autor dio el sí el 2026-12-30; sale junto con el arreglo de seguridad de dbt.
 - La guía vive en **Help › Analyst** y la documentación en `docs/{es,en}/analyst/`. Las capturas usan un modelo de prueba:
   sus textos no los escribió una IA real.
 
