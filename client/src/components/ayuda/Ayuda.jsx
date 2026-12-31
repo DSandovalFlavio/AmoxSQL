@@ -1,5 +1,5 @@
 /**
- * Help — los atajos y las guías de Story Flow y Data Flow (6.0, M8).
+ * Help — los atajos y las guías de Analyst, Story Flow y Data Flow (6.0, M8).
  *
  * Vivían en Settings, mezclados con lo que se configura; aquí cada cosa en su
  * sitio: Settings es para cambiar la app, Help para aprender a usarla. Tiene la
@@ -7,18 +7,20 @@
  * sección se carga la primera vez que se abre.
  *
  * Se abre con el evento `amox_abrir_ayuda` (`detail`: 'shortcuts' |
- * 'storyflow' | 'dataflow'), con Ctrl+Shift+/ y desde el menú de la aplicación.
+ * 'analyst' | 'storyflow' | 'dataflow'), con Ctrl+Shift+/ y desde el menú de la aplicación.
  */
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
-import { LuX, LuKeyboard, LuSparkles, LuGitBranch } from 'react-icons/lu';
+import { LuX, LuChartColumn, LuKeyboard, LuSparkles, LuGitBranch } from 'react-icons/lu';
 import { useEscape } from '../../hooks/useEscape';
 
 const Atajos = lazy(() => import('./Atajos'));
+const GuiaAnalyst = lazy(() => import('./GuiaAnalyst'));
 const GuiaStoryFlow = lazy(() => import('./GuiaStoryFlow'));
 const GuiaDataFlow = lazy(() => import('./GuiaDataFlow'));
 
 const SECCIONES = [
     { id: 'shortcuts', icono: LuKeyboard, etiqueta: 'Keyboard shortcuts', Contenido: Atajos },
+    { id: 'analyst', icono: LuChartColumn, etiqueta: 'Analyst', Contenido: GuiaAnalyst },
     { id: 'storyflow', icono: LuSparkles, etiqueta: 'Story Flow', Contenido: GuiaStoryFlow },
     { id: 'dataflow', icono: LuGitBranch, etiqueta: 'Data Flow', Contenido: GuiaDataFlow },
 ];

@@ -8,6 +8,7 @@
  * which is permanently visible instead of appearing only while a node is
  * selected — see docs/dev/auditoria_dataflow_ux.md §4.3.
  */
+import { rutaDeArchivoSoltado } from '../../utils/archivoSoltado';
 import { useState, useEffect } from 'react';
 import {
     LuChevronDown, LuChevronRight, LuCode, LuCopy, LuExternalLink,
@@ -397,7 +398,7 @@ const ImportFileConfig = ({ config, onChange, onChangeMulti, fileOptions = [] })
         }
         // 2) OS file drag (Windows Explorer, etc.).
         const file = e.dataTransfer.files?.[0];
-        if (file) applyFilePath(file.path || file.name, onChange);
+        if (file) applyFilePath(rutaDeArchivoSoltado(file), onChange);
     };
 
     return (

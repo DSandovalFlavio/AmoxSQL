@@ -20,6 +20,9 @@ const DIRECCION = '127.0.0.1';
 
 const ORIGENES_APP = ['amoxsql://app'];
 const ORIGENES_DESARROLLO = [/^http:\/\/(localhost|127\.0\.0\.1):5173$/];
+// La prueba con Electron levanta su Vite en otro puerto si el 5173 es de otro proyecto
+// (`AMOX_DEV_URL`, la misma que lee electron/main.js). Sólo en esta máquina y sólo en desarrollo.
+const DEV_URL = /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(process.env.AMOX_DEV_URL || '') ? process.env.AMOX_DEV_URL : null;
 const HOSTS = /^(localhost|127\.0\.0\.1)(:\d+)?$/i;
 
 function produccion() {
@@ -32,7 +35,7 @@ function origenPermitido(origen) {
     if (ORIGENES_APP.includes(origen)) return true;
     // Una ventana sin origen propio (un `data:` o `file:`) manda «null»: también es nuestra.
     if (origen === 'null') return true;
-    if (!produccion() && ORIGENES_DESARROLLO.some(re => re.test(origen))) return true;
+    if (!produccion() && (origen === DEV_URL || ORIGENES_DESARROLLO.some(re => re.test(origen)))) return true;
     return false;
 }
 

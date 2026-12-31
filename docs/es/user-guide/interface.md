@@ -13,6 +13,8 @@ Muestra el **proyecto activo** (nombre · modo de conexión MEM/RO/RW · base) y
 
 <img src="../../images/user-guide/title-bar-workspace.png" alt="barra de título con el widget del proyecto desplegado" width="100%" />
 
+A la derecha, **Studio | Analyst** cambia de vista sin cerrar nada. Lo que sigue describe Studio; la otra tiene su página: [Analyst](../analyst/analyst.md).
+
 ### Barra de actividad (extremo izquierdo)
 Siete entradas que cambian el contenido del panel lateral (desde la 6.0; antes eran quince iconos sueltos):
 

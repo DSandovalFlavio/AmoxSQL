@@ -312,6 +312,8 @@
   transition: background-color var(--transition-fast);
 }
 
+button.ep-action-dropdown-item { display: block; width: 100%; border: 0; background: none; font-family: inherit; text-align: left; }
+
 .ep-action-dropdown-item:hover {
   background-color: var(--hover-bg);
   color: var(--text-primary);

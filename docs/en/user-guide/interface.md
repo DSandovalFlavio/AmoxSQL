@@ -13,6 +13,8 @@ Shows the **active project** (name · connection mode MEM/RO/RW · database) and
 
 <img src="../../images/user-guide/title-bar-workspace.png" alt="title bar with the project widget expanded" width="100%" />
 
+On the right, **Studio | Analyst** switches views without closing anything. What follows describes Studio; the other one has its own page: [Analyst](../analyst/analyst.md).
+
 ### Activity bar (far left)
 Seven entries that swap the side panel's content (since 6.0; before, fifteen separate icons):
 

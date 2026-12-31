@@ -44,7 +44,7 @@ The sections follow the order in which a figure is read: numbers first, then axe
 | | Start at zero | Automatic · Always · Never |
 | | Min / Max | Empty = automatic; also for the right axis |
 | Axis titles & labels | Category / Value axis title | Text + show |
-| | Category label rotation | 0° · 45° · 90° |
+| | Category label rotation | Automatic (horizontal if they fit, vertical if not) · 0° (drops some if they don't all fit) · 45° · 90° |
 | | Label size · Max label length · Gap · Intensity | 8–24 px · 0 = auto · 0–30 px · 20–100 % |
 | Grid & legend | Grid lines · Axis lines | Both · Horizontal · Vertical · None |
 | | Legend | In the subtitle · Top · Bottom · Left · Right · Hidden |

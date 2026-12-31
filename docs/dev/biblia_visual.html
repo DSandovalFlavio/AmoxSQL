@@ -168,12 +168,44 @@ body.bv {
 .bv-tabla-datos { border-collapse: collapse; font-size: var(--text-base); }
 .bv-tabla-datos th, .bv-tabla-datos td { padding: 0 12px; height: 28px; border: none; border-bottom: 1px solid var(--border-subtle); background: none; color: var(--text-primary); }
 .bv-tabla-datos th { font-size: var(--text-xs); font-weight: 600; color: var(--text-tertiary); text-transform: none; letter-spacing: 0; }
+
+/* Composición: las clases reales dentro de un marco */
+.bv .bv-ventana { height: 520px; display: flex; flex-direction: column; border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden; margin: 0 0 16px; }
+.bv-ventana .window-title-bar { position: relative; flex: none; }
+.bv-ventana .wtb-omnibox { width: 260px; }
+.bv-ventana .app-container { flex: 1; }
+.bv-ventana .sidebar { width: 170px; }
+.bv-ventana .sidebar-header { display: flex; align-items: center; justify-content: flex-start; }
+.bv h3[id] { scroll-margin-top: 64px; }
+.bv-ventana .main-content { min-width: 0; }
+.bv-ventana .activity-bar-btn { display: grid; place-items: center; }
+.bv-hueco { flex: 1; min-height: 0; padding: 6px 8px; }
+.bv-tarjeta-activa { outline: 1px solid var(--accent-primary); }
+.bv-ventana .ddr-zonas { grid-template-columns: 170px minmax(0, 1fr); }
+.bv-ventana .ddr-pregunta { font-size: var(--text-lg); }
+.bv #composicion .ai-textarea { color: var(--text-tertiary); }
+.bv #composicion .ddr-pregunta, .bv #composicion .ddr-concl, .bv #composicion .dda-porque { margin: 0; max-width: none; }
+.bv #composicion .ddr-pregunta { border: none; padding: 0; }
+.bv-hoja { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.bv-hoja .ai-chart, .bv-hoja .ai-composer { margin: 0; }
+.bv-barras { display: grid; grid-template-columns: 72px 1fr; gap: 8px 12px; align-items: center; padding: 16px 24px; font-size: var(--text-sm); color: var(--text-secondary); }
+.bv-barras i { height: 20px; background: var(--accent-primary); border-radius: 0 3px 3px 0; }
+.bv-mini { height: 130px; display: grid; }
+.bv-mini u, .bv-mini s, .bv-mini b { text-decoration: none; }
+.bv-mini--plano { grid-template: 16px 1fr / 60px 1fr 76px; border: 1px solid var(--border-default); }
+.bv-mini--plano b { grid-column: 1 / -1; border-bottom: 1px solid var(--border-default); }
+.bv-mini--plano u + u { border-left: 1px solid var(--border-default); }
+.bv-mini--si { grid-template-columns: 16px 60px 1fr; gap: 6px; }
+.bv-mini--si u { border: 1px solid var(--border-default); border-radius: 6px; background: var(--surface-base); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.bv-mini--si s { width: 60%; height: 44px; border: 1px solid var(--border-strong); border-radius: 6px; }
+.bv-mini--si s:first-child { height: 8px; background: var(--border-strong); }
+.bv-mini--si s:last-child { height: 20px; border-radius: 8px; }
 </style>
 </head>
 <body class="bv theme-amoxdark mode-dark">
 
 <header class="bv-top" role="banner">
-  <div class="bv-marca"><span class="bv-marca-punto"></span>AmoxSQL <small>biblia visual · 6.0.2</small></div>
+  <div class="bv-marca"><span class="bv-marca-punto"></span>AmoxSQL <small>biblia visual · 6.1</small></div>
   <label class="bv-control">Theme
     <select id="bv-tema" aria-label="Theme"></select>
   </label>
@@ -208,6 +240,12 @@ body.bv {
   <a class="bv-sub" href="#c-estados">Cargando, vacío, error</a>
   <a class="bv-sub" href="#c-datos">Datos</a>
   <a class="bv-sub" href="#c-codigo">Código</a>
+  <a href="#composicion">Composición</a>
+  <a class="bv-sub" href="#k-armazon">El armazón</a>
+  <a class="bv-sub" href="#k-lectura">Índice, lectura, panel</a>
+  <a class="bv-sub" href="#k-tarjetas">Tarjetas del contenido</a>
+  <a class="bv-sub" href="#k-vista">Cambiar de vista</a>
+  <a class="bv-sub" href="#k-errores">Plano o compuesto</a>
   <a href="#anatomias">Anatomías</a>
   <a href="#textos">Textos de la interfaz</a>
   <a href="#nunca">Lo que nunca</a>
@@ -590,6 +628,108 @@ body.bv {
   </section>
 
   <!-- ═══════════════════════════════════════ -->
+  <section id="composicion">
+    <h2>Composición</h2>
+    <p>Los tokens y los botones no bastan: una pantalla puede usarlos todos y no parecer AmoxSQL. Lo que la hace parecerlo es cómo se arma. Son tres ideas: <strong>tarjetas que flotan</strong> sobre un fondo con luz, <strong>una columna de lectura centrada</strong> y <strong>una caja de preguntar con presencia</strong>. Deep Dive es el modelo; Analyst lo sigue.</p>
+
+    <h3 id="k-armazon">El armazón</h3>
+    <p>Todo flota sobre <code>.app-shell</code>, que pinta el resplandor del acento. Las tarjetas dejan 6 px entre sí para que se vea. Nada toca el borde de la ventana.</p>
+    <div class="bv-ventana app-shell">
+      <div class="window-title-bar"><div class="wtb-left"><span class="wtb-crumb"><span class="wtb-crumb-project">tienda-electronica</span><span class="wtb-crumb-sep">/</span><span class="wtb-crumb-db">tienda.duckdb</span><span class="wtb-mode-badge wtb-mode--readwrite">RW</span></span></div><div class="wtb-center"><span class="wtb-omnibox"><i data-i="search" data-s="14"></i><span class="wtb-omnibox-text">Search commands…</span><span class="wtb-omnibox-kbd">Ctrl K</span></span></div><div class="wtb-right"></div></div>
+      <div class="app-container">
+        <div class="left-panel-card">
+          <div class="activity-bar"><span class="activity-bar-btn activity-bar-btn--active"><i data-i="folder" data-s="20"></i></span><span class="activity-bar-btn"><i data-i="search" data-s="20"></i></span><span class="activity-bar-btn"><i data-i="database" data-s="20"></i></span></div>
+          <div class="sidebar"><div class="sidebar-header"><i data-i="folder" data-s="14"></i>&nbsp;Files</div><div style="padding:8px 0"><div class="file-item file-item--selected"><i data-i="file" data-s="14" data-c="--icon-sql"></i>ventas.sql</div><div class="file-item"><i data-i="file" data-s="14" data-c="--icon-sql"></i>metas.sql</div></div></div>
+        </div>
+        <div class="main-content">
+          <div class="tab-bar-card"><div class="tab-bar"><div class="tab-bar-tabs"><div class="tab-item active"><span class="tab-label">Ventas 2025</span></div><div class="tab-item"><span class="tab-label">metas.sql</span></div></div></div></div>
+          <div class="bv-hueco"><div class="ai-diving ddr bv-tarjeta-activa">
+            <div class="ddr-cab"><i data-i="chart" data-s="16"></i><span class="ddr-nombre"><span>Ventas 2025</span></span><span class="ai-badge-cloud">CLOUD</span></div>
+            <div class="ddr-zonas">
+              <div class="ddr-indice"><div class="ddr-ind-scroll"><div class="ddr-ind-ep"><div class="ddr-ind-preg"><span>¿Qué región vendió más?</span></div><div class="ddr-ind-paso ddr-ind-paso--ok"><span class="ddr-ind-item"><i data-i="check" data-s="14"></i><span class="ddr-ind-num">1</span><span class="ddr-ind-txt">Filtrar 2025</span></span></div><div class="ddr-ind-paso ddr-ind-paso--vivo"><span class="ddr-ind-item"><i data-i="loader" data-s="14"></i><span class="ddr-ind-num">2</span><span class="ddr-ind-txt">Sumar por región</span></span></div></div></div><div class="ddr-ind-salidas"><div class="ddr-ind-t">Deliverables</div><span class="ddr-ind-item ddr-ind-item--accion"><i data-i="code" data-s="14"></i>Save as notebook</span></div></div>
+              <div class="ddr-informe"><div class="ai-diving-messages ddr-scroll"><div class="ddr-hoja"><div class="ddr-ep"><h2 class="ddr-pregunta">¿Qué región vendió más?</h2><span class="ddr-consultas"><i data-i="database" data-s="12"></i><span>Ran 1 query · 4 rows</span><span class="ddr-consultas-ver">See the data</span></span></div></div></div>
+                <div class="ai-diving-composer-wrap"><div class="ai-diving-composer"><div class="ai-composer"><div class="ai-textarea">Ask about your data…</div><div class="ai-composer-toolbar"><div class="ai-composer-toolbar-left"><span class="ai-composer-model"><span class="ai-composer-model-text">Claude</span><i data-i="chevron-down" data-s="12"></i></span></div><div class="ai-composer-toolbar-right"><span class="ai-composer-hint">Enter ↵</span></div></div></div></div></div>
+              </div>
+            </div>
+          </div></div>
+        </div>
+      </div>
+    </div>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Pieza</th><th>Clase</th><th>Medida</th><th>Superficie</th></tr></thead><tbody>
+      <tr><td>Fondo con luz</td><td class="bv-mono">.app-shell</td><td>Dos degradados del acento; el usuario mueve la fuerza (30 % de fábrica) y la esquina</td><td class="bv-mono">--surface-base</td></tr>
+      <tr><td>Barra de ventana</td><td class="bv-mono">.window-title-bar</td><td>39: 6 de aire + 33. El buscador, centrado</td><td>Transparente: el resplandor la cruza</td></tr>
+      <tr><td>Riel de iconos</td><td class="bv-mono">.activity-bar</td><td>48 de ancho; botones de 43 con icono de 20; tarjeta propia</td><td class="bv-mono">--surface-base</td></tr>
+      <tr><td>Panel lateral</td><td class="bv-mono">.sidebar</td><td>280; cabecera de 36; a 6 del riel</td><td class="bv-mono">--surface-raised</td></tr>
+      <tr><td>Fila de pestañas</td><td class="bv-mono">.tab-bar-card</td><td>37; tarjeta propia, separada del contenido</td><td class="bv-mono">--surface-raised</td></tr>
+      <tr><td>La hoja de trabajo</td><td class="bv-mono">.ep-notebook-wrapper.active</td><td>Radio 8, contorno de 1 px del acento en la activa</td><td class="bv-mono">--surface-raised</td></tr>
+    </tbody></table></div>
+
+    <h3 id="k-lectura">La hoja: índice, lectura y panel</h3>
+    <pre class="bv-codigo">┌ .ddr-cab 44 ── icono 16 · nombre · CLOUD ────────────── interruptor · iconos ┐
+├ índice 236 ──┬ columna centrada, máx. 760 ────────────────┬ panel 320–400 ───┤
+│ pregunta     │        Pregunta (20 · 700)                 │ sólo si se pide  │
+│  ✓ 1 paso    │        [ de dónde sale · See the data ]    │ .ddp             │
+│  ✓ 2 paso    │        ┌ tarjeta .ai-chart ─────────┐      │                  │
+│ otra         │        └────────────────────────────┘      │                  │
+│              │        [ hallazgo .ddr-concl ]             │                  │
+├ DELIVERABLES ┼────────────────────────────────────────────┤                  │
+│ lo que te    │        [ .ai-composer — mismo ancho ]      │                  │
+│ llevas       │                                            │                  │
+└──────────────┴────────────────────────────────────────────┴──────────────────┘</pre>
+    <ul>
+      <li><strong>El índice dice dónde estoy; el centro, qué se sabe; el panel, cómo se hizo.</strong> El centro no lleva formularios.</li>
+      <li><strong>Aire:</strong> 32 alrededor de la columna, 40 entre preguntas, 16 dentro de una, 8 entre un título y su texto.</li>
+      <li><strong>El panel de la derecha se abre al pedirlo</strong> y se cierra con su X. En estrecho se superpone; si se edita algo mirando el resultado, se estrecha pero no lo tapa.</li>
+      <li><strong>Lo que te llevas va al pie del índice</strong>, siempre a la vista, no en un botón de la cabecera.</li>
+    </ul>
+
+    <h3 id="k-tarjetas">Las tarjetas del contenido</h3>
+    <div class="bv-lienzo"><div class="bv-hoja">
+      <span class="ddr-consultas"><i data-i="database" data-s="12"></i><span>Ran 1 query · 3 rows</span><span class="ddr-consultas-ver">See the data</span></span>
+      <div class="ai-chart"><div class="ai-chart-header"><div class="ai-chart-titleblock"><span class="ai-chart-title">Sales by region</span><span class="ai-chart-subtitle">2025</span></div><div class="seg"><span class="seg-item">Table</span><span class="seg-item seg-item--active">Chart</span></div></div>
+        <div class="bv-barras"><span>Centro</span><i style="width:76%"></i><span>Norte</span><i style="width:55%"></i><span>Sur</span><i style="width:38%"></i></div>
+        <div class="ai-chart-footer"><span class="ai-chart-meta">Based on 3 rows</span><span class="ai-chart-btn">Continue in a new answer</span></div></div>
+      <p class="ddr-concl"><i data-i="chart" data-s="14"></i><span>Centro is the highest.</span></p>
+      <div class="dda dda--corte"><span class="dda-et">The analysis stopped</span><p class="dda-porque">What was done is kept.</p><div class="dda-opciones"><span class="dda-opcion dda-opcion--prim">Continue</span><span class="dda-opcion">Change model</span><span class="dda-opcion dda-opcion--fant">Leave it here</span></div></div>
+      <div class="ai-composer"><div class="ai-composer-ctx"><span class="ai-composer-chip"><i data-i="chart" data-s="12"></i><span>Sales by region</span></span></div><div class="ai-textarea">Ask a question…</div><div class="ai-composer-toolbar"><div class="ai-composer-toolbar-left"><span class="ai-composer-model"><span class="ai-composer-model-text">Claude</span><i data-i="chevron-down" data-s="12"></i></span></div><div class="ai-composer-toolbar-right"><span class="ai-composer-hint">Enter ↵</span></div></div></div>
+    </div></div>
+    <div class="bv-envoltura"><table class="bv-t"><thead><tr><th>Pieza</th><th>Clase</th><th>Para qué</th></tr></thead><tbody>
+      <tr><td>Origen</td><td class="bv-mono">.ddr-consultas</td><td>De dónde sale lo que se ve, y la puerta al detalle</td></tr>
+      <tr><td>Resultado</td><td class="bv-mono">.ai-chart</td><td>Cabecera (título 12 · 600 y subtítulo) · cuerpo · pie con las filas. Tabla o gráfico, la misma tarjeta</td></tr>
+      <tr><td>Aviso de la tarjeta</td><td class="bv-mono">.an-aviso</td><td>Entre la cabecera y la tabla: icono 12, una frase y un <code>btn-secundario btn--peq</code> a la derecha («clientes.csv changed… Refresh»). Lo que falla sustituye a la tabla: eso es <code>&lt;Fallo&gt;</code>. Un paso a medias o roto, <code>.an-aviso--ojo</code></td></tr>
+      <tr><td>Barra de la tarjeta</td><td class="bv-mono">.an-acciones</td><td>Bajo la cabecera: <code>btn-texto btn--peq</code> con icono 12 y, a la derecha, deshacer y rehacer. Sólo en la respuesta abierta. Ninguno es primario</td></tr>
+      <tr><td>Cabecera que se pulsa</td><td class="bv-mono">.an-col</td><td>La columna entera abre su <code>&lt;Menu&gt;</code>; el chevron aparece al pasar. Una celda abre el suyo donde se pulsó</td></tr>
+      <tr><td>Paso en el índice</td><td class="bv-mono">.an-paso-txt</td><td>Una frase y, debajo, sus filas o su aviso, en el color del estado. Elegido: fondo <code>--surface-overlay</code>; quitar, al pasar</td></tr>
+      <tr><td>Panel con formulario</td><td class="bv-mono">.an-form · .an-campo</td><td>Dentro de <code>.ddp</code>: etiqueta 11 encima, control de 28 a todo el ancho; lo elegido, en <code>.an-ficha</code>; un aviso, <code>.an-nota</code>. Se aplica al cambiar; el pie lleva «Remove step» y «Done». En estrecho no tapa el resultado: el índice le deja su sitio</td></tr>
+      <tr><td>Tabla o gráfico</td><td class="bv-mono">.seg.an-vistas · .an-mandos</td><td>El segmentado va a la derecha de la cabecera de la tarjeta, sólo en la abierta. Los mandos del gráfico, encima de la figura: etiqueta 11 y selector de 28, y saltan de línea. Si no se puede dibujar, un <code>&lt;Vacio&gt;</code> que dice qué falta y ofrece el paso que lo arregla</td></tr>
+      <tr><td>Exportar</td><td class="bv-mono">.an-exp</td><td><code>&lt;Dialogo&gt;</code> con cabecera <code>.ww-header</code>: a la izquierda qué se lleva, a la derecha el formato (<code>.seg--fill</code>) y lo que se va a escribir; abajo, el nombre del archivo y el único primario. Las mismas salidas están al pie del índice, en «Deliverables»</td></tr>
+      <tr><td>Hallazgo</td><td class="bv-mono">.ddr-concl</td><td>Una frase, debajo de la tarjeta que la sostiene</td></tr>
+      <tr><td>Algo espera por ti</td><td class="bv-mono">.dda</td><td>Encima de la caja, a su mismo ancho; opciones <code>dda-opcion</code>, una sola <code>--prim</code></td></tr>
+      <tr><td>La IA propone</td><td class="bv-mono">.dda.an-prop</td><td>La misma pieza, con el acento en vez del aviso (rojo sólo si falló, <code>--mal</code>). Mientras se decide: arriba de la tabla <code>.an-aviso</code> con «Nothing has changed yet.» y <code>.seg</code> Before | Proposal, sin barra de herramientas; en el índice, los pasos nuevos con <code>LuCirclePlus</code> y los que se irían tachados. Nada cambia hasta aplicarlo</td></tr>
+      <tr><td>Un plan que espera</td><td class="bv-mono">.dda.an-prop · .an-plan</td><td>Los puntos numerados, cada uno con su «quitar»; un permiso, con <code>.ddr-interruptor</code> y apagado de serie; debajo, qué cuesta y qué no cambia. Nada corre hasta la opción <code>--prim</code></td></tr>
+      <tr><td>Una entrada que sólo sale si hay algo</td><td class="bv-mono">.activity-bar-btn</td><td>Reports en Analyst, dbt y Git en Studio: sin nada que enseñar, no está. El panel, si se abre desde la paleta, explica cómo llenarlo</td></tr>
+      <tr><td>Un proceso como formulario</td><td class="bv-mono">.cf-*</td><td><code>ChainFormulario</code>, el mismo en Studio y en Analyst; lo distinto va por props. <code>Run</code> es el único <code>btn-primario</code></td></tr>
+      <tr><td>Una guía en Help</td><td class="bv-mono">.ayuda-pasos · .ayuda-notas</td><td>Icono, título y una frase por parte, en el orden en que se hace; después, notas sueltas. Sin tarjetas ni mayúsculas</td></tr>
+      <tr><td>Deep Dive en Analyst</td><td class="bv-mono">.an-inm</td><td>Pregunta, <code>.ddr-respuesta</code> con sus <code>.ddr-chip</code> (aviso si falta algo o una cifra no se encontró) y <code>.ddr-camino</code>; sus hallazgos son respuestas corrientes debajo. Parado o por explicar: <code>.ddr-corte</code> con un <code>btn-secundario btn--peq</code></td></tr>
+      <tr><td>Qué se envía</td><td class="bv-mono">.an-envio</td><td>Una línea siempre visible bajo la caja: a quién, qué y de qué archivos. No va en un tooltip</td></tr>
+      <tr><td>Elegir entre pocas opciones con consecuencias</td><td class="bv-mono">.wsx-opcion</td><td>Tarjetas con icono, nombre, una frase y el círculo a la derecha (<code>role="radio"</code>). La que la política no deja se ve, apagada, con el porqué</td></tr>
+      <tr><td>La caja</td><td class="bv-mono">.ai-composer</td><td>Radio 12, contexto arriba, modelo a la izquierda y enviar redondo a la derecha. Anclada abajo, centrada con la columna</td></tr>
+    </tbody></table></div>
+
+    <h3 id="k-vista">Cambiar de vista</h3>
+    <p>Studio y Analyst son dos vistas del mismo proyecto. Se cambia con el control segmentado de la barra de título (<code>.seg.wtb-vista</code>), a la izquierda de los botones de ventana:</p>
+    <p><span class="seg"><button type="button" class="seg-item">Studio</button><button type="button" class="seg-item seg-item--active">Analyst</button></span></p>
+    <p>Al empezar se elige con dos <code>.wsx-opcion</code> lado a lado (<code>.ws-modo</code>), Studio primero y marcado siempre.</p>
+
+    <h3 id="k-errores">Plano o compuesto</h3>
+    <div class="bv-par">
+      <div class="bv-caso bv-caso--no"><div class="bv-caso-cab"><i data-i="x" data-s="12"></i>No · franjas pegadas</div><div class="bv-caso-cuerpo"><div class="bv-mini bv-mini--plano"><b></b><u></u><u></u><u></u></div></div><div class="bv-caso-nota">Columnas de borde a borde separadas por líneas, el resultado sin tarjeta y la caja como una franja más. Usa los tokens y aun así parece otra app: fue el primer mockup de Analyst.</div></div>
+      <div class="bv-caso bv-caso--si"><div class="bv-caso-cab"><i data-i="check" data-s="12"></i>Sí · tarjetas y columna</div><div class="bv-caso-cuerpo"><div class="bv-mini bv-mini--si"><u></u><u></u><u><s></s><s></s><s></s></u></div></div><div class="bv-caso-nota">Cada zona es una tarjeta con 6 px de aire, y dentro el contenido va en una columna centrada.</div></div>
+    </div>
+    <p><strong>Una pantalla nueva</strong> empieza por elegir entre dos formas: <em>herramienta</em> (editor y resultados, a todo el ancho) o <em>lectura</em> (índice, columna y caja). Si la persona va a leer, comparar o preguntar, es lectura.</p>
+  </section>
+
+  <!-- ═══════════════════════════════════════ -->
   <section id="anatomias">
     <h2>Anatomías</h2>
     <h3>Panel lateral</h3>
@@ -667,6 +807,7 @@ body.bv {
     <h2>Checklist y pruebas</h2>
     <ol>
       <li>¿La pieza ya existe en esta página? Úsala.</li>
+      <li>¿Es una pantalla nueva? Parte de <a href="#composicion">Composición</a>: tarjetas que flotan y, si se lee, columna centrada. Ponla al lado de Deep Dive.</li>
       <li>¿Todos los colores son tokens? ¿Todas las medidas, de la escala?</li>
       <li>¿Cae en la caja (8), el control (12) o el contenido (16)? ¿Alturas de 36 / 28?</li>
       <li>¿Un solo <code>btn-primario</code> en la vista?</li>
@@ -802,7 +943,7 @@ node scripts/checkThemeContrast.cjs --all  <span class="bv-c"># contraste de los
   function aplicar() {
     var t = TEMAS.filter(function (x) { return x[0] === estado.tema; })[0] || TEMAS[0];
     var lineas = document.body.classList.contains('bv-lineas-off');
-    document.body.className = 'bv theme-' + t[0] + ' mode-' + t[2] + (estado.acento !== 'tema' ? ' accent-' + estado.acento : '') + (lineas ? ' bv-lineas-off' : '');
+    document.body.className = 'bv glow-tl theme-' + t[0] + ' mode-' + t[2] + (estado.acento !== 'tema' ? ' accent-' + estado.acento : '') + (lineas ? ' bv-lineas-off' : '');
     sel.value = t[0];
     caja.querySelectorAll('.bv-acento').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-acento') === estado.acento)); });
     try { localStorage.setItem('amoxsql-biblia', JSON.stringify(estado)); } catch (e) {}

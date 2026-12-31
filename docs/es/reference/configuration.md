@@ -12,7 +12,7 @@ Ajustes es el panel central de configuración de AmoxSQL. Se abre con **Ctrl+,**
 
 Las pestañas se dividen en tres bloques: **la app** (Appearance, Editor, Behavior, AI), **los datos y dónde trabajas** (Credentials, Cloud storage, Project, Workspaces) y **About**. La mayoría de los cambios se aplican en vivo.
 
-Los atajos de teclado y las guías de Story Flow y Data Flow no son ajustes: desde la 6.0 viven en el diálogo **Help** — **Ctrl+Shift+/**, el menú de la aplicación → **Keyboard Shortcuts**, o la paleta de comandos → **Help & Tours**.
+Los atajos de teclado y las guías de Analyst, Story Flow y Data Flow no son ajustes: desde la 6.0 viven en el diálogo **Help** — **Ctrl+Shift+/**, el menú de la aplicación → **Keyboard Shortcuts**, o la paleta de comandos → **Help & Tours**.
 
 La configuración persiste en `~/.amoxsql/config.json`; las preferencias de UI se guardan además en `localStorage` (ver [Dónde se guarda](#dónde-se-guarda-la-configuración)).
 
@@ -102,6 +102,7 @@ Desde la 6.0 no forma parte de Ajustes. Se abre con **Ctrl+Shift+/**, el menú d
 | Sección | Qué contiene |
 |---|---|
 | Keyboard Shortcuts | El set completo de atajos, agrupados por categoría — el mismo contenido de [Atajos de teclado](keyboard-shortcuts.md) |
+| Analyst | Qué se puede hacer sin escribir SQL. Ver [Analyst](../analyst/analyst.md) |
 | Story Flow | La guía de la sección de visualización y **Replay tour**. Ver [Story Flow](../visualization/story-flow.md) |
 | Data Flow | La guía del editor de pipelines y **Replay tour**. Ver [Data Flow](../data-flow/data-flow.md) |
 

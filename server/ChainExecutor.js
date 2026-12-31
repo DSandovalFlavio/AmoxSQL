@@ -542,74 +542,6 @@ class ChainExecutor extends EventEmitter {
     }
 
     /**
-     * Build the SELECT body for a Date/Time node from its operations list. Each op
-     * adds a column (replaces in place when alias === source column, via EXCLUDE).
-     * Uses TRY_* so invalid values become NULL instead of failing. `fromSrc` is the
-     * already-parenthesized source (e.g. "(SELECT …)").
-     */
-    dateOpsSelect(config, fromSrc) {
-        const ops = config.operations || [];
-        const exprs = [];
-        const replaced = [];
-        const esc = (s) => String(s || '').replace(/'/g, "''");
-        for (const o of ops) {
-            if (!o.column || !o.op) continue;
-            const col = `"${o.column}"`;
-            const alias = (o.alias && o.alias.trim()) ? o.alias.trim() : `${o.column}_${o.op}`;
-            let expr;
-            switch (o.op) {
-                case 'parse':    expr = o.format ? `TRY_STRPTIME(${col}, '${esc(o.format)}')` : `TRY_CAST(${col} AS TIMESTAMP)`; break;
-                case 'extract':  expr = `date_part('${esc(o.part || 'year')}', ${col})`; break;
-                case 'truncate': expr = `date_trunc('${esc(o.unit || 'month')}', ${col})`; break;
-                case 'format':   expr = `strftime(${col}, '${esc(o.format || '%Y-%m-%d')}')`; break;
-                case 'add':      expr = `(${col} + (${parseInt(o.amount) || 0} * INTERVAL '1 ${esc(o.unit || 'day')}'))`; break;
-                case 'diff':     expr = `date_diff('${esc(o.unit || 'day')}', ${col}, "${o.column2 || o.column}")`; break;
-                case 'age':      expr = `date_diff('${esc(o.unit || 'day')}', ${col}, current_date)`; break;
-                default: continue;
-            }
-            exprs.push(`${expr} AS "${alias}"`);
-            if (alias === o.column) replaced.push(col);
-        }
-        if (exprs.length === 0) return `SELECT * FROM ${fromSrc} AS _src`;
-        const exclude = replaced.length ? ` EXCLUDE (${[...new Set(replaced)].join(', ')})` : '';
-        return `SELECT *${exclude}, ${exprs.join(', ')} FROM ${fromSrc} AS _src`;
-    }
-
-    /**
-     * Build the SELECT for a Flatten node: 'fields' extracts JSON paths to columns,
-     * 'explode' unnests an array/list column into rows. `fromSrc` is parenthesized.
-     */
-    flattenSelect(config, fromSrc) {
-        const col = `"${config.column}"`;
-        const esc = (s) => String(s || '').replace(/'/g, "''");
-        if (config.mode === 'explode') {
-            const alias = (config.alias && config.alias.trim()) ? config.alias.trim() : `${config.column}_item`;
-            return `SELECT *, UNNEST(${col}) AS "${alias}" FROM ${fromSrc} AS _src`;
-        }
-        const paths = (config.paths || []).filter(p => p && p.path);
-        if (paths.length === 0) return `SELECT * FROM ${fromSrc} AS _src`;
-        const exprs = paths.map(p => {
-            const alias = (p.alias && p.alias.trim()) ? p.alias.trim() : String(p.path).replace(/[^a-zA-Z0-9_]/g, '_');
-            return `json_extract_string(${col}, '${esc(p.path)}') AS "${alias}"`;
-        });
-        return `SELECT *, ${exprs.join(', ')} FROM ${fromSrc} AS _src`;
-    }
-
-    /**
-     * SQL literal for a filter condition's comparison value: bare when it's a plain
-     * number (so a numeric column compares numerically), single-quoted otherwise —
-     * DuckDB implicitly casts a quoted string to DATE/TIMESTAMP/etc. in a comparison,
-     * so this covers dates and other non-numeric columns without knowing the column's
-     * type. Used for >, >=, <, <=, BETWEEN — the operators that used to interpolate
-     * the raw value unquoted, which turned a date filter like `fecha >= 2026-01-01`
-     * into integer arithmetic (2026 - 1 - 1) instead of a date comparison.
-     */
-    filterValueLiteral(value) {
-        const v = String(value ?? '');
-        return /^-?\d+(\.\d+)?$/.test(v) ? v : `'${v.replace(/'/g, "''")}'`;
-    }
-
-    /**
      * Resolve a join node's key pairs. Prefers the new composite `keys: [{left,right}]`,
      * falls back to the legacy single `leftKey`/`rightKey` for older .sqlchain files.
      */
@@ -617,24 +549,6 @@ class ChainExecutor extends EventEmitter {
         if (config.keys && config.keys.length) return config.keys.filter(k => k && k.left && k.right);
         if (config.leftKey && config.rightKey) return [{ left: config.leftKey, right: config.rightKey }];
         return [];
-    }
-
-    /**
-     * Build one aggregation SELECT expression (with alias) for a group_aggregate node.
-     * Handles COUNT(*), COUNT DISTINCT, PERCENTILE, STRING_AGG and plain funcs
-     * (SUM/AVG/MIN/MAX/MEDIAN/STDDEV/VAR_SAMP/LIST/FIRST/LAST).
-     */
-    aggExpr(a) {
-        const func = a.func || 'COUNT';
-        const col = a.column;
-        const alias = a.alias || `${String(func).toLowerCase()}_${col}`;
-        let e;
-        if (func === 'COUNT' && col === '*') e = 'COUNT(*)';
-        else if (func === 'COUNT_DISTINCT') e = `COUNT(DISTINCT "${col}")`;
-        else if (func === 'PERCENTILE') e = `PERCENTILE_CONT(${parseFloat(a.percentile) || 0.5}) WITHIN GROUP (ORDER BY "${col}")`;
-        else if (func === 'STRING_AGG') e = `STRING_AGG("${col}", '${String(a.sep || ', ').replace(/'/g, "''")}')`;
-        else e = `${func}("${col}")`;
-        return `${e} AS "${alias === '*' ? 'count' : alias}"`;
     }
 
     // --- Cloud / external source helpers (reuse the app's existing config & extensions) ---
@@ -733,7 +647,7 @@ class ChainExecutor extends EventEmitter {
 
         // Los pasos definidos una vez (server/flujos/pasos.js): el mismo SQL que corre.
         const paso = PASOS[node.type];
-        if (paso) return paso.falta(config) ? null : `CREATE OR REPLACE TABLE "${out}" AS ${paso.select(config, fromSrc, this)}`;
+        if (paso) return paso.falta(config) ? null : `CREATE OR REPLACE TABLE "${out}" AS ${paso.select(config, fromSrc)}`;
 
         switch (node.type) {
             case 'sql_inline':
@@ -1156,7 +1070,7 @@ class ChainExecutor extends EventEmitter {
         const prefijo = VIEW_ELIGIBLE_NODE_TYPES.has(node.type)
             ? await this.materializeTarget(dbManager, node, ctx, targetTable)
             : `CREATE OR REPLACE TABLE "${targetTable}"`;
-        const sql = `${prefijo} AS ${paso.select(config, `(${sourceQuery})`, this)}`;
+        const sql = `${prefijo} AS ${paso.select(config, `(${sourceQuery})`)}`;
         await dbManager.query(sql);
         if (paso.despues) await paso.despues(targetTable, dbManager);
         const countResult = await dbManager.query(`SELECT COUNT(*) as cnt FROM "${targetTable}"`);

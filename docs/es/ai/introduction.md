@@ -10,7 +10,7 @@
 
 La IA de AmoxSQL convierte preguntas en lenguaje natural en SQL de DuckDB, lo ejecuta contra tus tablas y archivos, y te devuelve la respuesta con números, tablas y gráficos. No es un chatbot genérico: conoce tu esquema, sigue las reglas de tu proyecto y trabaja sobre el motor local.
 
-Vive en **dos superficies** con niveles distintos de autonomía:
+En Studio vive en **dos superficies** con niveles distintos de autonomía (en [Analyst](../analyst/asking-ai.md) contesta con pasos que revisas, sin SQL):
 
 - **Asistente del editor** — una barra lateral compacta (Ctrl+L) ligada al archivo `.sql` o `.sqlnb` abierto. Genera, explica y optimiza la query actual, propone ediciones y gráficos. Tú conduces; él ayuda. Ver [Asistente del editor](editor-assistant.md).
 - **Deep Dive** — un analista autónomo a pantalla completa sobre **toda** la base de datos local. Planifica los pasos, explora por su cuenta, narra los hallazgos y puede construir un notebook. Ver [Deep Dive](deep-dive.md).

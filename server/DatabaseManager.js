@@ -26,7 +26,9 @@ const fs = require('fs');
  *     autoloading (on by default) if they ever touch extension functions.
  */
 const { JsonDuckDBValueConverter } = require('@duckdb/node-api');
-const LANES = ['main', 'meta', 'ai'];
+// `analyst` lee lo que se ve en Analyst y `copias` copia sus archivos: así una consulta larga
+// de Studio, o un Excel grande a medio copiar, no paran su tabla.
+const LANES = ['main', 'meta', 'ai', 'analyst', 'copias'];
 
 /**
  * Sentencias que llevan un secreto dentro: crear o reemplazar un secreto de
@@ -358,7 +360,7 @@ class DatabaseManager {
             const rows = await this._rawQuery(
                 `SELECT count(*) AS n FROM information_schema.tables
                  WHERE table_schema NOT IN ('information_schema', 'pg_catalog')
-                   AND table_catalog <> 'fuentes'
+                   AND table_catalog NOT IN ('fuentes', 'amox_analyst')
                    AND table_catalog NOT LIKE 'amox\\_lago\\_%' ESCAPE '\\'
                    AND table_schema NOT LIKE 'amoxsql%'
                    AND table_schema NOT LIKE 'fts\\_%' ESCAPE '\\'`,
@@ -521,7 +523,7 @@ class DatabaseManager {
     async _ajustarAlias(fullPath, options = {}) {
         const nombre = path.basename(fullPath).replace(/\.[^.]+$/, '');
         if (!/^[A-Za-z_]\w*$/.test(nombre) || this.alias === nombre) return;
-        if (['memory', 'system', 'temp', 'main', 'fuentes', 'user_db'].includes(nombre.toLowerCase())) return;
+        if (['memory', 'system', 'temp', 'main', 'fuentes', 'amox_analyst', 'user_db'].includes(nombre.toLowerCase())) return;
         const escapado = nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
         let hay = 0;
         try {

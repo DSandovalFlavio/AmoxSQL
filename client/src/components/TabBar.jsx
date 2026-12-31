@@ -4,7 +4,7 @@ import { carpetasQueDistinguen } from '../utils/nombresDePestana';
 import { useEscape } from '../hooks/useEscape';
 
 import { useListaConTeclado } from '../hooks/useListaConTeclado';
-const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart, onReorder, onCreateNew, onTabContextMenu, onTabRename }) => {
+const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart, onReorder, onCreateNew, onTabContextMenu, onTabRename, etiqueta = 'Open files', onNueva = null, tituloNueva = 'New' }) => {
     const [showNewMenu, setShowNewMenu] = useState(false);
     const menuRef = useRef(null);
 
@@ -15,7 +15,7 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
     // un botón dice cuántas quedan fuera y las lista todas.
     const tiraRef = useRef(null);
     // Sistema de diseño S7: las pestañas se recorren con ← → y Supr cierra la de encima.
-    useListaConTeclado(tiraRef, { items: '.tab-item', rol: 'tab', rolContenedor: 'tablist', etiqueta: 'Open files', horizontal: true, onBorrar: (el) => el.querySelector('.tab-close')?.click() });
+    useListaConTeclado(tiraRef, { items: '.tab-item', rol: 'tab', rolContenedor: 'tablist', etiqueta, horizontal: true, onBorrar: (el) => el.querySelector('.tab-close')?.click() });
     const [fuera, setFuera] = useState(0);
     const medirFuera = useCallback(() => {
         const tira = tiraRef.current;
@@ -97,6 +97,12 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
 
     return (
         <div className="tab-bar">
+            {/* Analyst: sólo hay una cosa nueva que crear, sin menú. */}
+            {onNueva && (
+                <div className="tab-bar-new">
+                    <button className="tab-bar-new-btn" onClick={onNueva} title={tituloNueva}><LuPlus size={14} /></button>
+                </div>
+            )}
             {/* New File Button — always first, like Chrome's "+" */}
             {onCreateNew && (
                 <div className="tab-bar-new" ref={menuRef}>
@@ -194,7 +200,7 @@ const TabBar = ({ tabs, activeTabId, onTabClick, onTabClose, paneId, onDragStart
                             {tab.dirty && <span className="tab-dirty">●</span>}
                             {/* En una fijada no se pinta la X: un boton de cerrar
                                 que no cierra es peor que no tener boton. */}
-                            {!tab.fijada && (
+                            {!tab.fijada && !tab.sinCierre && (
                                 <span
                                     className="tab-close"
                                     onClick={(e) => { e.stopPropagation(); onTabClose(tab.id); }}

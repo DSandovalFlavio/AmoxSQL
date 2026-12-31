@@ -12,8 +12,8 @@ const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const { seccionesDeAtajos } = await import(pathToFileURL(path.join(RAIZ, 'client/src/utils/atajos.js')).href);
 
 const TEXTOS = {
-    es: { General: 'General', Files: 'Archivos', Queries: 'Consultas', Tabs: 'Pestañas', Panels: 'Paneles', Editor: 'Editor', View: 'Vista', atajo: 'Atajo', accion: 'Acción', fin: '## Tips y gemas' },
-    en: { General: 'General', Files: 'Files', Queries: 'Queries', Tabs: 'Tabs', Panels: 'Panels', Editor: 'Editor', View: 'View', atajo: 'Shortcut', accion: 'Action', fin: '## Tips & gems' },
+    es: { General: 'General', Files: 'Archivos', Queries: 'Consultas', Tabs: 'Pestañas', Panels: 'Paneles', Editor: 'Editor', Analyst: 'Analyst', View: 'Vista', atajo: 'Atajo', accion: 'Acción', fin: '## Tips y gemas' },
+    en: { General: 'General', Files: 'Files', Queries: 'Queries', Tabs: 'Tabs', Panels: 'Panels', Editor: 'Editor', Analyst: 'Analyst', View: 'View', atajo: 'Shortcut', accion: 'Action', fin: '## Tips & gems' },
 };
 
 for (const idioma of ['es', 'en']) {

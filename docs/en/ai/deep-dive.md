@@ -21,6 +21,7 @@ It reads as **a report that writes itself**:
 - You have an open business question: *"why did churn drop?"*, *"find the revenue drivers"*.
 - You want a full overview of a dataset you don't know.
 - You need a notebook with the narrated analysis and its charts.
+- If you don't work with SQL, [Analyst has its own](../analyst/asking-ai.md#deep-dive-for-a-why): shorter, and each part is an answer you can change.
 - For quick help on the query you're writing, use the [Editor Assistant](editor-assistant.md).
 
 ## How to use it

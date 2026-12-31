@@ -9,6 +9,7 @@
  *   editor    Monaco o `SqlEditor`, con el foco en el editor
  *   cuaderno  el cuaderno
  *   ventana   `electron/main.js`
+ *   analyst   la sesión de Analyst (`components/analyst/Analyst.jsx`)
  *
  * Para comparar se usa la letra sin distinguir mayúsculas (con Bloq Mayús, Ctrl+S
  * llegaba como 'S' y no respondía) y los símbolos también por la tecla física,
@@ -69,6 +70,9 @@ export const ATAJOS = [
     A('borrarLinea', 'Ctrl+Shift+K', 'Editor', 'Delete the line', 'Borrar la línea', EDITOR),
     A('deshacer', 'Ctrl+Z', 'Editor', 'Undo (each tab keeps its own history)', 'Deshacer (cada pestaña guarda su historia)', EDITOR),
     A('rehacer', 'Ctrl+Shift+Z', 'Editor', 'Redo', 'Rehacer', EDITOR),
+
+    A('deshacerPaso', 'Ctrl+Z', 'Analyst', 'Undo the last change to a session', 'Deshacer el último cambio de una sesión', { donde: 'analyst' }),
+    A('rehacerPaso', 'Ctrl+Shift+Z', 'Analyst', 'Redo it', 'Rehacerlo', { donde: 'analyst' }),
 
     A('acercar', 'Ctrl+=', 'View', 'Zoom in', 'Acercar', { donde: 'ventana' }),
     A('alejar', 'Ctrl+-', 'View', 'Zoom out', 'Alejar', { donde: 'ventana' }),

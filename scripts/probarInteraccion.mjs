@@ -7,12 +7,14 @@
  *
  * Lanza Electron con un AMOXSQL_HOME TEMPORAL y un proyecto de usar y tirar, y lo
  * maneja por el protocolo de depuración. No toca la base real ni el AmoxSQL
- * instalado. Necesita Vite en 5173: si no está, lo levanta.
+ * instalado. Usa el Vite de AmoxSQL en 5173 si está; si no —o si ese puerto es de otro
+ * proyecto, que no se toca— levanta el suyo.
  *
  * Límite: estas teclas no pasan por el teclado físico ni por la capa de ventanas.
  * Bloq Mayús real, las distribuciones y las regiones de arrastre se miran a mano.
  */
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -73,7 +75,9 @@ console.log('— la tabla de atajos');
     const tecla = (key, m = {}) => ({ key, code: m.code, ctrlKey: !!m.ctrl, shiftKey: !!m.shift, altKey: !!m.alt, metaKey: !!m.meta });
     const id = (e, mac = false) => atajoDe(e, mac)?.id;
     bien('los ids no se repiten', new Set(ATAJOS.map(a => a.id)).size === ATAJOS.length);
-    bien('las teclas no se repiten', new Set(ATAJOS.map(a => a.teclas)).size === ATAJOS.length);
+    // Las del editor y las de Analyst nunca están a la vez: ahí Ctrl+Z puede ser de los dos.
+    const sinAnalyst = ATAJOS.filter(a => a.donde !== 'analyst');
+    bien('las teclas no se repiten', new Set(sinAnalyst.map(a => a.teclas)).size === sinAnalyst.length && ATAJOS.filter(a => a.donde === 'analyst').every(a => !ATAJOS.some(b => b !== a && b.teclas === a.teclas && b.donde !== 'editor')));
     bien('Ctrl+S', id(tecla('s', { ctrl: true })) === 'guardar');
     bien('Ctrl+S con Bloq Mayús', id(tecla('S', { ctrl: true })) === 'guardar');
     bien('Ctrl+Shift+S no es Ctrl+S', id(tecla('S', { ctrl: true, shift: true })) === 'guardarComo');
@@ -114,14 +118,37 @@ fs.writeFileSync(path.join(PROYECTO, 'tres.sql'), 'SELECT 3 AS tres;\n');
 const hijos = [];
 const conectado = async (u) => { try { await fetch(u, { signal: AbortSignal.timeout(1500) }); return true; } catch { return false; } };
 const shell = process.platform === 'win32';
-if (!await conectado('http://localhost:5173')) {
-    hijos.push(spawn('pnpm', ['client:dev'], { cwd: RAIZ, shell, stdio: 'ignore' }));
-    for (let i = 0; i < 60 && !await conectado('http://localhost:5173'); i++) await dormir(1000);
+const esAmoxSQL = async (u) => { try { return (await (await fetch(u, { signal: AbortSignal.timeout(5000) })).text()).includes('<title>AmoxSQL'); } catch { return false; } };
+let VITE = 'http://localhost:5173';
+if (!await esAmoxSQL(VITE)) {
+    if (await conectado(VITE)) VITE = 'http://localhost:5293';
+    hijos.push(spawn('pnpm', ['exec', 'vite', '--port', VITE.split(':').pop(), '--strictPort'], { cwd: path.join(RAIZ, 'client'), shell, stdio: 'ignore' }));
+    for (let i = 0; i < 60 && !await esAmoxSQL(VITE); i++) await dormir(1000);
+    if (!await esAmoxSQL(VITE)) { console.log(`  MAL  AmoxSQL no responde en ${VITE}`); acabar(1); await dormir(5000); }
 }
 const PUERTO = 9345;
+// Un modelo de mentira con el protocolo de verdad: contesta siempre los mismos pasos (o el plan y el cierre de un Deep Dive) y guarda lo que le llega.
+const IA = { pedidos: [] };
+const servidorIA = http.createServer((q, r) => {
+    let cuerpo = '';
+    q.on('data', (x) => { cuerpo += x; }).on('end', () => {
+        if (q.method === 'POST') IA.pedidos.push(cuerpo);
+        const source = /Table \\"([^"\\]+)\\"/.exec(cuerpo)?.[1];
+        const explicar = /You explain results/.test(cuerpo), punto = /one part of a Deep Dive/.test(cuerpo);
+        const text = JSON.stringify(explicar ? { kind: 'report', answer: 'One zone leads.', findings: ['First.', 'Second.'], missing: '' }
+            : /Question: why/.test(cuerpo) ? { kind: 'plan', text: 'It takes several tables.', questions: ['Part A', 'Part B', 'Part C'], files: [] }
+            : { kind: 'steps', title: 'Share by zone', note: 'Each zone against the whole.', target: 'this', view: 'table', source, steps: [
+            { type: 'group_aggregate', config: { groupColumns: ['zona'], aggregations: [{ func: 'SUM', column: 'importe', alias: 'total' }] } },
+            { type: 'share_of_total', config: { column: 'total', groupColumns: [], name: 'share_pct' } }] });
+        r.setHeader('content-type', 'application/json');
+        setTimeout(() => r.end(JSON.stringify({ id: 'm', type: 'message', role: 'assistant', model: 'm', content: [{ type: 'text', text }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } })), punto ? 700 : 0);
+    });
+});
+await new Promise(r => servidorIA.listen(0, '127.0.0.1', r));
+const IA_DE_MENTIRA = `http://127.0.0.1:${servidorIA.address().port}`;
 const electron = spawn(path.join(RAIZ, 'node_modules', '.bin', shell ? 'electron.cmd' : 'electron'), ['.', `--remote-debugging-port=${PUERTO}`], {
     cwd: RAIZ, shell, stdio: 'ignore',
-    env: { ...process.env, AMOXSQL_HOME: path.join(CASA, 'home'), AMOXSQL_LLAVERO_DE_PRUEBA: '1' },
+    env: { ...process.env, AMOXSQL_HOME: path.join(CASA, 'home'), AMOXSQL_LLAVERO_DE_PRUEBA: '1', AMOX_DEV_URL: VITE, ANTHROPIC_BASE_URL: `${IA_DE_MENTIRA}/v1` },
 });
 hijos.push(electron);
 
@@ -176,7 +203,7 @@ async function abrir(filtro) {
 }
 const AYUDAS = `window.t = {
   dormir: (ms) => new Promise(r => setTimeout(r, ms)),
-  boton: (x) => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === x),
+  boton: (x) => [...document.querySelectorAll('button')].filter(b => b.getClientRects().length).find(b => b.textContent.trim() === x),
   item: (n) => [...document.querySelectorAll('.tab-item')].find(e => e.querySelector('.tab-label')?.textContent.trim() === n),
   pulsar: (el) => { for (const k of ['pointerdown','mousedown','pointerup','mouseup','click']) el.dispatchEvent(new MouseEvent(k, { bubbles: true })); },
   fila: (x) => [...document.querySelectorAll('li,[role="listitem"]')].find(e => e.textContent.trim().startsWith(x)),
@@ -226,8 +253,8 @@ try {
 
     // La 5 va antes que la 4, que termina cerrando la ventana principal.
     let actual = app;
-    const fases = { fase1, fase2, fase3, fase6, fase7, fase5, fase4 };
-    for (const [n, f] of Object.entries(fases)) { if (!SOLO || SOLO === n) actual = (await f(actual)) || actual; }
+    const fases = { fase1, fase2, fase3, fase6, fase7, fase5, analyst, fase4 };
+    for (const [n, f] of Object.entries(fases)) { if (!SOLO || SOLO.split(',').includes(n)) actual = (await f(actual)) || actual; }
 } catch (e) {
     hubo = e;
     console.log('  MAL la prueba se cayó →', e.message);
@@ -245,6 +272,181 @@ async function foto(pg, nombre) {
     if (!process.env.AMOX_CAPTURAS) return;
     const r = await pg.cdp('Page.captureScreenshot', { format: 'png' });
     fs.writeFileSync(path.join(process.env.AMOX_CAPTURAS, `${nombre}.png`), Buffer.from(r.result.data, 'base64'));
+}
+
+// ── Analyst (F1 a F3): la otra vista de la misma ventana ─────────────────────────
+async function analyst(app) {
+    console.log('— Analyst');
+    fs.writeFileSync(path.join(PROYECTO, 'ventas.csv'), `id,region\n${Array.from({ length: 120 }, (_, i) => `${i},R${i % 3}`).join('\n')}\n`);
+    const pestanas = await app.js(`return document.querySelectorAll('.tab-item').length;`);
+    const ver = `const v = [...document.querySelectorAll('.wtb-vista button')];`;
+    let e = await app.js(`${ver} v[1].click();
+      for (let i = 0; i < 40 && ![...document.querySelectorAll('.an-raiz .file-item')].some(x => x.textContent.includes('ventas.csv')); i++) await t.dormir(200);
+      [...document.querySelectorAll('.an-raiz .file-item')].find(x => x.textContent.includes('ventas.csv')).click();
+      for (let i = 0; i < 40 && !document.querySelector('.an-ep--act .rt-td'); i++) await t.dormir(200);
+      const uno = document.querySelector('.an-ep--act .an-pagina')?.innerText;
+      document.querySelector('.an-ep--act [title="Next page"]').click(); await t.dormir(600);
+      return { uno, dos: document.querySelector('.an-ep--act .an-pagina')?.innerText, primera: document.querySelector('.an-ep--act .rt-td')?.innerText };`);
+    bien('un archivo se abre y se pagina', /1–50 of 120/.test(e.uno) && /51–100 of 120/.test(e.dos) && e.primera === '50', e);
+    await foto(app, 'analyst');
+    await app.tecla('ctrl+n'); await dormir(400);
+    e = await app.js(`const activa = () => document.querySelector('.an-raiz .tab-item.active .tab-label')?.innerText; const a = activa(); return { a, n: document.querySelectorAll('.an-raiz .tab-item').length };`);
+    bien('Ctrl+N empieza otra sesión y no un .sql en Studio', e.a === 'New session' && e.n === 2, e);
+    await app.tecla('ctrl+w'); await dormir(300);
+    bien('Ctrl+W la cierra y vuelve a la de antes', await app.js(`return document.querySelector('.an-raiz .tab-item.active .tab-label')?.innerText;`) === 'ventas');
+    e = await app.js(`${ver} v[0].click(); await t.dormir(600); const s = document.querySelectorAll('.tab-item').length - document.querySelectorAll('.an-raiz .tab-item').length; v[1].click(); await t.dormir(600);
+      return { s, pagina: document.querySelector('.an-ep--act .an-pagina')?.innerText };`);
+    bien('ir a Studio y volver no pierde nada en ninguna', e.s === pestanas && /51–100/.test(e.pagina), { ...e, pestanas });
+
+    console.log('— Analyst: los clics');
+    fs.writeFileSync(path.join(PROYECTO, 'tienda.csv'), 'fecha,zona,importe\n2024-05-01,Norte,900\n2025-01-10,Norte,30\n2025-02-11,Sur,20\n2025-03-12,Centro,50\n');
+    fs.writeFileSync(path.join(PROYECTO, 'metas.csv'), 'Zona,meta\nNorte,40\nCentro,45\n');
+    // `clic(sel, texto)`: el primero a la vista que empieza así. `datos()`: la tabla de la abierta, cuando ya no cambia.
+    const A = `const hasta = async (f, ms = 9000) => { const h = Date.now() + ms; while (Date.now() < h) { const x = f(); if (x) return x; await t.dormir(80); } throw new Error('no llegó: ' + f); };
+      const clic = async (sel, txt = '') => (await hasta(() => [...document.querySelectorAll('.an-raiz ' + sel + ', .an-menu ' + sel)].find(x => x.offsetParent && !x.disabled && x.textContent.trim().startsWith(txt)))).click();
+      const filas = () => [...document.querySelectorAll('.an-ep--act tbody tr')].map(x => [...x.children].map(y => y.innerText).join(':')).join(' ');
+      const poner = (el, v) => { Object.getOwnPropertyDescriptor((el.tagName === 'SELECT' ? HTMLSelectElement : HTMLInputElement).prototype, 'value').set.call(el, v); el.dispatchEvent(new Event(el.tagName === 'SELECT' ? 'change' : 'input', { bubbles: true })); };
+      const queDe = (x) => hasta(() => filas() === x).then(() => true, () => filas());
+      const indice = () => [...document.querySelectorAll('.an-paso-txt')].map(x => x.innerText.replace(/\\s+/g, ' '));`;
+    e = await app.js(`${A} await hasta(() => [...document.querySelectorAll('.an-raiz .file-item')].some(x => x.textContent.includes('tienda.csv'))); [...document.querySelectorAll('.an-raiz .file-item')].find(x => x.textContent.includes('tienda.csv')).click();
+      await hasta(() => filas().includes('Norte:900')); await clic('.an-col', 'fecha'); await clic('.menu-item', 'Filter');
+      const anio = await hasta(() => [...document.querySelectorAll('.ddp select')].find(x => [...x.options].some(o => o.value === '2025'))); poner(anio, '2025');
+      await queDe('2025-01-10:Norte:30 2025-02-11:Sur:20 2025-03-12:Centro:50');
+      await clic('.an-col', 'zona'); await clic('.menu-item', 'Summarize by zona'); await hasta(() => filas().split(' ').length === 3 && filas().includes('Centro:50'));
+      await clic('.an-col', 'importe'); await clic('.menu-item', 'Largest first');
+      return await queDe('Centro:50 Norte:30 Sur:20');`);
+    bien('qué zona vendió más en 2025, sin escribir SQL', e === true, e);
+    e = await app.js(`${A} await clic('.an-acciones button', 'Combine'); const s = await hasta(() => document.querySelector('.ddp select')); poner(s, 'ametas.csv');
+      await hasta(() => filas().includes('Norte:30:40')); await clic('.an-acciones button', 'Calculate'); const r = await queDe('Centro:50:45:5 Norte:30:40:-10 Sur:20:NULL:NULL');
+      await clic('.ddp button', 'Done'); await hasta(() => indice().some(x => /1 without a match/.test(x))); return { r, i: indice() };`);
+    bien('y cuánto le falta a cada una, avisando de la que no tiene meta', e.r === true && /1 without a match/.test(e.i[3]) && e.i.length === 5, e);
+    await foto(app, 'analyst-pasos');
+    e = await app.js(`${A} await clic('.ddr-ind-item', '2'); const r = await hasta(() => /after step 2 of 5/.test(document.querySelector('.an-aviso')?.innerText)); const f = filas(); await clic('.an-aviso button', 'Show the final');
+      await hasta(() => filas().includes('Centro:50:45:5')); return { r, f, panel: !!document.querySelector('.an-raiz .ddp') };`);
+    bien('un paso enseña su resultado, y se vuelve al final', e.r && e.f.split(' ').length === 3 && !e.panel, e);
+    await app.js(`${A} document.activeElement?.blur(); (await hasta(() => { const x = document.querySelectorAll('.an-raiz [title="Remove this step"]'); return x.length === 5 && x; }))[3].click(); await hasta(() => /cannot be calculated/.test(document.querySelector('.an-aviso')?.innerText));`);
+    bien('quitar un paso del que depende otro lo dice', true);
+    await app.tecla('ctrl+z');
+    e = await app.js(`${A} return await queDe('Centro:50:45:5 Norte:30:40:-10 Sur:20:NULL:NULL');`);
+    bien('Ctrl+Z lo devuelve', e === true, e);
+    e = await app.js(`${A} await clic('.ai-chart-btn', 'Continue'); await hasta(() => document.querySelectorAll('.an-raiz .ddr-ind-ep').length === 3); await hasta(() => filas().includes('Centro:50:45:5'));
+      document.querySelector('.an-ep--act td[data-col="0"]').click(); await clic('.menu-item', 'Keep only Centro'); const r = await queDe('Centro:50:45:5'); return { r, i: indice().length };`);
+    bien('otra respuesta parte del resultado de ésta, con un clic en una celda', e.r === true && e.i === 1, e);
+    await app.js(`${A} await clic('.ddp button', 'Done'); await clic('.ddr-ind-preg', 'ventas'); await t.dormir(900);`);
+
+    await app.cdp('Page.enable');
+    await app.js(`const i = Object.assign(document.createElement('input'), { type: 'file', id: 'prueba-archivo' }); document.body.append(i);`);
+    const { result: { root } } = await app.cdp('DOM.getDocument');
+    const { result: { nodeId } } = await app.cdp('DOM.querySelector', { nodeId: root.nodeId, selector: '#prueba-archivo' });
+    await app.cdp('DOM.setFileInputFiles', { nodeId, files: [path.join(PROYECTO, 'ventas.csv')] });
+    e = await app.js(`const i = document.getElementById('prueba-archivo'); const r = window.electronAPI.rutaDeArchivo(i.files[0]); i.remove(); return r;`);
+    bien('de un archivo soltado se sabe su ruta', path.normalize(e || '') === path.join(PROYECTO, 'ventas.csv'), e);
+
+    await app.js(`setTimeout(() => { const u = new URL(location.href); u.searchParams.set('reanudar', '1'); location.href = u; }, 50);`);
+    await dormir(2500);
+    for (let i = 0; i < 40 && !await app.js(`return !!document.querySelector('.an-ep--act .rt-td')`).catch(() => false); i++) await dormir(300);
+    e = await app.js(`return { titulo: document.querySelector('.an-ep--act .an-titulo')?.value, filas: document.querySelector('.an-ep--act .an-pagina')?.innerText, studio: !!document.querySelector('.lm-panes') };`);
+    bien('al volver a abrir, la sesión está igual y Studio no se carga', e.titulo === 'ventas' && /of 120/.test(e.filas) && !e.studio, e);
+    await app.js(AYUDAS);
+    // Studio aún no está montado: lo que se le manda espera a que vuelvan sus pestañas.
+    e = await app.js(`window.dispatchEvent(new CustomEvent('amox_nueva_consulta', { detail: { sql: 'SELECT 41 + 1', nombre: 'desde_analyst' } })); for (let i = 0; i < 40 && !document.querySelector('.lm-panes'); i++) await t.dormir(200); await t.dormir(2500); return document.querySelectorAll('.tab-item').length - document.querySelectorAll('.an-raiz .tab-item').length;`);
+    bien('y Studio sigue teniendo sus pestañas, más la que se le mandó', e === pestanas + 1, { e, pestanas });
+
+    console.log('— Analyst: ver y llevarse');
+    e = await app.js(`${A} ${ver} v[1].click(); await clic('.ddr-ind-preg', 'tienda'); await hasta(() => filas().includes('Centro:50:45:5'));
+      await clic('.an-vistas .seg-item', 'Chart'); await hasta(() => document.querySelector('.an-ep--act .an-figura canvas, .an-ep--act .an-figura svg')); const pie = document.querySelector('.an-ep--act .ai-chart-footer')?.innerText; await clic('.an-vistas .seg-item', 'Table'); const t2 = await queDe('Centro:50:45:5 Norte:30:40:-10 Sur:20:NULL:NULL'); await clic('.an-vistas .seg-item', 'Chart'); await t.dormir(900);
+      return { quieto: !document.querySelector('.an-ep--act .an-esperando'), pie, t2, mandos: document.querySelectorAll('.an-ep--act .an-mando').length };`);
+    bien('una respuesta se ve como gráfico, y vuelve a tabla', /Based on 3 rows/.test(e.pie) && e.t2 === true && e.mandos >= 3 && e.quieto, e);
+    await foto(app, 'analyst-grafico');
+    const exportar = (que, texto = '') => app.js(`${A} await clic('.ddr-ind-salidas .ddr-ind-item', '${que}'); const b = await hasta(() => [...document.querySelectorAll('.an-exp .btn-primario')].find(x => !x.disabled && /^Export/.test(x.textContent))); await t.dormir(300);
+      const destino = document.querySelector('.an-exp-destino').innerText.replace('In the project: ', ''); ${texto} b.click(); await hasta(() => !document.querySelector('.an-exp'), 20000); return destino;`);
+    const estan = [];
+    for (const que of ['Save as notebook', 'Save as SQL', 'Send to Report Flow', 'Save as Word']) estan.push(await exportar(que));
+    bien('la sesión se lleva en los cuatro formatos', estan.length === 4 && estan.every(f => f && fs.existsSync(path.join(PROYECTO, f)) && (f.endsWith('/') ? fs.readdirSync(path.join(PROYECTO, f)).length === 2 : fs.statSync(path.join(PROYECTO, f)).size > 0)) && estan.every(f => /^ventas[./]/.test(f)) && fs.readFileSync(path.join(PROYECTO, estan[3])).subarray(0, 2).toString() === 'PK', estan);
+    const cuaderno = fs.readFileSync(path.join(PROYECTO, estan[0]), 'utf8');
+    bien('el notebook trae las dos respuestas con pasos, y la segunda lee de la primera', (cuaderno.match(/```sql/g) || []).length === 2 && /FROM "tienda"/.test(cuaderno), cuaderno.slice(0, 900));
+    e = await app.js(`${A} ${ver} (await hasta(() => [...document.querySelectorAll('button')].filter(x => x.textContent.trim() === 'Open in Studio' && x.offsetParent).pop())).click(); await hasta(() => v[0].classList.contains('seg-item--active')); await t.dormir(1500); return [...document.querySelectorAll('.tab-item')].filter(x => !x.closest('.an-raiz')).map(x => x.innerText);`);
+    bien('y se abre en Studio desde el aviso', e.length === pestanas + 2, e);
+    e = await app.js(`${A} const n = document.querySelectorAll('.an-raiz .tab-item').length; const f = await hasta(() => t.fila('uno.sql')); f.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 200, clientY: 300 }));
+      (await hasta(() => [...document.querySelectorAll('.context-menu-item')].find(x => /Open in Analyst/.test(x.textContent)))).click(); await hasta(() => filas().startsWith('0:0 1:2')); return { n, m: document.querySelectorAll('.an-raiz .tab-item').length, titulo: [...document.querySelectorAll('.an-ep--act .an-titulo')].find(x => x.offsetParent)?.value };`);
+    bien('«Open in Analyst» sobre un .sql empieza otra sesión con esa consulta', e.m === e.n + 1 && e.titulo === 'uno', e);
+
+    console.log('— Analyst: preguntar');
+    await app.js(`${A} await clic('.tab-item', 'ventas'); await clic('.ddr-ind-preg', 'tienda'); await hasta(() => filas() || document.querySelector('.an-ep--act .an-figura')); await clic('.an-sinia button', 'Set up AI');
+      await hasta(() => document.querySelector('.an-ia option[value^="claude"]')); `);
+    await foto(app, 'analyst-ia');
+    const caja = `const visible = (q) => [...document.querySelectorAll(q)].find(x => x.offsetParent);
+      const preguntar = async (txt) => { const c = visible('.ai-textarea'); Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value').set.call(c, txt); c.dispatchEvent(new Event('input', { bubbles: true })); await t.dormir(200); visible('.ai-composer-send').click(); };`;
+    e = await app.js(`${A} ${caja} const elegido = [...document.querySelectorAll('.an-ia .wsx-opcion--on b')].map(x => x.innerText); document.querySelector('.an-ia .btn-primario').click(); const envio = (await hasta(() => visible('.an-envio'))).innerText;
+      const base = (await import('/src/api.js')).API_BASE; const r = await fetch(base + '/api/settings/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ anthropicApiKey: 'clave-de-prueba' }) }); return { elegido, envio, ok: r.ok };`);
+    bien('la primera vez se elige dónde corre y qué ve, con la nube y 5 filas de partida', e.ok && e.elegido.join() === 'Cloud model,Names and 5 sample rows' && /5 rows of each file/.test(e.envio), e);
+    e = await app.js(`${A} ${caja} await clic('.ddr-ind-preg', 'tienda'); const antes = indice(); await preguntar('share of each zone'); await hasta(() => visible('.an-prop')); await hasta(() => indice().some(x => /new$/.test(x))); const primera = indice(); await hasta(() => indice().some(x => /as % of the whole/.test(x)));
+      const r = { antes, primera, prop: indice(), nota: visible('.an-prop').innerText, barra: !!visible('.an-ep--act .an-acciones') }; await clic('.an-antes button', 'Before'); await t.dormir(500); r.atras = indice(); await clic('.an-antes button', 'Proposal'); await t.dormir(300); return r;`);
+    bien('una pregunta llega como propuesta: se compara con lo de antes y no cambia nada', /Nothing|PROPOSAL|Proposal/i.test(e.nota) && !e.barra && !e.primera.some(x => /2025.*new$/.test(x)) && e.prop.some(x => /as % of the whole/.test(x)) && e.atras.length === e.antes.length && !e.atras.some(x => /new$/.test(x)), e);
+    await foto(app, 'analyst-propuesta');
+    e = await app.js(`${A} ${caja} await clic('.an-prop button', 'Apply'); await hasta(() => !visible('.an-prop') && indice().some(x => /as % of the whole/.test(x)) && !indice().some(x => /new$/.test(x))); return indice().length;`);
+    await app.js(`document.activeElement?.blur();`); await app.tecla('ctrl+z');
+    e = { n: e, i: await app.js(`${A} await t.dormir(900); return indice();`) };
+    bien('se aplica, y Ctrl+Z la quita', e.n === 2 && !e.i.some(x => /as % of the whole/.test(x)), e);
+    bien('el modelo recibió nombres y 5 filas, no el resultado', IA.pedidos.length === 1 && /zona/.test(IA.pedidos[0]) && !/clave-de-prueba/.test(IA.pedidos[0]), IA.pedidos[0]?.slice(0, 1500));
+
+    console.log('— Analyst: Deep Dive');
+    const nDe = IA.pedidos.length;
+    const hallados = `const hallados = () => document.querySelectorAll('.an-ind-hallazgo').length;`;
+    e = await app.js(`${A} ${caja} ${hallados} await preguntar('why did it change?'); await hasta(() => visible('.an-plan')); await t.dormir(400); const quieto = hallados(); await clic('.an-plan button', ''); await t.dormir(200);
+      return { quieto, puntos: visible('.an-plan').querySelectorAll('li').length, texto: visible('.an-prop').innerText };`);
+    bien('un porqué enseña un plan y no arranca solo', e.quieto === 0 && e.puntos === 2 && /about 2 calls/.test(e.texto) && IA.pedidos.length === nDe + 1, e);
+    await foto(app, 'analyst-plan');
+    e = await app.js(`${A} ${caja} ${hallados} await clic('.an-prop button', 'Start Deep Dive'); await hasta(() => hallados() === 1); await t.dormir(200); visible('.ai-composer-send.cancel').click(); await t.dormir(1200);
+      return { n: hallados(), dice: visible('.an-inm').innerText, abierta: visible('.an-ep--act .an-titulo').value };`);
+    bien('al pararlo queda lo encontrado, y la abierta no cambia', e.n === 1 && /Stopped here/.test(e.dice) && e.abierta === 'tienda', e);
+    e = await app.js(`${A} ${caja} ${hallados} await clic('.an-inm button', 'Continue'); await hasta(() => hallados() === 2 && /findings are ready/.test(visible('.an-inm').innerText)); return { n: hallados(), dice: visible('.an-inm').innerText };`);
+    bien('seguir hace sólo lo que faltaba, sin que la IA vea un resultado', e.n === 2 && /has not seen their numbers/.test(e.dice) && IA.pedidos.slice(nDe).every(x => !/Earlier findings:[^]*rows\)/.test(x)), e);
+    e = await app.js(`${A} ${caja} await clic('.an-inm button', 'Explain them'); await hasta(() => visible('.an-inm .ddr-respuesta')); await t.dormir(500); return { dice: visible('.an-inm').innerText, frases: [...document.querySelectorAll('.an-raiz .ddr-concl')].filter(x => x.offsetParent).map(x => x.innerText) };`);
+    bien('y sólo al pedirlo los lee y los explica', /One zone leads/.test(e.dice) && /2 of 2/.test(e.dice) && e.frases.join() === 'First.,Second.' && /Finding 2/.test(IA.pedidos.at(-1)), e);
+    await foto(app, 'analyst-inmersion');
+    const con = fs.readFileSync(path.join(PROYECTO, await exportar('Save as notebook')), 'utf8');
+    bien('el notebook lleva lo que contestó y cada frase', /why did it change/.test(con) && /One zone leads/.test(con) && /First\./.test(con) && /Second\./.test(con), con.slice(0, 1500));
+    await app.js(`document.activeElement?.blur();`); await app.tecla('ctrl+z');
+    e = await app.js(`${A} ${hallados} await t.dormir(900); return { n: hallados(), inm: [...document.querySelectorAll('.an-inm')].filter(x => x.offsetParent).length };`);
+    bien('Ctrl+Z lo quita entero', e.n === 0 && e.inm === 0, e);
+
+    console.log('— Analyst: preguntar de cero');
+    e = await app.js(`${A} ${caja} document.querySelector('.an-raiz .tab-bar-new-btn').click(); await hasta(() => visible('.ddi0') && visible('.ai-textarea')); await t.dormir(300);
+      const x = visible('.ai-composer-chip-x'); x?.click(); await t.dormir(200); const vacia = visible('.ai-textarea').placeholder; await clic('.ai-composer-ctx .ai-composer-model', 'Add a file'); await clic('.menu-item', 'tienda.csv'); await t.dormir(200);
+      const lleva = visible('.ai-textarea').placeholder; return { vacia, lleva };`);
+    bien('la pregunta dice sobre qué archivo va', /Add the file/.test(e.vacia) && /tienda\.csv/.test(e.lleva), e);
+    await foto(app, 'analyst-inicio');
+    const nCero = IA.pedidos.length;
+    e = await app.js(`${A} ${caja} await preguntar('share of each zone'); await hasta(() => visible('.an-prop')); return { pestana: [...document.querySelectorAll('.an-raiz .tab-item')].map(x => x.innerText.trim()), resp: visible('.an-ep--act').innerText.slice(0, 60) };`);
+    await dormir(1200);
+    bien('preguntar sin haber abierto nada empieza la sesión y pregunta una vez', e.pestana.includes('share of each zone') && IA.pedidos.length === nCero + 1, { e, n: IA.pedidos.length - nCero });
+
+    console.log('— Analyst: un proceso como formulario');
+    fs.writeFileSync(path.join(PROYECTO, 'cierre.sqlchain'), JSON.stringify({ name: 'Cierre por zona', description: 'Las ventas de una zona.', vista: 'formulario', config: { base: 'memoria' }, variables: { zona: 'Norte' }, parametros: [{ nombre: 'zona', tipo: 'lista', etiqueta: 'Zone', opciones: ['Norte', 'Sur'] }],
+        nodes: [{ id: 'a', type: 'import_file', label: 'Leer', position: { x: 0, y: 0 }, config: { sourcePath: 'tienda.csv', tableName: 'v_cierre' } }, { id: 'b', type: 'sql_inline', label: 'Zona', position: { x: 200, y: 0 }, config: { query: "SELECT * FROM v_cierre WHERE zona = '${zona}'" } },
+            { id: 'c', type: 'export_file', label: 'Salida', position: { x: 400, y: 0 }, config: { outputPath: 'cierre_zona.csv', format: 'csv' } }],
+        edges: [{ id: 'e1', source: 'a', target: 'b' }, { id: 'e2', source: 'b', target: 'c' }] }));
+    e = await app.js(`${A} ${caja} await clic('.activity-bar-btn[title="Reports"]'); await clic('.file-item', 'Cierre por zona'); const s = await hasta(() => visible('.cf-input')); const antes = !!visible('.cf-siempre'); poner(s, 'Sur'); await t.dormir(200); await clic('.cf-correr', 'Run');
+      const r = await hasta(() => visible('.cf-resultado'), 20000); return { texto: r.innerText, antes, pestana: [...document.querySelectorAll('.an-raiz .tab-item')].map(x => x.innerText.trim()), pie: visible('.cf-pie').innerText };`);
+    bien('un proceso preparado se rellena y se corre sin salir', /Finished/.test(e.texto) && /cierre_zona\.csv/.test(e.texto) && !e.antes && e.pestana.includes('Cierre por zona') && /Open in Studio/.test(e.pie), e);
+    await foto(app, 'analyst-proceso');
+    e = await app.js(`${A} await clic('.cf-boton', 'Look at it here'); const suyas = () => [...document.querySelectorAll('.an-ep--act tbody tr')].filter(x => x.offsetParent).map(x => [...x.children].map(y => y.innerText).join(':')).join(' '); await hasta(suyas); await t.dormir(300); return suyas();`);
+    bien('y lo que dejó se abre ahí mismo', /Sur:20/.test(e) && !/Norte/.test(e), e);
+    e = await app.js(`${A} ${caja} window.dispatchEvent(new CustomEvent('amox_abrir_ayuda', { detail: 'analyst' })); const r = (await hasta(() => document.querySelector('.ayuda-pasos'))).innerText; return r;`);
+    await dormir(500);
+    await foto(app, 'analyst-guia');
+    await app.tecla('escape');
+    {   // lo cambian en Studio: el formulario abierto se entera, y se puede ir a él
+        const f = path.join(PROYECTO, 'cierre.sqlchain'), d = JSON.parse(fs.readFileSync(f, 'utf8'));
+        await app.js(`${A} ${caja} await clic('.tab-item', 'Cierre por zona'); await hasta(() => visible('.cf-pie'));`);
+        fs.writeFileSync(f, JSON.stringify({ ...d, description: 'Cambiado en Studio.' }));
+        const r = await app.js(`${A} ${caja} await hasta(() => visible('.an-raiz')?.innerText.includes('Cambiado en Studio.')); await clic('.cf-pie button', 'Open in Studio'); return await hasta(() => [...document.querySelectorAll('.tab-item')].filter(x => x.offsetParent && !x.closest('.an-raiz')).map(x => x.innerText.trim()).find(x => /cierre/.test(x)));`);
+        bien('un reporte cambiado en Studio se vuelve a leer, y se abre allí', /cierre/.test(r), r);
+        await app.js(`${A} ${caja} [...document.querySelectorAll('button')].find(x => x.offsetParent && x.innerText.trim() === 'Analyst').click(); await hasta(() => visible('.an-raiz'));`);
+    }
+    bien('la guía se abre en Help', /Ask with clicks/.test(e) && /Run a report/.test(e), e);
+    await app.js(`${ver} v[0].click(); await t.dormir(600);`);     // las fases que siguen son de Studio
 }
 
 // ── Fase 1: que nada se pierda ni se bloquee ────────────────────────────────
@@ -436,7 +638,7 @@ async function fase2(app) {
         if (!ok) vacias.push(n);
       }
       return { abierto: true, nombres, vacias };`);
-    bien('Ctrl+Shift+/ abre Help y cada sección pinta', e.abierto && e.nombres.length === 3 && !e.vacias.length, e);
+    bien('Ctrl+Shift+/ abre Help y cada sección pinta', e.abierto && e.nombres.length === 4 && !e.vacias.length, e);
     await app.tecla('escape'); await dormir(300);
     bien('Escape cierra Help', !(await app.js(`return !!document.querySelector('[aria-label="Help"]');`)));
 
@@ -742,7 +944,7 @@ async function fase4(app) {
     await app.js(`t.ed().focus();`);
     const v = await app.js(`return t.ed().getValue();`);
     await app.tecla('ctrl+shift+f'); await dormir(500);
-    let e = await app.js(`return { activo: document.querySelector('[class*=activity] [class*=active],[class*=rail] [class*=active]')?.getAttribute('title') || '', igual: t.ed().getValue() === ${'${'}JSON.stringify(v)} };`.replace('${JSON.stringify(v)}', JSON.stringify(v)));
+    let e = await app.js(`return { activo: [...document.querySelectorAll('[class*=activity] [class*=active],[class*=rail] [class*=active]')].find(x => !x.closest('.an-raiz'))?.getAttribute('title') || '', igual: t.ed().getValue() === ${'${'}JSON.stringify(v)} };`.replace('${JSON.stringify(v)}', JSON.stringify(v)));
     bien('Ctrl+Shift+F busca en el proyecto', /Search/i.test(e.activo) && e.igual, e);
     await app.tecla('ctrl+shift+e'); await dormir(300);
 

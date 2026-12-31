@@ -221,6 +221,8 @@ const LayoutManager = forwardRef(({ projectPath, theme, editorLayout, editorSett
     const [retomar, setRetomar] = useState(null);
     const copiaRef = useRef(null);
     const reanudadaRef = useRef(false);
+    // Restauraciones en marcha; null, ninguna ha empezado. Lo que se abra antes de que acaben, lo pisan.
+    const restaurandoRef = useRef(null);
     // «Where you left off» se cierra en cuanto abres o cambias de pestaña: es un
     // resumen para empezar, y se quedaba flotando encima de lo que abrieras.
     const retomarVistoRef = useRef(null);
@@ -381,7 +383,8 @@ const LayoutManager = forwardRef(({ projectPath, theme, editorLayout, editorSett
                 results: null, dirty: true, panel: t.panel,
             }));
         }
-        restoreTabs().then((nombres) => {
+        restaurandoRef.current = (restaurandoRef.current || 0) + 1;
+        restoreTabs().finally(() => { restaurandoRef.current--; }).then((nombres) => {
             // Tras recargar la ventana (Reload, o volver de un fallo) no se vuelve a
             // nada: es la misma sesión, y la tarjeta tapaba el documento que se
             // acababa de restaurar (6.0, M10 · T19). Sólo al abrir el proyecto.
@@ -1601,6 +1604,8 @@ const LayoutManager = forwardRef(({ projectPath, theme, editorLayout, editorSett
             };
         },
         openFile,
+        /** Ya están las pestañas de la última vez: se puede abrir otra sin que desaparezca. */
+        restaurado: () => restaurandoRef.current === 0,
         createNew,
         saveHistoryQueryAsFile,
         // Open a Deep Dive conversation in a tab: focus an existing tab bound to

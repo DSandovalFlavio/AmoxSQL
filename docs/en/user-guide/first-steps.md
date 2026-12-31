@@ -37,6 +37,10 @@ If there are no databases in the folder, you start in **In-Memory** mode automat
 
 DuckDB reads CSV, Parquet, JSON, and Excel directly from files — you don't need to import anything to query. To load them as tables, see [Importing data](../data/importing-data.md).
 
+## No SQL?
+
+Choose **Analyst** on the welcome screen, or in the title bar at any time: click a file and ask it questions with clicks. See [Analyst](../analyst/analyst.md).
+
 ## 4. Explore a bit more
 
 - Switch the results panel from **Results** to **Chart** to plot (see [Story Flow](../visualization/story-flow.md)).

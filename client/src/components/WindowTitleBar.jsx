@@ -34,7 +34,7 @@ const LogoMark = ({ size = 18 }) => (
 
 const WindowTitleBar = ({
   projectPath, currentDb, readOnly, onCloseProject, onSwitchProject,
-  onOpenCommandPalette, onOpenSettings, onOpenShortcuts,
+  onOpenCommandPalette, onOpenSettings, onOpenShortcuts, vista = null, onVista = null,
 }) => {
   // Un solo menú abierto a la vez: 'app' | 'workspace' | null.
   const [openMenu, setOpenMenu] = useState(null);
@@ -149,9 +149,14 @@ const WindowTitleBar = ({
                 </>
               )}
               <span className="wtb-crumb-project">{projectName}</span>
-              <span className="wtb-crumb-sep">/</span>
-              <span className="wtb-crumb-db">{dbName}</span>
-              <span className={`wtb-mode-badge ${modeClass}`}>{modeLabel}</span>
+              {/* En Analyst no se elige base, así que tampoco se enseña (Dec-101). */}
+              {vista !== 'analyst' && (
+                <>
+                  <span className="wtb-crumb-sep">/</span>
+                  <span className="wtb-crumb-db">{dbName}</span>
+                  <span className={`wtb-mode-badge ${modeClass}`}>{modeLabel}</span>
+                </>
+              )}
               <LuChevronDown size={12} className={`wtb-chevron ${openMenu === 'workspace' ? 'wtb-chevron--open' : ''}`} />
             </button>
 
@@ -239,6 +244,12 @@ const WindowTitleBar = ({
           columna de la rejilla: sueltos, el botón era un cuarto hijo y los controles
           bajaban a una segunda fila en cuanto había algo programado. */}
       <div className="wtb-right">
+      {onVista && (
+        <div className="seg wtb-vista" role="group" aria-label="View">
+          <button type="button" className={`seg-item${vista === 'studio' ? ' seg-item--active' : ''}`} aria-pressed={vista === 'studio'} onClick={() => onVista('studio')} title="The full SQL studio">Studio</button>
+          <button type="button" className={`seg-item${vista === 'analyst' ? ' seg-item--active' : ''}`} aria-pressed={vista === 'analyst'} onClick={() => onVista('analyst')} title="Answers from your files, without writing SQL">Analyst</button>
+        </div>
+      )}
       <BotonOperacion />
       <div className="window-controls">
         <button onClick={() => window.electronAPI?.windowControl?.minimize()} className="control-btn minimize" title="Minimize">

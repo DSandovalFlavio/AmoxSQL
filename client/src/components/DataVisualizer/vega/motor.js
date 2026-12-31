@@ -19,6 +19,15 @@ vega.expressionFunction(FORMATO_AMOX, (valor, formato) => {
     return isNaN(n) ? String(valor ?? '') : formatNumber(n, tipo || 'compact', Number(decimales ?? -1));
 });
 
+/** Cuánto ocupa un valor del eje ya escrito, en letras. Una fecha, lo que diga su formato. */
+const letrasDe = (v, formato) => (formato ? String(formato).replace(/%Y/g, '0000').replace(/%b/g, 'Mmm').replace(/%[a-zA-Z]/g, '00') : String(v ?? '')).length;
+// El ángulo automático de las categorías: horizontales si la más larga cabe en su hueco; si no, en vertical.
+vega.expressionFunction('amoxAngulo', (dominio, ancho, letra, limite, formato) => {
+    if (!dominio?.length) return 0;
+    const larga = Math.max(...dominio.map(v => letrasDe(v, formato))) * letra * 0.58;
+    return Math.min(larga, limite) + letra * 0.6 <= ancho / dominio.length ? 0 : 270;
+});
+
 export { prepararFilas, resolverVariables } from './filas';
 
 // Para quien carga el motor bajo demanda (FiguraVega): el mismo Vega con el formato registrado.
@@ -33,6 +42,26 @@ function revisarMarcas(s) {
     if (s.mark && !MARCAS.includes(t)) throw new Error(`Unknown mark type "${t}". Use one of: ${MARCAS.join(', ')}.`);
     for (const k of ['layer', 'hconcat', 'vconcat', 'concat']) (s[k] || []).forEach(revisarMarcas);
     if (s.spec) revisarMarcas(s.spec);
+}
+
+/**
+ * Las categorías del eje X de Story Flow (sus capas, `amox_*`; el código ajeno se deja como está):
+ * sin ángulo puesto, el automático; en horizontal a propósito, se quitan las que se encimarían.
+ */
+function acomodarEtiquetas(s, letra) {
+    const categorias = (Array.isArray(s.layer) ? s.layer : []).filter(c => String(c?.name || '').startsWith('amox_') && ['nominal', 'ordinal'].includes(c.encoding?.x?.type) && c.encoding.x.axis !== null);
+    if (!categorias.length) return s;
+    const eje = (c) => c.encoding.x.axis || {};
+    // Todas comparten el eje: se pone en una sola, o Vega-Lite avisa de que no coinciden.
+    const conAngulo = categorias.find(c => eje(c).labelAngle !== undefined);
+    const una = conAngulo || categorias.find(c => eje(c).format) || categorias[0];
+    const a = eje(una);
+    if (conAngulo && (Number(a.labelAngle) !== 0 || a.labelOverlap !== undefined)) return s;
+    const angulo = `amoxAngulo(domain('x'), width, ${letra}, ${Number(a.labelLimit) || 180}, ${JSON.stringify(una.encoding.x.timeUnit ? a.format ?? '' : '')})`;
+    // Con un ángulo que es una expresión, Vega-Lite no centra las horizontales bajo su marca.
+    const pone = conAngulo ? { labelOverlap: true }
+        : { labelAngle: { expr: angulo }, labelAlign: { expr: `${angulo} ? 'right' : 'center'` }, labelBaseline: { expr: `${angulo} ? 'middle' : 'top'` } };
+    return { ...s, layer: s.layer.map(c => (c === una ? { ...c, encoding: { ...c.encoding, x: { ...c.encoding.x, axis: { ...a, ...pone } } } } : c)) };
 }
 
 const tieneComposicion = (s) => !!(s.hconcat || s.vconcat || s.concat || s.facet || s.repeat);
@@ -53,7 +82,8 @@ export function compilarFigura(spec, { tema, ancho, alto, avisos = [] }) {
     const { title, config, ...resto } = spec;
     const llena = !tieneComposicion(resto);
     const s = {
-        ...resto,
+        // En pequeños múltiplos el ancho es de cada panel y no se sabe aquí: se quedan como estaban.
+        ...(llena ? acomodarEtiquetas(resto, tema?.axis?.labelFontSize || 11) : resto),
         ...(llena && resto.width == null ? { width: ancho } : {}),
         ...(llena && resto.height == null ? { height: alto } : {}),
         ...(llena && !resto.autosize ? { autosize: { type: 'fit', contains: 'padding' } } : {}),

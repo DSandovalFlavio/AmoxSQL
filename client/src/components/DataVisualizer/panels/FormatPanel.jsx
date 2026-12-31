@@ -101,8 +101,9 @@ const FormatPanel = memo(({ state, setField, finalSeriesKeys, columns: columnas 
                         </div>
                     ))}
                     {!cap.horizontal && !cap.orientable && (
-                        <SelectField label="Category label rotation" value={xAxisLabelAngle} onChange={v => setField('xAxisLabelAngle', Number(v))} style={{ marginBottom: '8px' }}>
-                            <option value={0}>0° (horizontal)</option>
+                        <SelectField label="Category label rotation" value={xAxisLabelAngle} onChange={v => setField('xAxisLabelAngle', v === 'horizontal' ? v : Number(v))} style={{ marginBottom: '8px' }}>
+                            <option value={0}>Automatic</option>
+                            <option value="horizontal">0° (horizontal)</option>
                             <option value={45}>45°</option>
                             <option value={90}>90° (vertical)</option>
                         </SelectField>

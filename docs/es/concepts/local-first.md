@@ -2,7 +2,7 @@
 
 **🌐 [English](../../en/concepts/local-first.md) · Español**
 
-> "Local-first" es la idea central de AmoxSQL: tus datos, el motor y hasta la IA viven en tu máquina. Nada se sube a la nube a menos que tú lo decidas explícitamente.
+> "Local-first" es la idea central de AmoxSQL: tus datos y el motor viven en tu máquina, y la IA también puede. Nada se sube a la nube a menos que tú lo decidas explícitamente.
 
 ## Qué significa
 
@@ -23,7 +23,7 @@ Todo es un archivo que tú posees: `.sql`, `.sqlnb`, `.amoxvis`, `.amoxdeck`, `.
 
 ## Cuándo sí sale algo de tu máquina
 Solo cuando tú lo pides:
-- Usar un **proveedor de IA en la nube** (Gemini, Anthropic, OpenAI, Vertex, MiniMax) — mandas los prompts/contexto a ese proveedor. La alternativa local (Ollama) no manda nada.
+- Usar un **proveedor de IA en la nube** (Gemini, Anthropic, OpenAI, Vertex, MiniMax) — mandas los prompts/contexto a ese proveedor. La alternativa local (Ollama) no manda nada. En [Analyst](../analyst/asking-ai.md) eliges cuánto ve el modelo, y lo que se envía está escrito bajo la caja.
 - **Exportar a la nube** (S3/GCS) — subes los datos que exportas.
 - **Google Sheets** — lees hojas remotas que tú conectas.
 - **Descargar modelos** de Ollama o **instalar extensiones** de DuckDB.

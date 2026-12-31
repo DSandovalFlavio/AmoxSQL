@@ -582,7 +582,7 @@ ipcMain.handle('popout:open', async (_event, data) => {
     // Mismo origen que la ventana principal: si no, la emergente tendria su
     // propio localStorage y sus propios ajustes.
     const baseUrl = !app.isPackaged
-        ? 'http://localhost:5173'
+        ? (process.env.AMOX_DEV_URL || 'http://localhost:5173')
         : `${APP_ORIGIN}/index.html`;
 
     const win = new BrowserWindow({
